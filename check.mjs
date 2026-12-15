@@ -1,0 +1,33 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const read=name=>fs.readFile(new URL(name,import.meta.url),'utf8');
+const env={};vm.runInNewContext(await read('src/model.js'),env);
+const {profile,mix,distribution,flux,propagate,validate,combine}=env;
+const approx=(x,y)=>assert(Math.abs(x-y)<1e-7);
+assert(profile(0).r>.99&&profile(0).hit===0);approx(profile(0).dr,-1);
+assert.equal(profile(1).dr,null);approx(profile(2).dr,1);
+assert(profile(2).mae>0);approx(profile(3).mae,0);
+approx(mix(80).pooled,-2.8);approx(mix(20).pooled,2);approx(mix(80).paired,2);
+approx(distribution(0).w1,.18);approx(distribution(1).w1,.1);approx(distribution(2).w1,0);
+for(let i=0;i<4;i++)for(const a of [.1,1,20,100]){
+ const v=validate(i,a);
+ assert.equal(v.train.length+v.test.length,180);
+ assert(v.errors.every(Number.isFinite));assert(!v.train.some(row=>v.test.includes(row)));
+ if(i===1){assert.equal(v.repeat,0);approx(v.errors[1],v.errors[2])}
+ if(i===0&&a===1){assert.equal(v.test.length,60);assert(v.errors[2]<.2)}
+}
+for(const h of [-1,0,1]){approx(combine(2,0,h).residual,0);approx(combine(2,1,h).residual,2*h)}
+approx(propagate(1)[3].change,-.4);approx(propagate(1)[4].change,.32);
+for(let u=4;u<=12;u++)for(let j=0;j<3;j++){
+ let p=[];for(let a=0;a<=6;a++)for(let b=0;b<=7;b++)if(a+b<=u&&(!j||(j===1?b>=2&&b<=3:b>=9&&b<=10)))p.push([a,b]);
+ const sol=flux(u,j);
+ if(!p.length){assert.equal(sol,null);continue}
+ const max=Math.max(...p.map(([a,b])=>a+b));const best=p.filter(([a,b])=>a+b===max);
+ approx(sol.opt,max);approx(sol.amin,Math.min(...best.map(z=>z[0])));approx(sol.bmax,Math.max(...best.map(z=>z[1])));
+}
+for(const f of ['index.html','review.html']){
+ const html=await read(f);
+ assert(!/\.sbatch|[A-Za-z]:\\Users|[A-Za-z]:\/Users|[\w.-]+@[\d.]+|\.xlsx|<script src=|fetch\(|XMLHttpRequest|gh[pousr]_[A-Za-z0-9]{20,}/i.test(html));
+}
+console.log('模型计算与站点文件检查通过。');
