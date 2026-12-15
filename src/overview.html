@@ -64,7 +64,7 @@
       </defs>
       <use href="#gc" transform="translate(40 16) rotate(20)"/><use href="#gc" transform="translate(67 15) rotate(70)"/><use href="#gc" transform="translate(27 39) rotate(70)"/><use href="#gc" transform="translate(53 37) rotate(-60)"/><use href="#gc" transform="translate(80 36) rotate(12)"/><use href="#gc" transform="translate(42 59) rotate(85)"/><use href="#gc" transform="translate(68 58) rotate(160)"/>
      </svg>
-     <span><b>卵巢颗粒细胞</b><small>如人 KGN、原代细胞 · 先查来源</small></span><i aria-hidden="true">→</i>
+     <span><b>卵巢颗粒细胞</b><small>人源 KGN · 有营养干预公开数据</small></span><i aria-hidden="true">→</i>
     </a>
    </div>
   </div>
@@ -143,13 +143,13 @@
    </article>
    <article id="granulosa">
     <div class="caselead">
-     <div><h3>卵巢颗粒细胞 <span>先查物种、来源和所处阶段</span></h3><p>人肿瘤细胞系、原代颗粒细胞和完整卵泡各有适用范围。只知道“颗粒细胞”四个字，还选不准模型。</p></div>
+     <div><h3>KGN <span>人卵巢颗粒细胞瘤来源的细胞系</span></h3><p>已有 KGN 的营养干预数据，可以直接查。要预测新条件下的激素分泌量，还需要独立实验检验。人原代颗粒细胞和小鼠卵泡的数据要分开看。</p></div>
      <a href="https://www.cellosaurus.org/CVCL_0375">核对 KGN 来源</a>
     </div>
     <div class="levels">
-     <div><b class="tag yes">有公开数据</b><h4>如果是人 KGN</h4><p>KGN 源自人卵巢颗粒细胞肿瘤。GSE161914 记录了游离脂肪酸、胰岛素等处理后的表达变化。可以查已有反应，不能直接预测新条件。</p><div class="refs"><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161914">查看 GSE161914</a></div><small>每个处理的三个重复在测序前被合并，不能当作三份测序样本。</small></div>
-     <div><b class="tag adapt">有机制模型</b><h4>如果研究小鼠卵泡</h4><p>OvoFol Recon 1 描述小鼠卵泡中不同细胞的代谢联系。可参考颗粒细胞和卵母细胞之间可能交换哪些物质。单独培养时，细胞周围的条件会变。</p><div class="refs"><a href="https://link.springer.com/article/10.1186/s12859-019-2825-2">小鼠卵泡研究</a></div><small>论文说明完整 MATLAB 模型需向作者索取。</small></div>
-     <div><b class="tag need">要有功能数据</b><h4>能预报雌二醇分泌量吗？</h4><p>先对照细胞标签或原文方法核实来源。若为原代细胞，还要看供体、卵泡阶段和具体细胞类型。预测分泌量需要同一体系的独立测量。</p><small>如果是其他物种或其他细胞系，应重新匹配资源。</small></div>
+     <div><b class="tag yes">有公开数据</b><h4>处理后哪些基因有变化？</h4><p>GSE161914 记录了 KGN 接受游离脂肪酸、胰岛素单独或联合处理后的基因表达。可以先查哪些基因有变化，无需训练 AI。</p><div class="refs"><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161914">查看 GSE161914</a></div><small>每个处理的三个重复在测序前被合并，无法从中看出三个重复之间的差异。</small></div>
+     <div><b class="tag adapt">有可借用的模型</b><h4>哪些代谢途径可能参与？</h4><p>Human-GEM 整理了人体内已知的代谢反应。可以从中找出与激素合成有关的途径，再用 KGN 的表达和代谢测量缩小范围。</p><div class="refs"><a href="https://github.com/SysBioChalmers/Human-GEM">人类代谢网络 Human-GEM</a></div><small>这是一套通用的人类代谢模型。仅靠它无法确定一批 KGN 实际分泌了多少激素。</small></div>
+     <div><b class="tag need">预测还需验证</b><h4>能预报雌二醇分泌量吗？</h4><p>一项研究实测了葡萄籽提取物或原花青素 B2 干预后 KGN 分泌的孕酮和雌二醇。看图 7A、7C 就能了解结果。要做预测，还得在新批次检验误差。</p><div class="refs"><a href="https://www.mdpi.com/1422-0067/20/17/4215">查看原文图 7</a></div><small>这项研究与 GSE161914 用了不同的干预，不能把两项研究当成同一批细胞。</small></div>
     </div>
    </article>
   </div>
