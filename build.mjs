@@ -14,4 +14,8 @@ const [intro,style,script]=await Promise.all(['intro.html','intro.css','intro.js
 new Function(script);
 const entry=intro.replace('/*CSS*/',()=>style).replace('/*JS*/',()=>script);
 await writeFile(new URL('index.html',import.meta.url),entry);
+const [route,look,content,logic]=await Promise.all(['roadmap.html','roadmap.css','roadmap-data.js','roadmap.js'].map(read));
+const course="'use strict';\n"+content+'\n'+logic;
+new Function(course);
+await writeFile(new URL('roadmap.html',import.meta.url),route.replace('/*CSS*/',()=>look).replace('/*JS*/',()=>course));
 console.log('Built intro, overview and methods',Buffer.byteLength(entry),Buffer.byteLength(home),Buffer.byteLength(html),'bytes');
