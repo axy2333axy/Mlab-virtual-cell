@@ -3,51 +3,109 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f9ff">
-<title>从零开始学虚拟细胞 · Mlab 研究路线</title>
+<title>Mlab 虚拟细胞 · 研究路线</title>
 <meta name="description" content="先选一个想回答的问题，再看每一步该做什么、能说明什么、能用哪些公开数据、何时需要实测和显卡。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%232658ee'/%3E%3Ccircle cx='15' cy='19' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='10' r='4' fill='%2364e6d5'/%3E%3C/svg%3E">
 <style>/*CSS*/</style>
 </head>
 <body id="top">
-<header class="wrap bar"><a href="index.html" class="brand"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#ffd061"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
-<nav aria-label="课程导航"><a href="index.html">一分钟入门</a><a href="#library">公开数据</a><a href="#models">工具与 AI</a><a href="#gear">电脑配置</a></nav></header>
-<main>
-<section class="wash">
- <div class="wrap hero">
-  <div class="date">研究入门　 /　 2026 年 12 月</div>
-  <h1>想做虚拟细胞研究，<span>从哪一步开始？</span></h1>
-  <p>先选问题，再选数据和电脑。<strong>入门可以用公开资料，不用先买显卡、做单细胞测序或训练大模型。</strong></p>
-  <div class="heroLinks"><a href="#practice">用四组真实资料练一遍 ↓</a><a href="roadmap.pdf">保存完整讲义 PDF ↗</a></div>
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="u-right" viewBox="0 0 24 24"><path d="M4.5 12H19m-6.5-6.5L19 12l-6.5 6.5"/></symbol>
+<symbol id="u-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="u-left" viewBox="0 0 24 24"><path d="M19.5 12H5m6.5-6.5L5 12l6.5 6.5"/></symbol>
+<symbol id="u-pdf" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+<symbol id="u-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1z"/></symbol>
+<symbol id="u-list" viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11M3.5 5h.7M3.5 12h.7M3.5 19h.7" stroke-width="2.2"/></symbol>
+<symbol id="u-link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="u-done" viewBox="0 0 24 24"><path d="m5 12 4.7 4.6L19.5 6.8" stroke-width="2.5"/></symbol>
+<symbol id="u-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="u-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="u-book" viewBox="0 0 24 24"><path d="M3 5.5c3.2-1.7 6-1.4 9 .4 3-1.8 5.8-2.1 9-.4v14c-3-1.5-5.8-1.4-9 .4-3.2-1.8-6-1.9-9-.4zM12 6v13"/></symbol>
+<symbol id="u-test" viewBox="0 0 24 24"><path d="M8 3h8m-6.5 0v7L4 19a1.5 1.5 0 0 0 1.4 2h13.2a1.5 1.5 0 0 0 1.4-2l-5.5-9V3M7 14h10"/></symbol>
+<symbol id="u-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14c.2 4 16.8 4 17 0V5m-17 7c.2 4 16.8 4 17 0"/></symbol>
+<symbol id="u-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="u-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="u-idea" viewBox="0 0 24 24"><path d="M9.5 17h5c0-3.6 4-4.1 4-9a6.5 6.5 0 0 0-13 0c0 4.9 4 5.4 4 9ZM10 21h4"/></symbol>
+<symbol id="u-home" viewBox="0 0 24 24"><path d="m2.8 10 9.2-7.4 9.2 7.4M5 9v11h5v-7h4v7h5V9"/></symbol>
+<symbol id="u-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="u-split" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 3v18m0-9h11"/></symbol>
+<symbol id="u-reset" viewBox="0 0 24 24"><path d="M4.5 11a7.7 7.7 0 1 1 2.3 6.5M4.5 5v6h6"/></symbol>
+<symbol id="u-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="u-flask" viewBox="0 0 24 24"><path d="M10 2v14a4 4 0 1 1-8 0V2M1 2h10M2 9h8m6 0v8a3 3 0 0 0 6 0V9m-7 0h8m-7 4h6"/></symbol>
+</defs></svg>
+<a class="skip" href="#content">跳到正文</a>
+<header class="bar"><div class="wrap navline">
+ <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#66f1db"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
+ <nav aria-label="课程导航" id="nav">
+  <a href="#home" id="navHome">学习路线</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a><a href="quick.html">一分钟入门</a>
+ </nav>
+ <div class="barend"><a class="handout" href="roadmap.pdf" download="Mlab-虚拟细胞研究七步讲义.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>下载讲义</span></a><button type="button" id="hamburger" aria-label="展开课程菜单" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#u-menu"/></svg></button></div>
+</div></header>
+<main id="content" tabindex="-1">
+ <div id="home" data-view>
+  <section class="hero">
+   <div class="wrap hgroup">
+    <div class="cosmos" aria-hidden="true"><img src="art/membrane.webp" width="2200" height="1000" alt="" fetchpriority="high">
+     <svg viewBox="0 0 1100 500" class="orbits">
+      <ellipse cx="580" cy="247" rx="305" ry="128" transform="rotate(-23 580 247)" stroke-dasharray="2 6" opacity=".58"/>
+      <ellipse cx="580" cy="247" rx="364" ry="171" transform="rotate(-24 580 247)" opacity=".3"/>
+      <circle cx="580" cy="247" r="221" stroke-dasharray="1 8" opacity=".55"/>
+      <g fill="#79ebfa"><circle cx="307" cy="278" r="4"/><circle cx="855" cy="221" r="3"/><circle cx="738" cy="401" r="3"/></g>
+      <path d="M292 133h16m-8-8v16m556 209h16m-8-8v16M449 44h10m-5-5v10" opacity=".8"/>
+     </svg>
+    </div>
+    <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
+     <h1>虚拟细胞<span>研究指南</span></h1>
+     <p>从一个想弄清的问题出发，七步学会找数据、选方法、检验预测。</p>
+     <div class="heroActions"><div id="suggest"></div><button type="button" data-show="plan" class="outline"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div>
+    </div>
+   </div>
+  </section>
+  <section id="path" class="wrap path">
+   <div class="cap"><div><h2>选择研究方向</h2><p>点选一个问题，进入对应的七步课程。</p></div><div id="state"></div></div>
+   <div id="topics" class="topics"></div>
+   <div class="onward">
+    <a href="#practice"><i><svg class="ic" aria-hidden="true"><use href="#u-test"/></svg></i><div><b>试着选一次对照组</b><span>用四组真实的 KGN 资料，做一道比较题。</span></div><svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a>
+    <a href="#library"><i><svg class="ic" aria-hidden="true"><use href="#u-book"/></svg></i><div><b>查数据、工具和电脑配置</b><span>看看哪些能直接用，哪些需要自己准备。</span></div><svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a>
+   </div>
+  </section>
  </div>
-</section>
-<section class="wrap topic" id="path">
- <h2>你想让电脑回答哪种问题？</h2>
- <div id="topics" class="topics" role="group" aria-label="选择问题"></div>
- <div id="case" aria-live="polite"></div>
- <section id="learning" aria-labelledby="courseHead">
-  <div class="label"><h2 id="courseHead">从第 0 步到第 6 步</h2><button id="all" type="button" aria-pressed="false">一次看完七步</button></div>
-  <div class="teaching">
-   <div id="steps" aria-label="选择步骤" role="group"></div>
-   <div id="spage" aria-live="polite"></div>
+ <div id="learn" class="wrap study" data-view hidden>
+  <div class="crumb"><a href="#path"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>全部方向</a><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg><span id="crumb"></span><button type="button" id="all"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>一次看完七步</button></div>
+  <div class="workspace">
+   <aside id="courseNav" aria-label="学习进度"><div id="topicSummary"></div><div id="steps" role="group" aria-label="选一个步骤"></div>
+    <div class="navtools"><button type="button" data-show="switch"><svg class="ic" aria-hidden="true"><use href="#u-split"/></svg>换方向</button><button type="button" data-show="reset"><svg class="ic" aria-hidden="true"><use href="#u-reset"/></svg>重新学</button></div>
+   </aside>
+   <div class="reader">
+    <div id="mobileTitle"></div>
+    <div id="spage"></div>
+    <div id="controls" class="controls"></div>
+   </div>
   </div>
-  <div class="change"><span id="where"></span><button type="button" id="back">上一步</button><button type="button" class="action" id="forward">下一步 →</button></div>
- </section>
-</section>
-<section id="practice" class="tint">
- <div class="wrap">
-  <div class="date">第一次练习　 /　 只看分组就能做</div>
-  <h2>这四组 KGN，应该拿哪两组比？</h2>
-  <p>下面是公开研究 <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161914">GSE161914</a> 的四份测序样本。我们想知道，<strong>已经有脂肪酸时，再加胰岛素会带来什么变化？</strong></p>
-  <div id="samples" role="group" aria-label="请选择两组进行比较"></div>
-  <div class="answer"><div id="result" role="status">点两组试试。观察两组之间，究竟换了几件事。</div><button type="button" id="again">重新选</button></div>
-  <p class="note">这是公开研究的真实分组。每组的三个重复在测序前合并，最后只有一份测序结果。它适合练习怎么比较，无法告诉你换批次后结果是否稳定。</p>
-  <div class="resources"><button id="save" type="button">下载四组资料表 CSV ↓</button><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161914">查原始研究与表达表 ↗</a></div>
-  <details><summary>怎样从“看已有结果”走到“做一次预测”？</summary><p>先看不加、只加脂肪酸、只加胰岛素三组，把两种处理一起加的结果盖住。假如两种作用可以简单相加，就把各自带来的变化加到起点上，估计合用的结果。</p><p><b>以下数字是虚构的。</b>假设用同一把尺子量某个基因的活跃程度。没加时是 10，单加脂肪酸是 12，单加胰岛素是 13。一个增加 2，另一个增加 3，最简单的预测就是合用时为 15。以后换更复杂的模型，就看它能不能比这个简单办法猜得更准。</p><p>再打开合用组，比较预测和观察值。差得多，可能有相互影响，也可能只是测量波动。这里每组只有一份合并结果，所以只能练习，不能宣称发现协同作用或模型已经可靠。</p></details>
-  <details><summary>为什么用来改模型的数据，不能又拿来给模型打分？</summary><p>假设模型经常把结果猜高，你看完旧答案以后，把预测往下调了一点。旧题自然就更接近了。把模型调好后，再揭晓一批没用过的答案，才能知道它换到新实验还有没有用。这叫把校准和检验分开。</p><p>若只剩一批数据，就先用来整理证据。不要把同一批里的不同孔、不同照片或不同细胞分到两边，当成换了一批实验。<a href="https://scikit-learn.org/stable/modules/cross_validation.html">按组留出数据的说明</a></p></details>
  </div>
-</section>
-<section class="wrap chapter" id="library">
- <div class="date">有数据，先看能不能用</div>
- <h2>哪些可以直接查，哪些要自己补？</h2>
+ <section class="wrap practice" id="practice" data-view hidden>
+  <div class="crumb"><a href="#path"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>全部方向</a><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg><span>互动练习</span></div>
+  <div class="quizPanel">
+   <div class="kicker">人源 KGN　/　真实分组练习</div>
+   <h1>哪两组能看出胰岛素的影响？</h1>
+   <p>已经加了脂肪酸，想知道<strong>再加胰岛素</strong>会有什么变化。请选出要比较的两组。</p>
+   <div class="picklabel"><strong id="count">已选 0 / 2</strong><button id="again"><svg class="ic" aria-hidden="true"><use href="#u-reset"/></svg>重新选</button></div>
+   <div id="samples" role="group" aria-label="选择两组进行比较"></div>
+   <div id="result" role="status">先找一组已经加了脂肪酸的细胞。</div>
+     <p class="note">这是公开研究的真实分组。每组的三个重复在测序前合并，最后只有一份测序结果。它适合练习怎么比较，无法告诉你换批次后结果是否稳定。</p>
+  <div class="resources"><button id="save" type="button">下载四组资料表 CSV ↓</button><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161914">查原始研究与表达表 ↗</a></div>
+  </div>
+  <div class="extra"><h2>再想一步</h2>  <details><summary>怎样从“看已有结果”走到“做一次预测”？</summary><p>先看不加、只加脂肪酸、只加胰岛素三组，把两种处理一起加的结果盖住。假如两种作用可以简单相加，就把各自带来的变化加到起点上，估计合用的结果。</p><p><b>以下数字是虚构的。</b>假设用同一把尺子量某个基因的活跃程度。没加时是 10，单加脂肪酸是 12，单加胰岛素是 13。一个增加 2，另一个增加 3，最简单的预测就是合用时为 15。以后换更复杂的模型，就看它能不能比这个简单办法猜得更准。</p><p>再打开合用组，比较预测和观察值。差得多，可能有相互影响，也可能只是测量波动。这里每组只有一份合并结果，所以只能练习，不能宣称发现协同作用或模型已经可靠。</p></details>
+  <details><summary>为什么用来改模型的数据，不能又拿来给模型打分？</summary><p>假设模型经常把结果猜高，你看完旧答案以后，把预测往下调了一点。旧题自然就更接近了。把模型调好后，再揭晓一批没用过的答案，才能知道它换到新实验还有没有用。这叫把校准和检验分开。</p><p>若只剩一批数据，就先用来整理证据。不要把同一批里的不同孔、不同照片或不同细胞分到两边，当成换了一批实验。<a href="https://scikit-learn.org/stable/modules/cross_validation.html">按组留出数据的说明</a></p></details></div>
+  <div class="extra"><h2>换个条件，看看结果怎么变</h2><p>五个方向各有一个小练习。下面都用虚构的数字或关系，帮助理解预测方法。</p><div id="moreDemos"></div></div>
+  <div class="inlineactions"><a href="#expression"><svg class="ic" aria-hidden="true"><use href="#u-book"/></svg>学习基因表达路线 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a><a href="#library">查看公开数据 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></div>
+ </section>
+ <section id="resources" data-view hidden class="wrap resource">
+  <div class="crumb"><a href="#path"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>全部方向</a><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg><span>资源库</span></div>
+  <div class="vaultTop"><h1>研究资源库</h1><label><svg class="ic" aria-hidden="true"><use href="#u-search"/></svg><input id="filter" type="search" placeholder="在当前分类里搜索" aria-label="在当前分类里搜索"></label></div>
+  <nav class="categories" aria-label="选择资源类型"><a href="#library"><svg class="ic" aria-hidden="true"><use href="#u-data"/></svg>公开数据</a><a href="#models"><svg class="ic" aria-hidden="true"><use href="#u-idea"/></svg>工具与 AI</a><a href="#gear"><svg class="ic" aria-hidden="true"><use href="#u-pc"/></svg>电脑配置</a></nav>
+  <p id="empty" role="status" hidden>没有匹配的条目。试试更短的关键词，或切换分类。</p>
+  <article id="library" class="shelf"> <h2>哪些可以直接查，哪些要自己补？</h2>
  <p>“真实数据”也包括别人公开的实验。要证明在自己实验室同样可靠，就得用自己的独立记录核对。已有合适的旧记录时，可以先不加做新实验。</p>
  <div id="resourcesTable"></div>
  <details><summary>为什么两万多个卵巢细胞，也可能一份都用不上？</summary>
@@ -55,11 +113,8 @@
  <p>选资料先查细胞身份、实际有没有所需细胞、处理和对照、测量对象、独立重复。能在 <a href="https://cellxgene.cziscience.com/datasets">CELLxGENE</a> 里搜到“卵巢”，只说明找到了候选数据。</p></details>
  <details><summary>如果现在只有普通测序，还能做吗？</summary>
  <p>普通转录组测序可以理解为看一群细胞的平均情况。单细胞测序能进一步看这一群里谁变了。想比较整组变化时，前者也有用。想知道是否只有一小群细胞响应时，才需要额外考虑逐个细胞的信息。</p>
- <p>只想预测激素分泌量或肌管直径，先找对应的测量表。<a href="https://www.nature.com/articles/s41467-021-21038-1">同一来源的很多细胞</a>不能充当许多次独立实验。细胞数要根据问题和想捕捉的细胞比例估算。</p></details>
-</section>
-<section class="tint" id="models"><div class="wrap">
- <div class="date">按问题选一种办法</div>
- <h2>什么时候选现成软件，什么时候选 AI？</h2>
+ <p>只想预测激素分泌量或肌管直径，先找对应的测量表。<a href="https://www.nature.com/articles/s41467-021-21038-1">同一来源的很多细胞</a>不能充当许多次独立实验。细胞数要根据问题和想捕捉的细胞比例估算。</p></details></article>
+  <article id="models" class="shelf" hidden> <h2>什么时候选现成软件，什么时候选 AI？</h2>
  <p>下面的办法可以单独用。只想知道哪些基因可能有变化，就不用先去建一整套代谢模型。想推算营养物的去向，也可以不用 AI。</p>
  <div id="modelsTable"></div>
  <details><summary>为什么没把“虚拟敲除”列成必修步骤？</summary>
@@ -67,21 +122,17 @@
  <p><a href="https://omicverse.readthedocs.io/en/latest/Tutorials-single/perturb/index.html">OmicVerse 的自动选择</a>会按已有数据挑一个方法。选自动不会让两套方法都跑一遍。输出一致只能帮助排候选，仍要看真实干预。</p></details>
  <details><summary>2026 年的比赛和新模型，能说明什么？</summary>
  <p><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">Arc 2026 年挑战赛</a>考的是把基因活动降低后，换到新细胞系，基因表达如何变化。前三名都参考了其他细胞的真实反应。这说明整理可比较的实验有价值，比赛没有测试 KGN 的雌二醇或肌管直径。</p>
- <p><a href="https://arcinstitute.org/news/pie">PIE 报告</a>的是特定测试下的相对表现，最高提升不能套用到每个任务。<a href="https://www.nature.com/articles/s41592-025-02772-6">2025 年的基准研究</a>和<a href="https://www.nature.com/articles/s41587-026-03307-w">2026 年的再评估</a>也提醒我们，怎样评分会改变结论。先定好什么叫准，再拿简单方法比较。</p></details>
-</div></section>
-<section class="wrap chapter" id="gear">
- <div class="date">按工作量估算</div>
- <h2>哪一步真的需要显卡？</h2>
+ <p><a href="https://arcinstitute.org/news/pie">PIE 报告</a>的是特定测试下的相对表现，最高提升不能套用到每个任务。<a href="https://www.nature.com/articles/s41592-025-02772-6">2025 年的基准研究</a>和<a href="https://www.nature.com/articles/s41587-026-03307-w">2026 年的再评估</a>也提醒我们，怎样评分会改变结论。先定好什么叫准，再拿简单方法比较。</p></details></article>
+  <article id="gear" class="shelf" hidden> <h2>哪一步真的需要显卡？</h2>
  <p><strong>内存</strong>供电脑处理数据，<strong>显存</strong>供显卡运行模型。两者不能直接相加。下表是选设备的起点，实际开销跟数据量、软件版本和具体模型有关。</p>
  <div id="gearTable"></div>
  <details><summary>推理、调整和从头训练，差在哪？</summary><p>推理就是把新问题交给已训练好的模型。调整是用一部分已知答案让预测更适合自己的条件。从头训练则要从零开始学习规律。三者需要的数据、时间和设备不一样。</p>
- <p>最省事的顺序是先用网页示例，再用现有电脑或获准使用的服务器试小任务。只有实际测试发现算力不够，才考虑租用或购买。<a href="https://github.com/cailab-tamu/scTenifoldKnk/issues/33">网络工具的使用反馈</a>也说明，单靠细胞数估算内存可能差很多。</p></details>
-</section>
-<section class="wrap exit"><h2>第一次学，做到哪就够了？</h2>
- <p>能说清要预测什么、拿哪两组比、用什么真结果来检验，就已经能判断一条路线是否合适。下一步可以整理一张旧实验表，先做一个很小的预测。</p>
- <p><b>每批至少留好</b>　样本编号、细胞和状态、独立批次、处理与同期对照、剂量和时间、读数和单位、原始记录位置。预测值和实测值分开保存。</p>
- <div class="resources"><a href="#path">重选问题 ↑</a><a href="guide.html">看技术发展与论文 ↗</a><a href="methods.html">进阶方法练习 ↗</a></div></section>
-</main><footer class="wrap">Mlab　·　公开资料教学　·　练习只展示分组和比较逻辑，未运行研究模型。</footer>
+ <p>最省事的顺序是先用网页示例，再用现有电脑或获准使用的服务器试小任务。只有实际测试发现算力不够，才考虑租用或购买。<a href="https://github.com/cailab-tamu/scTenifoldKnk/issues/33">网络工具的使用反馈</a>也说明，单靠细胞数估算内存可能差很多。</p></details></article>
+  <div class="inlineactions"><a href="guide.html">技术发展和论文 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a><a href="methods.html">九个方法练习 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></div>
+ </section>
+</main>
+<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="quick.html#talk">30 秒讲稿</a><a href="brief.pdf">单页 PDF</a></div></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dlgTop"><h2 id="modalTitle"></h2><button type="button" aria-label="关闭" id="dismiss"><svg class="ic" aria-hidden="true"><use href="#u-close"/></svg></button></div><div id="dialogBody"></div></dialog>
 <div id="print" aria-hidden="true"></div>
 <noscript>请启用浏览器脚本查看七步课程，或打开 <a href="roadmap.pdf">完整讲义</a>。</noscript>
 <script>/*JS*/</script></body></html>

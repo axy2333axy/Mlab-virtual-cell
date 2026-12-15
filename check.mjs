@@ -26,11 +26,16 @@ for(let u=4;u<=12;u++)for(let j=0;j<3;j++){
  const max=Math.max(...p.map(([a,b])=>a+b));const best=p.filter(([a,b])=>a+b===max);
  approx(sol.opt,max);approx(sol.amin,Math.min(...best.map(z=>z[0])));approx(sol.bmax,Math.max(...best.map(z=>z[1])));
 }
-const pages=['index.html','guide.html','methods.html','review.html','roadmap.html'];
+const pages=['index.html','guide.html','methods.html','review.html','roadmap.html','quick.html'];
 const plans=vm.runInNewContext((await read('src/roadmap-data.js'))+';tracks');
 assert.equal(plans.length,5);
 assert(plans.every(r=>r[6].length===7&&r[6].every(s=>s.length===5&&s.every(t=>t.trim()))));
-const intro=await read('index.html');
+assert.equal(await read('index.html'),await read('roadmap.html'));
+for(const name of ['membrane', ...plans.map((_,i)=>'track'+i)]){
+ const content=await fs.readFile(new URL('art/'+name+'.webp',import.meta.url));
+ assert.equal(content.toString('ascii',8,12),'WEBP');
+}
+const intro=await read('quick.html');
 for(const anchor of ['demo','questions','examples','talk','copy'])assert(intro.includes('id="'+anchor+'"'));
 for(const key of ['muscle','fibro','granulosa'])assert(intro.includes('guide.html#'+key));
 assert.equal((intro.match(/data-stage="[012]"/g)||[]).length,3);

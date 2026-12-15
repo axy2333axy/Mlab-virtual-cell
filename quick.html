@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7fafe">
+<meta name="referrer" content="no-referrer">
+<title>一分钟看懂虚拟细胞 · Mlab</title>
+<meta name="description" content="换一种营养条件，肌管会变粗吗？用一次简单的预测和检验，看懂虚拟细胞能做什么。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Ccircle cx='19' cy='19' r='19' fill='%232f53c6'/%3E%3Ccircle cx='15' cy='20' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23f9bd54'/%3E%3C/svg%3E">
+<style>:root{--ink:#142947;--text:#354c68;--muted:#536a85;--blue:#2850c4;--deep:#163893;--aqua:#04736c;--edge:#dbe5f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.8 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a,button,summary{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{font:inherit;line-height:1.45;color:inherit;border:0;background:none;padding:0}
+a{text-decoration:none;color:var(--blue)}
+a:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #4578e7;outline-offset:4px}
+p,h1,h2,h3,blockquote{margin:0}
+h1,h2,h3{line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+p{color:var(--text);text-wrap:pretty}
+.skip{position:absolute;top:-100px;left:12px;background:#fff;padding:6px}.skip:focus{top:5px}
+.sheet{display:none}
+.wrap{width:min(1100px,90%);margin-inline:auto}
+.bar,.brand,nav,.links,.cap,.pair,.stops,footer,.outline,.primary,.rows a{display:flex;align-items:center}
+.bar,.cap{justify-content:space-between;gap:14px}
+.bar{min-height:73px}
+.brand{gap:9px;font-size:1.09rem;color:var(--ink)}
+.brand:hover{text-decoration:none}.brand b{font-size:1.35rem;letter-spacing:-.04em;font-family:system-ui,sans-serif}
+.brand span{font-size:1rem;line-height:1.2;border-left:1px solid #cdd9e9;margin-left:6px;padding-left:16px;font-weight:650}
+nav{gap:32px}nav a{font-size:.92rem;color:var(--text);font-weight:600}
+.wash{background:radial-gradient(ellipse at 80% 50%,#dce9ff,transparent 58%),linear-gradient(110deg,#f5f9ff 10%,#ecf4ff 73%,#e9f6fc);border-block:1px solid #e0e9f5}
+.opening{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-block:46px;align-items:center}
+.eyebrow{font-size:.87rem;letter-spacing:.06em;line-height:1.5;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";height:3px;width:26px;background:#557ce4;border-radius:3px}
+h1{font-size:clamp(2.55rem,4.1vw,3.42rem);font-weight:790;line-height:1.24;letter-spacing:-.035em;margin:14px 0 19px}
+.lead p{font-size:1.09rem;line-height:1.84}
+.lead p+p{margin-top:10px}
+strong{color:var(--deep)}
+.links{gap:24px;flex-wrap:wrap;margin-top:26px}
+.outline,.primary,.minor{font-weight:650;font-size:.95rem}
+.outline,.primary{gap:16px;justify-content:center;padding:9px 18px;min-height:48px;border-radius:11px}
+.outline{color:#234bb7;background:#ffffffba;border:1px solid #a7bcec}
+.outline:hover{background:white;text-decoration:none}
+.primary{background:var(--blue);color:#fff;box-shadow:0 3px 9px #2850c418}
+.primary:hover{background:var(--deep);color:white}i{font:normal 1.15rem Arial}
+#demo{background:#fff;border:1px solid #dce7f7;border-radius:24px;padding:23px 30px 27px;box-shadow:0 12px 45px #324e8b13}
+.cap b{font-size:1.14rem}.cap>span{color:#5d708b;font-size:.8rem}
+.stops{gap:8px;margin:13px 0 15px}
+.stops button{font-size:.88rem;font-weight:600;flex:1;background:#f1f5fb;border-radius:8px;color:var(--muted);min-height:40px}
+.stops button:hover{background:#e5ebf8}
+.stops button[aria-pressed=true]{background:#e9efff;color:#1d47b9;box-shadow:inset 0 0 0 1px #8aa5ee}
+.pair{text-align:center;justify-content:space-around;color:#3d5374;font-size:.91rem;font-weight:600}
+.pair>div:not(.vs){width:45%}.pair .vs{color:#72869d;font-weight:400}
+.scope{width:min(86%,146px);margin:0 auto 4px}.scope svg,.simages svg{display:block;width:100%}
+.verdict{margin-top:14px;border-top:1px solid #e5ebf5;padding-top:14px}
+.verdict h2{font-size:1.2rem;line-height:1.55;letter-spacing:0}
+.verdict p{font-size:.94rem;line-height:1.7;margin-top:5px;min-height:3.4em}
+#next{margin-top:16px;width:100%;font-size:.98rem}
+#demo[data-step="2"] h2{color:var(--aqua)}
+#demo[data-step="2"] #next{background:#ecf5f7;color:#096764;box-shadow:none}
+#demo[data-step="2"] #next:hover{background:#e4f1f3}
+.content{max-width:990px}
+.content>section{margin-block:49px;scroll-margin-top:26px}
+.content h2{font-size:1.8rem}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:27px 0}
+.qa>div{border-top:3px solid #cedef5;padding-top:15px}
+.qa h3{font-size:1.13rem;margin-bottom:8px}
+.qa p,.one p,.hint{font-size:.99rem;line-height:1.85}
+.one{padding:13px 20px;background:#f3f7fc;border-radius:11px;color:#315391}
+.one summary{font-weight:600;font-size:.96rem;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+.one summary::-webkit-details-marker{display:none}
+.one summary:after{content:"+";font:1.45rem/1 Arial}.one[open] summary:after{content:"−"}
+.one p{margin-top:9px}
+.hint{margin-top:10px;color:var(--muted)}
+.rows{margin-top:20px;border-top:1px solid var(--edge)}
+.rows a{padding:18px 6px;gap:18px;border-bottom:1px solid var(--edge);color:var(--text)}
+.rows b{width:232px;flex-shrink:0;color:var(--ink)}
+.rows small{padding-left:8px;font-size:.86rem;color:var(--muted);font-weight:500}
+.rows i{margin-left:auto;color:var(--blue)}
+.rows a:hover{color:var(--blue);background:#f7faff;text-decoration:none}
+#talk{background:linear-gradient(105deg,#eff5ff,#f3f8fd);border-radius:20px;padding:30px 40px}
+#talk h2{font-size:1.42rem;margin:8px 0 15px}
+blockquote{font-size:1.12rem;line-height:1.95;max-width:44em;user-select:text}
+#talk .links{margin-top:17px}#talk .primary{min-width:130px}
+#status:not(:empty){margin-top:10px;font-size:.88rem;color:var(--aqua)}
+footer{gap:12px 28px;flex-wrap:wrap;padding:21px 0 34px;border-top:1px solid var(--edge);font-size:.91rem}
+footer a:last-of-type{margin-left:auto}
+footer small{width:100%;font-size:.82rem;color:var(--muted)}
+@media(max-width:1040px){
+ .opening{gap:4%;padding-block:38px}.lead p{font-size:1.02rem}
+ #demo{padding:20px}.scope{width:min(92%,135px)}.qa{gap:23px}
+ .stops button{font-size:.82rem}.pair{font-size:.85rem}
+ .verdict p{font-size:.89rem}.verdict h2{font-size:1.1rem}
+ .links{gap:17px}.outline,.minor{font-size:.89rem}
+}
+@media(max-width:845px){
+ .wrap{width:92%}.brand{gap:6px}.opening{gap:3%}
+ #demo{padding:17px}.stops{gap:4px}.stops button{font-size:.78rem}
+ .lead p{font-size:.96rem}.links{gap:13px}.minor,.outline{font-size:.85rem}
+ .outline{padding-inline:12px;gap:8px}.pair{font-size:.8rem}.scope{width:90%}
+ .qa{gap:17px}.qa h3{font-size:1.02rem}.qa p,.one p,.hint{font-size:.94rem}
+}
+@media(max-width:740px){
+ .wrap{width:min(90%,540px)}.bar{min-height:62px}.brand b{font-size:1.17rem}.brand svg{width:32px}.brand span{display:none}
+ nav{gap:18px}nav a{font-size:.83rem}
+ .opening{display:block;padding-block:29px 31px}.eyebrow{font-size:.8rem}
+ h1{font-size:clamp(2rem,8.7vw,2.5rem);margin:11px 0 15px}
+ .lead p{font-size:1rem;line-height:1.74}.lead p+p{margin-top:7px}
+ .links{margin-top:16px;gap:16px}.outline{min-height:42px;padding:6px 13px}
+ #demo{margin-top:24px;padding:17px 18px;border-radius:19px}
+ .cap b{font-size:1.01rem}.cap>span{font-size:.75rem}
+ .stops{margin:9px 0 12px;gap:6px}.stops button{font-size:.82rem;min-height:37px}
+ .scope{width:min(118px,93%)}.pair{font-size:.8rem}.verdict{margin-top:10px;padding-top:12px}
+ .verdict p{font-size:.9rem}.verdict h2{font-size:1.06rem}
+ #next{min-height:45px;font-size:.92rem;margin-top:13px}
+ .content>section{margin-block:33px}.content h2{font-size:1.4rem}
+ .qa{display:block;margin:18px 0 20px}.qa>div{padding-top:15px;border-top:1px solid var(--edge)}
+ .qa>div+div{margin-top:16px}.qa h3{margin-bottom:5px;font-size:1.06rem}
+ .one{padding:12px 15px}.one summary{font-size:.93rem}
+ .rows{margin-top:15px}.rows a{display:grid;grid-template-columns:1fr 20px;gap:2px 7px;padding:13px 0;font-size:.94rem}
+ .rows b{width:auto}.rows small{font-size:.82rem}
+ .rows i{grid-column:2;grid-row:1/3}.rows span{grid-column:1}
+ #talk{padding:19px;border-radius:16px}#talk h2{font-size:1.28rem;margin:6px 0 9px}
+ blockquote{font-size:1rem;line-height:1.85}
+ #talk .primary{min-width:auto;min-height:44px;padding-inline:15px;font-size:.88rem}
+ footer{gap:9px 14px;font-size:.8rem}footer small{font-size:.76rem}
+}
+@media(max-width:365px){
+ .brand svg{width:26px}.brand b{font-size:1.07rem}nav{gap:11px}nav a{font-size:.74rem}
+ .lead p{font-size:.93rem}.minor,.outline{font-size:.765rem}.links{gap:11px}
+ #demo{padding:14px 12px}.cap{gap:6px}.cap b{font-size:.93rem}.cap>span{font-size:.69rem}
+ .pair{font-size:.725rem}.stops button{font-size:.74rem}.verdict h2{font-size:1rem}
+ .content h2{font-size:1.29rem}footer{gap:10px;font-size:.72rem}
+}
+@page{size:A4;margin:0}
+@media print{
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin:0;font-size:12.5pt}
+ .bar,main,footer,.skip{display:none}
+ .sheet{display:block;width:210mm;padding:13mm 16mm 10mm}
+ .sheetnav,.scap,.send,.simages,.compare{display:flex;align-items:center;justify-content:space-between}
+ .sheetnav{border-bottom:1px solid var(--edge);padding-bottom:9px;line-height:1.4;color:var(--blue)}
+ .sheetnav b{font-size:14pt}.sheetnav span,.scap span,.send{font-size:10pt;color:var(--muted)}
+ .sheet h1{font-size:25.5pt;margin:20px 0 10px}
+ .sheet h2{font-size:14pt;letter-spacing:0}
+ .sheet p{line-height:1.75}
+ .sbox{border-radius:18px;background:#f2f7fd;padding:18px 22px;margin:20px 0}
+ .sbox p{margin-top:7px;font-size:11.5pt}
+ .scap h2{font-size:14.2pt}
+ .compare{margin:14px 0 13px;align-items:stretch;border:1px solid #d5e1f4;border-radius:12px;background:white;padding:11px 0;font-size:11.4pt}
+ .compare>div{width:50%;text-align:center}
+ .compare>div+div{border-left:1px solid var(--edge)}
+ .compare>div+div strong{color:var(--aqua)}
+ .simages{justify-content:center;gap:18px;margin:6px 0 7px;color:var(--muted);font-size:10pt}
+ .simages>div{width:102px}.simages svg{margin-bottom:3px}
+ .sout{color:var(--ink)}
+ .sline{margin:18px 1px 0}.sline h2{margin-bottom:4px;color:#163e90}
+ .sline p{font-size:12pt}
+ .send{padding-top:12px;border-top:1px solid var(--edge);margin-top:21px;font-size:10pt}
+ .send a{color:#284cb4;text-decoration:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#intro">跳到正文</a>
+<header class="wrap bar">
+ <a class="brand" href="index.html"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#ffd061"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
+ <nav aria-label="学习资料"><a href="roadmap.html">从零开始</a><a href="#talk">30 秒讲稿</a><a href="guide.html">技术与文献</a></nav>
+</header>
+<main>
+ <div class="wash" id="intro">
+ <div class="wrap opening">
+  <section class="lead">
+   <div class="eyebrow">一分钟看懂虚拟细胞</div>
+   <h1>先在电脑里<br>做一次细胞实验</h1>
+   <p>假如多加一种营养成分，肌管会变粗吗？</p>
+   <p><strong>虚拟细胞就是一个电脑模型。</strong>它根据已知的生物规律和过去的实验，估计细胞在不同条件下会怎么变。</p>
+   <p>如果它经常估得准，手头有好几种方案时，就能帮我们决定<strong>先做哪一个实验。</strong></p>
+   <div class="links"><a href="roadmap.html" class="primary">从零开始学研究流程 <span aria-hidden="true">→</span></a><a class="minor" href="#questions">要自己训练 AI 吗？</a></div>
+  </section>
+  <section id="demo" aria-labelledby="demoTitle" data-step="0">
+   <div class="cap"><b>用肌管试一次</b><span>虚构示例 · 图为示意</span></div>
+   <div class="stops" aria-label="切换示例步骤" role="group">
+    <button type="button" aria-pressed="true" data-stage="0">1　看过去</button><button type="button" aria-pressed="false" data-stage="1">2　先预测</button><button type="button" aria-pressed="false" data-stage="2">3　看实测</button>
+   </div>
+   <div class="pair" role="img" aria-label="示意图。前两次，额外添加营养成分的那组肌管更粗。">
+    <div><div class="scope" id="control"></div><span>照常培养</span></div>
+    <div class="vs" aria-hidden="true">和</div>
+    <div><div class="scope" id="treated"></div><span>额外加一种营养成分</span></div>
+   </div>
+   <div aria-live="polite" aria-atomic="true" class="verdict"><h2 id="demoTitle">前两次，加了的那组更粗。</h2><p id="demoText">假设做过两次相同的实验。现在换一批肌管，其他条件照旧。</p></div>
+   <button class="primary" id="next" type="button"><span>看电脑怎么猜</span><i aria-hidden="true">→</i></button>
+   <noscript>第三次，电脑也猜加了的更粗。结果两组差不多。这就是为什么要用新实验检验预测。</noscript>
+  </section>
+ </div>
+ </div>
+ <div class="wrap content">
+ <section id="questions" aria-labelledby="whatTitle">
+  <h2 id="whatTitle">电脑究竟能帮到哪一步？</h2>
+  <div class="qa">
+   <div><h3>它凭什么能猜？</h3><p>一种办法是把已知规律告诉电脑，比如营养物进了细胞，可能变成哪些物质。另一种是给它看过去的实验，让它从中找规律。两种办法也可以一起用。</p></div>
+   <div><h3>现在有现成工具吗？</h3><p>有。软件能从照片量出肌管有多粗。有的模型还会预测哪些基因会更活跃。可要提前说出“肌管能粗多少”，还得用实际量出的粗细来检验。</p></div>
+   <div><h3>要从零训练 AI 吗？</h3><p><strong>起步不用。</strong>先把旧记录里的三件事对上，哪组加了什么、哪组用来比较、最后差多少。留一批结果先不看，试试能不能提前说对。</p></div>
+  </div>
+  <details class="one">
+   <summary>如果有一种从没试过的新成分，还能这么猜吗？</summary>
+   <p>光看前两次的结果还不够。换了成分，原来的规律可能就不适用。电脑可以参考相近研究，提出一个值得试的想法，接下来还要用实验核对。</p>
+  </details>
+ </section>
+ <section id="examples" aria-labelledby="exTitle">
+  <h2 id="exTitle">换一种细胞，能问什么？</h2>
+  <p class="hint">先选一个想知道的结果。点开任一行，可以查现成的工具和公开研究。</p>
+  <div class="rows">
+   <a href="guide.html#muscle"><b>肌管 <small>C2C12</small></b><span>换了营养条件，肌管会变粗吗？</span><i aria-hidden="true">→</i></a>
+   <a href="guide.html#fibro"><b>成纤维细胞 <small>NIH/3T3</small></b><span>培养同样长的时间，出现衰老迹象的细胞会少一些吗？</span><i aria-hidden="true">→</i></a>
+   <a href="guide.html#granulosa"><b>卵巢颗粒细胞 <small>KGN</small></b><span>加了这种成分，细胞分泌的雌二醇会变多吗？</span><i aria-hidden="true">→</i></a>
+  </div>
+ </section>
+ <section id="talk" aria-labelledby="talkTitle">
+  <div class="eyebrow">30 秒讲稿</div>
+  <h2 id="talkTitle">可以这样跟老师讲</h2>
+  <blockquote id="speech">老师，虚拟细胞就是用电脑先估一估，细胞在不同条件下会怎么变。比如加一种营养成分，肌管会不会比没加的更粗？我们可以先拿过去的实验找规律，提前写下预测，再用新一批细胞看看准不准。要是经常猜得准，以后有好几种方案，就能帮我们挑出值得先做的。第一步先整理旧记录，不用从头训练大模型。</blockquote>
+  <div class="links"><button class="primary" id="copy" type="button">复制讲稿</button><a href="brief.pdf" class="minor">打开一页版 PDF <span aria-hidden="true">↗</span></a></div>
+  <div id="status" role="status"></div>
+ </section>
+ </div>
+</main>
+<footer class="wrap"><a href="guide.html">技术发展与参考文献</a><a href="methods.html">方法练习</a><a href="review.html">基础课</a><a href="#top">回顶部 ↑</a><small>肌管示例由教学设定生成，用来解释预测与检验。页面没有运行科研模型，也不收集实验数据。</small></footer>
+<section class="sheet" aria-label="一页讲解，供打印">
+ <div class="sheetnav"><b>Mlab　虚拟细胞</b><span>细胞营养学　/　一分钟读懂</span></div>
+ <h1>能不能先在电脑里试一次？</h1>
+ <p><strong>虚拟细胞就是一个电脑模型。</strong>它根据已知的生物规律和过去的实验，估计细胞在不同条件下会怎么变。预测经得起检验，就能帮我们选出值得先做的实验。</p>
+ <div class="sbox">
+  <div class="scap"><h2>多加一种营养成分，肌管会变粗吗？</h2><span>虚构教学示例</span></div>
+  <p>假设前两次做同样的实验，额外加了这种成分的那组肌管都更粗。换到第三批会怎样？</p>
+  <div class="compare">
+   <div><b>实验前，电脑估计</b>
+    <div class="simages"><div><div id="a1"></div>照常培养</div><div><div id="a2"></div>额外添加</div></div>
+    <strong>加了的那组可能更粗。</strong>
+   </div>
+   <div><b>实验后，实际测量</b>
+    <div class="simages"><div><div id="b1"></div>照常培养</div><div><div id="b2"></div>额外添加</div></div>
+    <strong>两组其实差不多。</strong>
+   </div>
+  </div>
+  <p class="sout">这次猜错了。要知道模型有没有用，就要先写下预测，再用它没看过的新结果来检验。偶尔猜对一次也不够。</p>
+ </div>
+ <div class="sline"><h2>现在能做什么？</h2><p>有软件能从照片量出肌管有多粗，有模型能估计处理后哪些基因会更活跃。想提前知道肌管会变粗多少，还要用肌管的实际测量结果来检验。</p></div>
+ <div class="sline"><h2>要从零训练 AI 吗？</h2><p>起步不用。先找几批能互相比较的旧实验。每一批都记清哪组加了什么、哪组作对照、结果差多少。先留一批不看，检验能不能事先说对。</p></div>
+ <div class="sline"><h2>换一种细胞呢？</h2><p>成纤维细胞可以看出现衰老迹象的比例。卵巢颗粒细胞可以看雌二醇分泌量。先选一个能实际测量的结果，再考虑用什么工具。</p></div>
+ <div class="send"><a href="https://axy2333axy.github.io/Mlab-virtual-cell/">打开互动示例 ↗</a><span>资料　<a href="https://github.com/AurBrun/TRUEFAD">肌管图像测量</a>　·　<a href="https://arcinstitute.org/tools/state">基因表达预测</a>　·　<a href="https://axy2333axy.github.io/Mlab-virtual-cell/guide.html">三类细胞的公开研究</a></span></div>
+</section>
+<script>'use strict';
+(() => {
+ const old=['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'];
+ function legacy(){
+  const fragment=location.hash.slice(1);
+  if (/^lab[1-9]$/.test(fragment)) location.replace('methods.html#'+fragment);
+  else if (old.includes(fragment)) location.replace('guide.html#'+fragment);
+ }
+ legacy();
+ window.addEventListener('hashchange',legacy);
+ const by=id=>document.getElementById(id);
+ // The sizes are illustrative geometry. No experiment or model output is used.
+ function field(id,large,guess=false) {
+  const k=large?1.63:1;
+  const edge=guess?'#4d6fbd':(large?'#117878':'#1b8295');
+  const fill=guess?['#d6e3ff','#f6faff','#bdd0f8']:['#69c5ce','#c1f4ee','#7fd6d2'];
+  const strand=(x,y,angle,off=0)=>`<g transform="translate(${x} ${y}) rotate(${angle})">
+    <g transform="scale(1 ${k})">
+     <path d="M-130 -10 C-67 -13 -36 -8 -4 -10 S62 -14 130 -10 L130 10 C87 8 52 10 2 11 S-74 8 -130 10Z" stroke="${edge}" fill="url(#${id}fiber)" stroke-width="1.25" vector-effect="non-scaling-stroke" ${guess?'stroke-dasharray="4 3"':''}/>
+     <path d="M-117 -6Q-52 -4 0 -6 T116 -7 M-106 1Q-60 0 0 1 T115 1 M-105 6Q-29 7 17 5 T114 6" stroke="#fff" opacity=".9" stroke-width="1.1" fill="none"/>
+     <path d="M-99 -2Q-42 1 12 -2 T105 -3 M-94 4Q-49 2 2 4 T104 3" stroke="${edge}" opacity=".27" fill="none"/>
+    </g>
+    ${[-86,-52,-16,22,56,85].map((n,i)=>`<g transform="translate(${n+off} ${(i%2?2:-2)*k})"><ellipse rx="7" ry="4.1" fill="${guess?'#6c8ad5':'#376aa4'}"/><ellipse rx="4.5" ry="2" fill="#acc9f6" opacity=".48"/><circle cx="1.6" cy="-.6" r="1" fill="#425e9b"/></g>`).join('')}
+   </g>`;
+  by(id).innerHTML=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+   <defs>
+    <clipPath id="${id}disk"><circle cx="90" cy="90" r="81"/></clipPath>
+    <linearGradient id="${id}fiber" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${fill[0]}"/><stop offset=".48" stop-color="${fill[1]}"/><stop offset="1" stop-color="${fill[2]}"/></linearGradient>
+    <radialGradient id="${id}back"><stop stop-color="#fbfeff"/><stop offset="1" stop-color="${guess?'#edf3ff':'#e3f4f7'}"/></radialGradient>
+   </defs>
+   <circle cx="90" cy="90" r="87" fill="#fff" stroke="${guess?'#879cdd':'#bed8e4'}" stroke-width="2" ${guess?'stroke-dasharray="5 5"':''}/>
+   <g clip-path="url(#${id}disk)">
+    <circle cx="90" cy="90" r="81" fill="url(#${id}back)"/>
+    ${Array.from({length:23},(_,i)=>`<circle cx="${(47*i)%167+7}" cy="${(i*i*17)%171+7}" r="${i%2+1}" fill="#387c9c" opacity=".16"/>`).join('')}
+    ${strand(67,46,-22,10)}${strand(92,91,-25,-6)}${strand(109,135,-26,7)}
+   </g>
+  </svg>`;
+ }
+ const steps=[
+  ['前两次，加了的那组更粗。','假设做过两次相同的实验。现在换一批肌管，其他条件照旧。','看电脑怎么猜','前两次，右边额外添加营养成分的那组肌管更粗。'],
+  ['电脑猜，这次也会更粗。','最简单的猜法，就是照着前两次的结果推测。虚线里画的是预测，实验结果还没揭晓。','揭晓第三次实验结果','电脑预测第三次右边那组更粗。'],
+  ['这次，两组却差不多粗。','这次没猜对。只有用多批新实验检验，才知道这条规律靠不靠谱。','从头再看','第三次实测两组粗细相近，和预测不一样。']
+ ];
+ const tabs=document.querySelectorAll('[data-stage]');
+ function show(index){
+  const [title,text,action,desc]=steps[index];
+  by('demo').dataset.step=String(index);
+  field('control',false,index===1);
+  field('treated',index!==2,index===1);
+  document.querySelector('.pair').setAttribute('aria-label',desc);
+  by('demoTitle').textContent=title;
+  by('demoText').textContent=text;
+  by('next').querySelector('span').textContent=action;
+  by('next').querySelector('i').textContent=index===2?'↺':'→';
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===index)));
+ }
+ tabs.forEach((tab,i)=>tab.addEventListener('click',()=>show(i)));
+ by('next').addEventListener('click',()=>show((Number(by('demo').dataset.step)+1)%3));
+ show(0);
+ field('a1',false,true);field('a2',true,true);field('b1',false);field('b2',false);
+ by('copy').addEventListener('click',async()=>{
+  const speech=by('speech');
+  try{
+   await navigator.clipboard.writeText(speech.textContent);
+   by('status').textContent='已复制，可以直接粘贴。';
+  }catch{
+   const range=document.createRange();
+   range.selectNodeContents(speech);
+   window.getSelection().removeAllRanges();
+   window.getSelection().addRange(range);
+   let copied=false;
+   try{copied=document.execCommand('copy')}catch{}
+   by('status').textContent=copied?'已复制，可以直接粘贴。':'已选中讲稿。请在菜单中选择复制。';
+  }
+ });
+})();
+</script>
+</body>
+</html>
