@@ -26,7 +26,7 @@ for(let u=4;u<=12;u++)for(let j=0;j<3;j++){
  const max=Math.max(...p.map(([a,b])=>a+b));const best=p.filter(([a,b])=>a+b===max);
  approx(sol.opt,max);approx(sol.amin,Math.min(...best.map(z=>z[0])));approx(sol.bmax,Math.max(...best.map(z=>z[1])));
 }
-for(const f of ['index.html','review.html']){
+for(const f of ['index.html','methods.html','review.html']){
  const html=await read(f);
  assert(!/\.sbatch|[A-Za-z]:\\Users|[A-Za-z]:\/Users|[\w.-]+@[\d.]+|\.xlsx|<script src=|fetch\(|XMLHttpRequest|gh[pousr]_[A-Za-z0-9]{20,}/i.test(html));
 }

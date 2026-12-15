@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f8fb">
+<title>Mlab · 虚拟细胞方法课</title>
+<meta name="description" content="面向已有细胞实验基础的研究者。用九个互动练习学习单细胞扰动预测、模型选择与独立验证。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Ccircle cx='19' cy='19' r='19' fill='%232f53c6'/%3E%3Ccircle cx='15' cy='20' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23f9bd54'/%3E%3C/svg%3E">
+<style>:root{--ink:#172844;--muted:#4c607e;--blue:#354fc9;--paper:#fff;--base:#f6f8fc;--stroke:#dce3f0;--pale:#edf2ff;--warm:#a14514;--green:#09715e}
+*{box-sizing:border-box}body{margin:0;font:1rem/1.76 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;background:var(--base);color:var(--ink)}button,input{font:inherit;color:inherit}a{color:var(--blue);text-decoration:none}button{border:0;background:none;padding:0;cursor:pointer}button,a{touch-action:manipulation}a:hover,button:hover{color:#192e99}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #83a1fd;outline-offset:3px}h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{line-height:1.45;letter-spacing:-.025em;text-wrap:pretty}h1{font-size:clamp(1.9rem,2.65vw,2.5rem);font-weight:780;margin:11px 0 12px}h2{font-size:1.27rem}h3{font-size:1.09rem}p{text-wrap:pretty}svg{display:block}header{background:white;border-bottom:1px solid var(--stroke)}.frame{width:min(1280px,92%);margin:auto}.top,.tools,.logo,.row,.tipline,.listhead,nav a,.slider>div,.legend,.refs,.ans button,.verdict,.dialogTop,footer.frame,.quick{display:flex;align-items:center}.top,.row,.listhead,.slider>div,.dialogTop{justify-content:space-between;gap:12px}.top{min-height:76px}.logo{gap:10px;color:var(--ink)}.logo b{font:780 1.54rem/1 system-ui,sans-serif;letter-spacing:-.055em}.logo span{font-size:1.03rem;line-height:1.22;border-left:1px solid #d3daea;padding-left:17px;margin-left:6px;font-weight:620}.tools{gap:26px;font-size:.94rem}.tools button,.tools a{font-weight:570;color:var(--muted);min-height:40px;display:flex;align-items:center}.tools .old{color:var(--blue);padding:5px 14px;background:#eff3ff;border-radius:10px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:5%;padding:38px 0 66px;align-items:start}aside{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;scrollbar-width:thin;padding:3px 16px 0 0}.listhead{padding:0 9px}.listhead b{font-weight:690}.listhead span{font:600 .9rem system-ui;color:var(--blue)}.progress{height:5px;border-radius:12px;background:#e1e6f3;overflow:hidden;margin:12px 9px 22px}.progress i{background:var(--blue);height:100%;display:block;transition:width .2s}nav h3{font-size:.855rem;font-weight:540;letter-spacing:.035em;color:#62728e;margin:21px 0 6px 10px}nav a{padding:10px 12px;gap:12px;color:#334963;font-size:1rem;margin:2px 0;border-radius:9px;min-height:45px}nav a:hover{background:#edf1fc}nav a span{font:540 .876rem/1.4 system-ui;width:21px;color:#72819d;font-variant-numeric:tabular-nums}nav a[aria-current]{color:var(--blue);font-weight:680;background:#e5ebff}nav a[aria-current] span{color:var(--blue);font-weight:700}nav a .done{color:var(--green);font-weight:bold}.quick{border-top:1px solid var(--stroke);margin:20px 6px 0;align-items:start;gap:6px;padding:16px 4px;flex-direction:column}.quick a{font-size:.94rem}.quick small{font-size:.84rem;color:var(--muted)}
+main{min-width:0;outline:none;max-width:980px}.tipline{font-size:.92rem;font-weight:570;gap:12px;color:var(--muted)}.tipline span{font-size:.88rem;line-height:1.6;border-radius:7px;background:#e5ebff;color:var(--blue);padding:3px 10px}.lead{max-width:850px;color:#3a4d69;font-size:1.11rem;line-height:1.83}.bench,.quiz{background:white;border:1px solid var(--stroke);border-radius:20px;box-shadow:0 7px 28px #364b7807;padding:26px 30px;margin:24px 0}.title h2{font-size:1.2rem}.text,.linkbtn,summary,.refs,.back{font-size:.925rem;color:var(--blue);line-height:1.6}.text{white-space:nowrap;min-height:34px}.cue{color:var(--muted);margin-top:6px;font-size:1rem}#controls{display:flex;gap:17px 26px;align-items:end;flex-wrap:wrap;padding:17px 0 20px}.ctl{min-width:0}.label,.slider label{font-size:.895rem;color:var(--muted);font-weight:550;display:block;margin:0 0 7px}.seg{display:flex;gap:4px;background:#eff3fa;border-radius:11px;padding:4px;flex-wrap:wrap;width:fit-content;max-width:100%}.seg button{font-size:.94rem;min-height:37px;border-radius:8px;color:#394965;line-height:1.4;padding:7px 13px;font-weight:540}.seg button[aria-pressed=true]{color:white;background:var(--blue);box-shadow:0 3px 9px #0035a32b}.seg button:hover:not([aria-pressed=true]){color:var(--blue);background:#e2e8f9}.slider{min-width:min(235px,100%);flex:1}.slider label{margin:0}.slider output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:650}.slider input{display:block;accent-color:var(--blue);width:100%;cursor:pointer;margin:3px 0;height:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0;border:1px solid #dce5fa;background:linear-gradient(110deg,#f1f6ff,#f4f4ff);border-radius:15px}.stats>div{padding:0 19px}.stats>div+div{border-left:1px solid #d6e0f5}.stats small{display:block;font-size:.875rem;line-height:1.45;color:#475979}.stats strong{display:block;font:700 clamp(1.32rem,2vw,1.85rem)/1.27 system-ui,sans-serif;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.025em}.stats .hot{color:var(--warm)}.stats .ok{color:var(--green)}.legend{gap:7px;margin:20px 0 12px;font-size:.9rem;color:var(--muted);justify-content:flex-end}.legend b{margin-right:auto;font-weight:550}.legend i,.matrix i{width:12px;height:12px;border-radius:3px;display:block;background:#3c59d7}.legend .peach,.matrix .test{background:#ee8a31;margin-left:9px}.chart{width:100%;height:auto;max-height:284px;margin:0 auto;overflow:visible}.chart text{font:15px system-ui,sans-serif;fill:#4e6282}.graph{max-width:670px}.graph text{font-weight:680;font-size:17px;paint-order:stroke;stroke:white;stroke-width:8px;stroke-linejoin:round}.graph .node{stroke:none;fill:#2844b4;font-size:20px}.verdict{align-items:flex-start;gap:11px;border-radius:12px;background:#eef3ff;color:#2d477e;padding:14px 17px;margin-top:16px;line-height:1.72}.verdict p{margin-top:5px}.spark{font:1.45rem/1.2 system-ui;color:var(--blue)}.note{font-size:.92rem;color:var(--muted);margin:12px 0}details,summary,.linkbtn{margin-top:14px}summary,.linkbtn{cursor:pointer}.tablebox{overflow:auto;margin-top:14px;border:1px solid var(--stroke);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:center;border-bottom:1px solid var(--stroke);padding:9px 12px}th{font-weight:580}thead{background:#f2f5fb;color:#455a76}tbody tr:last-child *{border-bottom:0}
+.mixline,.pop,.hbar{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:14px;font-size:.945rem;margin:12px 0}.mixline div,.pop div{display:flex;justify-content:space-between;align-items:center}.mixline div{border-radius:8px;overflow:hidden}.mixline i{color:white;background:#3c59d7;text-align:center;font-style:normal;font-weight:600;line-height:2}.mixline i+i{background:#ffac51;color:#513106}.pop{margin:22px 0}.orb{display:grid;place-items:center;width:clamp(34px,4vw,50px);aspect-ratio:1;background:#eaf0ff;border:1px solid #d3e1ff;color:#39537a;border-radius:50%;font-size:.92rem;font-weight:600}.o1{background:#cddafb}.o5{background:#738be5;color:white}.o10{background:#2545bc;color:white}.hbar{grid-template-columns:135px minmax(0,1fr) 65px;margin:18px 0;line-height:1.5}.hbar>div{background:#eceff6;border-radius:5px;height:17px}.hbar i{display:block;height:100%;border-radius:5px}.hbar strong{text-align:right;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}.interval{position:relative}.interval i{position:absolute;top:0;min-width:3px;background:#425bd6}.matrix>div{display:grid;grid-template-columns:28px repeat(5,1fr);align-items:center;gap:7px}.matrix span{display:flex;gap:2px}.matrix i{flex:1;height:12px;border-radius:2px;margin:0!important}.equation{margin:8px 0 15px;background:#f3f6ff;border-radius:12px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:8px}.equation b{font-size:1.5rem}.equation em{font-style:normal;color:var(--blue)}.equation.warn{background:#fff4e6;color:#893f14}.modelname{font:750 1.67rem/1.5 system-ui;color:var(--blue)}.modelname small{font-size:.97rem;font-weight:550;color:var(--muted);margin-left:8px}dl{margin:14px 0}dl div{display:grid;grid-template-columns:128px 1fr;padding:12px 0;border-top:1px solid var(--stroke);gap:12px}dt{font-weight:680}dd{color:#354963}
+
+article{padding:14px 11px 12px}article p{margin-top:11px;color:#314664;font-size:1.055rem;line-height:1.96}.formula{background:#eaf0fc;border-left:3px solid #536cdf;margin:17px 0 25px;padding:13px 17px;line-height:1.85;font-size:1rem}article h3{margin-top:23px}.refs{gap:9px 20px;flex-wrap:wrap;margin-top:17px}.refs a,.linkbtn{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b2c3e5}.quiz .topic{font-size:.925rem;color:var(--blue);font-weight:650;margin-bottom:8px}.quiz h2{font-size:1.14rem}.ans{display:grid;gap:8px;margin-top:17px}.ans button{line-height:1.65;min-height:49px;padding:10px 14px;gap:13px;text-align:left;border-radius:10px;background:var(--base);border:1px solid var(--stroke)}.ans button:hover{border-color:#6d87ef}.ans span{color:#42547b;font:650 .9rem/1.8 system-ui;display:block;min-width:21px}.ans .right,.reply.good{background:#eafaf5;border-color:#8ad5c0;color:var(--green)}.ans .wrong,.reply{background:#fff4eb;color:#933b0b;border-color:#dfaa88}.reply{padding:12px 14px;border-radius:10px;margin-top:14px}.action,.back{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;font-size:1rem;border-radius:11px;background:var(--blue);color:white;line-height:1.6;font-weight:600}.action:hover{background:#1c38aa;color:white}.back{color:var(--muted);background:white;border:1px solid var(--stroke)}.bottom{margin-top:18px}footer.frame{font-size:.875rem;color:#536682;border-top:1px solid #dce4f1;gap:12px 25px;flex-wrap:wrap;padding:22px 0}footer button{margin-left:auto;color:var(--blue)}
+dialog{background:white;width:min(490px,94vw);max-height:87dvh;border:0;box-shadow:0 25px 100px #1e32583d;border-radius:18px;padding:0 22px 22px;color:var(--ink);scrollbar-width:thin}dialog::backdrop{background:#101e436e;backdrop-filter:blur(3px)}.dialogTop{position:sticky;top:0;background:white;padding:17px 0 12px;border-bottom:1px solid var(--stroke);margin-bottom:14px}#close{font-size:1.55rem;height:36px;width:36px;line-height:1;background:var(--pale);border-radius:50%}#query{border:1px solid #bbc9de;border-radius:10px;padding:9px;width:100%;margin:6px 0}#termList>div{padding:13px 0;border-bottom:1px solid var(--stroke)}#termList a{float:right;font-size:.91rem}#termList p{color:var(--muted);margin-top:4px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1200px){.frame{width:93%}.layout{gap:3%;grid-template-columns:198px minmax(0,1fr)}aside{padding-right:5px}.seg button{padding:7px 10px}#controls{gap:14px}.stats>div{padding:0 13px}.bench,.quiz{padding:22px}.orb{width:3.9vw}.stats small{font-size:.84rem}}
+@media(max-width:990px){aside{display:none}.layout{display:block;max-width:840px;padding:29px 0 38px}.top{height:70px}.orb{width:5.7vw}.stats>div{padding:0 13px}article{padding-inline:6px}}
+@media(max-width:700px){.logo span{font-size:.935rem;margin-left:1px;padding-left:11px}.logo svg{width:34px}.logo{gap:7px}.logo b{font-size:1.28rem}.tools{gap:16px;font-size:.92rem}.tools .old{display:none}.top{min-height:64px;height:auto}.layout{padding-top:23px}h1{font-size:1.72rem;margin:11px 0}.lead{font-size:1.03rem;line-height:1.73}.bench,.quiz{margin-top:18px;padding:17px;border-radius:16px}h2,.title h2{font-size:1.14rem}.cue{font-size:.96rem}.seg button{font-size:.9rem}.stats{grid-template-columns:1fr 1fr;gap:12px 0;padding:13px 0}.stats>div:nth-child(3){border:none}.stats strong{font-size:1.34rem}.stats small{font-size:.8125rem}.chart text{font-size:20px}.graph text{font-size:22px}.legend{font-size:.82rem;gap:5px;flex-wrap:wrap}.verdict{font-size:.96rem;padding:11px 13px;gap:7px}.spark{font-size:1.25rem}.pop div{gap:4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center}.orb{width:38px}.pop{grid-template-columns:44px 1fr;gap:7px}.hbar{grid-template-columns:99px 1fr 50px;gap:8px;font-size:.875rem}.mixline{grid-template-columns:38px minmax(0,1fr);gap:8px}.mixline i{font-size:.81rem}.slider{flex-basis:100%}dl div{grid-template-columns:1fr;gap:4px}.refs{flex-direction:column;align-items:start}.chart{min-height:130px}.ans button{font-size:.96rem;padding:9px 12px;gap:7px}.ans .right,.ans .wrong{padding:9px 12px}.quiz h2{font-size:1.06rem}.formula{font-size:.96rem;padding:12px 14px}.bottom .action,.back{font-size:.925rem;padding:10px 13px}article p{font-size:1rem}.matrix>div{grid-template-columns:19px repeat(5,1fr);gap:4px}.quick small{max-width:270px}footer.frame span:nth-child(2){order:3;flex-basis:100%}.text{font-size:.86rem}.title{gap:8px}.tablebox table{font-size:.87rem}.tablebox td,.tablebox th{padding:8px}.equation b{font-size:1.2rem}}
+@media(max-width:480px){.logo svg{width:30px}.logo b{display:none}.logo span{border:0;padding:0;margin:0;font-size:1.04rem;font-weight:730}.tools{gap:13px;font-size:.87rem}.seg{padding:3px;width:100%}.seg button{flex:auto;padding:7px 8px;min-height:40px}.ctl{width:100%}.chart text{font-size:23px}.graph text{font-size:23px}.graph .node{font-size:26px}.legend{font-size:.81rem}.legend .peach{margin-left:5px}.legend i{width:10px;height:10px}.tablebox th:first-child{position:sticky;left:0;background:#f0f4fc}.bench,.quiz{padding:14px}.tipline{font-size:.85rem}.orb{width:35px}.stats>div{padding:0 11px}.equation{padding:16px 8px}.action{padding-inline:14px}.modelname{font-size:1.48rem}}
+@media(max-width:360px){.tools{gap:9px;font-size:.82rem}.logo span{font-size:.945rem}.logo svg{width:25px}.lead{font-size:1rem}.layout h1{font-size:1.55rem}.stats small{font-size:.77rem}.graph text{font-size:22px}.verdict{padding:11px}.bottom .action,.back{font-size:.875rem}.title h2{font-size:1rem}.orb{width:31px;font-size:.84rem}}
+
+.tipline{flex-wrap:wrap;row-gap:4px}.tipline .synthetic{margin-left:auto;font-size:.82rem;font-weight:500;color:#6c571e;background:#fff4d9;border-radius:6px;padding:2px 8px}
+@media(max-width:400px){.tipline{gap:6px;font-size:.8rem}.tipline .synthetic{font-size:.76rem;padding:2px 5px}.tipline span{padding:3px 7px}}
+</style></head>
+<body>
+<header><div class="frame top"><a class="logo" href="index.html" title="返回虚拟细胞技术全景"><svg viewBox="0 0 50 50" width="42" aria-hidden="true"><defs><linearGradient id="grad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#grad)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#ffd061"/></svg><b>Mlab</b><span>虚拟细胞方法课</span></a>
+<div class="tools"><a href="index.html" class="old">技术全景</a><button id="menu">课程目录</button><button id="dict">查术语</button><a href="review.html" class="old">基础复习</a></div></div></header>
+<div class="frame layout"><aside id="sidebar"></aside><main id="content" tabindex="-1"></main></div>
+<footer class="frame"><a href="index.html">← 返回虚拟细胞技术全景</a><span>互动数据均为人工构造，论文结论另附出处。</span><button id="reset">重置进度</button></footer>
+<dialog id="dialog"><section class="dialogTop"><h2 id="dt"></h2><button id="close" aria-label="关闭">×</button></section><section id="db"></section></dialog>
+<noscript>请开启浏览器脚本来运行本地计算和练习。</noscript>
+<script>'use strict';
+const sum=a=>a.reduce((acc,b)=>acc+b,0);
+const mean=a=>sum(a)/a.length;
+const dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+const centered=a=>a.map(x=>x-mean(a));
+function correlation(a,b){
+ const x=centered(a),y=centered(b);
+ const norm=Math.sqrt(dot(x,x)*dot(y,y));
+ return norm?dot(x,y)/norm:null;
+}
+const controls=[62,105,149,187,236,294,333,397],effects=[6,-3,-4,5,2,-5,3,-4];
+function profile(mode,scale=1){
+ const factors=[-1,0,.25,1];
+ const actual=effects.map(y=>scale*y),estimate=actual.map(y=>factors[mode]*y);
+ const observed=controls.map((x,i)=>x+actual[i]),predicted=controls.map((x,i)=>x+estimate[i]);
+ return {actual,estimate,observed,predicted,r:correlation(observed,predicted),dr:correlation(actual,estimate),hit:actual.filter((x,i)=>Math.sign(x)===Math.sign(estimate[i])).length,mae:mean(actual.map((x,i)=>Math.abs(estimate[i]-x)))};
+}
+function mix(p){
+ const ctrl=(2*20+10*80)/100,treated=(4*p+12*(100-p))/100;
+ return {ctrl,treated,pooled:treated-ctrl,paired:mean([4-2,12-10])};
+}
+function distribution(mode){
+ const obs=[0,0,0,0,0,0,0,0,0,1],pred=mode===0?[.1,.1,.1,.1,.1,.1,.1,.1,.1,.1]:mode===1?[0,0,0,0,0,0,0,0,.5,.5]:[...obs];
+ return {obs,pred,a:mean(obs),b:mean(pred),active:pred.filter(n=>n>=.75).length*10,w1:mean(obs.map((x,i)=>Math.abs(x-pred[i])))};
+}
+// 每一行是一对不共用对照孔的合成处理差。每个供体有自己的响应偏置。
+function makeRows(){
+ const offsets=[-1.8,.8,1.7,-.4,-1.3,1.1,-.7,2.1,-2.1,.5,-.3,.4];
+ return offsets.flatMap((o,j)=>[1,2,3,4,5].flatMap(d=>[1,2,3].map(k=>({
+  j,d,k,value:Number((.4+.82*d-.46*Math.max(0,d-3)+o+(Math.sin(j*37+d*15+k*4.33)*.15)).toFixed(3))
+ }))));
+}
+const rows=makeRows();
+function splitRule(s,row){
+ return s===0?row.k===3:s===1?row.j>=8:s===2?row.d===3:row.d===5;
+}
+function linSolve(M,Y){
+ const A=M.map((row,i)=>[...row,Y[i]]),n=Y.length;
+ for(let j=0;j<n;j++){
+  let p=j;for(let i=j+1;i<n;i++)if(Math.abs(A[i][j])>Math.abs(A[p][j]))p=i;
+  [A[p],A[j]]=[A[j],A[p]];
+  const a=A[j][j];if(Math.abs(a)<1e-12)throw Error('singular');
+  A[j]=A[j].map(v=>v/a);
+  for(let i=0;i<n;i++)if(i!==j){const f=A[i][j];A[i]=A[i].map((v,k)=>v-f*A[j][k])}
+ }
+ return A.map(r=>r[n]);
+}
+function ridge(train,useIds,lambda){
+ const ids=Array.from(new Set(train.map(r=>r.j))),mu=mean(train.map(r=>r.d));
+ const encode=r=>[1,r.d-mu,...(useIds?ids.map(id=>Number(id===r.j)):[])];
+ const X=train.map(encode),Y=train.map(r=>r.value),columns=X[0].map((_,i)=>X.map(r=>r[i]));
+ const M=columns.map((col,i)=>columns.map((other,k)=>dot(col,other)+(i===k&&i>0?lambda:0)));
+ const beta=linSolve(M,columns.map(c=>dot(c,Y)));
+ return row=>dot(beta,encode(row));
+}
+function validate(split,reg){
+ const train=rows.filter(r=>!splitRule(split,r)),test=rows.filter(r=>splitRule(split,r));
+ const ref=mean(train.map(r=>r.value)),models=[()=>ref,ridge(train,false,reg),ridge(train,true,reg)];
+ const errors=models.map(fn=>mean(test.map(r=>Math.abs(fn(r)-r.value))));
+ const seen=new Set(train.map(r=>r.j));
+ return {train,test,errors,repeat:new Set(test.filter(r=>seen.has(r.j)).map(r=>r.j)).size,numTest:new Set(test.map(r=>r.j)).size,models};
+}
+const targets=['A','B','C','D','E'];
+const edges=[[0,1,.8],[0,2,-.6],[0,3,.2],[1,3,.5],[2,3,.7],[1,4,-.4],[2,4,.6]];
+function propagate(k,weak=1){
+ const calc=ko=>{
+  let v=[1,0,0,0,0];
+  for(let [from,to,w] of edges)if(from!==ko)v[to]+=v[from]*w*(from===2&&to===3?weak:1);
+  return v;
+ };
+ const original=calc(-1),cut=calc(k);
+ return targets.map((name,i)=>({name,ori:original[i],after:cut[i],change:cut[i]-original[i]}));
+}
+function flux(uptake,measurement){
+ const [low,high]=[[0,7],[2,3],[9,10]][measurement];
+ const hi=Math.min(high,7,uptake);
+ if(low>hi)return null;
+ const opt=Math.min(6+hi,uptake);
+ const bmin=Math.max(low,opt-6),bmax=Math.min(hi,opt);
+ return {opt,bmin,bmax,amin:opt-bmax,amax:opt-bmin};
+}
+function combine(a,b,h){
+ const aloneA=2*a,aloneB=-b,naive=aloneA+aloneB;
+ const observed=naive+h*a*b;
+ return {aloneA,aloneB,naive,observed,residual:observed-naive};
+}
+
+const papers={
+ bench:['2026 · 三类预测任务的系统比较，图 1 与结果','https://pmc.ncbi.nlm.nih.gov/articles/PMC13557097/'],
+ calibrate:['2026 · 指标校准与阳性参照','https://www.nature.com/articles/s41587-026-03307-w'],
+ simple:['2025 · 深度模型与简单线性基线','https://www.nature.com/articles/s41592-025-02772-6'],
+ bulk:['2021 · 单细胞差异分析中的假发现','https://www.nature.com/articles/s41467-021-25960-2'],
+ w:['一维 Wasserstein 距离的定义','https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html'],
+ se:['Arc · State 两个模块的输入和任务','https://arcinstitute.org/tools/state'],
+ state:['2026 · State 原始研究','https://pubmed.ncbi.nlm.nih.gov/42673963/'],
+ split:['按独立来源划分训练与测试','https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data'],
+ reg:['岭回归的目标函数','https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html'],
+ cpa:['CPA 原始研究与模型图','https://pmc.ncbi.nlm.nih.gov/articles/PMC10258562/'],
+ gears:['GEARS 原始研究','https://www.nature.com/articles/s41587-023-01905-6'],
+ ko:['scTenifoldKnk 原始研究','https://pmc.ncbi.nlm.nih.gov/articles/PMC9058914/'],
+ knk:['网络距离与 FC 字段说明','https://github.com/cailab-tamu/scTenifoldKnk'],
+ fva:['COBRApy · 单个最优解与通量范围','https://cobrapy.readthedocs.io/en/latest/simulating.html'],
+ vcell:['VCell · 随时间和空间变化的模型','https://vcell.org/'],
+ leakage:['怎样防止测试答案进入训练','https://scikit-learn.org/stable/common_pitfalls.html#data-leakage']
+};
+const lessons=[
+{
+ tab:'指标陷阱',title:'相关系数接近 1，为什么方向全错？',tag:'表达预测 · 结果判读',
+ lead:'同一批细胞测了 8 个基因。模型把每个基因的升降都猜反了，处理后的表达谱却几乎重合。试着换一个比较对象。',cue:'先点「相对对照的变化」，再让模型只猜对四分之一的幅度。',
+ title2:'同一份预测，四种评分',labels:['观察量','换一种预测'],sets:[['处理后的表达量','相对对照的变化'],['方向全反','照抄对照','幅度只有 ¼','完全吻合']],start:[0,0],
+ takeaway:'把问题写成变化量，再决定评分方式',
+ body:'每个基因都有自己的基础表达。基础差异很大时，模型只要大致记住哪些基因原本表达高，处理后的整体相关就可能接近 1。这里把每个基因的处理值减去它的配对对照，再比较预测和观测。',
+ formula:'实测变化 = 处理后读数 − 对照读数　　预测变化 = 预测读数 − 同一对照',
+ practice:'表里的相关系数都跨 8 个基因计算。方向命中要求升降一致，预测为零在本题算未命中。平均绝对误差（MAE）衡量每个基因平均偏多少。若只看变化的相关性，缩小 4 倍仍能拿到满分。实际评估还要按独立处理条件或供体汇总，避免把基因数当成重复数。',
+ proof:'2026 年一项系统比较覆盖 25 套数据、13 种方法及基线、24 项评分。小效应下，处理后表达量很容易相似。换成变化量、差异基因或分布，回答的问题会改变。',refs:['bench','calibrate'],
+ test:['如果变化相关为 1，能说模型已准确预测剂量效应的大小吗？',['能，方向一致就够了','还要检验幅度误差和偏差','再加更多本来就不变的基因'],1,'把预测幅度缩小到四分之一。方向和变化相关都不变，误差却仍然存在。']
+},
+{
+ tab:'供体与重复',title:'两位供体都升高，合起来却下降？',tag:'单细胞数据 · 分析单位',
+ lead:'同一种细胞来自两个供体，两位的平均读数都增加了 2。现在只改变被测到的细胞数量，看看把所有细胞混在一起会怎样。',cue:'把处理组中 A 的细胞数从 80 降到 20，观察两个估计何时重合。',
+ title2:'细胞数量改变了谁的权重',sets:[],start:[],sliders:[['处理组里供体 A 的细胞数',10,90,80,5,'个']],
+ takeaway:'先确定要估计哪一种平均效应',
+ body:'直接混在一起，回答的是两批被采到的细胞总体相差多少。先在供体内配对，再让供体等权，回答的是典型供体的平均变化。两种估计的对象不同。如果采样构成受处理影响，还应把细胞比例变化作为单独结果。',
+ formula:'供体等权效应 = [(4 − 2) + (12 − 10)] ÷ 2 = +2',
+ practice:'这里只算归一化教学读数的均值。实际做单细胞差异表达，可按供体、细胞类型、处理、时间等合适的样本单位汇总原始整数计数，形成伪批量数据（pseudobulk）。再做测序深度校正，并在成对设计里纳入供体。合并前先检查少细胞样本和缺失配对。多取细胞能改善单个样本的估计，不能补出新的供体。',
+ proof:'两个供体仅适合演示权重。即使一共测了 200 个细胞，也没有足够依据把结果推广到整个人群。',refs:['bulk'],
+ test:['如果给 A 再多测一千个细胞，最直接改善的是什么？',['增加独立供体数','自动消除批次影响','提高对 A 这份样本的估计精度'],2,'采样更密和独立来源更多是两回事。A 仍然只占一个供体。']
+},
+{
+ tab:'细胞分布',title:'均值猜对了，稀有反应细胞去哪了？',tag:'单细胞预测 · 输出层级',
+ lead:'处理后，十个细胞里只有一个出现强反应。模型却认为每个细胞都轻微反应。两个平均数一样。你的研究能接受这种预测吗？',cue:'切换三种预测分布。分数达到 0.75 的细胞记作强反应。',
+ title2:'把十个读数从低到高排列',labels:['模型预测'],sets:[['人人轻微','两人中等','一人强烈']],start:[0],
+ takeaway:'如果研究的是少数细胞，就要考分布',
+ body:'有些任务只关心整批平均表达。另一些任务关心有多少细胞进入高反应状态。这里用强反应占比和一维分布距离分别检验。两行位置相同的点只是排序相同，不代表跟踪了同一颗细胞。',
+ formula:'本题的一维分布距离 W₁ = 两行分别排序后，逐位相减取绝对值，再求平均',
+ practice:'在这个等样本数、等权重的一维例子中，W₁ 可以按排序后的距离计算。真实单细胞表达是高维的，用某个评分压成一维会丢掉其他变化。阈值应提前确定，并检查换阈值后结论是否稳健。先在每个供体内比较，再汇总。',
+ proof:'State 等模型关注一组细胞受到处理后的响应。比较模型时应写清输出是单一平均谱、细胞群分布还是某个功能量。即便分布吻合，也没有据此追踪每个细胞的命运。',refs:['w','se','bench'],
+ test:['目标是识别少数强反应细胞，哪个结果最贴题？',['新供体中强反应占比的预测误差','所有细胞的平均值','模型参数总数'],0,'阈值和分母预先固定，按供体比较强反应占比，另外报告分布变化。']
+},
+{
+ tab:'训练与外推',title:'换一个供体，模型还准吗？',tag:'现场拟合 · 可下载合成数据',
+ lead:'12 位供体，每位 5 个剂量，每个剂量有 3 对不共用对照的孔。用这 180 条差值，在浏览器里实际拟合两种回归模型，再和训练集均值比较。',cue:'先留出每组第三对孔，再留出 4 位完整供体。留意加入供体编号的模型。',
+ title2:'同样的预测程序，换一场考试',labels:['哪些记录不能用于训练','惩罚强度 λ'],sets:[['留第三对孔','留整位供体','留中间剂量','留最高剂量'],['0.1','1','20','100']],start:[0,1],
+ takeaway:'测试集中必须出现你真正想面对的未知项',
+ body:'留第三对孔允许模型见过同一供体的其他孔，适合考同一批里的重复预测。留出供体 9 至 12 的全部记录，才是在考新来源。中间剂量 3 检验插值，最高剂量 5 检验越过已测范围的外推。后两项保留了相同供体。',
+ formula:'模型一　变化量 ≈ 截距 + 剂量效应　　模型二再加供体各自的偏移量',
+ practice:'本页用岭回归，训练时在平方误差之外，还对过大的系数加惩罚。剂量只按训练集均值居中，供体按训练集中出现的编号编码，新供体全部记零。截距不受罚。三种方法的分数都用测试集平均绝对误差，单位是教学分。可以调 λ 学习其作用。正式研究需在训练集内部调参，最后一次才看测试集。',
+ proof:'数据故意加入供体差异、剂量弯曲和小幅波动。每个剂量和供体行数相同，按行评分等价于供体等权。本页的一次留出用于展示风险，正式比较仍需多次分组验证，并报告不确定性。',refs:['split','reg','leakage'],
+ test:['想预测从未出现过的新供体，按孔随机拆分为什么可能偏乐观？',['测试孔数量一定更多','训练时可能已经见过该供体的响应','因为剂量不能作为变量'],1,'供体之间的稳定差异会让同一来源的孔更好猜。换成未见供体后，这条信息就没了。']
+},
+
+{
+ tab:'组合扰动与 AI',title:'单独处理都测过，组合就能预测吗？',tag:'从加法基线到 CPA',
+ lead:'A 和 B 各有单独测量。先用两者相对对照的变化相加来猜组合。再引入只有两者同时出现才有的额外反应，看看哪一项无法从单独实验学到。',cue:'让两种剂量都大于零，改变交互项。再把 A 降到零，看看单独实验还分得出三种情形吗？',
+ title2:'同一组单独数据，可以对应多个组合结果',labels:['隐藏的交互项 h'],sets:[['抵消 −1','相加 0','增强 +1']],start:[2],sliders:[['A 的相对用量',0,3,2,1,''],['B 的相对用量',0,3,1,1,'']],
+ takeaway:'把简单加法当作需要超越的参照',
+ body:'设单独加 A 的变化是 2a，单独加 B 的变化是 −b。组合可能还含有 h×a×b。只看单独处理时，a、b 总有一个为零，交互项永远看不见。再多的单药重复也不能唯一确定 h。这里的“增强”和“抵消”指对加法结果的正负偏离，不作药理协同结论。',
+ formula:'加法预测 = 2a − b　　模拟观测 = 2a − b + h × a × b',
+ practice:'CPA 先把细胞表达压缩成一组数字，分别表示细胞基础状态、处理和背景，再把随剂量变化的处理表示组合，最后还原成表达。真实模型可以有非线性。这里直接在读数上相加，是拿来对照的简单办法。要评价 CPA 的新组合预测，就把目标组合整组留出，保留所需单独条件，并与简单办法同场比较。',
+ proof:'没见过 A+B 和从未见过 B 是两个不同任务。如果模型只认识训练时的处理编号，遇到新物质还需要可迁移的结构或其他先验信息。',refs:['cpa','bench'],
+ test:['哪种验证最直接说明模型能补猜新组合？',['把同一组合的孔打散','只看两种单独处理的准确率','完整留出 A+B，和加法预测比较'],2,'要让训练和调参过程看不见 A+B 的答案，同时保留 A 和 B 的单独条件。']
+},
+{
+ tab:'网络敲除',title:'网络里变化最大，就一定是上调吗？',tag:'基因调控 · 符号与距离',
+ lead:'这里用 5 个虚构基因演示两条路径如何相互抵消。移除一个节点的输出，再比较“变化有方向”和“只量变化大小”得出的结论。',cue:'先移除 B，看 D 和 E 的方向。再改为移除 A，逐步减弱 C 到 D 的连线，观察 D 对网络假设有多敏感。',
+ title2:'有向网络 · 单次线性传播',labels:['移除谁的输出','C 到 D 的连接强度'],sets:[['A','B','C'],['原强度','减半','移除']],start:[1,0],
+ takeaway:'先分清模拟的是网络扰动还是表达量',
+ body:'设 A 的起始信号为 1。每个下游节点把上游信号乘以连接权重，再把结果相加。删除输出边后重算。若只留下变化的绝对值，原来正负相反的两个响应都变成正数。图里的分数是信号示例，没有实测表达单位。',
+ formula:'变化 = 移除后 − 原始　　变化大小 = |移除后 − 原始|',
+ practice:'真实的 scTenifoldKnk 从未敲除的单细胞数据估计调控网络，移除目标基因的输出边，再对齐网络比较结构。它的距离统计量和这里的绝对差算法不同。经典输出中的 FC 描述相对距离，不能当作 RNA 表达倍数。若另有方向推断，要单独核对模型和对应实测。',
+ proof:'实际复核先看目标是否被可靠测到，再检查换供体、重建网络或换相似的对照靶点时，排名是否稳定。最终要用独立干预和目标功能读数检验。',refs:['ko','knk'],
+ test:['某基因的网络距离排在第一，最稳妥的表述是？',['它的表达量一定上升','它在该网络中的位置变化突出，值得验证','相应功能已经增强'],1,'距离给了变化强弱的信息。要判断方向、功能和因果，还需其他证据。']
+},
+{
+ tab:'通量与约束',title:'代谢模型给出一个解，为什么还要算范围？',tag:'机制模型 · FBA 与 FVA',
+ lead:'两条路径都能生产同一种物质。求解器可以找到最大产量，但达到最大产量的方法可能有很多。现在加一条独立测量，看看答案怎样收窄。',cue:'保持原料上限为 8，依次选择没有测量、标记物 2–3 和 9–10。最后把供给上限改到 12。',
+ title2:'连续通量 · 单位为相对量／小时',labels:['B 路每经过一单位就释放一单位标记物'],sets:[['没有测量','测得 2–3','测得 9–10']],start:[0],sliders:[['原料供给上限',4,12,8,1,'']],
+ takeaway:'“可行”“最优”和“真实”各有证据要求',
+ body:'两路都把一份原料变成一份目标物。原料池不积累，A 最高为 6，B 最高为 7，A+B 不超过供给上限。先最大化 A+B，得到最优值，再要求维持这个值，分别找 A 和 B 的最小、最大可行值。',
+ formula:'目标值 P = max(A+B)　　固定 A+B=P 后，B 至少为 max(测量下界, P−6, 0)',
+ practice:'这就是简化的通量平衡分析（FBA）与通量变异分析（FVA）。下方用两个变量的解析解做计算。真实网络还需要反应计量、方向、交换上下限和合适的目标。浓度不等于每小时摄取量。测量与模型冲突时，应先查单位、方向、背景扣除和缺失反应。',
+ proof:'如果 A 最小为 1，B 最小为 2，并不表示两个最小值能一起达到。范围内的通量彼此受约束。这里也没有把最大化目标当成真实细胞一定遵守的行为。',refs:['fva'],
+ test:['供给上限 8、标记物 2–3 时，保持最大总产量的 A 范围是多少？',['5 到 6','2 到 3','0 到 8'],0,'最大总产量是 8，B 在 2 到 3 之间，所以 A 必须在 5 到 6 之间。']
+},
+{
+ tab:'读论文选模型',title:'都叫虚拟细胞，模型收到的输入一样吗？',tag:'原始论文 · 任务匹配',
+ lead:'先看预测时允许知道什么，再选模型。下方四个问题会展示不同的输入、模型内部在做什么、以及输出最远能解释到哪一步。',cue:'切换任务，重点对比“只有对照细胞”和“已有真实干预”的差异。',
+ title2:'四个研究问题，四条技术路线',labels:['我要预测什么'],sets:[['新组合','跨背景响应','基因组合','时间曲线']],start:[0],
+ takeaway:'读论文时把预测任务拆开看',
+ body:'第一步看训练中见过什么。第二步看测试时提供了哪些额外信息，例如药物表示、对照表达或处理后的细胞。第三步看输出和评价对象是否一致。如果输入已经包含处理后的表达，任务可能是识别或打分，而非提前预测。',
+ formula:'检验范围 = 明确留出的对象 + 允许使用的输入 + 预先约定的输出和判分方法',
+ practice:'2025 年一项基准研究指出，在所评遗传干预任务和度量上，若干深度模型没有胜过简单线性参照。2026 年另一项研究在 14 套数据上考察 18 项指标，发现指标有时连已知表现不错的参照也难区分。校准后，部分深度模型显示出优势。',
+ proof:'读到两篇结论不一样的论文，先比较测试任务、数据拆分和打分规则。用无变化或均值作简单参照，再用独立实测重复之间的一致程度估计可重复性。不要把不同测试下的排名直接拼在一起。',refs:['simple','calibrate','bench'],
+ test:['模型把处理后细胞分群分得很好，下一步怎样证明它能提前预测？',['展示更多处理后聚类图','加大模型参数量','只提供预测时可见的信息，留出整组新处理评分'],2,'识别已经发生的变化和提前猜变化需要不同的证据。']
+},
+{
+ tab:'写预测方案',title:'交给电脑之前，先定好怎样算成功。',tag:'课程实作 · 可导出研究方案',
+ lead:'选择准备预测的新对象、手头的资料和验证方式。系统会指出最容易误判的一步，并生成可编辑的方案草稿。',cue:'故意让测试方式和目标不一致，看哪一项会出问题。改完可以下载 Markdown 草稿。',
+ title2:'一页预测方案',labels:['研究目标','可用数据','怎样留出考题'],sets:[['新供体','新组合','最高剂量','新细胞类型'],['只有未处理图谱','只有整体表达与处理','单细胞配对处理谱'],['分开同批孔','整位供体','整组组合','整档最高剂量','整类细胞']],start:[0,2,0],
+ takeaway:'从立项到检验的完整顺序',
+ body:'写清细胞状态、比较组与预测时点。建好样本、来源、处理、剂量、时间和原始文件的对应表。先留出独立测试资料，训练集内完成特征选择与调参。把模型版本、允许使用的信息、预测值和简单参照一起存档，再揭晓真实结果。',
+ formula:'项目记录 → 质量检查与配对 → 留出测试对象 → 建模与比较 → 固定预测 → 独立验证 → 记录失败',
+ practice:'在计划里提前写明主指标、最低有意义改善、独立重复单位和不确定性估计。缺少真实干预标签时，可以整理细胞背景或做机制假设，不能把未处理图谱当成已经验证过的干预预测。',
+ proof:'此处只检查你选中的任务与资料是否初步匹配。没有读取真实文件，也没有核查样本量、效应大小、批次混杂和跨物种适用性。',refs:['leakage','bench'],
+ test:['在哪一步可以把测试集用于调参？',['每次看到误差后','最终报告之前','保持测试独立，调参改用训练集内部验证'],2,'已经反复用于挑模型的资料不能再承担最终独立检验。']
+}
+];
+const methods=[
+ ['CPA','组合干预','有同一体系的对照、单独处理、剂量和部分组合。','先学习不含处理影响的基础状态，再叠加处理与剂量的表示，解码得到预测表达。','目标组合的表达响应。不能仅凭表达推断真实功能协同。','留出整组 A+B，比较单药相加和模型的组合误差。',['cpa']],
+ ['State','跨细胞背景','目标背景的对照表达、匹配的干预表示，以及其他背景中真实处理后的学习资料。','SE 模块学习细胞状态表示。ST 模块从成组的细胞和干预信息学习处理后的状态变化。要分清自己调用的是哪一个。','群体表达响应或细胞状态预测。细胞表示本身不给出干预效应。','允许看新背景对照时，清楚标注这一前提。整类细胞的处理后结果不能混入训练。',['se','state']],
+ ['GEARS','遗传扰动','有标记的单基因或多基因扰动数据，以及基因之间的关系。','用基因间关系帮助学习扰动的表示，再结合对照状态推算受影响的表达。','遗传扰动后的表达量，不能直接把一个营养物名称当成基因来用。','区分两个基因都学过单独效果、只学过一个以及两个都未学过。',['gears']],
+ ['VCell','随时间变化','反应式、起始量、参数假设和多个时间点的测量。','把各物质生成、消耗的速度写成方程，按时间向前求解。','一组时间曲线、峰值和恢复时间。结果依赖起点、参数和反应假设。','保留后续时间或另一种条件。多组参数都能拟合时，寻找能区分它们的新读数。',['vcell']]
+];
+
+const num=(v,d=2)=>v===null?'无定义':String(Number(v.toFixed(d)));
+const signed=(v,d=2)=>(v>1e-7?'+':'')+num(v,d).replace('-','−');
+const span=(a,b)=>a===b?String(a):a+'–'+b;
+const colors=['#3c59d7','#ee8a31','#0b917e'];
+function cards(data){
+ return '<div class="stats">'+data.map(([k,v,tag])=>'<div class="'+(tag||'')+'"><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>';
+}
+function table(head,body){
+ return '<div class="tablebox"><table><thead><tr>'+head.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map((c,k)=>k?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const note=str=>'<p class="note">'+str+'</p>';
+const verdict=str=>'<div class="verdict"><span class="spark">✦</span><div>'+str+'</div></div>';
+const pairs=data=>'<dl>'+data.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+const linkline=keys=>'<div class="refs">'+keys.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+papers[k][1]+'">'+papers[k][0]+'</a>').join('')+'</div>';
+function profilePlot(a,b,delta){
+ const top=delta?8:420,bottom=delta?-8:0,x=i=>54+(i+.5)*78,y=v=>22+186*(top-v)/(top-bottom);
+ const ticks=delta?[-8,-4,0,4,8]:[0,100,200,300,400];
+ let s='<svg class="chart" viewBox="0 0 700 252" role="img" aria-label="'+(delta?'基因变化量':'基因处理后读数')+'，蓝色是观测，橙色是预测。具体数值见下方数据表。">';
+ for(const v of ticks)s+='<line x1="46" x2="684" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===0?'#8b9cba':'#e3eaf4')+'" stroke-width="'+(v===0?1.6:1)+'"/><text x="35" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>';
+ for(let i=0;i<8;i++){
+  for(let [v,c] of [[a[i],0],[b[i],1]]){
+   const h=Math.abs(y(v)-y(0)),l=x(i)+(c?2:-22);
+   s+='<rect rx="3" fill="'+colors[c]+'" x="'+l+'" y="'+Math.min(y(0),y(v))+'" width="20" height="'+Math.max(h,1.5)+'"><title>G'+(i+1)+(c?' 预测 ':' 观测 ')+v+'</title></rect>';
+  }
+  s+='<text x="'+x(i)+'" y="234" text-anchor="middle">G'+(i+1)+'</text>';
+ }
+ return '<div class="legend"><b>'+(delta?'变化量':'处理后读数')+' · 教学分</b><i></i>观测<i class="peach"></i>预测</div>'+s+'</svg>';
+}
+function compare([view,mode]){
+ const r=profile(mode);
+ return cards([['处理后相关 r',num(r.r,4)],['变化相关 r',num(r.dr,3)],['方向命中',r.hit+' / 8',r.hit?'ok':'hot'],['平均绝对误差',num(r.mae,2)]])+
+ profilePlot(view?r.actual:r.observed,view?r.estimate:r.predicted,view)+
+ verdict(['处理后的相关为 <b>'+num(r.r,4)+'</b>，8 个方向却全部相反。'+(view?'减掉对照后，橙柱正好翻到零线另一侧。':'这是原有表达差异掩盖了处理效果。'),'预测变化全是零，缺少变异，所以变化相关无定义。不要把无定义强行填成 0。','变化相关等于 1，方向也都对，但预测幅度缩小了 75%。','这是人为放入的全对答案，方便检查评分程序。真实实验中的重复测量也会有波动。'][mode])+
+ '<details><summary>展开 8 个基因的逐项读数</summary>'+table(['基因','对照','处理','预测','实测变化','预测变化'],controls.map((c,i)=>['G'+(i+1),c,r.observed[i],r.predicted[i],signed(r.actual[i]),signed(r.estimate[i])]))+'</details>';
+}
+function mixture(_,s){
+ const p=s[0],m=mix(p);
+ const bar=(label,n)=>'<div class="mixline"><span>'+label+'</span><div><i style="width:'+n+'%">'+n+'</i><i style="width:'+(100-n)+'%">'+(100-n)+'</i></div></div>';
+ return cards([['对照混合均值',num(m.ctrl)],['处理混合均值',num(m.treated)],['混合后变化',signed(m.pooled),m.pooled<0?'hot':''],['供体等权变化','+2','ok']])+
+ '<div class="legend"><b>每组抽到的 100 个细胞</b><i></i>供体 A<i class="peach"></i>供体 B</div>'+bar('对照',20)+bar('处理',p)+
+ table(['供体','对照细胞数','处理细胞数','对照均值','处理均值','组内变化'],[['A',20,p,2,4,'+2'],['B',80,100-p,10,12,'+2']])+
+ verdict('处理混合均值 = (4 × '+p+' + 12 × '+(100-p)+') ÷ 100 = <b>'+num(m.treated)+'</b>。'+(m.pooled<0?'低表达来源 A 的比例增加，混在一起看，方向反过来了。':p===20?'两组来源比例相同，本题两个估计重合。':'每个供体内仍然是 +2，混合结果受来源比例影响。'));
+}
+function population([m]){
+ const d=distribution(m);
+ const bands=(l,data)=>'<div class="pop"><b>'+l+'</b><div>'+data.map(v=>'<span class="orb o'+Math.round(v*10)+'">'+v+'</span>').join('')+'</div></div>';
+ return cards([['观测均值',num(d.a)],['预测均值',num(d.b)],['预测强反应占比',d.active+'%',d.active?'ok':'hot'],['分布距离 W₁',num(d.w1)]])+
+ bands('实测',d.obs)+bands('预测',d.pred)+note('每个圆代表一个细胞，圆内是读数。实测强反应占比为 1 / 10。')+
+ verdict('平均值的误差都是 0。'+(m===2?'本例的预测分布也完全重合，但没有验证每个细胞的转变过程。':'强反应占比却低估了 10 个百分点，预测漏掉了这一小群。'));
+}
+function regression([s,r]){
+ const lambda=[.1,1,20,100][r],v=validate(s,lambda);
+ const bars=['只用训练均值','按剂量预测','剂量和供体编号'].map((name,i)=>'<div class="hbar"><span>'+name+'</span><div><i style="background:'+colors[i]+';width:'+v.errors[i]/1.9*100+'%"></i></div><strong>'+v.errors[i].toFixed(3)+'</strong></div>').join('');
+ const matrix=Array.from({length:12},(_,j)=>'<div><small>'+(j+1)+'</small>'+[1,2,3,4,5].map(d=>'<span>'+[1,2,3].map(k=>'<i class="'+(splitRule(s,{j,d,k})?'test':'')+'"></i>').join('')+'</span>').join('')+'</div>').join('');
+ return cards([['训练孔对',v.train.length],['测试孔对',v.test.length],['测试供体中已见过',v.repeat+' / '+v.numTest],['惩罚强度 λ',lambda]])+
+ '<div class="legend"><b>测试集平均绝对误差 · 越小越好</b></div>'+bars+
+ verdict(['同一供体同时出现在训练和测试中。模型能记住该供体一贯偏高还是偏低。','4 位测试供体全是新来源。模型不能提前知道他们的偏移量，加入编号的优势在本题消失了。','剂量 3 被完整留出，剂量 2 和 4 都有记录。考的是相邻剂量之间的预测。','从较低剂量推到最高剂量，直线可能错过真实的弯曲。此时仍然用的是旧供体。'][s])+
+ '<details><summary>查看拆分图与逐条预测</summary><div class="legend"><b>供体 1–12，每行从左到右为剂量 1–5</b><i></i>训练<i class="peach"></i>测试</div><div class="matrix">'+matrix+'</div>'+
+ table(['供体','剂量','孔对','已知差值','均值法','剂量','剂量和供体'],v.test.slice(0,6).map(row=>[row.j+1,row.d,row.k,row.value,...v.models.map(f=>num(f(row),3))]))+note('表中展示前 6 条测试记录。每个小格对应 1 对孔。')+'</details>'+
+ '<button id="csv" class="linkbtn">下载全部 180 条记录、分组和测试预测（CSV）</button>';
+}
+function giveCSV(cfg){
+ const s=cfg[0],v=validate(s,[.1,1,20,100][cfg[1]]);
+ const lines=rows.map(row=>{const test=splitRule(s,row);return [row.j+1,row.d,row.k,row.value,cfg[0]+1,[.1,1,20,100][cfg[1]],test?'test':'train',...v.models.map(f=>test?f(row).toFixed(6):'')].join(',')});
+ saveFile('synthetic-split-'+(s+1)+'.csv','text/csv','donor,dose,pair,synthetic_delta,scenario_id,ridge_lambda,split,mean_pred,dose_pred,donor_pred\n'+lines.join('\n'));
+}
+function combination([h],[a,b]){
+ const z=combine(a,b,h-1);
+ return cards([['仅 A 的变化',signed(z.aloneA)],['仅 B 的变化',signed(z.aloneB)],['简单相加',signed(z.naive)],['组合观测',signed(z.observed)]])+
+ '<div class="equation"><span>交互残差</span><b>'+num(z.observed)+' − ('+num(z.naive)+') = <em>'+signed(z.residual)+'</em></b></div>'+
+ verdict(!a||!b?'此时 a × b 为零。无论交互项怎么选，单独的观测都一样。':z.residual===0?'在当前模拟规则下，简单相加恰好成立。':'简单相加漏掉了 '+Math.abs(z.residual)+' 分。仅凭单独处理的记录，连这个偏差朝哪个方向都分不出来。');
+}
+
+function network([k,w]){
+ const weak=[1,.5,0][w],data=propagate(k,weak),loc=[[53,125],[294,48],[294,202],[592,48],[592,202]];
+ let links='<svg class="chart graph" viewBox="0 0 650 252" role="img" aria-label="五节点教学网络，权重和传播后的值见下方数据"><defs><marker id="end" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#6675ac"/></marker></defs>';
+ for(const [i,j,base] of edges){
+   const v=i===2&&j===3?base*weak:base;
+   const [x,y]=loc[i],[xx,yy]=loc[j],off=i===k||v===0,L=Math.hypot(xx-x,yy-y),t=i===0&&j===3?.35:(i===2&&j===3?.7:.29);
+   const curve=i===0&&j===3;
+   const d=curve?'M53 98Q345 -67 571 29':'M'+x+' '+y+'L'+(xx-29*(xx-x)/L)+' '+(yy-29*(yy-y)/L);
+   const cx=curve?320:x+t*(xx-x),cy=curve?12:y+t*(yy-y);
+   links+='<path d="'+d+'" fill="none" stroke="'+(off?'#bac4d6':v<0?'#d5692a':'#5364d7')+'" stroke-width="2.7" '+(off?'stroke-dasharray="6 6"':'marker-end="url(#end)"')+'/><text class="edgeNum" x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle">'+(off?'断开':signed(v))+'</text>';
+ }
+ data.forEach((e,i)=>{const [x,y]=loc[i];links+='<circle cx="'+x+'" cy="'+y+'" r="25" fill="'+(i===k?'#e2e6f1':'#e9edff')+'" stroke="'+(i===k?'#8c95ad':'#5370e5')+'" stroke-width="2"/><text class="node" x="'+x+'" y="'+(y+7)+'" text-anchor="middle">'+e.name+'</text>'});
+ links+='</svg>';
+ return links+note('实线标有带符号的权重。虚线表示已移除的输出或权重为零。')+
+ table(['节点','原始分数','移除后','有方向的变化','变化大小'],data.slice(1).map(g=>[g.name,signed(g.ori),signed(g.after),signed(g.change),num(Math.abs(g.change))]))+
+ verdict('D 的变化为 <b>'+signed(data[3].change)+'</b>，E 的变化为 <b>'+signed(data[4].change)+'</b>。只看最后一列，无法还原方向。这里做的是教学网络运算。');
+}
+function metabolism([m],[u]){
+ const sol=flux(u,m);
+ if(!sol)return '<div class="equation warn"><span>约束冲突</span><b>要求 B ≥ 9，却规定了 B ≤ 7</b></div>'+verdict('没有可行解。无法报告可行通量，更不能把无解写成通量为零。');
+ const {opt,bmin,bmax,amin,amax}=sol;
+ const bar=(label,min,max)=>'<div class="hbar"><span>'+label+'</span><div class="interval"><i style="left:'+100*min/8+'%;width:'+100*(max-min)/8+'%"></i></div><strong>'+span(min,max)+'</strong></div>';
+ return cards([['最大总产量',opt],['A 可行范围',span(amin,amax)],['B 可行范围',span(bmin,bmax)],['未用满的供给',u-opt]])+
+ '<div class="legend"><b>保持总产量为 '+opt+' 时的通量区间</b></div>'+bar('路径 A',amin,amax)+bar('路径 B',bmin,bmax)+
+ note('横向标尺从 0 到 8，深色区间是允许的连续值。')+
+ table(['可行分配','路径 A','路径 B','总量'],[['A 最少',amin,bmax,opt],['A 最多',amax,bmin,opt]])+
+ verdict(amin===amax?'在当前假设下，只有一种最优分配。目标或限制一变，答案也可能改变。':'两行给出不同的分配，产量却完全相同。仅报告其中一行，会让人误以为路径已经确定。');
+}
+function toolsPanel([i]){
+ const [name,task,inputs,method,out,hold,keys]=methods[i];
+ return '<div class="modelname">'+name+' <small>'+task+'</small></div>'+pairs([['需要什么',inputs],['怎样计算',method],['可以得出',out],['如何验证',hold]])+linkline(keys);
+}
+function plan([goal,kind,hold]){
+ const [g,k,h]=lessons[8].sets.map((list,i)=>list[[goal,kind,hold][i]]);
+ const match=hold===goal+1;
+ const missing=[];
+ if(!match)missing.push('考题与目标不一致。请完整留出“'+lessons[8].sets[2][goal+1]+'”。');
+ if(kind===0)missing.push('缺少处理后的实测答案。先找配对干预资料。');
+ if(goal===3&&kind===1)missing.push('整体样本未标明分细胞类型的读数。需要分选后测量或带类型标注的数据。');
+ const more=['供体编号、相同处理条件、每位供体可比的对照。','A、B、A+B 和载体对照，剂量与时间匹配。','多个剂量、载体对照及一致的时间点。','多种细胞类型、对齐的基因和处理，以及目标类型的未处理对照。'][goal];
+ const baseline=['用其他供体在相同处理下的平均变化。','把 A 和 B 各自相对对照的变化相加。','沿用训练集中临近最高剂量的响应。','沿用其他细胞类型在相同处理下的平均变化。'][goal];
+ const model=['用处理前状态和剂量做正则化回归。','比较单独效应相加与带交互项的模型。另有足量其他组合时再比较 CPA。','在训练范围内拟合剂量曲线，明确最高剂量属于外推。','用处理前的细胞信息做跨类型迁移，核对 State 模型的基因、物种和处理覆盖。'][goal];
+ const status=missing.length?'有 '+missing.length+' 项待解决':'初步匹配，仍需核对实测资料';
+ const lines=[['研究目标','预测'+g+'中预先指定基因集合的平均表达变化。'],['输入资料',k+'。还需要'+more],['验证拆分',h+'。所有关联孔、重复及其处理后数据按目标成组分配。对照只按事先约定提供，不能利用测试处理结果筛基因或调参。'],['简单参照',baseline],['拟比较模型',model],['主指标','每个独立测试单位先计算预设基因变化量的平均绝对误差，再按独立来源等权汇总。辅报方向和大效应基因恢复率。'],['通过标准','在匹配测试集上优于简单参照，事先填定最小改善幅度和容许的不确定性。'],['尚需填写','物种、细胞状态、时间、单位、对照、基因集、独立来源数、外部验证来源和模型版本。']];
+ return {lines,status,missing};
+}
+function planner(opts){
+ const z=plan(opts);
+ return verdict('<b>'+z.status+'</b>'+z.missing.map(m=>'<p>'+m+'</p>').join(''))+pairs(z.lines)+'<button class="action" id="saveplan">下载当前方案草稿</button>';
+}
+function exportPlan(opts){
+ const z=plan(opts);
+ saveFile('Mlab-plan.md','text/markdown','# 虚拟细胞预测方案草稿\n\n'+z.status+'\n\n'+z.missing.map(m=>'- '+m+'\n').join('')+z.lines.map(([a,b])=>'\n## '+a+'\n\n'+b+'\n').join('')+'\n本草稿根据课堂选项生成，尚未经实际数据审查。\n');
+}
+const widgets=[compare,mixture,population,regression,combination,network,metabolism,toolsPanel,planner];
+
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
+const KEY='mlab-vc-lessons-01';
+let done=[];
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(stored))done=stored.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length)}catch{}
+let idx=0,picks=[],slider=[],persist=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch{persist=false}}
+function saveFile(name,type,content){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',content],{type:type+';charset=utf-8'}));link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+function catalog(){
+ return '<div class="listhead"><b>技术实战</b><span>'+done.length+' / 9</span></div><div class="progress"><i style="width:'+100*done.length/9+'%"></i></div><nav aria-label="进阶课程">'+lessons.map((c,i)=>
+ (i===0||i===3||i===7?'<h3>'+({0:'读懂预测结果',3:'动手比较模型',7:'回到研究问题'})[i]+'</h3>':'')+
+ '<a href="#lab'+(i+1)+'" '+(idx===i?'aria-current="page"':'')+'><span class="'+(done.includes(i)?'done':'')+'">'+(done.includes(i)?'✓':String(i+1).padStart(2,'0'))+'</span>'+c.tab+'</a>'
+ ).join('')+'</nav><div class="quick"><a href="review.html">回顾入门课</a><small>'+(persist?'答对随堂题后，本浏览器会记住进度。':'当前浏览器无法持久保存进度。')+'</small></div>';
+}
+function showControls(){
+ const c=lessons[idx];
+ $('#controls').innerHTML=c.sets.map((s,j)=>'<div class="ctl"><div class="label" id="label'+j+'">'+c.labels[j]+'</div><div role="group" aria-labelledby="label'+j+'" class="seg">'+s.map((t,k)=>'<button type="button" data-set="'+j+'" data-idx="'+k+'" aria-pressed="'+(picks[j]===k)+'">'+t+'</button>').join('')+'</div></div>').join('')+
+ (c.sliders||[]).map(([l,a,b,v,step,unit],i)=>'<div class="slider"><div><label for="s'+i+'">'+l+'</label><output for="s'+i+'" id="val'+i+'">'+v+' '+unit+'</output></div><input type="range" id="s'+i+'" min="'+a+'" max="'+b+'" step="'+step+'" value="'+v+'"></div>').join('');
+ all('.seg button').forEach(el=>el.onclick=()=>{
+  const n=+el.dataset.set;picks[n]=+el.dataset.idx;
+  all('[data-set="'+n+'"]').forEach(button=>button.setAttribute('aria-pressed',String(el===button)));
+  calculate()
+ });
+ all('input[type=range]').forEach((el,i)=>el.oninput=()=>{
+  slider[i]=+el.value;$('#val'+i).textContent=el.value+' '+c.sliders[i][5];calculate()
+ });
+}
+function calculate(){
+ const opened=!!$('#simulation details[open]');
+ $('#simulation').innerHTML=widgets[idx](picks,slider);
+ if(opened&&$('#simulation details'))$('#simulation details').open=true;
+ if($('#csv'))$('#csv').onclick=()=>giveCSV(picks);
+ if($('#saveplan'))$('#saveplan').onclick=()=>exportPlan(picks);
+}
+function resetLab(){
+ const c=lessons[idx];picks=c.start.slice();slider=(c.sliders||[]).map(s=>s[3]);
+ showControls();calculate();
+}
+function answer(i){
+ const c=lessons[idx],ok=c.test[2]===i;
+ all('.ans button').forEach((button,k)=>{button.className=(k===i?(ok?'right':'wrong'):'');button.setAttribute('aria-pressed',String(i===k))});
+ $('#explanation').hidden=false;$('#explanation').className=ok?'reply good':'reply';
+ $('#explanation').innerHTML='<b>'+(ok?'答对了。':'再想一想。')+'</b>'+c.test[3];
+ if(ok&&!done.includes(idx)){done.push(idx);save();$('#sidebar').innerHTML=catalog()}
+ if(ok&&done.length===9)$('#explanation').innerHTML+='<p>九课全部通过。你可以在第九课下载方案，也可以回到第四课导出数据复算。</p>';
+}
+function render(){
+ const hash=/^#lab([1-9])$/.exec(location.hash);
+ idx=hash?+hash[1]-1:0;
+ const c=lessons[idx];
+ document.title=c.tab+' · Mlab 虚拟细胞方法课';
+ $('#sidebar').innerHTML=catalog();
+ $('#content').innerHTML='<div class="tipline"><span>第 '+(idx+1)+' 课</span>'+c.tag+(idx<7?'<small class="synthetic">合成数据</small>':'')+'</div><h1>'+c.title+'</h1><p class="lead">'+c.lead+'</p>'+
+ '<section class="bench"><div class="row title"><h2>'+c.title2+'</h2><button class="text" id="resetlab">恢复初始值</button></div><p class="cue">'+c.cue+'</p><div id="controls"></div><div id="simulation" aria-live="polite"></div></section>'+
+ '<article><h2>'+c.takeaway+'</h2><p>'+c.body+'</p><div class="formula">'+c.formula+'</div><h3>在真实研究中怎么用</h3><p>'+c.practice+'</p><p>'+c.proof+'</p>'+linkline(c.refs)+'</article>'+
+ '<section class="quiz"><div class="topic">随堂判断</div><h2>'+c.test[0]+'</h2><div class="ans">'+c.test[1].map((t,i)=>'<button aria-pressed="false"><span>'+'ABC'[i]+'</span>'+t+'</button>').join('')+'</div><div id="explanation" role="status" hidden></div></section>'+
+ '<div class="row bottom">'+(idx?'<a class="back" href="#lab'+idx+'">上一课</a>':'<button id="explore" class="text">浏览完整课程</button>')+(idx<8?'<a class="action" href="#lab'+(idx+2)+'">下一课 · '+lessons[idx+1].tab+'</a>':'<button class="action" id="report">查看学习进度</button>')+'</div>';
+ resetLab();$('#resetlab').onclick=resetLab;
+ if($('#explore'))$('#explore').onclick=showList;if($('#report'))$('#report').onclick=showList;
+ all('.ans button').forEach((button,i)=>button.onclick=()=>answer(i));
+ if(done.includes(idx))answer(c.test[2]);
+ window.scrollTo(0,0);
+}
+const modal=$('#dialog');
+function openModal(title,body){$('#dt').textContent=title;$('#db').innerHTML=body;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function showList(){openModal('课程目录',catalog())}
+$('#menu').onclick=showList;$('#close').onclick=()=>modal.close();
+$('#dict').onclick=()=>{
+ const terms=[
+  ['扰动','人为改变一个条件，比如原料量、信号或基因功能。',1],['变化量 Δ','同一尺度下，处理结果减去匹配的对照结果。',1],['相关系数 r','这里指皮尔逊相关。它衡量线性同变程度，不检查绝对幅度是否正确。',1],['MAE','平均绝对误差。每项差值只看大小，再求平均。',1],
+  ['伪批量 pseudobulk','按生物来源、条件和细胞类型汇总单细胞原始计数，让独立来源参与比较。',2],['分布距离 W₁','让一种分布变为另一种分布所需的最小平均移动距离。',3],
+  ['留出','先把准备考试的数据隔开，让训练、调参看不到这些答案。',4],['基线','用来比较的简单预测办法，例如训练集均值。',4],['岭回归','对过大的系数施加惩罚的一种线性回归。λ 越大，收缩越强。',4],
+  ['交互项','组合结果相对指定的独立效应假设，多出来或少掉的部分。',5],['潜在表示','把许多基因的读数压缩成少量数字，用来描述细胞或处理。',5],['网络距离','衡量节点在不同网络中的结构变化，不自带上升或下降方向。',6],
+  ['通量','每单位时间通过某个反应的物质量。',7],['FBA / FVA','在约束下求一个最优解，或在满足目标的条件下问各反应能在多大范围变化。',7],['阳性参照','预期应当表现良好的参照，用来检查当前评分能否认出有用的预测。',8],['数据泄漏','训练或挑模型时意外用到了预测时不应知道的信息。',9]
+ ];
+ openModal('术语速查','<input id="query" type="search" placeholder="查找术语或缩写" aria-label="查找术语或缩写"><div id="termList"></div>');
+ const search=()=>{$('#termList').innerHTML=terms.filter(t=>t.join(' ').toLowerCase().includes($('#query').value.toLowerCase().trim())).map(([name,d,n])=>'<div><a href="#lab'+n+'">第 '+n+' 课</a><b>'+name+'</b><p>'+d+'</p></div>').join('')||'<p>试试更短的词。</p>'};
+ $('#query').oninput=search;search();$('#query').focus();
+};
+$('#reset').onclick=()=>{
+ openModal('重置学习进度','<p>清除本浏览器的答题记录，回到第一课。已下载的文件会保留。</p><div class="row bottom"><button class="back" id="cancel">保留记录</button><button class="action" id="confirm">清除记录</button></div>');
+ $('#cancel').onclick=()=>modal.close();$('#confirm').onclick=()=>{done=[];save();modal.close();if(location.hash==='#lab1')render();else location.hash='lab1'};
+};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#lab"]');if(!a||e.ctrlKey||e.metaKey)return;
+ if(modal.open)modal.close();
+ if(a.hash===location.hash){e.preventDefault();window.scrollTo(0,0)}
+});
+window.addEventListener('hashchange',()=>{render();$('#content').focus({preventScroll:true})});
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+render();
+</script></body></html>
