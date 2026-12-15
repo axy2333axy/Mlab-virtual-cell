@@ -37,7 +37,7 @@
 <header class="bar"><div class="wrap navline">
  <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#66f1db"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
  <nav aria-label="课程导航" id="nav">
-  <a href="#home" id="navHome">学习路线</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a><a href="quick.html">一分钟入门</a>
+  <a href="#home" id="navHome">学习路线</a><a href="#simulate" id="navLab">动手模拟</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a>
  </nav>
  <div class="barend"><a class="handout" href="roadmap.pdf" download="Mlab-虚拟细胞研究七步讲义.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>下载讲义</span></a><button type="button" id="hamburger" aria-label="展开课程菜单" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#u-menu"/></svg></button></div>
 </div></header>
@@ -56,13 +56,13 @@
     </div>
     <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
      <h1>虚拟细胞<span>研究指南</span></h1>
-     <p>从一个想弄清的问题出发，七步学会找数据、选方法、检验预测。</p>
-     <div class="heroActions"><div id="suggest"></div><button type="button" data-show="plan" class="outline"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div>
+     <p>加胰岛素，做虚拟敲除，看看细胞在一小时里怎么变。</p>
+     <div class="heroActions"><a id="heroLab" class="solid" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a><div id="suggest"></div></div>
     </div>
    </div>
   </section>
   <section id="path" class="wrap path">
-   <div class="cap"><div><h2>选择研究方向</h2><p>点选一个问题，进入对应的七步课程。</p></div><div id="state"></div></div>
+   <div class="cap"><div><h2>选择研究方向</h2><p>选一个问题，分七步学会研究。</p></div><div class="pathActions"><div id="state"></div><button type="button" id="plan" data-show="plan"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div></div>
    <div id="topics" class="topics"></div>
    <div class="onward">
     <a href="#practice"><i><svg class="ic" aria-hidden="true"><use href="#u-test"/></svg></i><div><b>试着选一次对照组</b><span>用四组真实的 KGN 资料，做一道比较题。</span></div><svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a>
@@ -70,6 +70,7 @@
    </div>
   </section>
  </div>
+ <!--LAB-->
  <div id="learn" class="wrap study" data-view hidden>
   <div class="crumb"><a href="#path"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>全部方向</a><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg><span id="crumb"></span><button type="button" id="all"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>一次看完七步</button></div>
   <div class="workspace">
@@ -131,7 +132,7 @@
   <div class="inlineactions"><a href="guide.html">技术发展和论文 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a><a href="methods.html">九个方法练习 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></div>
  </section>
 </main>
-<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="quick.html#talk">30 秒讲稿</a><a href="brief.pdf">单页 PDF</a></div></footer>
+<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="#simulate/split">比较两种加法</a><a href="brief.pdf">单页 PDF</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dlgTop"><h2 id="modalTitle"></h2><button type="button" aria-label="关闭" id="dismiss"><svg class="ic" aria-hidden="true"><use href="#u-close"/></svg></button></div><div id="dialogBody"></div></dialog>
 <div id="print" aria-hidden="true"></div>
 <noscript>请启用浏览器脚本查看七步课程，或打开 <a href="roadmap.pdf">完整讲义</a>。</noscript>

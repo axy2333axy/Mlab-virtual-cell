@@ -10,13 +10,13 @@ new Function(actions);
 const home=guide.replace('/*CSS*/',()=>skin).replace('/*JS*/',()=>actions);
 await writeFile(new URL('methods.html',import.meta.url),html);
 await writeFile(new URL('guide.html',import.meta.url),home);
-const [intro,style,script]=await Promise.all(['intro.html','intro.css','intro.js'].map(read));
-new Function(script);
-const entry=intro.replace('/*CSS*/',()=>style).replace('/*JS*/',()=>script);
-await writeFile(new URL('quick.html',import.meta.url),entry);
-const [route,look,content,logic]=await Promise.all(['roadmap.html','roadmap.css','roadmap-data.js','roadmap.js'].map(read));
-const course="'use strict';\n"+content+'\n'+logic;
+const [route,look,content,logic,example,labStyle,model,viewer]=await Promise.all([
+ 'roadmap.html','roadmap.css','roadmap-data.js','roadmap.js',
+ 'bench.html','bench.css','insulin.js','bench.js'
+].map(read));
+const course="'use strict';\n"+[content,model,viewer,logic].join('\n');
 new Function(course);
-const dashboard=route.replace('/*CSS*/',()=>look).replace('/*JS*/',()=>course);
+const dashboard=route.replace('<!--LAB-->',()=>example)
+ .replace('/*CSS*/',()=>look+'\n'+labStyle).replace('/*JS*/',()=>course);
 for(const name of ['index.html','roadmap.html'])await writeFile(new URL(name,import.meta.url),dashboard);
-console.log('Built roadmap, intro, overview and methods',Buffer.byteLength(dashboard),Buffer.byteLength(entry),Buffer.byteLength(home),Buffer.byteLength(html),'bytes');
+console.log('Built roadmap with simulation, overview and methods',Buffer.byteLength(dashboard),Buffer.byteLength(home),Buffer.byteLength(html),'bytes');

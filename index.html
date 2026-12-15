@@ -453,6 +453,180 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .qprint>div{padding:7px 12px;border:1px solid var(--line);border-radius:6px;font-size:10.5pt}
  .qprint a{display:block;font-size:9pt}.pexplain{margin:13px 0;font-size:10.6pt;line-height:1.68}
 }
+
+.pathActions,.pathActions #state,.benchHead,.clockLine,.sceneKey,.traceKey,.benchReset,.benchReset button,.mechanism,.timeline,.labModes a,.clockLine>span,.sceneKey span,.traceKey span{display:flex;align-items:center;gap:10px}
+.pathActions{flex-wrap:wrap;flex:none;justify-content:flex-end;gap:21px}
+.pathActions #plan{white-space:nowrap;color:var(--blue);display:flex;align-items:center;gap:6px;font-size:.91rem;font-weight:600}
+#heroLab{background:#c0f9f1;color:#093450}
+#heroLab:hover{background:white}
+#heroLab .ic{color:#05776a}
+.cellLab{padding:34px 0 54px}
+.cellLab .kicker{color:#1a63b3;letter-spacing:.115em}
+.benchHead{justify-content:space-between;margin-bottom:24px}
+.benchHead h1{font-size:clamp(1.7rem,2.45vw,2.22rem);letter-spacing:-.03em;margin:7px 0 6px}
+.benchHead .subtle{min-height:41px;font-size:.88rem;flex:none}
+.bench{display:grid;grid-template-columns:274px minmax(0,1fr);gap:20px;align-items:stretch}
+.benchTools,.labWorkspace,.benchExplain{background:#fff;border:1px solid #dce4ef;border-radius:21px;box-shadow:var(--shadow);min-width:0}
+.benchTools{padding:23px 22px 20px;display:flex;flex-direction:column}
+.benchTools h2{font-size:1.12rem;margin-bottom:14px}
+.labModes{display:grid;gap:8px}
+.labModes a{color:#324763;font-size:.98rem;font-weight:630;padding:11px 13px;gap:13px;border:1px solid #dce6f2;border-radius:12px;line-height:1.6}
+.labModes b{font:640 .8rem/1 system-ui;color:#8391a7;letter-spacing:.03em}
+.labModes a:hover,.labPills button:hover{border-color:#93b3ed}
+.labModes [aria-current]{color:#1549be;background:#ecf4ff;border-color:#7faaff;box-shadow:inset 0 0 0 .5px #7faaff}
+.labModes [aria-current] b{color:#2357cf}
+.labModes [aria-current]::after{content:"";height:8px;width:8px;border-radius:100%;background:currentColor;margin-left:auto}
+#modeNote{font-size:.91rem;margin:13px 0 20px;color:#43546f;min-height:4.8em}
+.tweak{display:grid;gap:17px;border-top:1px solid #e8eef6;padding-top:18px}
+.tweak fieldset{padding:0;border:0;min-width:0;margin:0}
+.tweak legend{font-weight:620;font-size:.94rem;line-height:1.5;padding:0;margin-bottom:9px}
+.tweak small{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.35em}
+.labPills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.labPills button{padding:8px 2px;line-height:1.45;color:#4a5d77;font-size:.91rem;text-align:center;font-variant-numeric:tabular-nums;background:#f4f7fc;border:1px solid #eef3fb;border-radius:8px}
+.labPills button[aria-pressed=true]{color:#fff;background:#2056ca;border-color:#2056ca;font-weight:650}
+.benchReset{justify-content:space-between;margin-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.benchReset button{font-size:.87rem;font-weight:550;color:#315792;gap:6px;min-height:32px}
+.benchReset button:hover{color:var(--blue);text-decoration:underline}
+.labNote{font-size:.82rem;line-height:1.7;color:#5b7086;margin-top:auto;border-radius:10px;background:#f3f7fc;padding:10px 13px}
+.labWorkspace{display:flex;flex-direction:column;overflow:hidden}
+.liveBench{position:relative;isolation:isolate;color:#fcffff;background:radial-gradient(ellipse at 25% 46%,#253962,transparent 53%),radial-gradient(ellipse at 82% 45%,#113e52,transparent 50%),#081b36;padding:19px 26px 17px}
+.liveBench:before{position:absolute;inset:0;z-index:-1;content:"";background:radial-gradient(#d8f5ff1a .9px,transparent 1px) 0 0 / 18px 18px;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.clockLine,.sceneKey{justify-content:space-between}
+.clockLine{font-size:.96rem;font-weight:580;color:#e3eeff}
+.clockLine i,.sceneKey i{width:7px;height:7px;border-radius:100%;background:#78f9e4;box-shadow:0 0 10px #33ffe880}
+.clockLine time{font-variant-numeric:tabular-nums;font-size:.89rem;font-weight:500;padding:2px 11px;border-radius:7px;color:#dbf4ff;background:#eafdff14}
+#cellsWindow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 5px}
+#cellsWindow:after{content:"";width:1px;position:absolute;left:50%;top:22%;bottom:20%;background:linear-gradient(transparent,#bfcff441 30%,#bfcff441 70%,transparent)}
+.cellPair{display:flex;align-items:center;justify-content:center;gap:min(1vw,18px);color:#c4ccff}
+#afterCell{color:#7dffe4}
+.liveCell{display:block;width:53%;max-width:207px;min-width:0;filter:drop-shadow(0 0 10px #8db7f121)}
+.liveNumbers{line-height:1.3;min-width:99px}
+.liveNumbers b{font-size:.935rem;font-weight:600;display:block}
+.liveNumbers strong{display:block;color:inherit;font:600 clamp(1.75rem,2.9vw,2.59rem)/1.32 system-ui;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:5px 0}
+.liveNumbers span,.sceneKey{color:#b7cde3;font-size:.82rem}
+.sceneKey i{width:6px;height:6px;background:#befff8}
+.labChart{padding:17px 25px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:8px}
+.traceKey{font-size:.88rem;gap:20px;font-weight:590;color:#314662}
+.traceKey span{gap:8px}
+.traceKey span:before{content:"";width:22px;height:0;border-top:3px dashed #7565cb}
+.traceKey #bLab:before{border-top:3px solid #068978}
+.traceKey small{margin-left:auto;color:#5c7189;font-weight:450;font-size:.8rem}
+#labPlot{cursor:crosshair;touch-action:pan-y;user-select:none}
+#labPlot svg{display:block}
+#labPlot text{font:12px system-ui;fill:#536b86}
+.timeline{gap:14px}
+#labClock{flex:1;cursor:pointer;height:29px;margin:0;accent-color:#2158ca}
+#labPlay{background:#2054c8;color:white;font-size:.9rem;font-weight:600;border-radius:10px;text-align:center;min-width:111px;padding:11px 12px}
+#labPlay:hover{background:#183a99}
+#labWhen{color:#1c3d69;font-size:.91rem;font-weight:620;text-align:right;width:4em;font-variant-numeric:tabular-nums}
+#labInsight{margin-top:4px;background:#eef5ff;color:#193e74;font-size:.93rem;line-height:1.7;padding:11px 15px;border-radius:10px}
+.benchFoot{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:20px;align-items:start}
+.benchExplain{padding:26px 27px 21px}
+.benchExplain h2{font-size:1.22rem}
+.benchExplain p{font-size:.94rem;margin:11px 0}
+.benchExplain .kicker{color:#5f50c3;margin-bottom:6px}
+.benchExplain summary{font-size:.93rem;color:var(--blue)}
+.benchExplain strong{color:#5e3eba}
+.benchExplain details{margin-top:16px;border-top:1px solid var(--line)}
+.benchExplain details[open] p{font-size:.91rem}
+.mechanism{font-size:.88rem;font-weight:620;gap:7px;flex-wrap:wrap;line-height:1.6;color:#134973}
+.mechanism i{font-style:normal;color:#526683}
+.mechanism span{background:#e7f1fb;border-radius:7px;padding:6px 9px}
+.mechanism .breakPoint{color:#ac3a14;background:#fff0e7}
+@media screen and (max-width:1080px){
+ .bench{grid-template-columns:240px minmax(0,1fr);gap:14px}
+ .benchTools{padding:20px 17px 17px}
+ .labChart{padding:18px 20px}
+ .liveBench{padding:17px 18px}
+ .liveNumbers{min-width:78px}.liveNumbers b{font-size:.83rem}
+ .liveNumbers span,.sceneKey{font-size:.77rem}
+ .cellPair{gap:6px}
+ .benchFoot{gap:14px;grid-template-columns:1fr 1fr}
+ .benchExplain{padding:20px}
+ #modeNote{min-height:0}
+}
+@media screen and (max-width:930px){
+ .cellLab{padding-top:25px}.benchHead h1{font-size:1.64rem}
+ .benchHead p{font-size:.92rem}
+ .cellPair{flex-direction:column;gap:1px;text-align:center}
+ .liveCell{width:78%;max-width:158px}
+ .liveNumbers strong{margin:2px auto;font-size:1.7rem}
+ .liveNumbers span{display:block;font-size:.71rem}
+ .labChart{padding-inline:17px;gap:9px}
+ .benchHead .subtle{padding-inline:13px}
+ .traceKey{gap:12px}
+ .traceKey small{display:none}
+}
+@media screen and (max-width:760px){
+ .cellLab{padding:22px 0 39px}
+ .benchHead h1{font-size:clamp(1.16rem,4.6vw,1.53rem);margin:6px 0}
+ .benchHead p{font-size:.875rem}
+ .benchHead{margin-bottom:14px}.benchHead .subtle{display:none}
+ .bench,.benchFoot{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+ .benchFoot{margin-top:13px}
+ .labWorkspace,.benchTools,.benchExplain{border-radius:16px}
+ .benchTools{padding:14px 15px}
+ .benchTools h2{display:none}
+ .labModes{grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .labModes a{font-size:.88rem;justify-content:center;padding:9px 1px;border-radius:9px}
+ .labModes b,.labModes a:after{display:none}
+ #modeNote{font-size:.849rem;line-height:1.6;margin:9px 0 11px}
+ .tweak{display:grid;padding-top:10px;gap:8px}
+ .tweak fieldset{display:flex;align-items:center;gap:5px}
+ .tweak legend{font-size:.82rem;float:left;width:109px;margin:0}
+ .tweak legend small{font-size:.72rem;margin-left:0}
+ .labPills{flex:1;gap:4px}
+ .labPills button{font-size:.86rem;padding:6px 1px}
+ .benchReset{margin:7px 0 -4px;padding:0}
+ .benchReset button{font-size:.79rem}
+ .labNote{display:none}
+ .cellPair{gap:2px}
+ .liveBench{padding:13px}
+ .clockLine{font-size:.85rem}.clockLine time{font-size:.79rem}
+ .liveCell{max-width:153px;width:min(36vw,100%)}
+ .liveNumbers strong{font-size:1.5rem}
+ .liveNumbers b{font-size:.79rem}
+ .sceneKey{font-size:.72rem}
+ .sceneKey span,.clockLine>span{gap:6px}
+ .labChart,.benchExplain{padding:15px}
+ .benchExplain h2{font-size:1.06rem}
+ .benchExplain p,.benchExplain summary,.benchExplain details[open] p,#labInsight{font-size:.875rem}
+ .traceKey{font-size:.79rem;justify-content:space-around;gap:10px}
+ .timeline{gap:9px}
+ #labPlay{font-size:.8rem;min-width:89px;padding:9px 7px}
+ #labWhen{font-size:.826rem}
+ #labInsight{padding:10px 11px}
+ .mechanism{flex-direction:column;align-items:stretch;text-align:center;gap:1px}
+ .mechanism i{transform:rotate(90deg);font-size:.82rem}
+ .pathActions{gap:2px;flex-direction:column;align-items:flex-end;padding-top:3px}
+ .pathActions #plan{font-size:.79rem}
+}
+@media screen and (max-width:380px){
+ .labModes a{font-size:.81rem}
+ .tweak legend{font-size:.75rem;width:100px}
+ .tweak legend small{font-size:.64rem}
+ .liveNumbers b{font-size:.75rem}
+ .sceneKey{font-size:.67rem}
+ .heroActions .outline,.heroActions .solid{padding-inline:8px}
+ .heroActions #suggest .ic{display:none}
+}
+.timeJumps{display:flex;align-items:center;justify-content:center;gap:9px;font-size:.84rem;color:#4c6482}
+.timeJumps button{font-size:.84rem;color:#2251ac;padding:5px 13px;border-radius:8px;background:#f2f6fb;font-variant-numeric:tabular-nums}
+.timeJumps button:hover{background:#e4efff}
+.timeJumps button[aria-pressed=true]{background:#e4f1ff;box-shadow:inset 0 0 0 1px #77a3eb;color:#1745aa}
+@media screen and (max-width:760px){
+ .timeJumps{gap:6px}.timeJumps button{padding:7px 9px;font-size:.8rem}
+ .timeJumps>span{display:none}
+ .benchHead .kicker{font-size:.69rem}
+ .pathActions #plan .ic{display:none}
+ .cap p{max-width:15em}
+}
+@media screen and (max-width:380px){
+ .pathActions #plan{font-size:.74rem}
+ .cap p{font-size:.77rem}
+ .heroActions{flex-wrap:wrap}
+ .timeJumps button{padding-inline:6px}
+}
 </style>
 </head>
 <body id="top">
@@ -484,7 +658,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 <header class="bar"><div class="wrap navline">
  <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#66f1db"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
  <nav aria-label="课程导航" id="nav">
-  <a href="#home" id="navHome">学习路线</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a><a href="quick.html">一分钟入门</a>
+  <a href="#home" id="navHome">学习路线</a><a href="#simulate" id="navLab">动手模拟</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a>
  </nav>
  <div class="barend"><a class="handout" href="roadmap.pdf" download="Mlab-虚拟细胞研究七步讲义.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>下载讲义</span></a><button type="button" id="hamburger" aria-label="展开课程菜单" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#u-menu"/></svg></button></div>
 </div></header>
@@ -503,13 +677,13 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
     </div>
     <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
      <h1>虚拟细胞<span>研究指南</span></h1>
-     <p>从一个想弄清的问题出发，七步学会找数据、选方法、检验预测。</p>
-     <div class="heroActions"><div id="suggest"></div><button type="button" data-show="plan" class="outline"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div>
+     <p>加胰岛素，做虚拟敲除，看看细胞在一小时里怎么变。</p>
+     <div class="heroActions"><a id="heroLab" class="solid" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a><div id="suggest"></div></div>
     </div>
    </div>
   </section>
   <section id="path" class="wrap path">
-   <div class="cap"><div><h2>选择研究方向</h2><p>点选一个问题，进入对应的七步课程。</p></div><div id="state"></div></div>
+   <div class="cap"><div><h2>选择研究方向</h2><p>选一个问题，分七步学会研究。</p></div><div class="pathActions"><div id="state"></div><button type="button" id="plan" data-show="plan"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div></div>
    <div id="topics" class="topics"></div>
    <div class="onward">
     <a href="#practice"><i><svg class="ic" aria-hidden="true"><use href="#u-test"/></svg></i><div><b>试着选一次对照组</b><span>用四组真实的 KGN 资料，做一道比较题。</span></div><svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a>
@@ -517,6 +691,79 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
    </div>
   </section>
  </div>
+ <section id="simulate" data-view hidden class="wrap cellLab">
+ <div class="benchHead">
+  <div><div class="kicker">通路模拟　/　仅计算胰岛素信号</div>
+  <h1 id="benchTitle">加入胰岛素，细胞会怎么变？</h1>
+  <p>GLUT4 能帮葡萄糖进入细胞。亮点表示它的位置，数字表示有多少到了细胞表面。</p></div>
+  <a href="#home" class="subtle"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>回到课程</a>
+ </div>
+ <div class="bench">
+  <section class="benchTools">
+   <h2>想试哪个改变？</h2>
+   <div class="labModes" role="group" aria-label="选择一次模拟">
+    <a href="#simulate" data-case="add"><b>01</b><span>加胰岛素</span></a>
+    <a href="#simulate/split" data-case="split"><b>02</b><span>分两次加</span></a>
+    <a href="#simulate/ko" data-case="ko"><b>03</b><span>虚拟敲除</span></a>
+   </div>
+   <p id="modeNote"></p>
+   <div class="tweak">
+    <fieldset><legend>胰岛素浓度 <small>nM</small></legend>
+    <div class="labPills" id="dosePick"><button data-dose="0.1">0.1</button><button data-dose="1">1</button><button data-dose="10">10</button><button data-dose="100">100</button></div></fieldset>
+    <fieldset><legend>总共加多久 <small>分钟</small></legend>
+    <div class="labPills" id="timePick"><button data-duration="5">5</button><button data-duration="10">10</button><button data-duration="15">15</button><button data-duration="20">20</button></div></fieldset>
+   </div>
+   <div class="benchReset"><button type="button" id="labReset"><svg class="ic" aria-hidden="true"><use href="#u-reset"/></svg>恢复默认</button><button type="button" id="labCSV">导出曲线 ↓</button></div>
+   <p class="labNote">公开方程实时计算。这里模拟一条通路，不能直接代表 KGN 或肌管。</p>
+  </section>
+  <div class="labWorkspace">
+   <div class="liveBench">
+    <div class="clockLine"><span><i></i>膜上的 GLUT4</span><time id="labTime">第 15 分钟</time></div>
+    <div id="cellsWindow">
+     <div class="cellPair" id="beforeCell"></div><div class="cellPair" id="afterCell"></div>
+    </div>
+    <div class="sceneKey"><span><i></i>亮点代表 GLUT4</span><span>以起始总量为 100</span></div>
+   </div>
+   <div class="labChart">
+    <div class="traceKey"><span id="aLab"></span><span id="bLab"></span><small>横轴为时间（分钟），纵轴为膜上的量</small></div>
+    <div id="labPlot"></div>
+    <div class="timeline"><button id="labPlay" type="button">▶ 播放变化</button><input type="range" id="labClock" min="0" max="600" step="1" value="150" aria-label="选择观察时刻"><output for="labClock" id="labWhen"></output></div>
+    <div class="timeJumps" role="group" aria-label="跳到指定时间"><span>快速对比</span><button data-tick="0">起点</button><button data-tick="150">15 分钟</button><button data-tick="300">30 分钟</button><button data-tick="600">60 分钟</button></div>
+    <p id="labInsight"></p>
+   </div>
+  </div>
+ </div>
+ <div class="benchFoot">
+  <div class="benchExplain">
+   <h2>刚才的结果是怎么算的？</h2>
+   <p>研究者把细胞里的几个过程写成方程。你改了条件，电脑就按你设置的起点重新算一小时。它没有读取这个组合的实验答案。</p>
+   <div class="mechanism"><span>胰岛素遇到受体</span><i>→</i><span id="irsState">IRS-1 传递信号</span><i>→</i><span>GLUT4 移到表面</span></div>
+   <p id="readingNote"></p>
+   <details><summary>换成一种没在 KGN 里试过的营养成分呢？</summary>
+    <p>比如，已知某种成分会影响某个蛋白，但没人测过它对 KGN 分泌雌二醇的影响。如果知道这个蛋白与雌二醇生成之间的关系，并有 KGN 的相关数据来确定变化幅度，就可以先搭出这段过程，比较几种可能的结果。</p>
+    <p>真正要预测的“加了它之后分泌多少”，可以留到最后再测。只知道物质名称、缺少它在这类细胞中的作用线索时，应先查资料或补关键测量。这里的胰岛素模型不能直接换个名字来用。</p>
+   </details>
+   <details><summary>模型从哪里来，哪些是网页新加的？</summary>
+   <p>网页用 Sedaghat、Sherman 和 Quon 发表的胰岛素信号模型，采用作者提供的无反馈版本。研究者借用了多种实验体系的数据来确定参数，并把部分模拟与已发表实验作了比较。默认的单次输入是论文图 7D 的条件。网页两幅细胞图都由计算结果驱动，亮点数量为近似示意，位置没有做空间模拟。</p>
+   <p>分两次输入和去掉 IRS-1 是本站增加的假设。原模型没有纳入其他可能代偿的传递途径。这里既没有模拟完整敲除过程，也没有测量葡萄糖进入速度。胰岛素是一种激素，想换成另一种物质，得先弄清它影响哪一环，再找到描述这种影响的数据。</p>
+   <p>每 0.001 分钟用四阶 Runge–Kutta 法计算一次，每 0.1 分钟记录一次。纵轴采用作者的 x21，按起始 GLUT4 总量为 100 来计。CSV 同时记录输入时间、受体信号和细胞内的 GLUT4，所有数值都是模拟值。</p>
+   <p><a href="https://artielbm.github.io/Models/Insulin/">作者公开的方程 ↗</a>　<a href="https://www.imagwiki.nibib.nih.gov/sites/default/files/ajpendo.00571.2001_0.pdf#page=6">原论文图 6 和图 7 ↗</a></p></details>
+  </div>
+  <div class="benchExplain realPaper">
+   <div class="kicker">另一项研究　/　人脂肪细胞</div>
+   <h2>别人做过实验，我还算什么？</h2>
+   <p>有研究发现，细胞接到胰岛素信号后，一种叫 ERK 的蛋白先变得活跃，后来又安静了。是因为这种蛋白被分解掉了吗？</p>
+   <p>研究者算出，若只靠他们设想的分解过程解释这条曲线，90 分钟后，蛋白总量得少掉 <strong>40% 以上</strong>。</p>
+   <details><summary>揭晓后来做的实验</summary>
+    <p>他们去测了 3 位供体的脂肪细胞，发现蛋白总量没有显著下降，按论文的估计最多只少了 10%。这个结果让研究者排除了这套解释。</p>
+    <p>先前知道的是活性会下降，模型告诉他们下一步该测什么、测到多少才说得通。这个案例与上面的 GLUT4 模拟来自不同研究。</p>
+    <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4246081/">查看原研究图 3D、3E ↗</a></p>
+   </details>
+  </div>
+ </div>
+ <div class="inlineactions"><a href="#path">选择研究方向 →</a><a href="#gene/1">了解虚拟敲除 →</a><a href="#models">了解其他工具和 AI →</a></div>
+</section>
+
  <div id="learn" class="wrap study" data-view hidden>
   <div class="crumb"><a href="#path"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>全部方向</a><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg><span id="crumb"></span><button type="button" id="all"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>一次看完七步</button></div>
   <div class="workspace">
@@ -578,7 +825,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   <div class="inlineactions"><a href="guide.html">技术发展和论文 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a><a href="methods.html">九个方法练习 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></div>
  </section>
 </main>
-<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="quick.html#talk">30 秒讲稿</a><a href="brief.pdf">单页 PDF</a></div></footer>
+<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="#simulate/split">比较两种加法</a><a href="brief.pdf">单页 PDF</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dlgTop"><h2 id="modalTitle"></h2><button type="button" aria-label="关闭" id="dismiss"><svg class="ic" aria-hidden="true"><use href="#u-close"/></svg></button></div><div id="dialogBody"></div></dialog>
 <div id="print" aria-hidden="true"></div>
 <noscript>请启用浏览器脚本查看七步课程，或打开 <a href="roadmap.pdf">完整讲义</a>。</noscript>
@@ -629,6 +876,234 @@ const gear = [
   ["从头训练大模型","不作为入门计划","不同训练方案差别很大。PIE 仓库有两台机器各四张显卡的训练示例。初期没必要为此购置设备。","https://github.com/ArcInstitute/pie"],
   ["检验结果","简单误差表用普通电脑","大规模单细胞表达预测可看 cell-eval2 的示例。预测激素或直径则直接比较同一单位下误差。","https://github.com/ArcInstitute/cell-eval2/blob/main/docs/tutorial.md"]
 ];
+
+// Sedaghat, Sherman & Quon (2002), doi:10.1152/ajpendo.00571.2001.
+// Independent implementation of the no-feedback equations and defaults in
+// https://artielbm.github.io/Models/Insulin/ (nofeedback.ode, figures 6 & 7).
+// Time in minutes. The extracellular input uses nM. Internally x2..x12
+// use pM instead of M, x13..x21 retain the authors' percentage scale.
+// As in the original, x21 is NOT renormalized to x20 + x21 at each time.
+function insulinTrace(pulses,irsFraction=1,substeps=100){
+ if(![0,1].includes(irsFraction)||![100,200].includes(substeps))throw RangeError('model input');
+ const x=new Float64Array(22),temp=x.slice(),k=[x.slice(),x.slice(),x.slice(),x.slice()];
+ x[2]=0.9;x[6]=0.1;x[9]=irsFraction;x[11]=0.1;
+ x[13]=.31;x[14]=99.4;x[15]=.29;x[16]=100;x[18]=100;x[20]=96;x[21]=4;
+ const km9=94/3.1*1.39, basal=.31/99.4*km9,km7=2.5/7.45*4.16;
+ const k8=.005/(.745*.095)*10,km5=1.66667e-18,km14=.001155;
+ function slope(s,y,binding){
+  // Surface receptors, internalization, recycling. PTP = PTEN = SHIP = 1.
+  const first=binding*s[2]-.2*s[3],second=binding*s[5]-20*s[4];
+  const active=2500*s[3],back=.2*s[5],unbound=.003*(s[2]/9-s[6]);
+  const two=.0021*s[4]-.00021*s[7],one=.0021*s[5]-.00021*s[8];
+  const source=(s[6]+s[7]+s[8]>.1?10:60)*km5*1e12;
+  y[2]=back-first-unbound;
+  y[3]=first-active;
+  y[4]=second-two;
+  y[5]=active-second-back-one;
+  y[6]=source-km5*s[6]+.461*(s[7]+s[8])+unbound;
+  y[7]=two-.461*s[7];y[8]=one-.461*s[8];
+  // IRS-1 and PI3K. The extension for IRS1 loss only changes x9(0).
+  const relay=4.16*s[9]*(s[4]+s[5])/.897-km7*s[10];
+  const complex=k8*s[10]*s[11]-10*s[12];
+  y[9]=-relay;y[10]=relay-complex;y[11]=-complex;y[12]=complex;
+  const pi=(1.39-basal)*s[12]/.005+basal;
+  y[14]=km9*s[13]-pi*s[14];
+  y[15]=2.77*(s[13]-3.1/2.9*s[15]);
+  y[13]=-y[14]-y[15];
+  const kinase=.693*(s[13]-.31)/2.79;
+  y[17]=kinase*s[16]-6.93*s[17];y[16]=-y[17];
+  y[19]=kinase*s[18]-6.93*s[19];y[18]=-y[19];
+  const effect=Math.min((.2*s[17]+.8*s[19])*11/100,1);
+  const exit=.167*(4/96+(40/60-4/96)*effect);
+  y[21]=exit*s[20]-.167*s[21];
+  y[20]=-y[21]+km14*(96-s[20]);
+ }
+ const dt=.1/substeps,history=[];
+ // Classical RK4. All pulse edges fall on the sampling grid. Each step
+ // stays on one side of the edge, including the last RK stage.
+ for(let tick=0;tick<=600;tick++){
+  const pulse=pulses.find(([a,b])=>tick>=10*a&&tick<10*b);
+  const dose=pulse?pulse[2]:0;
+  history.push({t:tick/10,dose,surface:x[21],inside:x[20],receptor:x[4]+x[5],irs:x[10],bound:x[12]});
+  if(tick===600)break;
+  const binding=.06*dose;
+  for(let n=0;n<substeps;n++){
+   slope(x,k[0],binding);
+   for(let p=1;p<=3;p++){
+    const h=p===3?dt:.5*dt;
+    for(let j=2;j<=21;j++)temp[j]=x[j]+h*k[p-1][j];
+    slope(temp,k[p],binding);
+   }
+   for(let j=2;j<=21;j++)x[j]+=dt*(k[0][j]+2*k[1][j]+2*k[2][j]+k[3][j])/6;
+  }
+ }
+ return history;
+}
+function insulinDesign(mode,dose,minutes){
+ if(!['add','split','ko'].includes(mode)||![.1,1,10,100].includes(dose)||![5,10,15,20].includes(minutes))throw RangeError('unknown setting');
+ const once=[[0,minutes,dose]],half=minutes/2;
+ const twice=[[0,half,dose],[half+10,minutes+10,dose]];
+ return [
+  {name:mode==='add'?'不加胰岛素':mode==='split'?'连续加一次':'保留 IRS-1',pulses:mode==='add'?[]:once,irs:1},
+  {name:mode==='ko'?'去掉 IRS-1':mode==='split'?'分两次加':'加入胰岛素',pulses:mode==='split'?twice:once,irs:mode==='ko'?0:1}
+ ];
+}
+
+// Interactive viewer for insulinTrace. The schematic visualizes quantities,
+// not the coordinates of real protein molecules.
+function setupInsulinLab(){
+ const names={add:'加入胰岛素，细胞会怎么变？',split:'总时长相同，分两次加会有区别吗？',ko:'拿掉 IRS-1，信号还能传下去吗？'};
+ let mode='',dose=100,minutes=15,tick=150,frame=0,playState='idle',design=[],series=[],axes;
+ const $lab=id=>document.getElementById(id);
+ const cards=['beforeCell','afterCell'].map((name,i)=>{
+  const el=$lab(name);
+  const tag='disk'+i,clr=i?'#5ff0d7':'#bac6ff';
+  el.innerHTML=`<svg class="liveCell" viewBox="0 0 180 180" aria-hidden="true">
+  <defs>
+   <radialGradient id="${tag}body" cx="42%" cy="39%" r="63%"><stop stop-color="#3a5791"/><stop offset=".65" stop-color="#153559"/><stop offset=".9" stop-color="#1d4872"/><stop offset="1" stop-color="${clr}" stop-opacity=".63"/></radialGradient>
+   <radialGradient id="${tag}core" cx="32%" cy="27%" r="75%"><stop stop-color="#9980ec"/><stop offset=".62" stop-color="#534189"/><stop offset=".92" stop-color="#422565"/><stop offset="1" stop-color="#a78df4"/></radialGradient>
+   <radialGradient id="${tag}lamp"><stop stop-color="#fbffff"/><stop offset=".35" stop-color="#a9fff6"/><stop offset="1" stop-color="#20ebff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="90" cy="90" r="81" stroke="${clr}" stroke-opacity=".5" fill="none" stroke-dasharray="1 5"/>
+  <circle cx="90" cy="90" r="74" stroke="${clr}" stroke-width="2" fill="url(#${tag}body)"/>
+  <circle cx="90" cy="90" r="70" stroke="${clr}" stroke-opacity=".5" fill="none"/>
+  <g transform="rotate(-26 90 90)"><ellipse cx="90" cy="90" rx="28" ry="22" fill="url(#${tag}core)" stroke="#9386ee" stroke-width="1.2"/>
+  <ellipse cx="90" cy="90" rx="22" ry="17.5" fill="none" stroke="#d4c5ff" stroke-opacity=".36" stroke-dasharray="1 3"/>
+  <circle cx="96" cy="88" r="7" fill="#33204f" opacity=".65"/><circle cx="85" cy="83" r="3.5" fill="#d8adff" opacity=".48"/></g>
+  <g class="labDots"></g></svg>
+  <div class="liveNumbers"><b></b><strong></strong><span></span></div>`;
+  const group=el.querySelector('.labDots');
+  const points=[];
+  for(let j=0;j<100;j++){
+   const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   dot.setAttribute('fill','url(#'+tag+'lamp)');
+   group.appendChild(dot);
+   const a=j*2.3999632-.87;
+   points.push({dot,cos:Math.cos(a),sin:Math.sin(a),start:Math.sqrt(1060+2930*((j+.5)*.63927%1)),last:-1});
+  }
+  function draw(point){
+   el.querySelector('strong').textContent=point.surface.toFixed(1);
+   const p=design[i].pulses;
+   el.querySelector('span').textContent=point.dose>0?'正在加胰岛素':!p.length?'全程未加':point.t<p[p.length-1][1]?'等待第二次':'已撤掉胰岛素';
+   for(const [j,p] of points.entries()){
+    const part=Math.min(1,Math.max(0,(point.surface-j)*.5+.25));
+    if(part===p.last)continue;
+    p.last=part;
+    const rad=p.start+(74-p.start)*part;
+    p.dot.setAttribute('cx',90+p.cos*rad);
+    p.dot.setAttribute('cy',90+p.sin*rad);
+    p.dot.setAttribute('r',2.65+2.95*part);
+    p.dot.setAttribute('opacity',.6+.4*part);
+   }
+  }
+  return {draw,el};
+ });
+ const plot=$lab('labPlot'),clock=$lab('labClock'),jumps=[...document.querySelectorAll('[data-tick]')];
+ for(const el of jumps)el.onclick=()=>scrub(Number(el.dataset.tick));
+ function chart(){
+  const w=Math.max(240,Math.round(plot.clientWidth)),h=w>450?156:132;
+  const x=n=>26+(w-42)*n/600,y=v=>h-25-(h-38)*v/40;
+  axes={w,x,y};
+  let svg=`<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`;
+  for(const n of [0,10,20,30,40])svg+=`<path d="M26,${y(n)}H${w-16}" stroke="#dfe8f3" stroke-dasharray="${n?'3 4':'none'}"/><text x="18" y="${y(n)+4}" text-anchor="end">${n}</text>`;
+  for(const n of [0,100,200,300,400,500,600])svg+=`<text x="${x(n)}" y="${h-6}" text-anchor="middle">${n/10}</text>`;
+  for(const i of [1,0]){
+   const pts=series[i].map((p,n)=>x(n).toFixed(2)+','+y(p.surface).toFixed(2)).join(' ');
+   svg+=`<polyline points="${pts}" fill="none" stroke="${i?'#068978':'#7565cb'}" stroke-width="${i?3:2.4}" stroke-dasharray="${i?'none':'6 4'}" stroke-linecap="round"/>`;
+  }
+  svg+=`<line id="labCursor" y1="5" y2="${y(0)}" stroke="#5c6e88" stroke-width="1.2"/><circle id="dotA" r="5" fill="#7565cb" stroke="white" stroke-width="2"/><circle id="dotB" r="5" fill="#068978" stroke="white" stroke-width="2"/></svg>`;
+  plot.innerHTML=svg;
+ }
+ function update(){
+  const t=tick/10;
+  $lab('labTime').textContent='第 '+t+' 分钟';
+  $lab('labWhen').textContent=t.toFixed(1)+' 分';
+  clock.value=tick;
+  for(const el of jumps)el.setAttribute("aria-pressed",String(tick===+el.dataset.tick));
+  clock.setAttribute('aria-valuetext',t+' 分钟');
+  const cx=axes.x(tick);
+  for(const suffix of ['1','2'])$lab('labCursor').setAttribute('x'+suffix,cx);
+  for(const [i,card] of cards.entries()){
+   const value=series[i][tick];card.draw(value);
+   const dot=$lab(i?'dotB':'dotA');dot.setAttribute('cx',cx);dot.setAttribute('cy',axes.y(value.surface));
+  }
+  const d=Number(series[1][tick].surface.toFixed(1))-Number(series[0][tick].surface.toFixed(1));
+  const last=Math.abs(d)<.05?'两组几乎一样。':design[1].name+'这一组比另一组'+(d>0?'多':'少')+'了 '+Math.abs(d).toFixed(1)+' 个单位。';
+  const hint=mode==='split'?'试着切换 15 和 30 分钟，看看哪一组更多。':mode==='ko'?'这条通路里只有 IRS-1 能接力。':'撤掉胰岛素后，膜上的量不会马上回到起点。';
+  $lab('labInsight').textContent='第 '+t+' 分钟，'+last+hint;
+ }
+ function stop(state='idle'){
+  cancelAnimationFrame(frame);playState=state;
+  $lab('labPlay').textContent=state==='paused'?'▶ 继续播放':tick===600?'▶ 重新播放':'▶ 从头播放';
+ }
+ function run(){
+  if(playState==='playing'){stop('paused');return}
+  const start=performance.now(),offset=playState==='paused'&&tick<600?tick:0;
+  playState='playing';$lab('labPlay').textContent='Ⅱ 暂停';
+  function advance(now){
+   tick=Math.min(600,offset+Math.max(0,Math.round((now-start)/20)));
+   update();if(tick===600){stop();return}
+   frame=requestAnimationFrame(advance);
+  }
+  frame=requestAnimationFrame(advance);
+ }
+ function scrub(value){
+  tick=Math.max(0,Math.min(600,Math.round(value)));
+  stop(tick<600?'paused':'idle');update();
+ }
+ function locate(e){
+  const left=plot.getBoundingClientRect().left;
+  scrub((e.clientX-left-26)/(axes.w-42)*600);
+ }
+ plot.onpointerdown=e=>{if(e.button===0){plot.setPointerCapture(e.pointerId);locate(e)}};
+ plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))locate(e)};
+ clock.oninput=()=>scrub(Number(clock.value));
+ $lab('labPlay').onclick=run;
+ function solve(){
+  stop();
+  const ko=mode==='ko',split=mode==='split',half=minutes/2;
+  $lab('modeNote').textContent=split?'都加 '+minutes+' 分钟。一组连续加，另一组每次加 '+half+' 分钟，中间停 10 分钟。':ko?'两组加相同的胰岛素。右边用“从开始就没有 IRS-1 蛋白”来近似敲除 IRS1。':'左边不加。右边从第 0 分钟开始加，到第 '+minutes+' 分钟撤掉。';
+  $lab('benchTitle').textContent=names[mode];
+  $lab('irsState').textContent=ko?'右侧缺少 IRS-1':'IRS-1 传递信号';
+  $lab('irsState').classList.toggle('breakPoint',ko);
+  $lab('readingNote').textContent=split?'一组在第 '+minutes+' 分钟撤掉，另一组在第 '+(minutes+10)+' 分钟撤掉。观察同一时刻的差异，也要留意两组距离最后一次处理的时间不同。不能据此断言分次更好。':ko?'在两组里，受体都可以接到信号。模型只写了一条向下传的路，所以去掉 IRS-1 后，GLUT4 留在原有水平。真实细胞可能还有别的路。':'加入胰岛素后，受体把信号传给细胞内部，促使更多 GLUT4 移到表面。撤掉后，已经传进细胞的信号会逐渐减弱，蛋白也会回到内部。';
+  design=insulinDesign(mode,dose,minutes);
+  series=design.map(d=>insulinTrace(d.pulses,d.irs));
+  for(const [i,card] of cards.entries()){
+   card.el.querySelector('b').textContent=design[i].name;
+   $lab(i?'bLab':'aLab').textContent=design[i].name;
+  }
+  for(const b of document.querySelectorAll('[data-dose]'))b.setAttribute('aria-pressed',String(+b.dataset.dose===dose));
+  for(const b of document.querySelectorAll('[data-duration]'))b.setAttribute('aria-pressed',String(+b.dataset.duration===minutes));
+  for(const a of document.querySelectorAll('[data-case]')){
+   if(a.dataset.case===mode)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  }
+  chart();update();
+ }
+ function open(next,reset=false){
+  const change=mode!==next||reset;
+  if(reset)dose=100;
+  if(change){
+   mode=next;minutes=mode==='split'?10:15;
+   tick=mode==='split'?300:150;
+  }
+  solve();
+ }
+ for(const b of document.querySelectorAll('[data-dose]'))b.onclick=()=>{dose=Number(b.dataset.dose);solve()};
+ for(const b of document.querySelectorAll('[data-duration]'))b.onclick=()=>{minutes=Number(b.dataset.duration);solve()};
+ $lab('labReset').onclick=()=>open(mode,true);
+ $lab('labCSV').onclick=()=>{
+  const rows=[['source','case','group','IRS1_initial_fraction','time_min','insulin_nM','GLUT4_surface_initial_total_100','GLUT4_inside_initial_total_100','active_surface_receptors_pM','IRS1_pY_free_pM','IRS1_PI3K_pM']];
+  for(const [i,points] of series.entries())for(const p of points)rows.push(['simulation_Sedaghat2002_no_feedback',mode,design[i].name,design[i].irs,p.t,p.dose,p.surface,p.inside,p.receptor,p.irs,p.bound]);
+  const blob=new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Mlab_simulation_'+mode+'_'+dose+'nM_'+minutes+'min.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000);
+ };
+ new ResizeObserver(()=>{
+  if(plot.clientWidth&&axes&&Math.abs(plot.clientWidth-axes.w)>1){chart();update()}
+ }).observe(plot);
+ return {open,stop};
+}
+const cellLab=setupInsulinLab();
 
 const $=id=>document.getElementById(id);
 const no=i=>String(i).padStart(2,'0');
@@ -729,7 +1204,7 @@ function home(){
  const last=lastIndex(),finished=tracks.filter((t,i)=>progress(i).done.length===7).length;
  const resume=last!==undefined;
  $('topics').innerHTML=tracks.map((_,i)=>card(i)).join('');
- $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="solid">继续学习 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="solid">${sym('compass')}帮我选路线</button>`;
+ $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="outline">继续学习 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="outline">${sym('compass')}帮我选路线</button>`;
  $('state').innerHTML=(resume?`<button data-show="help" class="pickHelp">${sym('compass')}帮我选路线</button>`:'')+`<span class="autokeep">${sym(finished?'done':'lock')}${finished?'已完成 '+finished+' / 5 条路线':temporary?'当前会话内记住进度':'进度保存在此浏览器'}</span>`;
 }
 function makeSteps(){
@@ -957,7 +1432,7 @@ function hop(key){
 function go(){
  const hash=location.hash.slice(1)||'home';
  if(hash==='content'){ $('content').focus();return }
- if(['intro','demo','questions','examples','talk','speech','copy','control','treated','demoTitle','demoText','next','whatTitle','exTitle','talkTitle','status','a1','a2','b1','b2'].includes(hash))return location.replace('quick.html#'+hash);
+ const simulation=hash.match(/^simulate(?:\/(split|ko|add))?$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
  const partKey=hash.match(/^([a-z]+)(?:([/-])(all|complete|[0-7]))?$/);
@@ -971,15 +1446,17 @@ function go(){
   if(mode==='read')remember();
   setReader();view='learn';
  }else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
+ else if(simulation)view='simulate';
  else if(hash==='practice')view='practice';
  else{view='home';home()}
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
- const active=({home:'navHome',learn:'navHome',resources:'navLib',practice:'navPractice'})[view];
+ if(simulation)cellLab.open(simulation[1]||'add');else cellLab.stop();
+ const active=({home:'navHome',learn:'navHome',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
  for(const a of $('nav').querySelectorAll('a')){
   if(a.id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- document.title=({home:'虚拟细胞研究指南',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习'})[view]+' · Mlab';
+ document.title=({home:'虚拟细胞研究指南',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
  const target=hash==='path'?$('path'):null;
  const current=target||$(view);
  current.tabIndex=-1;

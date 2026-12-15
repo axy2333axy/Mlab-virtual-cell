@@ -26,7 +26,7 @@ for(let u=4;u<=12;u++)for(let j=0;j<3;j++){
  const max=Math.max(...p.map(([a,b])=>a+b));const best=p.filter(([a,b])=>a+b===max);
  approx(sol.opt,max);approx(sol.amin,Math.min(...best.map(z=>z[0])));approx(sol.bmax,Math.max(...best.map(z=>z[1])));
 }
-const pages=['index.html','guide.html','methods.html','review.html','roadmap.html','quick.html'];
+const pages=['index.html','guide.html','methods.html','review.html','roadmap.html'];
 const plans=vm.runInNewContext((await read('src/roadmap-data.js'))+';tracks');
 assert.equal(plans.length,5);
 assert(plans.every(r=>r[6].length===7&&r[6].every(s=>s.length===5&&s.every(t=>t.trim()))));
@@ -35,11 +35,37 @@ for(const name of ['membrane', ...plans.map((_,i)=>'track'+i)]){
  const content=await fs.readFile(new URL('art/'+name+'.webp',import.meta.url));
  assert.equal(content.toString('ascii',8,12),'WEBP');
 }
-const intro=await read('quick.html');
-for(const anchor of ['demo','questions','examples','talk','copy'])assert(intro.includes('id="'+anchor+'"'));
-for(const key of ['muscle','fibro','granulosa'])assert(intro.includes('guide.html#'+key));
-assert.equal((intro.match(/data-stage="[012]"/g)||[]).length,3);
-assert(intro.includes('虚构示例') && intro.includes('brief.pdf'));
+await assert.rejects(read('quick.html'),{code:'ENOENT'});
+const root=await read('index.html');
+for(const id of ['simulate','labPlay','labPlot','labCSV','labClock','modeNote'])assert(root.includes('id="'+id+'"'));
+const m={};vm.runInNewContext(await read('src/insulin.js'),m);
+const {insulinDesign,insulinTrace}=m;
+const trace=spec=>insulinTrace(spec.pulses,spec.irs);
+const [basal,stim]=insulinDesign('add',100,15).map(trace);
+const [hold,twice]=insulinDesign('split',100,10).map(trace);
+const [wt,lost]=insulinDesign('ko',100,15).map(trace);
+// Independent Radau solution of the authors' equations in M (x21 at minutes 3,10,15,20,30,60).
+for(const [points,expected] of [
+ [stim,[21.64258067,37.29203830,39.28319281,37.60309679,23.69075160,4.42718145]],
+ [hold,[21.64258067,37.29203828,37.06354486,31.48087360,16.27867016,4.21067070]],
+ [twice,[21.64258067,34.98396844,30.85937000,37.10249526,31.50899485,4.87940314]],
+ [insulinTrace([[0,15,.1]]),[4.48541266,7.75102945,9.29803722,8.97496469,5.76220956,4.02325785]]
+]){
+ assert.equal(points.length,601);
+ for(const [i,t] of [3,10,15,20,30,60].entries())assert(Math.abs(points[t*10].surface-expected[i])<1e-5);
+}
+for(const p of [...basal,...lost])approx(p.surface,4);
+for(let n=0;n<=600;n++){
+ approx(wt[n].surface,stim[n].surface);approx(lost[n].receptor,wt[n].receptor);
+ approx(lost[n].bound,0);
+}
+for(const minutes of [5,10,15,20]){
+ const [single,split]=insulinDesign('split',10,minutes);
+ const exposure=q=>q.pulses.reduce((v,[a,b,d])=>v+(b-a)*d,0);
+ assert.equal(exposure(single),minutes*10);
+ assert.equal(exposure(split),minutes*10);
+}
+console.log('通过胰岛素模型和同等输入检验。');
 for(const f of pages){
  const html=await read(f);
  for(const [,dest] of html.matchAll(/href="([a-z0-9-]+\.html)(?:#[^"]*)?"/g))assert(pages.includes(dest),dest);

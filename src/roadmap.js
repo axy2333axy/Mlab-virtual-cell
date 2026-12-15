@@ -97,7 +97,7 @@ function home(){
  const last=lastIndex(),finished=tracks.filter((t,i)=>progress(i).done.length===7).length;
  const resume=last!==undefined;
  $('topics').innerHTML=tracks.map((_,i)=>card(i)).join('');
- $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="solid">继续学习 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="solid">${sym('compass')}帮我选路线</button>`;
+ $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="outline">继续学习 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="outline">${sym('compass')}帮我选路线</button>`;
  $('state').innerHTML=(resume?`<button data-show="help" class="pickHelp">${sym('compass')}帮我选路线</button>`:'')+`<span class="autokeep">${sym(finished?'done':'lock')}${finished?'已完成 '+finished+' / 5 条路线':temporary?'当前会话内记住进度':'进度保存在此浏览器'}</span>`;
 }
 function makeSteps(){
@@ -325,7 +325,7 @@ function hop(key){
 function go(){
  const hash=location.hash.slice(1)||'home';
  if(hash==='content'){ $('content').focus();return }
- if(['intro','demo','questions','examples','talk','speech','copy','control','treated','demoTitle','demoText','next','whatTitle','exTitle','talkTitle','status','a1','a2','b1','b2'].includes(hash))return location.replace('quick.html#'+hash);
+ const simulation=hash.match(/^simulate(?:\/(split|ko|add))?$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
  const partKey=hash.match(/^([a-z]+)(?:([/-])(all|complete|[0-7]))?$/);
@@ -339,15 +339,17 @@ function go(){
   if(mode==='read')remember();
   setReader();view='learn';
  }else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
+ else if(simulation)view='simulate';
  else if(hash==='practice')view='practice';
  else{view='home';home()}
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
- const active=({home:'navHome',learn:'navHome',resources:'navLib',practice:'navPractice'})[view];
+ if(simulation)cellLab.open(simulation[1]||'add');else cellLab.stop();
+ const active=({home:'navHome',learn:'navHome',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
  for(const a of $('nav').querySelectorAll('a')){
   if(a.id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- document.title=({home:'虚拟细胞研究指南',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习'})[view]+' · Mlab';
+ document.title=({home:'虚拟细胞研究指南',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
  const target=hash==='path'?$('path'):null;
  const current=target||$(view);
  current.tabIndex=-1;

@@ -1,0 +1,72 @@
+<section id="simulate" data-view hidden class="wrap cellLab">
+ <div class="benchHead">
+  <div><div class="kicker">通路模拟　/　仅计算胰岛素信号</div>
+  <h1 id="benchTitle">加入胰岛素，细胞会怎么变？</h1>
+  <p>GLUT4 能帮葡萄糖进入细胞。亮点表示它的位置，数字表示有多少到了细胞表面。</p></div>
+  <a href="#home" class="subtle"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>回到课程</a>
+ </div>
+ <div class="bench">
+  <section class="benchTools">
+   <h2>想试哪个改变？</h2>
+   <div class="labModes" role="group" aria-label="选择一次模拟">
+    <a href="#simulate" data-case="add"><b>01</b><span>加胰岛素</span></a>
+    <a href="#simulate/split" data-case="split"><b>02</b><span>分两次加</span></a>
+    <a href="#simulate/ko" data-case="ko"><b>03</b><span>虚拟敲除</span></a>
+   </div>
+   <p id="modeNote"></p>
+   <div class="tweak">
+    <fieldset><legend>胰岛素浓度 <small>nM</small></legend>
+    <div class="labPills" id="dosePick"><button data-dose="0.1">0.1</button><button data-dose="1">1</button><button data-dose="10">10</button><button data-dose="100">100</button></div></fieldset>
+    <fieldset><legend>总共加多久 <small>分钟</small></legend>
+    <div class="labPills" id="timePick"><button data-duration="5">5</button><button data-duration="10">10</button><button data-duration="15">15</button><button data-duration="20">20</button></div></fieldset>
+   </div>
+   <div class="benchReset"><button type="button" id="labReset"><svg class="ic" aria-hidden="true"><use href="#u-reset"/></svg>恢复默认</button><button type="button" id="labCSV">导出曲线 ↓</button></div>
+   <p class="labNote">公开方程实时计算。这里模拟一条通路，不能直接代表 KGN 或肌管。</p>
+  </section>
+  <div class="labWorkspace">
+   <div class="liveBench">
+    <div class="clockLine"><span><i></i>膜上的 GLUT4</span><time id="labTime">第 15 分钟</time></div>
+    <div id="cellsWindow">
+     <div class="cellPair" id="beforeCell"></div><div class="cellPair" id="afterCell"></div>
+    </div>
+    <div class="sceneKey"><span><i></i>亮点代表 GLUT4</span><span>以起始总量为 100</span></div>
+   </div>
+   <div class="labChart">
+    <div class="traceKey"><span id="aLab"></span><span id="bLab"></span><small>横轴为时间（分钟），纵轴为膜上的量</small></div>
+    <div id="labPlot"></div>
+    <div class="timeline"><button id="labPlay" type="button">▶ 播放变化</button><input type="range" id="labClock" min="0" max="600" step="1" value="150" aria-label="选择观察时刻"><output for="labClock" id="labWhen"></output></div>
+    <div class="timeJumps" role="group" aria-label="跳到指定时间"><span>快速对比</span><button data-tick="0">起点</button><button data-tick="150">15 分钟</button><button data-tick="300">30 分钟</button><button data-tick="600">60 分钟</button></div>
+    <p id="labInsight"></p>
+   </div>
+  </div>
+ </div>
+ <div class="benchFoot">
+  <div class="benchExplain">
+   <h2>刚才的结果是怎么算的？</h2>
+   <p>研究者把细胞里的几个过程写成方程。你改了条件，电脑就按你设置的起点重新算一小时。它没有读取这个组合的实验答案。</p>
+   <div class="mechanism"><span>胰岛素遇到受体</span><i>→</i><span id="irsState">IRS-1 传递信号</span><i>→</i><span>GLUT4 移到表面</span></div>
+   <p id="readingNote"></p>
+   <details><summary>换成一种没在 KGN 里试过的营养成分呢？</summary>
+    <p>比如，已知某种成分会影响某个蛋白，但没人测过它对 KGN 分泌雌二醇的影响。如果知道这个蛋白与雌二醇生成之间的关系，并有 KGN 的相关数据来确定变化幅度，就可以先搭出这段过程，比较几种可能的结果。</p>
+    <p>真正要预测的“加了它之后分泌多少”，可以留到最后再测。只知道物质名称、缺少它在这类细胞中的作用线索时，应先查资料或补关键测量。这里的胰岛素模型不能直接换个名字来用。</p>
+   </details>
+   <details><summary>模型从哪里来，哪些是网页新加的？</summary>
+   <p>网页用 Sedaghat、Sherman 和 Quon 发表的胰岛素信号模型，采用作者提供的无反馈版本。研究者借用了多种实验体系的数据来确定参数，并把部分模拟与已发表实验作了比较。默认的单次输入是论文图 7D 的条件。网页两幅细胞图都由计算结果驱动，亮点数量为近似示意，位置没有做空间模拟。</p>
+   <p>分两次输入和去掉 IRS-1 是本站增加的假设。原模型没有纳入其他可能代偿的传递途径。这里既没有模拟完整敲除过程，也没有测量葡萄糖进入速度。胰岛素是一种激素，想换成另一种物质，得先弄清它影响哪一环，再找到描述这种影响的数据。</p>
+   <p>每 0.001 分钟用四阶 Runge–Kutta 法计算一次，每 0.1 分钟记录一次。纵轴采用作者的 x21，按起始 GLUT4 总量为 100 来计。CSV 同时记录输入时间、受体信号和细胞内的 GLUT4，所有数值都是模拟值。</p>
+   <p><a href="https://artielbm.github.io/Models/Insulin/">作者公开的方程 ↗</a>　<a href="https://www.imagwiki.nibib.nih.gov/sites/default/files/ajpendo.00571.2001_0.pdf#page=6">原论文图 6 和图 7 ↗</a></p></details>
+  </div>
+  <div class="benchExplain realPaper">
+   <div class="kicker">另一项研究　/　人脂肪细胞</div>
+   <h2>别人做过实验，我还算什么？</h2>
+   <p>有研究发现，细胞接到胰岛素信号后，一种叫 ERK 的蛋白先变得活跃，后来又安静了。是因为这种蛋白被分解掉了吗？</p>
+   <p>研究者算出，若只靠他们设想的分解过程解释这条曲线，90 分钟后，蛋白总量得少掉 <strong>40% 以上</strong>。</p>
+   <details><summary>揭晓后来做的实验</summary>
+    <p>他们去测了 3 位供体的脂肪细胞，发现蛋白总量没有显著下降，按论文的估计最多只少了 10%。这个结果让研究者排除了这套解释。</p>
+    <p>先前知道的是活性会下降，模型告诉他们下一步该测什么、测到多少才说得通。这个案例与上面的 GLUT4 模拟来自不同研究。</p>
+    <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4246081/">查看原研究图 3D、3E ↗</a></p>
+   </details>
+  </div>
+ </div>
+ <div class="inlineactions"><a href="#path">选择研究方向 →</a><a href="#gene/1">了解虚拟敲除 →</a><a href="#models">了解其他工具和 AI →</a></div>
+</section>
