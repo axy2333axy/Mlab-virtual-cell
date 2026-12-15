@@ -26,8 +26,15 @@ for(let u=4;u<=12;u++)for(let j=0;j<3;j++){
  const max=Math.max(...p.map(([a,b])=>a+b));const best=p.filter(([a,b])=>a+b===max);
  approx(sol.opt,max);approx(sol.amin,Math.min(...best.map(z=>z[0])));approx(sol.bmax,Math.max(...best.map(z=>z[1])));
 }
-for(const f of ['index.html','methods.html','review.html']){
+const pages=['index.html','guide.html','methods.html','review.html'];
+const intro=await read('index.html');
+for(const anchor of ['demo','questions','examples','talk','copy'])assert(intro.includes('id="'+anchor+'"'));
+for(const key of ['muscle','fibro','granulosa'])assert(intro.includes('guide.html#'+key));
+assert.equal((intro.match(/data-stage="[012]"/g)||[]).length,3);
+assert(intro.includes('虚构示例') && intro.includes('brief.pdf'));
+for(const f of pages){
  const html=await read(f);
+ for(const [,dest] of html.matchAll(/href="([a-z0-9-]+\.html)(?:#[^"]*)?"/g))assert(pages.includes(dest),dest);
  assert(!/\.sbatch|[A-Za-z]:\\Users|[A-Za-z]:\/Users|[\w.-]+@[\d.]+|\.xlsx|<script src=|fetch\(|XMLHttpRequest|gh[pousr]_[A-Za-z0-9]{20,}/i.test(html));
 }
 console.log('模型计算与站点文件检查通过。');

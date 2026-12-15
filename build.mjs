@@ -9,5 +9,9 @@ const [guide,skin,actions]=await Promise.all(['overview.html','overview.css','ov
 new Function(actions);
 const home=guide.replace('/*CSS*/',()=>skin).replace('/*JS*/',()=>actions);
 await writeFile(new URL('methods.html',import.meta.url),html);
-await writeFile(new URL('index.html',import.meta.url),home);
-console.log('Built overview and methods',Buffer.byteLength(home),Buffer.byteLength(html),'bytes');
+await writeFile(new URL('guide.html',import.meta.url),home);
+const [intro,style,script]=await Promise.all(['intro.html','intro.css','intro.js'].map(read));
+new Function(script);
+const entry=intro.replace('/*CSS*/',()=>style).replace('/*JS*/',()=>script);
+await writeFile(new URL('index.html',import.meta.url),entry);
+console.log('Built intro, overview and methods',Buffer.byteLength(entry),Buffer.byteLength(home),Buffer.byteLength(html),'bytes');

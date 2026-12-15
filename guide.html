@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f8ff">
+<title>虚拟细胞能预测什么？ · Mlab 技术全景</title>
+<meta name="description" content="从成纤维细胞、肌管和卵巢颗粒细胞出发，看懂虚拟细胞的技术节点、现成资源与营养干预预测的边界。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Ccircle cx='19' cy='19' r='19' fill='%232f53c6'/%3E%3Ccircle cx='15' cy='20' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23f9bd54'/%3E%3C/svg%3E">
+<style>:root{
+ --ink:#15264b;--body:#405372;--mute:#566987;--blue:#2d50c0;--navy:#193784;--line:#dbe3f2;--pale:#f3f7ff;
+ --font:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:16px/1.8 var(--font);text-rendering:optimizeLegibility}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}
+h1{font-size:clamp(2.15rem,3.9vw,3.25rem);letter-spacing:-.038em;margin:12px 0 15px;font-weight:780}
+h2{font-size:clamp(1.65rem,2.65vw,2.12rem);letter-spacing:-.022em;margin:7px 0 10px}
+h3{font-size:1.38rem}
+h4{font-size:1.135rem}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2669d8;outline-offset:4px}
+button{font:inherit;color:inherit;text-align:left;background:none;padding:0;border:none}
+strong{color:var(--blue)}
+p{color:var(--body);text-wrap:pretty}
+small{color:var(--mute);font-size:.875rem;line-height:1.65}
+small,a,span,b{overflow-wrap:anywhere}
+.skip{position:absolute;top:-120px;left:1rem;padding:8px 16px;z-index:3;background:white}
+.skip:focus{top:1rem}
+.wrap{width:min(1120px,90%);margin-inline:auto}
+header{border-bottom:1px solid #dfe7f4;background:white}
+.bar,.brand,.bar nav,.jump,.picktitle,.pick,footer,.caselead,.morebox{display:flex;align-items:center}
+.bar{min-height:74px;justify-content:space-between;gap:20px}
+.brand{color:var(--ink);gap:10px;line-height:1.2}
+.brand:hover{text-decoration:none}
+.brand b{letter-spacing:-.035em;font:750 1.45rem/1.2 system-ui,sans-serif}
+.brand span{font-size:1.075rem;font-weight:650;margin-left:5px;border-left:1px solid #cbd6e9;padding-left:16px}
+.bar nav{gap:36px}
+.bar nav a{font-weight:550;color:#394a67;font-size:.96rem}
+.bar nav a:hover{color:var(--blue)}
+.bar nav .appendix{background:var(--pale);border-radius:9px;padding:5px 16px;color:var(--blue)}
+.intro{background:radial-gradient(ellipse at 80% 30%,#e0ecff 0%,transparent 48%),linear-gradient(110deg,#f5f8ff 15%,#edf5ff 76%,#e5f5fb);border-bottom:1px solid #e0e9f7}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:7%;padding-block:53px}
+.eyebrow{font-weight:700;font-size:.885rem;color:var(--blue);letter-spacing:.055em;line-height:1.55}
+.pitch .eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.145em;font:700 .8rem/1.55 system-ui,sans-serif}
+.pitch .eyebrow:before{content:'';width:24px;height:3px;border-radius:2px;background:#5276e5}
+.pitch p{font-size:1.105rem;line-height:1.85;max-width:31em}
+.pitch p+p{margin-top:9px}
+.pitch strong{color:#213fa9}
+.jump{flex-wrap:wrap;gap:25px;margin-top:25px}
+.primary,.link{font-weight:650;font-size:.975rem}
+.primary{background:#2d50c0;color:white;padding:10px 19px;box-shadow:0 4px 10px #1b46a816;border-radius:10px;display:inline-flex;align-items:center;gap:14px}
+.primary span{font-family:Arial,sans-serif;font-size:1.2rem;line-height:1.2}
+.primary:hover{background:#193d9e;text-decoration:none;color:white}
+.picker{background:#ffffffed;border:1px solid #fff;border-radius:23px;box-shadow:0 16px 46px #253d7b12,0 3px 12px #153c7d08;padding:19px 25px 9px;min-width:0}
+.picktitle{justify-content:space-between;gap:8px;padding-bottom:7px}
+.picktitle span{font-size:.83rem;color:var(--mute)}
+.pick{gap:18px;margin-inline:-10px;padding:9px 10px;color:var(--ink);line-height:1.5;position:relative}
+.pick+.pick:before{position:absolute;top:0;left:10px;right:10px;content:'';border-top:1px solid #e5ebf6}
+.pick:hover{border-radius:12px;background:#f1f6ff;text-decoration:none;color:var(--blue)}
+.pick svg{width:94px;flex-shrink:0;display:block}
+.pick b{font-size:1.14rem}
+.pick small{display:block;margin-top:3px}
+.pick i{color:var(--blue);font:400 1.25rem/1.7 Arial,sans-serif;margin-left:auto}
+.chapter{padding-block:51px 58px}
+.sub{font-size:1.025rem;color:var(--mute);max-width:56em}
+.choices{display:grid;scroll-margin-top:16px}
+.choices button{position:relative;min-width:0}
+.choices button[aria-pressed=true]{color:var(--blue)}
+.timeline{grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0 16px}
+.timeline button{padding:12px 16px 14px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.timeline button>span{display:block;font:650 1.35rem/1.3 system-ui,sans-serif;color:var(--blue);letter-spacing:-.02em}
+.timeline button b,.timeline button small{display:block}
+.timeline button b{font-size:1.03rem;margin-block:5px 1px}
+.timeline button:hover{border-color:#849de6;background:#f8faff}
+.timeline button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #3156ce;border-color:#3156ce;background:#edf3ff}
+.timeline button[aria-pressed=true] small{color:#354b86}
+.story article{display:grid;grid-template-columns:1.48fr 1fr;gap:5%;background:var(--pale);border-radius:17px;padding:26px 31px}
+.story p,.answers p,.levels p,.caselead p{margin-top:8px}
+.story aside{border-left:1px solid #ccdaf3;padding-left:10%;align-self:stretch}
+.story aside b{color:#2045aa;display:block;font-size:1.04rem;line-height:1.7}
+.refs{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:13px;font-size:.9rem;font-weight:600}
+a[href^="https://"]:after{content:" ↗";font:500 .92em/1 Arial,sans-serif;white-space:nowrap}
+.bridge{margin:28px 0 0}
+.bridge b{font-size:1.03rem}
+.bridge ol{display:flex;align-items:center;gap:5px;list-style:none;padding:0;margin:10px 0}
+.bridge li{display:flex;flex:auto;align-items:center;justify-content:space-between;gap:5px;color:#203f91;font-size:1.02rem;font-weight:650}
+.bridge li:not(:last-child):after{content:"→";font:1.3rem/1 Arial;color:#6482c9;padding-right:10px}
+.bridge li:last-child{flex:initial}
+.bridge p,.evidence{font-size:.93rem;color:var(--mute)}
+.cellbg{background:#f4f7fc;border-block:1px solid #e5ebf6}
+.cellmenu{grid-template-columns:repeat(3,1fr);width:min(100%,580px);margin:24px 0 17px;gap:5px;background:#e6edfa;border-radius:13px;padding:5px}
+.cellmenu button{padding:9px 6px;border-radius:9px;text-align:center;color:#364b70;font-weight:650}
+.cellmenu button:hover{background:#ffffffbd}
+.cellmenu button[aria-pressed=true]{background:#2b4ebc;color:white;box-shadow:0 2px 6px #1739a12b}
+.cases article{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 5px 20px #20479504}
+.caselead{gap:24px;justify-content:space-between;padding:24px 29px 20px}
+.caselead h3{font-weight:750;font-size:1.5rem}
+.caselead h3 span{font-size:1rem;color:var(--mute);font-weight:500;padding-left:8px}
+.caselead>a{white-space:nowrap;font-size:.91rem;font-weight:600}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 0 26px;border-top:1px solid #e6ebf6}
+.levels>div{padding:0 28px}
+.levels>div+div{border-left:1px solid var(--line)}
+.tag{display:inline-block;border-radius:6px;margin-bottom:13px;padding:3px 10px;font-size:.84rem;line-height:1.65}
+.yes{color:#076753;background:#dcf6ee}
+.adapt{color:#284aa7;background:#eaf0ff}
+.need{color:#875017;background:#fff1d6}
+.levels small{margin-top:12px;display:block}
+.evidence{max-width:71em;margin-top:17px}
+.evidence b{color:var(--ink)}
+.decision{display:grid;grid-template-columns:32% 1fr;align-items:stretch;gap:25px;margin:23px 0}
+.situation{gap:8px}
+.situation button{font-size:.98rem;display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:51px;font-weight:600;border-radius:11px;border:1px solid var(--line);padding:7px 16px}
+.situation button:after{content:"→";font:1.15rem Arial;color:#6077ad}
+.situation button:hover{background:#f8faff}
+.situation button[aria-pressed=true]{background:#edf3ff;border-color:#4368d8;box-shadow:inset 0 0 0 1px #4368d8}
+.answers{background:var(--pale);border-radius:16px;padding:24px 30px;display:grid;align-items:center}
+.answers p b,.fields strong{color:#1e449f}
+.answers p+p{margin-top:12px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;padding:17px 3px;font-weight:630;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:1.6rem/1 system-ui;color:var(--blue)}
+details[open] summary:after{content:"−"}
+.fields{padding:0 3px 20px;max-width:900px}
+.fields p+p{margin-top:8px}
+.morebox{justify-content:space-between;background:#edf4ff;gap:20px;padding:27px 32px;border-radius:16px}
+.morebox h2{font-size:1.36rem;margin:0 0 5px}
+.morebox .jump{margin:0}
+footer{justify-content:space-between;gap:8px 20px;font-size:.91rem;color:var(--mute);padding:27px 0 34px;flex-wrap:wrap}
+footer small{width:100%;font-size:.84rem}
+@media(max-width:1060px){
+ .bar nav{gap:23px}.hero{gap:4%;grid-template-columns:1.17fr 1fr}.pitch p{font-size:1.04rem}
+ .pick{gap:12px}.pick svg{width:76px}.picker{padding:16px 19px 10px}
+ .timeline{gap:8px}.timeline button{padding:11px}.timeline button b{font-size:1rem}.timeline button small{font-size:.82rem}
+ .bridge li{font-size:.93rem}.bridge li:not(:last-child):after{padding:0}.levels>div{padding-inline:20px}
+ .caselead{padding:20px}.situation button{font-size:.93rem;padding-inline:13px}
+}
+@media(max-width:890px){
+ .wrap{width:92%}.bar nav{gap:16px}.bar nav a{font-size:.9rem}
+ .pitch p{font-size:1rem}.pick svg{width:64px}.pick small{font-size:.8rem}.pick b{font-size:1rem}.pitch h1{font-size:2rem}
+ .picker{padding-inline:16px}.hero{padding-block:37px;gap:3%;grid-template-columns:1.1fr 1fr}
+ .jump{gap:16px}.primary{padding-inline:14px;font-size:.95rem}.link{font-size:.95rem}
+ .timeline button b{font-size:.92rem}.timeline button small{display:none}.timeline button>span{font-size:1.2rem}
+ .bridge ol{justify-content:initial;flex-wrap:wrap;gap:9px 12px}.bridge li{flex:initial;gap:10px}
+ .levels>div{padding-inline:16px}.levels p{font-size:.94rem}.story article{padding:23px}
+ .decision{grid-template-columns:36% 1fr;gap:16px}.answers{padding:20px}.answers h3{font-size:1.15rem}
+ .morebox{padding:24px}
+}
+@media(max-width:740px){
+ .wrap{width:min(91%,590px)}.bar{min-height:63px;gap:7px;justify-content:space-between}
+ .brand{gap:6px}.brand b{font-size:1.3rem}.brand svg{width:33px}.brand span{display:none}
+ .bar nav{gap:16px}.bar nav .appendix{display:none}.bar nav a{font-size:.87rem}
+ .hero{display:block;padding-block:29px 31px}.pitch h1{font-size:clamp(1.73rem,7.5vw,2.3rem);margin:9px 0 12px}
+ .pitch .eyebrow{font-size:.7rem}.pitch p{line-height:1.76}.pitch p+p{margin-top:8px}.jump{margin-top:19px}
+ .picker{margin-top:26px;border-radius:17px;padding:12px 18px 5px}.picktitle{padding-bottom:2px;font-size:.95rem}
+ .pick{gap:14px;padding-block:8px}.pick svg{width:72px}.pick b{font-size:1rem}.pick small{margin-top:2px;font-size:.81rem}
+ .chapter{padding-block:34px 39px}.eyebrow{font-size:.8rem}h2{font-size:1.52rem;line-height:1.45}h3{font-size:1.18rem}.sub{font-size:.96rem}
+ .timeline{gap:6px;grid-template-columns:repeat(5,1fr);margin:19px 0 13px}
+ .timeline button{padding:9px 1px;display:flex;flex-direction:column;align-items:center;border-radius:9px}
+ .timeline button b{display:block;max-width:2.3em;margin:5px auto 0;font-size:.83rem;line-height:1.5;text-align:center;text-wrap:balance}
+ .timeline button>span{font-size:1rem}.timeline b span{display:none}
+ .story article{display:block;padding:19px}.story p,.levels p,.answers p,.fields p,.caselead p{font-size:.965rem}
+ .story aside{border-left:0;border-top:1px solid #cfdbf3;margin-top:16px;padding:14px 0 0}
+ .story aside b{font-size:1rem}.story aside p{margin-top:5px}.bridge{margin-top:24px}
+ .bridge ol{display:grid;gap:0}.bridge li{position:relative;justify-content:initial;line-height:1.65;margin-left:6px;padding:4px 0}
+ .bridge li:before{content:"";display:block;background:#5777c4;border-radius:100%;width:8px;height:8px}
+ .bridge li:not(:last-child):after{content:"";position:absolute;left:3px;top:calc(50% + 5px);height:calc(100% - 10px);width:2px;background:#c8d5f4}
+ .bridge li{font-size:.98rem}
+ .cellmenu{border-radius:11px;padding:4px;gap:2px;margin:19px 0 15px}
+ .cellmenu button{padding:9px 1px;font-size:.9rem;line-height:1.55}
+ .caselead,.morebox{display:block}.caselead h3{font-size:1.23rem}.caselead h3 span{display:block;padding:4px 0 0;font-size:.91rem}
+ .caselead{padding:18px 18px 14px}.caselead>a{display:inline-block;margin-top:8px}
+ .levels{padding:0;display:block}.levels>div{padding:18px}.levels>div+div{border-left:none;border-top:1px solid var(--line)}
+ .tag{margin-bottom:10px}.levels small,.levels .refs{margin-top:8px}.cases article{border-radius:15px}.evidence{font-size:.9rem}
+ .decision{display:block;margin:16px 0}.situation{grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:11px}
+ .situation button{padding:8px 10px;line-height:1.55;justify-content:center;text-align:center;text-wrap:balance;min-height:60px}
+ .situation button:after{display:none}.answers{padding:18px}.answers .refs{margin-top:10px}
+ summary{font-size:.95rem;padding-block:14px}.morebox{padding:18px}.morebox p{font-size:.94rem}.morebox .jump{margin-top:16px}
+ footer{gap:7px 14px;font-size:.87rem;padding-bottom:23px}footer small{font-size:.78rem}
+}
+@media(max-width:440px){
+ .bar nav{gap:13px}.bar nav a{font-size:.81rem}.brand b{font-size:1.14rem}.brand svg{width:28px}
+ .pick{gap:10px}.pick svg{width:61px}.picktitle span{font-size:.77rem}.pick small{font-size:.78rem}
+ .timeline button b{font-size:.785rem}.timeline{gap:4px}.cellmenu button{font-size:.82rem}
+ .situation button{font-size:.875rem}.jump .primary,.jump .link{font-size:.91rem}
+}
+@media(max-width:364px){
+ .bar nav{gap:9px}.bar nav a{font-size:.74rem}.brand svg{width:25px}.brand b{font-size:1rem}.brand{gap:4px}
+ .pitch h1{font-size:1.63rem}.pick{gap:8px}.pick i{display:none}.pick svg{width:54px}.picker{padding-inline:12px}
+ .jump{gap:11px}.jump .primary,.jump .link{font-size:.84rem}.primary{padding-inline:11px}
+ .cellmenu button{font-size:.755rem}.chapter h2{font-size:1.37rem}
+}
+@media print{
+ [hidden]{display:block!important}.bar nav,.jump,.choices,.picker,footer>a{display:none}.hero,.story article,.levels,.decision{display:block}
+ .hero,.chapter{padding-block:20px}.wrap{width:98%}.story aside{padding:0;border:none}
+ .levels>div{border-left:0!important;padding:8px 20px}.cases article,.story article,.answers article{break-inside:avoid;margin-bottom:14px}
+ .morebox{display:none}.story aside{margin-top:10px}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header>
+ <div class="wrap bar">
+  <a href="index.html" class="brand" aria-label="Mlab 虚拟细胞首页">
+   <svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#ffd061"/></svg>
+   <b>Mlab</b><span>虚拟细胞</span>
+  </a>
+  <nav aria-label="主导航"><a href="index.html">一分钟读懂</a><a href="#cells">查现成资源</a><a href="#train">要不要训练</a><a class="appendix" href="#more">方法附录</a></nav>
+ </div>
+</header>
+<main id="main">
+ <div class="intro">
+  <div class="wrap hero">
+   <div class="pitch">
+    <div class="eyebrow" lang="en">Nutrition Virtual Cell</div>
+    <h1>虚拟细胞能预测什么？</h1>
+    <p>同一种细胞，换种营养条件会怎样？虚拟细胞就是在电脑里提前推演这件事的模型。</p>
+    <p><strong>起步通常不用从零训练 AI。</strong>已有模型能模拟部分过程。要预报新一批细胞的具体变化，还得用同类实验检验它有多准。</p>
+    <div class="jump"><a class="primary" href="#map">看懂五个技术节点 <span aria-hidden="true">↓</span></a><a class="link" href="#train">我需要训练吗？</a></div>
+   </div>
+   <div class="picker">
+    <div class="picktitle"><b>选一种细胞</b><span>查看能用到哪一步</span></div>
+    <a class="pick" href="#fibro" data-for="fibro">
+     <svg viewBox="0 0 110 74" aria-hidden="true">
+      <defs><linearGradient id="fib" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4ebff"/><stop offset=".6" stop-color="#a7befe"/><stop offset="1" stop-color="#dce4ff"/></linearGradient></defs>
+      <g fill="url(#fib)" stroke="#6587dd" stroke-width="1.1" stroke-linejoin="round">
+       <path d="M4 62C30 43 31 37 25 12Q41 31 51 21L76 7Q55 24 68 33Q80 40 103 32C65 50 50 41 36 50Z"/>
+       <path d="M28 68Q60 44 76 44L105 42Q78 49 80 66Q72 49 57 57Z"/>
+      </g>
+      <path d="M10 58C33 44 30 30 41 30S62 39 82 37M24 55Q47 36 68 39M46 60L74 48" stroke="#f0f5ff" stroke-width="1.8" fill="none"/>
+      <g fill="#4c60ca"><ellipse cx="47" cy="35" rx="10" ry="6.4" transform="rotate(-23 47 35)"/><ellipse cx="66" cy="51" rx="6" ry="3.2" transform="rotate(-18 66 51)"/></g>
+      <g fill="#acbcff"><circle cx="44" cy="36" r="2.4"/><circle cx="51" cy="34" r="1.5"/></g>
+     </svg>
+     <span><b>成纤维细胞</b><small>NIH/3T3 · 有群体生长模拟</small></span><i aria-hidden="true">→</i>
+    </a>
+    <a class="pick" href="#muscle" data-for="muscle">
+     <svg viewBox="0 0 110 74" aria-hidden="true">
+      <defs><linearGradient id="myo" x2="0" y2="1"><stop stop-color="#85d6d2"/><stop offset=".5" stop-color="#c2f4ea"/><stop offset="1" stop-color="#6bc1c6"/></linearGradient></defs>
+      <g transform="rotate(-17 55 37)">
+       <path d="M4 22Q11 17 22 16C45 16 67 19 94 14Q108 21 97 27C69 30 48 25 12 30Q8 28 4 22ZM4 43Q7 37 14 37C35 36 59 33 79 36Q105 35 107 45Q102 54 83 54C56 50 36 55 11 53Q5 51 4 43Z" fill="url(#myo)" stroke="#389da7" stroke-width="1.1"/>
+       <path d="M15 20Q55 21 95 18M15 26Q60 23 93 24M9 43Q63 38 102 43M13 48Q68 45 97 49" stroke="#f4fffe" stroke-width="1.6" fill="none"/>
+       <g fill="#346799"><ellipse cx="25" cy="21" rx="5.8" ry="3.3"/><ellipse cx="45" cy="23" rx="5.2" ry="3.2"/><ellipse cx="79" cy="19" rx="6" ry="3.5"/><ellipse cx="18" cy="46" rx="6" ry="3.8"/><ellipse cx="54" cy="42" rx="6.5" ry="3.8"/><ellipse cx="71" cy="46" rx="6" ry="3.5"/><ellipse cx="94" cy="43" rx="5" ry="3.1"/></g>
+      </g>
+     </svg>
+     <span><b>骨骼肌肌管</b><small>C2C12 · 有现成的图像测量工具</small></span><i aria-hidden="true">→</i>
+    </a>
+    <a class="pick" href="#granulosa" data-for="granulosa">
+     <svg viewBox="0 0 110 74" aria-hidden="true">
+      <defs><radialGradient id="gr"><stop stop-color="#f5eaff"/><stop offset="1" stop-color="#d2b2f5"/></radialGradient>
+       <g id="gc"><path d="M-11-6Q-1-17 10-9Q18 1 8 10Q-3 18-12 7Q-16 1-11-6Z" stroke="#9f75d7" fill="url(#gr)"/><ellipse cx="1" cy="1" rx="6.1" ry="5.4" fill="#8050bb"/><circle cx="2.8" cy="-.3" r="1.7" fill="#c1a2ef"/><circle cx="-5" cy="-6" r="1.6" fill="#fff5fe"/></g>
+      </defs>
+      <use href="#gc" transform="translate(40 16) rotate(20)"/><use href="#gc" transform="translate(67 15) rotate(70)"/><use href="#gc" transform="translate(27 39) rotate(70)"/><use href="#gc" transform="translate(53 37) rotate(-60)"/><use href="#gc" transform="translate(80 36) rotate(12)"/><use href="#gc" transform="translate(42 59) rotate(85)"/><use href="#gc" transform="translate(68 58) rotate(160)"/>
+     </svg>
+     <span><b>卵巢颗粒细胞</b><small>人源 KGN · 有营养干预公开数据</small></span><i aria-hidden="true">→</i>
+    </a>
+   </div>
+  </div>
+ </div>
+
+ <section class="wrap chapter" id="map" aria-labelledby="history">
+  <div class="eyebrow">01　技术节点</div>
+  <h2 id="history">从写下生物规律，到预测一次干预</h2>
+  <p class="sub">点年份，看代表性进展和局限。几种方法可以单独使用，也能互相补充。</p>
+  <div class="choices timeline" data-switch="map" role="group" aria-label="选择技术节点">
+   <button aria-controls="rules"><span>2012</span><b>建立<span>细胞</span>规则</b><small>哪些变化说得通？</small></button>
+   <button aria-controls="pair"><span>2016</span><b>记录干预<span>与反应</span></b><small>改变后发生了什么？</small></button>
+   <button aria-controls="represent"><span>2024</span><b>识别<span>细胞</span>状态</b><small>它像哪类细胞？</small></button>
+   <button aria-controls="predict" aria-pressed="true"><span>2025</span><b>预测<span>干预</span>反应</b><small>哪些基因可能改变？</small></button>
+   <button aria-controls="verify"><span>2026</span><b>辅助<span>实验</span>决策</b><small>能帮我选下一步吗？</small></button>
+  </div>
+  <div class="story" aria-live="polite">
+   <article id="rules">
+    <div><h3>把知道的生物过程写进电脑</h3><p>研究者把代谢、合成和分裂等过程组合起来，模拟一种细菌从出生到分裂。这条路常叫“机制模型”。它依赖已知规律，可以完全不训练 AI。</p><div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/22817898/">Karr 等 · 整细胞模型</a></div></div>
+    <aside><b>放到营养研究里</b><p>可以先问某种营养物进入细胞后，有哪些转化途径。细菌的整套模型不能照搬给哺乳动物细胞。</p></aside>
+   </article>
+   <article id="pair">
+    <div><h3>把“改了什么”和“变了什么”配对</h3><p>过去看见一群细胞有差别，原因可能很多。Perturb-seq 把基因干预的身份和单个细胞的表达读数联系起来，让人能系统比较干预后的反应。</p><div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/27984732/">Dixit 等 · Perturb-seq</a></div></div>
+    <aside><b>放到营养研究里</b><p>借用这个配对思路就好。把每次的营养条件、同期对照和结果连在一起。普通营养实验也能这样记录。</p></aside>
+   </article>
+   <article id="represent">
+    <div><h3>让 AI 先看懂细胞“现在是什么样”</h3><p>模型先读大量单细胞数据，学会概括成千上万个基因的共同变化。像 scGPT 这样提前学过的模型，可以借来找相似状态、辅助识别细胞类型。</p><div class="refs"><a href="https://www.nature.com/articles/s41592-024-02201-0">Cui 等 · scGPT</a></div></div>
+    <aside><b>放到营养研究里</b><p>相似状态可以帮助找参照。即使两组细胞起点相似，换一种营养物以后是否会同样反应，仍需干预证据。</p></aside>
+   </article>
+   <article id="predict">
+    <div><h3>哪些基因的表达会发生变化？</h3><p>以 Arc 的 State 为例，它先概括细胞原来的状态，再推测处理后的表达变化。已有训练好的模型可以试。能否用于新任务，要看它见过哪些细胞和干预。</p><div class="refs"><a href="https://arcinstitute.org/tools/state">State 模型介绍</a><a href="https://github.com/ArcInstitute/state">预训练模型与演示</a></div></div>
+    <aside><b>放到营养研究里</b><p>预测到肌肉相关基因上调，肌管就一定会变粗吗？想从表达推到直径，就要把两种实测数据对应起来。</p></aside>
+   </article>
+   <article id="verify">
+    <div><h3>让预测经得起下一次实验的检验</h3><p>前沿问题是能否连续推演多次干预，帮助选择后续实验。模型要在没见过的条件下给出有用建议。换一个批次或换一种细胞，效果可能不同。</p><div class="refs"><a href="https://www.nature.com/articles/s41592-026-03359-5">2026 年展望 · 从预测到规划</a><a href="https://pubmed.ncbi.nlm.nih.gov/40759747/">简单模型的对照评测</a></div></div>
+    <aside><b>放到营养研究里</b><p>先选一个能测的结果。留出一整批，等模型作完预测再看实测值。若还比不上旧批次的平均变化，就先别用它安排实验。</p></aside>
+   </article>
+  </div>
+  <div class="bridge">
+   <b>一条营养干预研究路线</b>
+   <ol aria-label="营养干预研究路线"><li>明确细胞和状态</li><li>指定营养条件与对照</li><li>推演代谢或表达</li><li>对照实测功能</li><li>用新批次检验</li></ol>
+   <p>只研究物质可能往哪里走，可以先做代谢模拟。若要预测肌管直径，有成对的直径记录就能起步，未必先做组学。</p>
+  </div>
+ </section>
+
+ <div class="cellbg">
+ <section class="wrap chapter" id="cells" aria-labelledby="which">
+  <div class="eyebrow">02　现成资源</div>
+  <h2 id="which">这三类细胞有什么现成工具？</h2>
+  <p class="sub">要同时对上物种、细胞状态、干预和想测的结果。点选一个例子，看看哪些部分可以省力。</p>
+  <div class="choices cellmenu" data-switch="cells" role="group" aria-label="选择细胞">
+   <button aria-controls="fibro" aria-pressed="true">成纤维细胞</button><button aria-controls="muscle">骨骼肌肌管</button><button aria-controls="granulosa">卵巢颗粒细胞</button>
+  </div>
+  <div class="cases" aria-live="polite">
+   <article id="fibro">
+    <div class="caselead">
+     <div><h3>NIH/3T3 <span>小鼠胚胎成纤维细胞系</span></h3><p>能模拟一群细胞怎样生长。换成“某种营养物会让衰老细胞减少多少”，就要另找功能证据。</p></div>
+     <a href="https://www.atcc.org/products/crl-1658">核对细胞来源</a>
+    </div>
+    <div class="levels">
+     <div><b class="tag yes">有模拟实例</b><h4>细胞数量怎样变化？</h4><p>SimulCell 研究给每个虚拟细胞设定生长和运动规则。论文图 2a 展示了类似 NIH/3T3 的群体在不同血清条件下的生长曲线。</p><div class="refs"><a href="https://www.nature.com/articles/s41540-025-00518-w">SimulCell 原文</a><a href="https://simulcell.ceinge.unina.it/simul/index.php">模拟入口</a></div><small>访问时有网页警告，未核实完整运行。</small></div>
+     <div><b class="tag adapt">要按条件调整</b><h4>营养物可能往哪里走？</h4><p>Mouse-GEM 整理了小鼠的代谢反应。按培养背景限定哪些物质能进出，能推算部分反应可能的范围。真实流量还要结合测量判断。</p><div class="refs"><a href="https://github.com/SysBioChalmers/Mouse-GEM">小鼠通用代谢网络</a><a href="https://cobrapy.readthedocs.io/en/latest/simulating.html">COBRApy 模拟</a></div></div>
+     <div><b class="tag need">要有功能数据</b><h4>衰老相关指标会变多少？</h4><p>先定一个读数，例如同一标准下的衰老染色阳性比例。将处理和同期对照放在一起比较，再看换批次后能否预测这个差值。</p><small>生长慢可能有多种原因。仅凭生长曲线无法认定细胞衰老。</small></div>
+    </div>
+   </article>
+   <article id="muscle">
+    <div class="caselead">
+     <div><h3>C2C12 <span>小鼠成肌细胞分化出的肌管</span></h3><p>有现成 AI 能测量已经拍好的肌管。要提前预测它会长多粗，还要找处理组和对照组的实测记录。</p></div>
+     <a href="https://www.atcc.org/products/crl-1772">核对细胞来源</a>
+    </div>
+    <div class="levels">
+     <div><b class="tag yes">有预训练工具</b><h4>照片里的肌管有多粗？</h4><p>有相差显微图，可试 TRUEFAD-Cells 测直径。若有肌管和细胞核的双通道荧光图，MyoFuse 可估计融合指数，即肌管内的细胞核占比。</p><div class="refs"><a href="https://github.com/AurBrun/TRUEFAD">TRUEFAD-Cells</a><a href="https://github.com/BenLair/MyoFuse">MyoFuse</a></div><small>两种工具测的指标不同。用少量人工测量核对后再批量用。</small></div>
+     <div><b class="tag adapt">要按状态调整</b><h4>能量信号会怎样改变？</h4><p>已有模型描述细胞怎样感知能量、调节合成。主要依据来自未分化的 C2C12 成肌细胞，应用到成熟肌管前要重新核对模型参数和结果。</p><div class="refs"><a href="https://link.springer.com/article/10.1186/s12964-021-00706-1">能量平衡模型</a><a href="https://github.com/MehrshadSD/A-Computational-Model-for-Cell-Energy-Balance-and-Metabolism">公开代码</a></div></div>
+     <div><b class="tag need">要有功能数据</b><h4>下一批肌管会变粗吗？</h4><p>把每批的分化状态、营养条件和直径记录对应起来。先用旧批次相对对照的平均变化预测下一批。再看加入剂量信息后能否更准。</p><small>同一孔拍了很多张照片，仍然没有增加独立分化的批次。</small></div>
+    </div>
+   </article>
+   <article id="granulosa">
+    <div class="caselead">
+     <div><h3>KGN <span>人卵巢颗粒细胞瘤来源的细胞系</span></h3><p>已有 KGN 的营养干预数据，可以直接查。要预测新条件下的激素分泌量，还需要独立实验检验。人原代颗粒细胞和小鼠卵泡的数据要分开看。</p></div>
+     <a href="https://www.cellosaurus.org/CVCL_0375">核对 KGN 来源</a>
+    </div>
+    <div class="levels">
+     <div><b class="tag yes">有公开数据</b><h4>处理后哪些基因有变化？</h4><p>GSE161914 记录了 KGN 接受游离脂肪酸、胰岛素单独或联合处理后的基因表达。可以先查哪些基因有变化，无需训练 AI。</p><div class="refs"><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161914">查看 GSE161914</a></div><small>每个处理的三个重复在测序前被合并，无法从中看出三个重复之间的差异。</small></div>
+     <div><b class="tag adapt">有可借用的模型</b><h4>哪些代谢途径可能参与？</h4><p>Human-GEM 整理了人体内已知的代谢反应。可以从中找出与激素合成有关的途径，再用 KGN 的表达和代谢测量缩小范围。</p><div class="refs"><a href="https://github.com/SysBioChalmers/Human-GEM">人类代谢网络 Human-GEM</a></div><small>这是一套通用的人类代谢模型。仅靠它无法确定一批 KGN 实际分泌了多少激素。</small></div>
+     <div><b class="tag need">预测还需验证</b><h4>能预报雌二醇分泌量吗？</h4><p>一项研究实测了葡萄籽提取物或原花青素 B2 干预后 KGN 分泌的孕酮和雌二醇。看图 7A、7C 就能了解结果。要做预测，还得在新批次检验误差。</p><div class="refs"><a href="https://www.mdpi.com/1422-0067/20/17/4215">查看原文图 7</a></div><small>这项研究与 GSE161914 用了不同的干预，不能把两项研究当成同一批细胞。</small></div>
+    </div>
+   </article>
+  </div>
+  <p class="evidence"><b>怎么理解“能用”</b>　上面列的是公开资源所支持的具体任务。对这三类细胞，暂未查到输入任意营养物、剂量和时间，就能可靠预报衰老比例、肌管直径或激素分泌量的通用模型。</p>
+ </section>
+ </div>
+
+ <section class="wrap chapter" id="train" aria-labelledby="trainTitle">
+  <div class="eyebrow">03　判断投入</div>
+  <h2 id="trainTitle">手头有什么，决定要不要训练</h2>
+  <p class="sub">选最接近的一项。这里给出起步建议，选择过程不需要上传文件。</p>
+  <div class="decision">
+   <div class="choices situation" data-switch="train" role="group" aria-label="选择已有资料">
+    <button aria-controls="paper">只有论文或分组均值</button>
+    <button aria-controls="photo">有原始显微照片</button>
+    <button aria-controls="omics">有基因表达或代谢数据</button>
+    <button aria-controls="matched" aria-pressed="true">有多批处理和对照的功能读数</button>
+   </div>
+   <div class="answers" aria-live="polite">
+    <article id="paper">
+     <h3>先整理证据，暂不训练</h3>
+     <p>可比较哪些干预在相近条件下出现过一致方向，标记需要核实的差别。只有文章里的均值时，无法还原每个培养批次的波动。</p>
+     <p><b>下一步</b>　找能追溯到独立批次的原表。实在找不到，保留文献级别的结论和出处。</p>
+    </article>
+    <article id="photo">
+     <h3>先试现成读图工具，通常无需训练</h3>
+     <p>看清图像类型、比例尺、通道和目标。要测直径，就先检查工具给出的单位和人工测量是否一致。换成另一种染色也要重新检查。</p>
+     <p><b>下一步</b>　把图像读数连回实验批次、孔和对照。这样才有可能把“测这次”推进到“预测下次”。</p>
+     <div class="refs"><a href="#muscle" data-for="muscle">查看肌管实例</a></div>
+    </article>
+    <article id="omics">
+     <h3>先看数据类型，能借用多少就借多少</h3>
+     <p>常规整批细胞的 RNA 测序适合先看整体变化，代谢组能提供物质变化的线索。若有合适的单细胞数据，才考虑试用对应的预训练模型。</p>
+     <p><b>下一步</b>　核对物种、处理和输出。比如 CellGemma 使用人基因符号来预测表达反应。想预测小鼠细胞的功能值，还缺对应的实测证据。</p>
+     <div class="refs"><a href="https://gemma.ai/models/cellgemma/inference/">CellGemma 的输入与输出</a><a href="https://gemma.ai/models/cellgemma/demo/">公开演示</a></div>
+    </article>
+    <article id="matched">
+     <h3>可以试一个小模型，无需从头训练大模型</h3>
+     <p>先看以往同条件下，处理组平均比对照变化多少。若有多档剂量，再画出剂量和结果的关系，用一条简单的曲线试着做预测。</p>
+     <p><b>下一步</b>　留出没参与拟合的一整批做检验。先回答同条件能不能重复。想推到从未见过的营养物，还得另外检验。</p>
+     <div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/40759747/">为什么先比较简单方法</a></div>
+    </article>
+   </div>
+  </div>
+  <details>
+   <summary>以后每次实验，至少把哪些信息连在一起？</summary>
+   <div class="fields">
+    <p><strong>用的什么细胞</strong>　样本编号、物种、细胞系或原代来源、分化或培养阶段、独立批次、供体和孔号。</p>
+    <p><strong>改变了什么</strong>　原本的培养条件、处理物、剂量和单位、作用时间、同期对照编号、采样时间。</p>
+    <p><strong>测到了什么</strong>　指标名称、原始值、单位、测量方法、原图或组学文件位置及质量备注。每条结果都能回到具体样本。</p>
+    <p>已汇总的数据保留汇总层级。一个批次的多张图、多个视野和多次读数应能追溯到同一来源。</p>
+   </div>
+  </details>
+  <details>
+   <summary>为什么“虚拟敲除”的结果可能很难解释？</summary>
+   <div class="fields">
+    <p>有些工具从表达关联推断基因关系，再估计去掉一个基因后哪些关系可能改变。即使给出一张排名表，也不能据此断言某个功能会改善。</p>
+    <p>先问模型输出的是网络关系、表达变化，还是能实测的功能。若还没有同类干预做对照，结果适合提出假设。零变化也可能是模型缺少相关证据。</p>
+    <div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/40759747/">基因干预预测评测</a><a href="https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2026.1900624/full">虚拟细胞的验证路线</a></div>
+   </div>
+  </details>
+ </section>
+ <div class="wrap" id="more">
+  <div class="morebox">
+   <div><h2>方法附录</h2><p>想看预测怎么算、如何验证，可以再做互动练习。</p></div>
+   <div class="jump"><a class="primary" href="methods.html">九个方法练习 <span aria-hidden="true">→</span></a><a class="link" href="review.html">基础复习</a></div>
+  </div>
+ </div>
+</main>
+<footer class="wrap"><div><b>Mlab · 虚拟细胞</b>　公开文献与项目资料整理于 2026 年 12 月</div><a href="#top">回到顶部 ↑</a><small>本页提供资源选型和教学说明，不运行外部生物模型。细胞插图为示意。外部资料需联网阅读。</small></footer>
+<script>'use strict';
+(() => {
+ const groups = new Map();
+ for (const control of document.querySelectorAll('[data-switch]')) {
+  const group = document.getElementById(control.dataset.switch);
+  const options = Array.from(control.querySelectorAll('button[aria-controls]'));
+  for (const button of options) {
+   const id = button.getAttribute('aria-controls');
+   const panel = document.getElementById(id);
+   if (!panel || !group.contains(panel)) throw Error('Missing page section ' + id);
+   groups.set(id, {group,button,options});
+   button.addEventListener('click', () => {
+    select(id);
+    if (location.protocol !== 'file:' && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    const box = control.getBoundingClientRect();
+    if (box.bottom > window.innerHeight * .68 || box.top < 0) control.scrollIntoView({block:'start'});
+   });
+  }
+  const first = options.find(el => el.getAttribute('aria-pressed') === 'true') || options[0];
+  select(first.getAttribute('aria-controls'));
+ }
+ function select(id) {
+  const {options,button} = groups.get(id);
+  for (const opt of options) {
+   const active = opt === button;
+   opt.setAttribute('aria-pressed', String(active));
+   document.getElementById(opt.getAttribute('aria-controls')).hidden = !active;
+  }
+ }
+ function showLink() {
+  const id = location.hash.slice(1);
+  if (/^lab[1-9]$/.test(id)) return location.replace('methods.html#' + id);
+  if (!groups.has(id)) return;
+  select(id);
+  const {group} = groups.get(id);
+  requestAnimationFrame(() => group.scrollIntoView({block:'start'}));
+ }
+ for (const a of document.querySelectorAll('[data-for]')) {
+  a.addEventListener('click', (e) => {
+   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+   const id = a.dataset.for;
+   select(id);
+   if (location.hash === '#' + id) {
+    e.preventDefault();
+    showLink();
+   }
+  });
+ }
+ for (const a of document.querySelectorAll('a[href^="https://"]')) {
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-label', a.textContent.trim() + '（在新标签页打开）');
+ }
+ window.addEventListener('hashchange', showLink);
+ if (document.readyState === 'complete') showLink();
+ else window.addEventListener('load', showLink, {once:true});
+})();
+</script>
+</body></html>

@@ -1,8 +1,10 @@
-# Mlab 虚拟细胞技术全景
+# Mlab 一分钟看懂虚拟细胞
 
-[打开技术全景](https://axy2333axy.github.io/Mlab-virtual-cell/)　·　[方法练习](https://axy2333axy.github.io/Mlab-virtual-cell/methods.html)　·　[回顾基础知识](https://axy2333axy.github.io/Mlab-virtual-cell/review.html)
+[看一分钟示例](https://axy2333axy.github.io/Mlab-virtual-cell/)　·　[30 秒讲稿](https://axy2333axy.github.io/Mlab-virtual-cell/#talk)　·　[单页 PDF](https://axy2333axy.github.io/Mlab-virtual-cell/brief.pdf)　·　[技术与文献](https://axy2333axy.github.io/Mlab-virtual-cell/guide.html)　·　[方法练习](https://axy2333axy.github.io/Mlab-virtual-cell/methods.html)　·　[回顾基础知识](https://axy2333axy.github.io/Mlab-virtual-cell/review.html)
 
-首页以公开资料说明虚拟细胞的主要技术节点。选择成纤维细胞、骨骼肌肌管或卵巢颗粒细胞，查看能复用的资源、局限和需要补充的证据。选择手头材料，判断是否需要训练。首页不运行外部生物模型。方法附录中的互动读数为教学合成，文献发现与演示运算分开标明。没有上传实验数据的功能。答题状态仅保存在浏览器中。
+首页用一个虚构的肌管例子说明怎样先做预测，再用独立实验检验。页面可复制口头讲稿。图像只用于解释原理，演示不调用外部生物模型。
+
+技术与文献页介绍成纤维细胞、骨骼肌肌管和卵巢颗粒细胞可用的公开资源及局限。方法附录中的互动读数为教学合成，文献发现与演示运算分开标明。没有上传实验数据的功能。答题状态仅保存在浏览器中。
 
 ## 方法附录
 
@@ -13,13 +15,13 @@
 
 ## 本地使用与维护
 
-打开 index.html 浏览技术全景。让 methods.html 和 review.html 保存在同一文件夹即可访问方法附录和基础课。旧的首页 #lab1 至 #lab9 链接仍然有效。阅读论文原文需要联网。
+将 index.html、brief.pdf、guide.html、methods.html、review.html 保存在同一文件夹，打开 index.html。原先的首页技术节点、三类细胞、训练建议和 #lab1 至 #lab9 链接均可用。阅读论文原文需要联网。
 
-首页源码在 src/overview.html、src/overview.css 和 src/overview.js。方法课内容在 src/lessons.js，运算在 src/model.js。改动后用 Node.js 在仓库根目录运行以下命令，不需要安装第三方包。
+首页及单页讲解的源码在 src/intro.html、src/intro.css 和 src/intro.js。技术与文献页的源码在 src/overview.html、src/overview.css 和 src/overview.js。方法课内容在 src/lessons.js，运算在 src/model.js。改动后用 Node.js 在仓库根目录运行以下命令，不需要安装第三方包。
 
 ```sh
 node build.mjs
 node check.mjs
 ```
 
-index.html 和 methods.html 均为自动生成的单文件页面。发布时与相应源码一起保存。GitHub Pages 的发布源为 main 分支根目录。
+index.html、guide.html 和 methods.html 均为自动生成的单文件页面。更新打印稿后，在浏览器打开 index.html 并以 A4 纵向打印到 brief.pdf，开启背景图形并关闭页眉页脚，确认正好一页。发布时与相应源码一起保存。GitHub Pages 的发布源为 main 分支根目录。

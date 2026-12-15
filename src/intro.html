@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7fafe">
+<meta name="referrer" content="no-referrer">
+<title>一分钟看懂虚拟细胞 · Mlab</title>
+<meta name="description" content="换一种营养条件，肌管会变粗吗？用一次简单的预测和检验，看懂虚拟细胞能做什么。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Ccircle cx='19' cy='19' r='19' fill='%232f53c6'/%3E%3Ccircle cx='15' cy='20' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23f9bd54'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body id="top">
+<a class="skip" href="#intro">跳到正文</a>
+<header class="wrap bar">
+ <a class="brand" href="#top"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#ffd061"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
+ <nav aria-label="学习资料"><a href="#talk">30 秒讲稿</a><a href="guide.html">技术与文献 <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+ <div class="wash" id="intro">
+ <div class="wrap opening">
+  <section class="lead">
+   <div class="eyebrow">一分钟看懂虚拟细胞</div>
+   <h1>先在电脑里<br>做一次细胞实验</h1>
+   <p>假如多加一种营养成分，肌管会变粗吗？</p>
+   <p><strong>虚拟细胞就是一个电脑模型。</strong>它根据已知的生物规律和过去的实验，估计细胞在不同条件下会怎么变。</p>
+   <p>如果它经常估得准，手头有好几种方案时，就能帮我们决定<strong>先做哪一个实验。</strong></p>
+   <div class="links"><a href="#talk" class="outline">怎么跟老师讲 <span aria-hidden="true">↓</span></a><a class="minor" href="#questions">需要自己训练 AI 吗？</a></div>
+  </section>
+  <section id="demo" aria-labelledby="demoTitle" data-step="0">
+   <div class="cap"><b>用肌管试一次</b><span>虚构示例 · 图为示意</span></div>
+   <div class="stops" aria-label="切换示例步骤" role="group">
+    <button type="button" aria-pressed="true" data-stage="0">1　看过去</button><button type="button" aria-pressed="false" data-stage="1">2　先预测</button><button type="button" aria-pressed="false" data-stage="2">3　看实测</button>
+   </div>
+   <div class="pair" role="img" aria-label="示意图。前两次，额外添加营养成分的那组肌管更粗。">
+    <div><div class="scope" id="control"></div><span>照常培养</span></div>
+    <div class="vs" aria-hidden="true">和</div>
+    <div><div class="scope" id="treated"></div><span>额外加一种营养成分</span></div>
+   </div>
+   <div aria-live="polite" aria-atomic="true" class="verdict"><h2 id="demoTitle">前两次，加了的那组更粗。</h2><p id="demoText">假设做过两次相同的实验。现在换一批肌管，其他条件照旧。</p></div>
+   <button class="primary" id="next" type="button"><span>看电脑怎么猜</span><i aria-hidden="true">→</i></button>
+   <noscript>第三次，电脑也猜加了的更粗。结果两组差不多。这就是为什么要用新实验检验预测。</noscript>
+  </section>
+ </div>
+ </div>
+ <div class="wrap content">
+ <section id="questions" aria-labelledby="whatTitle">
+  <h2 id="whatTitle">电脑究竟能帮到哪一步？</h2>
+  <div class="qa">
+   <div><h3>它凭什么能猜？</h3><p>一种办法是把已知规律告诉电脑，比如营养物进了细胞，可能变成哪些物质。另一种是给它看过去的实验，让它从中找规律。两种办法也可以一起用。</p></div>
+   <div><h3>现在有现成工具吗？</h3><p>有。软件能从照片量出肌管有多粗。有的模型还会预测哪些基因会更活跃。可要提前说出“肌管能粗多少”，还得用实际量出的粗细来检验。</p></div>
+   <div><h3>要从零训练 AI 吗？</h3><p><strong>起步不用。</strong>先把旧记录里的三件事对上，哪组加了什么、哪组用来比较、最后差多少。留一批结果先不看，试试能不能提前说对。</p></div>
+  </div>
+  <details class="one">
+   <summary>如果有一种从没试过的新成分，还能这么猜吗？</summary>
+   <p>光看前两次的结果还不够。换了成分，原来的规律可能就不适用。电脑可以参考相近研究，提出一个值得试的想法，接下来还要用实验核对。</p>
+  </details>
+ </section>
+ <section id="examples" aria-labelledby="exTitle">
+  <h2 id="exTitle">换一种细胞，能问什么？</h2>
+  <p class="hint">先选一个想知道的结果。点开任一行，可以查现成的工具和公开研究。</p>
+  <div class="rows">
+   <a href="guide.html#muscle"><b>肌管 <small>C2C12</small></b><span>换了营养条件，肌管会变粗吗？</span><i aria-hidden="true">→</i></a>
+   <a href="guide.html#fibro"><b>成纤维细胞 <small>NIH/3T3</small></b><span>培养同样长的时间，出现衰老迹象的细胞会少一些吗？</span><i aria-hidden="true">→</i></a>
+   <a href="guide.html#granulosa"><b>卵巢颗粒细胞 <small>KGN</small></b><span>加了这种成分，细胞分泌的雌二醇会变多吗？</span><i aria-hidden="true">→</i></a>
+  </div>
+ </section>
+ <section id="talk" aria-labelledby="talkTitle">
+  <div class="eyebrow">30 秒讲稿</div>
+  <h2 id="talkTitle">可以这样跟老师讲</h2>
+  <blockquote id="speech">老师，虚拟细胞就是用电脑先估一估，细胞在不同条件下会怎么变。比如加一种营养成分，肌管会不会比没加的更粗？我们可以先拿过去的实验找规律，提前写下预测，再用新一批细胞看看准不准。要是经常猜得准，以后有好几种方案，就能帮我们挑出值得先做的。第一步先整理旧记录，不用从头训练大模型。</blockquote>
+  <div class="links"><button class="primary" id="copy" type="button">复制讲稿</button><a href="brief.pdf" class="minor">打开一页版 PDF <span aria-hidden="true">↗</span></a></div>
+  <div id="status" role="status"></div>
+ </section>
+ </div>
+</main>
+<footer class="wrap"><a href="guide.html">技术发展与参考文献</a><a href="methods.html">方法练习</a><a href="review.html">基础课</a><a href="#top">回顶部 ↑</a><small>肌管示例由教学设定生成，用来解释预测与检验。页面没有运行科研模型，也不收集实验数据。</small></footer>
+<section class="sheet" aria-label="一页讲解，供打印">
+ <div class="sheetnav"><b>Mlab　虚拟细胞</b><span>细胞营养学　/　一分钟读懂</span></div>
+ <h1>能不能先在电脑里试一次？</h1>
+ <p><strong>虚拟细胞就是一个电脑模型。</strong>它根据已知的生物规律和过去的实验，估计细胞在不同条件下会怎么变。预测经得起检验，就能帮我们选出值得先做的实验。</p>
+ <div class="sbox">
+  <div class="scap"><h2>多加一种营养成分，肌管会变粗吗？</h2><span>虚构教学示例</span></div>
+  <p>假设前两次做同样的实验，额外加了这种成分的那组肌管都更粗。换到第三批会怎样？</p>
+  <div class="compare">
+   <div><b>实验前，电脑估计</b>
+    <div class="simages"><div><div id="a1"></div>照常培养</div><div><div id="a2"></div>额外添加</div></div>
+    <strong>加了的那组可能更粗。</strong>
+   </div>
+   <div><b>实验后，实际测量</b>
+    <div class="simages"><div><div id="b1"></div>照常培养</div><div><div id="b2"></div>额外添加</div></div>
+    <strong>两组其实差不多。</strong>
+   </div>
+  </div>
+  <p class="sout">这次猜错了。要知道模型有没有用，就要先写下预测，再用它没看过的新结果来检验。偶尔猜对一次也不够。</p>
+ </div>
+ <div class="sline"><h2>现在能做什么？</h2><p>有软件能从照片量出肌管有多粗，有模型能估计处理后哪些基因会更活跃。想提前知道肌管会变粗多少，还要用肌管的实际测量结果来检验。</p></div>
+ <div class="sline"><h2>要从零训练 AI 吗？</h2><p>起步不用。先找几批能互相比较的旧实验。每一批都记清哪组加了什么、哪组作对照、结果差多少。先留一批不看，检验能不能事先说对。</p></div>
+ <div class="sline"><h2>换一种细胞呢？</h2><p>成纤维细胞可以看出现衰老迹象的比例。卵巢颗粒细胞可以看雌二醇分泌量。先选一个能实际测量的结果，再考虑用什么工具。</p></div>
+ <div class="send"><a href="https://axy2333axy.github.io/Mlab-virtual-cell/">打开互动示例 ↗</a><span>资料　<a href="https://github.com/AurBrun/TRUEFAD">肌管图像测量</a>　·　<a href="https://arcinstitute.org/tools/state">基因表达预测</a>　·　<a href="https://axy2333axy.github.io/Mlab-virtual-cell/guide.html">三类细胞的公开研究</a></span></div>
+</section>
+<script>/*JS*/</script>
+</body>
+</html>
