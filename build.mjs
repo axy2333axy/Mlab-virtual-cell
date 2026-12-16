@@ -10,9 +10,9 @@ new Function(actions);
 const home=guide.replace('/*CSS*/',()=>skin).replace('/*JS*/',()=>actions);
 await writeFile(new URL('methods.html',import.meta.url),html);
 await writeFile(new URL('guide.html',import.meta.url),home);
-const [route,look,router,example,labStyle,model,viewer,useStyle,useData,useUI,labModels,labUI,labCSS,archive,lessonData,lessons]=await Promise.all([
+const [route,look,router,example,labStyle,model,viewer,useStyle,useData,useUI,atlas,labModels,labUI,labCSS,archive,lessonData,lessons]=await Promise.all([
  'roadmap.html','roadmap.css','course.js','bench.html','bench.css','insulin.js','bench.js',
- 'uses.css','uses-data.js','uses.js','lab-models.js','lab-ui.js','lab.css','archive.html','roadmap-data.js','roadmap.js'
+ 'uses.css','uses-data.js','uses.js','atlas.js','lab-models.js','lab-ui.js','lab.css','archive.html','roadmap-data.js','roadmap.js'
 ].map(read));
 const [lessonViews,lessonUI]=archive.split('<!--ARCHIVE-UI-->');
 if(!lessonUI)throw Error('Missing archive markup');
@@ -20,7 +20,7 @@ const layout=route.replace('<!--LAB-->',()=>example).replace('/*CSS*/',()=>[look
 for(const file of ['index.html','roadmap.html']){
  const archived=file==='roadmap.html';
  const extra=archived?[lessonData,lessons].join('\n'):'';
- const course="'use strict';\n"+[model,viewer,useData,useUI,labModels,labUI,router.replace('/*ARCHIVE*/',()=>extra)].join('\n');
+ const course="'use strict';\n"+[model,viewer,useData,useUI,atlas,labModels,labUI,router.replace('/*ARCHIVE*/',()=>extra)].join('\n');
  new Function(course);
  const result=layout.replace('<!--ARCHIVE-->',()=>archived?lessonViews:'')
   .replace('<!--ARCHIVE-UI-->',()=>archived?lessonUI:'').replace('/*JS*/',()=>course);

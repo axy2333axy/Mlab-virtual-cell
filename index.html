@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f9ff">
 <title>虚拟细胞能做什么？四种科研用途 · Mlab</title>
-<meta name="description" content="用四篇真实研究讲清虚拟细胞如何筛选候选、估算未测指标、寻找机制和预演方案。附组会讲义、KGN 教学假设与交互模拟。">
+<meta name="description" content="用公开细胞数据筛选新干预物、寻找意外效应、探索调控机制、预演新实验。先看预测，再揭晓实测。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%232658ee'/%3E%3Ccircle cx='15' cy='19' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='10' r='4' fill='%2364e6d5'/%3E%3C/svg%3E">
 <style>:root{--ink:#12233d;--text:#41546e;--muted:#62748e;--blue:#2356d9;--dark:#103da1;--line:#e0e7ef;--paper:#f5f8fc;--shadow:0 6px 23px #20376309;--accent:var(--blue);--pale:#f1f5ff;--soft:#50627f;--mint:#067f77}
 *{box-sizing:border-box}
@@ -901,238 +901,149 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .uSheet:last-child a{font-size:10pt}
 }
 
-/* Four hands-on experiments. The controls and conclusions use the course colours. */
-.demoLinks,.tryLab,.simTop,.simTop a,.simTop b,.simTitle,.simHdr,.simHdr h2,.simHdr button,.simGoal,.simSignRows>div,.simFixed,.simRead,.simLegend,.simWords b,.simVerify,.simNew label,.simLinks,.simLinks a,.simTip,#quickOutput,.simWait{display:flex;align-items:center;gap:8px}
-.demoLinks{gap:20px}
-.demoLinks .tryLab,.demoLinks .tryLab:first-child{color:var(--strong);background:var(--pale);padding:6px 13px;border-radius:9px;font-size:.92rem;font-weight:650;white-space:nowrap}
-.demoLinks .tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
-body[data-view=simulate]>.bar{display:none}
-.simRoom{padding-bottom:30px;--hair:#dee6ef;--fade:#f5f8fd;--navy:#0e2346}
-.simTop,.simTitle,.simHdr,.simRead,.simNew label{justify-content:space-between}
-.simTop{height:62px}
-.simTop b{font-size:1.08rem}
-.simTop b .ic{color:var(--strong)}
-.simTop a{font-size:.9rem;font-weight:590}
-.simTop a:first-child{color:#4c6280}
-.simTitle{margin:24px 0 18px}
-.simTitle h1{font-size:clamp(1.45rem,2.1vw,1.94rem);letter-spacing:0}
-.simTitle span{border-radius:7px;font-size:.84rem;line-height:1.6;font-weight:610;white-space:nowrap;color:#3e5c84;background:#e9eff8;padding:5px 11px}
-.simLayout{display:grid;grid-template-columns:minmax(354px,37fr) minmax(0,63fr);gap:18px;align-items:stretch}
-.simForm,.simOut,.simGuide{border-radius:20px;box-shadow:var(--shadow);background:white;border:1px solid var(--hair);min-width:0}
-.simForm,.simOut{padding:clamp(19px,1.8vw,28px)}
-.simHdr h2{font-size:1.125rem;letter-spacing:.015em}
-.simHdr h2 .ic{color:var(--strong);font-size:1.075em}
-.simHdr button{font-size:.86rem;gap:5px;font-weight:580;color:#4d6788;padding:4px 0}
-.simHdr button:hover{color:var(--blue)}
-.simRoom button:disabled{cursor:default;opacity:.57}
-.simRoom :is(button,input,a):focus-visible{outline:3px solid #60a6ff;outline-offset:3px}
-.simSub{font-size:.9rem;color:#60728a;margin:5px 0 20px}
-.simInputs{font-size:.99rem}
-.simSwitch{display:flex;gap:4px;background:#eef2f8;border-radius:11px;padding:4px;flex:1;min-width:0}
-.simSwitch button{display:block;padding:8px 4px;font-weight:580;flex:1 1 0;color:#475f7e;font-size:.92rem;text-align:center;white-space:nowrap;border-radius:8px;transition:background .14s,box-shadow .14s}
-.simSwitch button:hover{background:#ffffffaa}
-.simSwitch button[aria-pressed=true]{background:white;color:var(--strong);box-shadow:0 2px 7px #29497419,inset 0 0 0 1px #557bac19;font-weight:690}
-.simSwitch button[data-value="1"][aria-pressed=true]{color:#087468}
-.simSwitch button[data-value="-1"][aria-pressed=true]{color:#b54e16}
-.simSwitch button[data-value="0"][aria-pressed=true]{color:#4b5672}
-.simGoal,.simSignRows>div{gap:12px}
-.simGoal>b,.simSignRows b{font-weight:630;min-width:4.4em}
-.simGoal{padding-bottom:15px;border-bottom:1px solid var(--hair)}
-.simGoal .simSwitch button[aria-pressed=true]{color:white;background:var(--strong)}
-.simSignRows{display:grid;gap:12px;margin-top:15px}
-.simSignRows>div:last-child{margin-top:3px;padding-top:14px;border-top:1px solid var(--hair)}
-.simFixed{font-size:.86rem;color:#586e8e;margin-top:15px}
-.simFixed .ic{color:#69809f}
-.simForm input[type=number],.simVerify input{appearance:textfield;-moz-appearance:textfield;border:1px solid #cbd8e8;border-radius:9px;background:#f9fbff;min-width:0;width:100%;padding:7px 8px;text-align:center;color:#233c62;font:650 1rem/1.35 system-ui;font-variant-numeric:tabular-nums}
-.simRoom input[type=number]::-webkit-inner-spin-button,.simRoom input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
-.simRoom input::placeholder{color:#7586a1;font-size:.9rem;font-weight:480}
-.simRoom input[type=number]:focus{background:white}
-.simRoom input[type=number]:invalid{border-color:#d98067}
-.simPair,.simPairHead{display:grid;grid-template-columns:2.6em 1fr 1fr;gap:10px;text-align:center;align-items:center;font-size:.89rem;color:#647a94;font-weight:570}
-.simPairHead{color:#3a5273;margin-bottom:8px}
-.simPairHead small{margin-left:5px;font-weight:470;color:#637795;font-size:.78rem}
-.simPair{margin-top:6px;font-family:system-ui}
-.simPair input[type=number]{padding:5px 3px;font-weight:580}
-.simNew{padding-top:13px;border-top:1px solid var(--hair);margin-top:14px}
-.simNew label{font-size:.95rem;font-weight:650}
-.simNew input[type=number]{width:34%;background:var(--pale);color:var(--strong);border-color:color-mix(in srgb,var(--strong) 35%,white)}
-#simRange{accent-color:var(--strong);margin:8px 0 0;display:block;width:100%;height:24px;cursor:pointer}
-.simRow{display:grid;grid-template-columns:minmax(0,1fr) 31% 3em;align-items:center;gap:11px;margin:10px 0;font-size:.96rem;color:#415c7d}
-.simRow small,.simVerify label small{font-size:.83rem;color:#61758f}
-.simGroup{font-weight:660;font-size:.96rem;margin:14px 0 9px}
-.simLine{padding-top:17px;margin-top:17px;border-top:1px solid var(--hair)}
-.simOut{display:flex;flex-direction:column}
-#simScene{position:relative;margin-top:14px;flex:auto;display:flex;flex-direction:column;justify-content:space-between;color:white;background:radial-gradient(ellipse at 70% 90%,#173e6b,transparent 74%),linear-gradient(116deg,#0a1a38,#0d2953);border-radius:15px;padding:18px 24px 16px;overflow:hidden;isolation:isolate}
-#simScene:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#83c1e426 .8px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(160deg,transparent 3%,black 65%)}
-.simRead{line-height:1.45}
-.simRead small{color:#c3d5f3;font-size:.89rem}
-.simReadNote span{display:block}
-.simReadNote{color:#c6dbf6;font-size:.88rem;text-align:right;line-height:1.7}
-.simBig{font-size:clamp(1.47rem,2.1vw,1.92rem);font-weight:690;color:#91f9e4;line-height:1.4;font-variant-numeric:tabular-nums}
-.simPlot{display:block;width:100%;height:clamp(175px,14.6vw,218px);margin-inline:auto;overflow:visible;font-weight:560;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
-.simPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.simPick button{border:1px solid #a7c4ff40;background:#c6e2ff09;font-size:.88rem;border-radius:10px;text-align:center;padding:8px 4px;color:#d5e4fd;line-height:1.5}
-.simPick button[aria-pressed=true],.simPick button:hover{border-color:var(--tag);background:#cde5ff16;color:white}
-.simPick b{font:700 1.06rem system-ui;color:var(--tag);margin-right:5px}
-.simLegend{justify-content:center;color:#d1e5ff;font-size:.89rem;line-height:1.5;gap:22px;text-align:center}
-.simLegend>span:nth-child(2){color:#69f4d4}
-.simLegend>span:nth-child(3){color:#ffc18b}
-.simWords{margin-top:14px;display:flex;align-items:baseline;gap:9px;font-size:.943rem}
-.simWords b{display:inline-flex;flex:none;gap:5px;color:var(--strong)}
-.simWords p{color:#384e6f;line-height:1.7}
-.simVerify{margin-top:15px;gap:12px}
-.simVerify div{flex:1}
-.simVerify b{display:block;font-size:.95rem}
-.simVerify div small{display:block;color:#63758c;font-size:.8rem}
-.simVerify label{display:flex;align-items:center;gap:7px;max-width:33%}
-.simVerify input{max-width:104px}
-#simReveal{padding:8px 12px;border-radius:9px;background:var(--pale);color:var(--strong);font-weight:620;font-size:.9rem;white-space:nowrap}
-#simReveal:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--strong)}
-.simWait{color:white;justify-content:center;flex:1;flex-direction:column;min-height:222px;text-align:center}
-.simWait>.ic{font-size:2rem;color:#afcfff}
-.simWait p{color:#c6dafc;font-size:.95rem}
-#quickOutput{display:none}
-.simTip{padding:13px 17px;gap:13px;background:var(--pale);border-radius:12px;margin:16px 0;font-size:.95rem}
-.simTip span{color:var(--strong);font-weight:670;flex:none}
-.simTip p{color:#304763}
-.simGuide{border-radius:13px;padding:0 21px}
-.simGuide summary{padding:14px 0}
-.simGuide>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:4px 0 10px}
-.simGuide b{color:var(--strong)}
-.simGuide p{margin:4px 0 9px}
-.simGuide>p{border-top:1px solid var(--hair);font-size:.87rem;color:#546c89;padding:13px 0 6px}
-.simLinks{margin-top:20px;gap:24px}
-.simLinks a{font-weight:600;font-size:.94rem}
-.simLinks .btn{margin-left:auto}
-@media screen and (min-width:990px) and (max-height:805px){
- .simTop{height:50px}.simTitle{margin:13px 0}.simTitle h1{font-size:1.46rem}
- .simRoom .uNav a{padding-block:7px}
- .simForm,.simOut{padding:17px 21px}
- .simSub{margin:2px 0 11px}
- .simSignRows{gap:8px;margin-top:10px}.simSignRows>div:last-child{padding-top:10px}
- .simGoal{padding-bottom:10px}
- .simSwitch button{padding-block:7px}
- .simPair{margin-top:5px}.simPair input[type=number]{padding:4px 3px}
- .simNew{margin-top:10px;padding-top:9px}
- .simPlot{height:177px}
- #simScene{padding:12px 20px;margin-top:8px}
- .simBig{font-size:1.48rem}.simReadNote,.simRead small{font-size:.845rem}
- .simVerify,.simWords{margin-top:10px}.simWords{font-size:.91rem}
- .simTip{margin:12px 0;padding:11px 17px}
- .simGroup{margin-top:10px}.simLine{padding-top:12px}
- .simRoom .simFixed{margin-top:10px}
- .talkPaper .talkSource{margin-top:8px}
+/* Discoveries, four independent activities. */
+.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxBar a,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
+.demoLinks{gap:18px}.demoLinks .tryLab,.caseStart{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
+.caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
+.rxHeader{margin:26px 0 23px;justify-content:space-between}
+.rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
+.rxHeader img{width:120px;height:98px;object-fit:contain}
+.rxHeader p{font-size:1.02rem;max-width:54em}
+.rxShell{display:grid;grid-template-columns:minmax(295px,32fr) minmax(0,68fr);gap:22px;align-items:start}
+.rxPanel,.rxSide,.rxSource{border:1px solid #dbe4f0;background:white;border-radius:20px;box-shadow:var(--shadow);min-width:0}
+.rxPanel{scroll-margin-top:15px;padding:0 clamp(20px,2.4vw,35px) 20px;overflow-wrap:anywhere}
+.rxSide{background:linear-gradient(155deg,#fff 70%,var(--pale) 155%);padding:23px 25px}
+.rxCap{justify-content:space-between;margin-bottom:16px}
+.rxCap button,.rxBack{color:#445f80;font-size:.92rem;font-weight:560}
+.rxCap button:hover,.rxBack:hover,.rxBack .ic{color:var(--blue)}
+.rxSide h2,.rxSource h3{font-size:1.16rem}
+.rxInput{display:block;border:0;margin:0 0 15px;padding:0;min-inline-size:0;font-size:.91rem;font-weight:640;color:#364f71}
+.rxInput legend{padding:0}
+.rxInput select,.rxInput>div{display:flex;margin-top:6px;width:100%;padding:3px;border-radius:10px;background:#eef3fa}
+.rxInput select{border:1px solid #d3deed;padding:10px;font:inherit;max-width:100%;color:var(--ink);background-color:white;text-overflow:ellipsis;cursor:pointer}
+.rxInput select:focus-visible{outline:3px solid #add4ff;outline-offset:2px}
+.rxInput button{font-size:.9rem;text-align:center;flex:1;padding:8px 2px;border-radius:8px;font-weight:530}
+.rxInput button[aria-pressed=true]{color:var(--strong);background:white;box-shadow:0 1px 4px #26477524;font-weight:680}
+.rxKnown{padding:15px 0;border-top:1px solid var(--line);font-size:.936rem;overflow-wrap:anywhere}
+.rxKnown p{line-height:1.66;margin-top:5px}.rxKnown b{color:#107365;gap:7px}.rxKnown.blind b{color:#9a541e}
+.rxTip{font-size:.858rem;line-height:1.7;padding:13px 15px;background:#f1f5fb;border-radius:11px;color:#526681}
+.rxProgress{gap:4%;height:66px;border-bottom:1px solid var(--line);justify-content:space-around}
+.rxProgress button{color:#62768d;font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
+.rxProgress button[disabled]{cursor:default;color:#697d97;font-weight:500}
+.rxProgress button[aria-current]{color:var(--strong)}
+.rxProgress button[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:var(--strong)}
+.rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#edf2fa}
+.rxProgress [aria-current] i{background:var(--strong);color:white}
+.rxStory{margin:22px 0 14px}.rxStory h3{font-size:clamp(1.15rem,1.6vw,1.42rem);margin-bottom:6px}
+.rxStory p,.rxFocus{font-size:.96rem;line-height:1.68}
+.rxChart{padding:14px 20px 11px;background:#f7f9fd;border:1px solid #e7edf6;border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
+.rxLegend{flex-wrap:wrap;gap:6px 14px;color:#546986;font-size:.827rem;margin-bottom:8px;line-height:1.5}
+.rxLegend span{font-weight:630;display:inline-flex;align-items:center;gap:5px}
+.rxChart .rxLegend span:before{content:'';height:9px;width:9px;background:var(--dot);border-radius:3px}
+.rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid #e0e9f5;padding:9px 0}
+.rxName{font-size:.94rem;font-weight:650;line-height:1.38}
+.rxName small,.rxMatrix strong small{display:block;color:#586d87;font-weight:470;font-size:.79rem;margin-top:3px}
+.rxBars>div{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:8px;text-align:right;font:610 .906rem/1.42 system-ui}
+.rxTrack{background:#e6edf7;border-radius:6px;position:relative;height:9px}
+.rxTrack i{position:absolute;top:0;bottom:0;border-radius:5px;animation:rxGrow .26s ease-out;transform-origin:left}
+.rxTrack:before{content:'';height:15px;width:1px;background:#a9b8cc;position:absolute;left:var(--zero);top:-3px}
+@keyframes rxGrow{from{transform:scaleX(.1)}}
+.rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
+.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:#364e6b}
+.rxActions{justify-content:flex-end;padding-top:12px;gap:20px}
+.rxActions .btn{background:#1a4ec8;min-height:44px;color:white}.rxActions .btn:hover{background:#103d9b}
+.rxActions .rxBack{margin-right:auto;white-space:nowrap}
+.rxDetail{border:none}.rxDetail summary{color:var(--blue);font-size:.91rem;padding:7px 0;width:fit-content}
+.rxDetail p{font-size:.91rem;overflow-wrap:anywhere}
+.rxScroll{max-height:345px;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:9px}
+.rxScroll table{min-width:100%;font-size:.87rem;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid #e3eaf5}
+.rxScroll th{position:sticky;top:0;background:#e9f1ff;color:#385576}.rxScroll :is(td,th):first-child{text-align:left}
+.rxScroll tbody tr:nth-child(even){background:#f6f9fe}
+.rxFate,.rxBranches>div,.rxSeed{display:flex;align-items:center;justify-content:center}
+.rxFate{gap:12px;padding:18px 14px;background:linear-gradient(113deg,#151e48,#332969);color:#fff;border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
+.rxFork{line-height:1.8;color:#b3b1e6;font-size:1.43rem}
+.rxSeed{flex-direction:column;gap:6px}
+.rxSeed i{display:block;border-radius:56% 44% 54% 46%;width:40px;height:38px;background:radial-gradient(circle at 61% 46%,#5534a0 18%,#aa95f1 24%,#7666d6 50%,#a9b8ff 77%);border:1px solid #ccdaff;box-shadow:0 0 16px #979dfa45}
+.rxBranches,.rxBadge{display:grid;gap:10px}.rxBranches>div{justify-content:flex-start;gap:7px}
+.rxBranches span,.rxBadge b{background:#ffffff16;border:1px solid #ffffff30;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
+.rxBadge b{background:none;color:#9cf0e3;border-color:transparent;padding-inline:4px}
+.rxMatrix{display:grid;grid-template-columns:15% repeat(3,1fr);font-variant-numeric:tabular-nums;gap:7px;text-align:center;margin:0 auto 10px;align-items:stretch}
+.rxCorner{align-self:center;color:#6a7c96;font-size:.79rem}
+.rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:#284978}
+.rxMatrix strong small{font-size:.78rem}
+.rxSquare{padding:7px 1px;border:1px solid #d3dded;border-radius:10px;min-height:60px;background:rgba(41,101,214,var(--shade));text-align:center;color:#16418c;line-height:1.36}
+.rxSquare:hover{border-color:var(--blue)}
+.rxSquare[aria-pressed=true]{outline:2px solid #2852bf;outline-offset:-2px}
+.rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#415677}
+.rxSquare b,.rxSquare em{display:block;font:700 1.06rem/1.35 system-ui}
+.rxSquare em,.rxLegend em{color:#00685c;font-style:normal;font-weight:700}.rxLegend b{color:#214fba}
+.rxMore{gap:20px;background:var(--pale);padding:14px 24px;border-radius:14px;margin-top:18px}
+.rxMore b{white-space:nowrap}
+.rxSource{padding:20px 25px;font-size:.92rem;margin:20px 0 22px}
+.rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:#57708c;font-size:.84rem}.rxSource p{line-height:1.85}
+.rxEnd{justify-content:space-between;font-weight:580;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.rxEnd a:nth-child(2):not(:last-child){color:#607492;font-size:.9rem}
+@media(max-width:1000px){
+ .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}.rxHeader img{width:94px}
+ .rxProgress{gap:6px}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
+ .rxBranches span,.rxBadge b{padding-inline:5px}
 }
-@media screen and (max-width:1050px){
- .simRoom{width:94%}.simLayout{grid-template-columns:minmax(314px,36fr) minmax(0,64fr);gap:13px}
- .simForm,.simOut{padding:16px}
- .simWords{display:block}
- .simWords p{margin-top:3px}
- .simGoal>b,.simSignRows b{min-width:3.3em}
- #simScene{padding:15px}
- .simPlot{height:auto;min-height:145px}
- .simReadNote{font-size:.8rem}
- .simVerify{gap:9px;flex-wrap:wrap}
- .simVerify div{min-width:130px}
- .simVerify div small{font-size:.72rem}
- .simVerify input{max-width:80px}
- #simReveal{font-size:.84rem;padding-inline:8px}
- .simPair,.simPairHead{gap:7px}
- .simPairHead small{font-size:.7rem}
+@media(max-width:840px){
+ .rxShell{grid-template-columns:100%}.rxSide{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:16px}
+ .rxCap,.rxTip{grid-column:1/-1}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
+ .rxHeader img{display:none}.rxShell{gap:14px}.rxMore{display:block}
 }
-@media screen and (max-width:880px){
- .simForm,.simOut{padding:14px}
- .simTitle h1{font-size:1.25rem}
- .simLayout{grid-template-columns:308px minmax(0,1fr)}
- .simGoal,.simSignRows>div{gap:7px}
- .simSignRows{gap:8px}
- .simRead{display:block}
- .simReadNote{margin-top:6px;text-align:left}
- .simReadNote span{display:inline}.simReadNote span+span:before{content:" · "}
- .simPick{gap:5px}.simPick b{font-size:.94rem;margin-right:0}
- .simPick button{font-size:.8rem}
- .simWords,.simSub,.simGroup,.simInputs,.simTip,.simSwitch button,.simRow{font-size:.88rem}
- .simLegend{font-size:.82rem;gap:12px}
- .simLinks{gap:16px}
- .simLinks a{font-size:.87rem}
- .simVerify label{max-width:50%}
- .simGuide p{font-size:.91rem}
+@media(max-width:700px){
+ .demoLinks{gap:12px;flex-wrap:wrap}.demoLinks .tryLab{padding:6px 8px}
+ .talkSource .demoLinks{margin-top:12px}
+ .uBar .demoLinks a{font-size:.8rem;gap:4px}.caseStart{font-size:.91rem}
+ .rxHeader{margin:19px 0 15px}.rxHeader h1{font-size:1.39rem}
+ .rxHeader p,.rxStory p,.rxFocus,.rxMore p{font-size:.89rem}
+ .rxPanel,.rxSide,.rxSource{border-radius:15px;padding-inline:14px}
+ .rxCap h2{font-size:1rem}.rxInput,.rxCap button,.rxKnown{font-size:.84rem}
+ .rxInput select{height:41px;font-size:.86rem;padding:7px}.rxInput button{font-size:.79rem}
+ .rxSide:has([data-pick=k]) .rxInput,.rxSide:has(#rx-run) .rxInput,.rxSide:has(#rx-pair) .rxInput{grid-column:1/-1}
+ .rxKnown{font-size:.815rem}.rxTip{font-size:.8rem;padding:9px 10px}
+ .rxProgress{height:52px}.rxProgress i{width:20px;height:20px;font-size:.72rem}.rxProgress button{font-size:.79rem}
+ .rxStory{margin:15px 0 12px}.rxChart{padding:12px}.rxName{font-size:.835rem}.rxName small{font-size:.74rem}
+ .rxRow{grid-template-columns:32% 1fr}.rxBars>div{grid-template-columns:1fr 53px;font-size:.785rem;gap:5px}
+ .rxHint{font-size:.86rem;padding:12px}.rxLegend{font-size:.75rem}
+ .rxActions{gap:8px}.rxActions button,.rxEnd a,.rxEnd a:nth-child(2):not(:last-child){font-size:.83rem}
+ .rxActions .btn{padding:9px 13px}
+ .rxFate{font-size:.75rem;gap:3px;padding:13px 4px;min-height:107px}
+ .rxSeed i{width:28px;height:28px}.rxFork{font-size:1rem}.rxBranches>div{gap:2px}
+ .rxBranches span,.rxBadge b{padding:6px 3px}.rxBadge b{padding-inline:0}
+ .rxMatrix{gap:4px;grid-template-columns:16% repeat(3,1fr)}
+ .rxMatrix strong small,.rxSquare span{font-size:.66rem}.rxSquare b,.rxSquare em{font-size:.92rem}
+ .rxSource{font-size:.845rem;margin-block:14px}.rxSource small{font-size:.79rem}.rxEnd{justify-content:space-between}
+ .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
 }
-@media screen and (max-width:760px){
- .demoLinks{gap:11px}
- .demoLinks .tryLab,.demoLinks .tryLab:first-child{font-size:.82rem;padding:5px 9px;gap:4px}
- .talkSource .demoLinks{margin-top:14px;justify-content:space-between}
- .talkSource .demoLinks .uLink{margin-top:0}
- .simRoom{width:min(92%,610px);padding-bottom:20px}
- .simRoom .uNav a{display:flex;padding:8px 3px}
- .simTop{height:52px}.simTop b{font-size:.925rem;gap:5px}
- .simTop a{font-size:.79rem;gap:3px}
- .simTitle{margin:15px 0 12px;align-items:flex-start;flex-direction:column-reverse;gap:6px}
- .simTitle h1{font-size:1.24rem}
- .simTitle span{font-size:.78rem;line-height:1.4;padding:3px 8px}
- .simLayout{grid-template-columns:minmax(0,1fr);gap:12px}
- .simForm,.simOut{padding:16px;border-radius:16px}
- .simHdr h2{font-size:1rem}
- .simHdr button{font-size:.82rem}
- .simSub{margin:2px 0 10px}
- .simGoal,.simSignRows>div{gap:13px}
- .simSignRows{margin-top:10px;gap:7px}
- .simGoal{padding-bottom:10px}
- .simGoal>b,.simSignRows b{min-width:3.9em}
- .simSignRows>div:last-child{padding-top:10px}
- .simFixed{margin-top:10px;font-size:.81rem}
- .simSwitch button{padding:7px 3px}
- .simForm .simRow{margin-top:8px;margin-bottom:8px}
- .simGroup{margin-top:9px}.simLine{padding-top:10px;margin-top:12px}
- .simNew{margin-top:11px;padding-top:10px}
- #quickOutput{display:flex;width:100%;margin-top:12px;border-radius:10px;background:var(--pale);color:var(--strong);font-size:.88rem;justify-content:space-between;padding:10px 12px;line-height:1.55}
- #quickOutput span{white-space:nowrap}#quickOutput b{margin-left:auto;text-align:right}
- #quickOutput .ic{transform:rotate(90deg)}
- #simScene{padding:14px 12px;border-radius:12px;margin-top:8px}
- .simPlot{min-height:0;margin:8px 0}
- .simPick button{padding:7px 3px}
- .simBig{font-size:1.3rem}
- .simReadNote{margin-top:2px}
- .simRead small,.simReadNote,.simLegend{font-size:.8rem}
- .simWords{margin-top:11px}
- .simOut{scroll-margin-top:10px}
- .simVerify{margin-top:12px;gap:8px}
- .simVerify label{max-width:45%}
- .simVerify b{font-size:.88rem}
- .simVerify div small{font-size:.76rem}
- #simReveal{flex:auto}
- .simTip{align-items:baseline;margin:12px 0;padding:12px 14px;gap:10px}
- .simGuide{padding-inline:14px}
- .simGuide summary{font-size:.87rem;padding:11px 0}
- .simGuide>div{grid-template-columns:1fr;gap:6px}
- .simGuide b,.simGuide p{font-size:.875rem}
- .simLinks{display:grid;grid-template-columns:1fr auto;row-gap:12px;margin-top:14px}
- .simLinks a{font-size:.84rem}
- .simLinks .btn{grid-column:2;grid-row:1;padding:8px 12px;min-height:40px}
- .simLinks>a:nth-child(2):not(.btn){grid-column:1/-1}
+@media(max-width:390px){
+ .uBar .demoLinks .ic{display:none}.rxFate{font-size:.675rem}.rxBranches span{padding:6px 1px}
+ .rxProgress i{display:none}.rxChart{padding:9px}.rxKnown p{line-height:1.55}
+ .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
-@media screen and (max-width:430px){
- .simTop .ic,.demoLinks .ic{display:none}
- .simRoom{width:93%}
- .simForm,.simOut{padding:13px}
- .simTitle h1{font-size:1.13rem}
- .simPairHead small{margin-left:3px}
- .simLegend{gap:9px}
- .simReadNote,.simLegend{font-size:.76rem}
- .simPlot text{font-size:18px}.simPlot text[font-size="26"],.simPlot text[font-size="32"]{font-size:28px}
- .simPlot{width:106%;margin-left:-3%}
-}
-@media screen and (max-width:350px){
- .simTop a,.simTop b,.simLegend{font-size:.74rem}
- .simRoom .uNav a{font-size:.78rem}
- .simGoal,.simSignRows>div{gap:6px}
- .simPick button,.simReadNote{font-size:.71rem}
- .simPairHead small{font-size:.66rem}
- .simSwitch button{font-size:.82rem}
- .simVerify div{min-width:115px}
- .simVerify input{max-width:65px}
- .simLinks{gap:9px}
- .simLinks .btn{padding:8px;font-size:.78rem}
+@media(prefers-reduced-motion:reduce){.rxTrack i{animation:none}}
+.rxSwitch{display:flex;align-items:center;gap:6px;width:fit-content;margin:20px 0 -6px;padding:4px;border:1px solid #dae4f4;border-radius:12px;background:#eef3fa}
+.rxSwitch a{padding:7px 18px;font-size:.93rem;color:#405979;font-weight:600;border-radius:8px}
+.rxSwitch a[aria-current]{background:white;color:#1f51c1;box-shadow:0 1px 5px #233e681c}
+.rxContext,.rxDelta{margin:16px 0}
+.rxContext{background:radial-gradient(ellipse at 50% 140%,#214e8b,#0d224b);display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;color:white;padding:24px 6px;gap:10px}
+.rxContext div{display:grid;justify-items:center;align-content:center}
+.rxContext i{width:65px;height:63px;background:radial-gradient(ellipse at 52% 54%,#ad90d9 2%,#57599d 28%,#3b99c8 32%,#32609c 61%,#69c3fe 73%);border:1px solid #82cfe5;border-radius:53% 50% 41% 60%;box-shadow:inset 0 0 8px #81d9f7,0 0 18px #7de2f03a;margin-bottom:12px}
+.rxContext div:nth-child(2) i{transform:rotate(47deg);filter:hue-rotate(28deg)}
+.rxContext div:nth-child(3) i{transform:rotate(-80deg);filter:hue-rotate(-25deg)}
+.rxContext span{font-size:.81rem;color:#c0d6ee}
+.rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e9edf2;align-items:center;font-size:.955rem}
+.rxDelta small{display:block;color:#61768d}.rxDelta strong{font-size:.895rem;color:#007768}
+.rxDelta strong.miss{color:#9a4b14}.rxDelta .myPick{background:#edf4ff;border-radius:10px;box-shadow:inset 3px 0 #2860d2}
+.rxProgress button:enabled:hover{color:var(--strong)}
+@media(max-width:700px){
+.rxSwitch{width:100%;margin:13px 0 0}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
+.rxDelta>div{font-size:.82rem;padding:9px 7px}.rxDelta strong{font-size:.81rem;text-align:right}.rxDelta small{font-size:.76rem}
+.rxContext b{font-size:.9rem}.rxContext i{width:45px;height:45px}
+.rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
 }
 </style>
 </head>
@@ -1181,16 +1092,16 @@ body[data-view=simulate]>.bar{display:none}
     </div>
     <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
      <h1>虚拟细胞<span>能做什么？</span></h1>
-     <p>用四篇真实研究，看懂电脑能预测什么，哪些还得靠实验。</p>
+     <p>先藏起实验答案，让模型预测。再用公开数据看它发现了什么、漏掉了什么。</p>
      <div class="heroActions"><a href="#seminar" id="discuss" class="solid"><svg class="ic" aria-hidden="true"><use href="#u-book"/></svg>开始组会讲解</a><a id="heroLab" class="outline" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a></div>
     </div>
    </div>
   </section>
   <section class="wrap useHome" id="uses">
-   <div class="cap"><div><h2>你现在想解决什么问题？</h2><p>点开一种用途，看真实案例、所需数据和具体做法。</p></div></div>
+   <div class="cap"><div><h2>你想让模型帮你发现什么？</h2><p>选一个问题看真实研究。每种用途都有一份可以动手核对的公开数据。</p></div></div>
    <div id="useGrid"></div>
    <section class="kgnTry" aria-labelledby="kgnTryTitle">
-    <div class="kgnTitle"><div class="kicker">KGN　/　假设练习</div><h2 id="kgnTryTitle">加了营养物 A，雌二醇会变吗？</h2><p>假设用人卵巢颗粒细胞瘤来源的 KGN 细胞做研究。选一选，你手里已经有什么？</p></div>
+    <div class="kgnTitle"><div class="kicker">KGN　/　假设练习</div><h2 id="kgnTryTitle">研究 KGN，该从哪一步开始？</h2><p>假设用人卵巢颗粒细胞瘤来源的 KGN 细胞做研究。选一选，你手里已经有什么？</p></div>
     <div class="kgnBody"><div id="kgnChoices" role="group" aria-label="选择手里已有的资料"></div><div id="kgnAnswer" aria-live="polite"></div></div>
    </section>
    <div class="uState" id="uState"></div>
@@ -1506,147 +1417,125 @@ function setupInsulinLab(){
 }
 const cellLab=setupInsulinLab();
 
-// Four questions share one set of facts across the course, the talk and the handout.
-const uses = [
- {
-  id:"screen", art:1, name:"实验前筛候选", short:"筛候选", when:"实验还没做",
-  question:"这么多候选，先做哪一个？", card:"比较可能的反应，列出最值得先验证的候选。", level:"适合初筛，仍需验证",
-  answer:"可以预测一部分变化，排出哪些候选值得先试，并说清理由。排在第一的候选也可能无效。",
-  data:"目标细胞在正常状态下的基因读数、候选名单，以及候选可能影响哪些环节的证据。",
-  public:"公开的细胞图谱和干预研究能帮忙初筛。查到的关系如果全来自别的细胞，先标明哪里还没在目标细胞里验证。",
-  verify:"先用没参与筛选的已知结果试一下。要说新候选在这类细胞里有效，还要比较处理组和对照组的实际变化。",
-  steps:[
-   ["定下想看到的变化","先选一个可以核对的结果。例如，某类细胞的比例会不会增加？"],
-   ["逐个试，排出先后","用已有资料画出谁影响谁。每次只在模型里改变一个候选，看预测方向和理由是否稳定。"],
-   ["检查名单有没有用","把排名靠前和靠后的候选都拿去核对，看按名单挑选能否比随便挑更常命中。"]
-  ],
-  example:"一个基因失去作用，细胞会走向哪里？", system:"斑马鱼胚胎", tool:"CellOracle", source:"Kamimoto 等 · Nature · 2023 · 图 4", url:"https://www.nature.com/articles/s41586-022-05688-9",
-  prior:"研究者用正常胚胎的单细胞数据，推断哪些基因会影响其他基因。已知 noto 基因失去功能会影响脊索发育。脊索是胚胎早期支撑身体的结构。",
-  model:"用 CellOracle 在电脑里逐个模拟基因失去功能。对 noto 的新预测是，更多细胞会走向另一种组织，叫作脊索前板。",
-  observed:"研究者在 noto 失去功能的胚胎中，确实看到了脊索前板细胞比例上升。这个先前没被注意到的变化得到了实验支持。",
-  lesson:"研究者原来就知道脊索会受影响。模型多指出了一种值得查的细胞，实验支持了这条新预测。",
-  kgn:"还没加过营养物 A，能把它列为候选吗？",
-  transfer:"假设文献分别提到 A 影响蛋白 B、B 影响蛋白 C、C 参与雌二醇合成。先查 B 和 C 在 KGN 里是否存在、每一步是促进还是抑制，再和其他候选比较。只有“影响”两个字，连升降都定不了。",
-  missing:"缺的是 A 处理后 KGN 与对照的雌二醇实测。候选入选的理由可以写清楚，分泌量仍然未知。",
-  say:"别人可以只做过其中几段。我们把这些线索连起来，提出一个以前没测过的预测，再决定把第一轮实验用在哪里。",
-  check:"只知道 A 影响 B、B 影响 C，就能说 A 让雌二醇升高吗？",
-  choices:["能，三段已经连上了","还缺作用方向和细胞证据"], correct:1,
-  reason:"三段关系可能来自不同细胞，其中某一步也可能抑制下一步。能先列入候选，暂时不能判断激素升降。"
- },
- {
-  id:"estimate", art:0, name:"估算未测指标", short:"估指标", when:"做了实验，少测一项",
-  question:"测了基因，能估出蛋白吗？", card:"先找两项都测过的样本，再看漏掉的那项能估多准。", level:"需要配对数据",
-  answer:"相近条件下，两项指标的关系经过检验，就能尝试估算。估算值要单独标记，不能填进原始实测表充当真实结果。",
-  data:"一批同时测过已知指标和目标指标的样本，以及这次只测了前一项的样本。要能对上样本、处理、时间和单位。",
-  public:"公开资料可以当参照，前提是两项来自同一样本或同一独立批次，且条件可比。两篇论文各测一项，不能随意配成一对。",
-  verify:"留出整批测过两项的样本，暂时遮住其中一项。估完再对照原数值。没有这样的检查，不能判断误差有多大。",
-  steps:[
-   ["找成对记录","例如同一个细胞既测了 RNA，也测了表面蛋白。RNA 可以粗略理解为细胞正在读取的基因信息。"],
-   ["遮住一批答案","让模型从其他批次学习两项之间的关系，再只看这一批的 RNA，估计它的蛋白水平。"],
-   ["先报误差，再决定用不用","逐项看估计和实测相差多少，与直接用平均值比较。表现差的指标保留空缺，关键结论优先补测。"]
-  ],
-  example:"只给 RNA，能找回哪些蛋白信息？", system:"人血液免疫细胞", tool:"sciPENN", source:"Lakkis 等 · Nature Machine Intelligence · 2022 · 图 5b", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9979929/",
-  prior:"研究者找来两份人血液免疫细胞资料。两份都测了 RNA 和表面蛋白，其中有 59 种蛋白两份都测过。",
-  model:"让 sciPENN 从第一份资料学习两者的关系。面对第二份资料时，只给它看 RNA，让它估计蛋白水平。",
-  observed:"揭开第二份资料里的实测值后，研究者逐项比较。部分蛋白的变化能估出来，不同蛋白的误差有差别，几种方法的总体差距也不大。",
-  lesson:"这是用数据推算未测指标的例子。它只检验了部分表面蛋白，不能据此推断培养液里的雌二醇也能估准。",
-  kgn:"KGN 做了测序，没测雌二醇，能补吗？",
-  transfer:"先找相似条件下，同批 KGN 既有基因读数、又有培养液雌二醇实测的记录。即使有这些记录，也要看换一批以后误差是否小到足以回答问题。",
-  missing:"只有 RNA 时，可以查合成激素的相关基因有没有变化。无法据此还原那一管培养液里的真实浓度，也不能把估计当成新增的实验重复。",
-  say:"实验漏测了一项，先看有没有两项都测过的样本。把已知答案遮住试一次，就知道能估到什么程度，哪些还必须补测。",
-  check:"两篇论文都用了 KGN，一篇测 RNA，一篇测激素，可以按行配对吗？",
-  choices:["不能，样本对应不上","可以，只要细胞名称相同"], correct:0,
-  reason:"同一种细胞也会有批次和条件差别。需要知道哪份 RNA 和哪份激素读数来自同一次独立实验。"
- },
- {
-  id:"why", art:2, name:"寻找作用机制", short:"找机制", when:"已经看见结果",
-  question:"结果变了，哪一步在起作用？", card:"让不同解释给出可检验的预测，找出最有用的下一项测量。", level:"局部机制可检验",
-  answer:"对一段已知的过程，可以模拟它怎样随时间变化。用新测量排除说不通的解释，剩下的可能还不止一种。",
-  data:"确实观察到的变化、可能的作用关系，以及能区分不同解释的额外读数。想推算变化快慢，还需要多个时间点的实测。",
-  public:"文献能提供作用关系和现成的计算规则。套到另一种细胞前，要核对关键蛋白、反应方向和变化速度是否相符。",
-  verify:"用现有曲线调整模型，再找一项没有用来调模型的测量。最好让两种解释对这项测量给出明显不同的预测。",
-  steps:[
-   ["列出至少两种解释","例如观察到某种蛋白的活性下降。可能是蛋白变少了，也可能是数量没变，活跃的比例降低了。"],
-   ["问清每种解释必须满足什么","把每种说法写成计算规则。要产生同一条下降曲线，蛋白总量应该少多少？"],
-   ["挑一个能分辨的指标","再查或实测蛋白总量。如果它和某种解释必须满足的条件明显冲突，就有理由排除这套解释。"]
-  ],
-  example:"信号变弱，是蛋白被分解了吗？", system:"人脂肪细胞", tool:"通路数学模型", source:"Nyman 等 · Journal of Biological Chemistry · 2014 · 图 3D、3E", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4246081/",
-  prior:"加胰岛素后，传递信号的蛋白 ERK1/2 先活跃起来，后来活性又下降。研究者猜测，蛋白本身可能被分解了。",
-  model:"按他们提出的分解模型，要重现这条曲线，到第 90 分钟，蛋白总量必须减少超过 40%。",
-  observed:"研究者另测蛋白总量，没看到显著下降。按论文估计，90 分钟后最多只少了 10%。这套分解解释被排除了。",
-  lesson:"模拟的价值在于找出能推翻假设的一项测量。这里排除的是论文里这套分解模型，其他解释还要继续检验。",
-  kgn:"假设测到雌二醇升高，能解释为什么吗？",
-  transfer:"一种解释是每个细胞合成得更多，另一种是活细胞变多了。先比较同一时间段内的活细胞数量和每个活细胞对应的激素量，再看相关酶的活性是否也改变。",
-  missing:"想进一步说 A 通过 B 和 C 起作用，还要检验改变 B 的作用后，C 和雌二醇是否也按预测变化。",
-  say:"知道结果以后，最有用的问题是，假如这个解释为真，还必须测到什么？把这个预测拿去核对，就可能排除一个看起来很合理的机制。",
-  check:"若蛋白总量最多减少 10%，能说明什么？",
-  choices:["剩下的解释已经全部证实","要求减少超过 40% 的模型不符合实测"], correct:1,
-  reason:"一次关键测量可以排除与它冲突的模型，其他解释仍可能同时成立。"
- },
- {
-  id:"compare", art:3, name:"预演新方案", short:"比方案", when:"准备改实验条件",
-  question:"分别试过了，一起加会怎样？", card:"在电脑里改剂量、时间或组合，比较尚未做过的方案。", level:"新组合仍在探索",
-  answer:"同一体系里，估计两个已测剂量之间的反应通常更有把握。换成全新组合、极端剂量或另一种细胞，风险就大得多。",
-  data:"同一细胞的对照、单独处理和相应的结果。要看剂量或时间就得有多个剂量或时间点，想学组合作用还需要相关组合的记录。",
-  public:"有些公开研究测了单独和合用条件，可以整组遮住其中一种组合来练习。用基因表达做的练习只能检验基因表达。",
-  verify:"拿一组完全没给模型看过的条件核对。若想判断两种物质有没有协同，还要事先定义预期效果，用独立重复检验偏差。",
-  steps:[
-   ["先定一个简单的比较办法","例如用同一单位，假定两种处理各自带来的变化能相加，先算出一个可比较的预期。"],
-   ["换一个模型没见过的条件","从其余实验学习规律，预测留出的组合。不要把同一组合的一部分细胞留在训练资料里。"],
-   ["用实际合用结果打分","看模型比简单相加好多少，哪些条件容易错。通过检查后，再预测真正没做过的方案，挑最值得检验的一组。"]
-  ],
-  example:"把两种药一起加，哪些基因会变？", system:"人肺癌细胞 A549", tool:"CPA", source:"Lotfollahi 等 · Molecular Systems Biology · 2023 · 图 3A–E", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10258562/",
-  prior:"研究者在同一种细胞上记录了 32 种单药或组合处理的结果。再从中拿出 5 种组合，让模型学习时完全看不到它们。",
-  model:"CPA 从其余实验里学习药物对基因表达的影响，再推算这 5 种组合下的基因读数，和简单算法比较。",
-  observed:"打开留出的实测数据，有的组合预测和实测很接近，有的偏差更大。例如两种药 Panobinostat 和 Alvespimycin 合用时，模型对变化最明显的那批基因预测得较差。",
-  lesson:"模型能推算部分没见过的组合如何改变基因表达。单凭这些读数，还不能断定两种药合用疗效更好。",
-  kgn:"已试过 A 和 D，想知道一起加的效果呢？",
-  transfer:"假设已有对照、单加 A、单加 D 三组的雌二醇数据，可以先估计两种变化相加会怎样。若有其他相似组合的实测，再检查模型能否比简单相加预测得更好。",
-  missing:"只有三组时，还不知道两者是否相互影响。要判断合用效果，还缺合用组及相应的独立重复。",
-  say:"这里已经选好研究对象了，想问的是换个条件会怎样。先用做过但没给模型看的组合考它，才知道值不值得让它推荐下一组。",
-  check:"两种处理分开都有效，可以直接说合用有协同吗？",
-  choices:["还需合用实测和预先定义的比较标准","可以，两种作用都会加强"], correct:0,
-  reason:"合用时可能互相增强，也可能互相抵消。只知道各自的效果，无法区分这些可能。"
- }
+// Public papers and classroom questions. The KGN examples are explicitly hypothetical.
+const uses=[
+{
+ id:"screen",art:1,name:"筛选新干预物",short:"筛干预物",when:"还没确定研究对象",
+ question:"上千种物质，优先试哪几种？",card:"把大名单缩到几种值得实测的候选。",level:"可辅助初筛",
+ answer:"先说清想要的效果，再用模型给候选排序。能用更少的实验找到有反应的物质，这次筛选才有价值。",
+ example:"怎样让原本难识别的肿瘤细胞露出标记？",system:"人甲状腺癌细胞",tool:"CellGemma",
+ source:"Google DeepMind · 2026 · 图 5、表 A.21",url:"https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=85",
+ prior:"一种免疫细胞要认出肿瘤，得先看到它表面的标记 GPNMB。有的肿瘤细胞表面，这个标记很少。",
+ model:"Google 团队在电脑里筛查约 2 万个人类基因和 1.5 万种药物，挑出可能让 GPNMB 表达升高的候选。",
+ observed:"团队从综合前十中挑了五种验证。一种在三种细胞系都使标记增多，两种只在部分细胞中有反应，还有两种没看到明显升高。",
+ lesson:"筛选给出了值得验证的对象。团队还做了免疫细胞共培养实验。只验证了挑出的五项，不能把三项有反应当作整体准确率。",
+ steps:[["定一个能测的目标","先定要找的变化和筛选名额，例如某个标记升高，只能试三种物质。"],["遮住一批已有结果","用其他细胞的反应和目标细胞已有的记录给候选排序。"],["看排前面的是谁","揭开实测，比较模型和简单平均各选中了几个。也看模型漏掉了什么。"]],
+ data:"候选名单、目标细胞的起始数据、可比较的处理记录和明确的目标指标。",
+ public:"先核对 Google 报告表 A.21，再用美国国家癌症研究所的另一套公开数据现场筛选。",
+ verify:"换几种细胞再试。排名靠前不保证有效，单次命中也不能说明模型处处有效。",
+ kgn:"大量营养物里，先挑哪些做 KGN 实验？",transfer:"若目标是雌二醇，可从可能影响合成途径的物质开始。只预测到相关基因变化时，先按线索排序。",
+ missing:"还要测 KGN 处理组和对照组的雌二醇，才能确认分泌是否改变。",
+ say:"模型帮我们决定把有限的实验名额给谁。最有说服力的检验是，同样做三次，能不能比原先的挑法找到更多有用的候选。",
+ check:"候选物排第一，说明什么？",choices:["值得优先验证","已经在目标细胞中生效"],correct:0,reason:"排名只代表模型的判断。查实测结果，才知道这个判断在当前条件下有没有用。"
+},
+{
+ id:"effect",art:0,name:"发现未知效应",short:"看新效应",when:"已经选好一种干预",
+ question:"除了盯着的指标，还会变什么？",card:"一次预测很多基因，寻找漏看的反应。",level:"能找部分反应",
+ answer:"给模型看细胞原来的状态，以及其他细胞受同一种刺激后的变化。让它一次预测一批基因，找出你事先没打算测的反应。",
+ example:"同一种刺激，不同免疫细胞都会怎样变？",system:"人血液免疫细胞",tool:"scGen",
+ source:"Lotfollahi 等 · Nature Methods · 2019 · 补图 5、7",url:"https://www.nature.com/articles/s41592-019-0494-8",
+ prior:"Kang 团队测过多类人免疫细胞接触干扰素 β 前后的基因读数。它是一种能让细胞启动防御反应的信号。",
+ model:"scGen 研究者把某类细胞受刺激后的结果藏起来，让模型从其他细胞学到的变化，推测这一类细胞的反应。",
+ observed:"揭开数据后，部分应答基因的变化能被预测到。换一种细胞，有些反应的强度和排序也会随之改变。",
+ lesson:"如果只查一个熟悉的指标，就看不到其他候选。模型可以给出更长的观察名单，也可能漏掉某类细胞特有的反应。",
+ steps:[["选一种细胞和一种刺激","留出这种细胞受刺激后的所有记录，只看刺激前的数据。"],["让模型找意料之外的变化","从参考细胞学习变化，按预测升幅排列基因。记录名单里原来没有关注的名字。"],["拿实测找遗漏","对照实测升幅最大的几个基因，检查谁被漏掉、谁被高估。"]],
+ data:"不同细胞在同一种刺激前后的成对数据，目标细胞的未处理数据，以及供者信息。",
+ public:"练习从 GEO 的 GSE96583 提取 8 位供者的 6 类细胞，用相似性推算。没有运行论文中的神经网络。",
+ verify:"检查整类细胞留出的误差。基因读数变化还不能说明蛋白、代谢或分泌功能也会改变。",
+ kgn:"原本想研究雌二醇，还该留意什么？",transfer:"可以查同一种物质在相似细胞中还影响哪些基因。若多项变化都指向能量代谢，就多了一条可查的线索。",
+ missing:"要确认功能变化，还需要 KGN 自己的代谢或分泌测量。",
+ say:"把预先只想查的一个指标，扩展成一组有主次的预测。最值得追问的，有时是模型和实验分歧最大的那一项。",
+ check:"模型预测某个基因升高，可以说相应蛋白分泌增加了吗？",choices:["可以直接下结论","只能把蛋白列入待查名单"],correct:1,reason:"基因读数、蛋白水平和分泌量是不同的实验结果，需要分别核对。"
+},
+{
+ id:"why",art:2,name:"寻找新机制",short:"找机制",when:"想知道谁在调控",
+ question:"哪个基因可能改变细胞的去向？",card:"逐个模拟失去作用，找出被忽略的调控因素。",level:"可提机制假说",
+ answer:"从正常细胞的数据推断哪些基因可能相互影响。在电脑里逐个关掉调控基因，看哪些变化值得回到实验中查。",
+ example:"脊索细胞变少，哪些细胞可能变多？",system:"斑马鱼胚胎",tool:"CellOracle",
+ source:"Kamimoto 等 · Nature · 2023 · 图 3–5、附表 4",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
+ prior:"脊索在胚胎早期起支撑作用。研究者已知 noto 失去作用会影响脊索，但还不清楚其他细胞会怎样变。",
+ model:"团队利用 38,731 个细胞的公开图谱和调控信息，逐个模拟 232 个基因失去作用。模型提示另一类细胞会变多，还筛出了新候选 lhx1a。",
+ observed:"noto 突变胚胎中，脊索前板细胞的占比相对增加约 39%。lhx1a 失去作用时，早期脊索细胞积累，成熟脊索细胞占比下降。",
+ lesson:"两个改变都能让成熟脊索细胞减少，背后的过程可能不同。进一步观察早期细胞，才看出发育可能在哪一步受影响。",
+ steps:[["找出正常的发育路线","从不同阶段的细胞读数和已知调控信息，估计基因间的影响。"],["逐个模拟基因失效","看模型预期哪些细胞难以成熟，选择一个可能改变发育方向的基因。"],["比较不同阶段","核对早期、成熟及另一条发育分支的细胞占比，看哪种解释更符合实测。"]],
+ data:"包含不同发育阶段的单细胞数据、基因调控线索和独立的干预测量。",
+ public:"练习重看论文的模型方向，并从作者公开附表 4 读取三组实测占比。网页没有重跑 CellOracle。",
+ verify:"细胞占比能提示发育受阻或分支改变。要证明某一个细胞变成另一种，还需直接追踪它的去向。",
+ kgn:"营养物 A 可能通过哪个基因影响分泌？",transfer:"先从 KGN 本身的调控线索寻找候选。若只知道 B 影响 C，仍可能存在其他路径。",
+ missing:"需要能改变候选环节并同时观察下游及分泌功能的独立证据。",
+ say:"只看终点，两个基因可能表现一样。把发育过程拆开再核对，才有机会分清它们各自可能影响了哪一步。",
+ check:"两类细胞的占比一降一升，就能证明它们发生了转化吗？",choices:["能，数量刚好对应","不能，还要追踪细胞去向"],correct:1,reason:"细胞的生长、死亡和取样也会改变占比。不同组的数据没有记录同一个细胞的去向。"
+},
+{
+ id:"compare",art:3,name:"预演新实验",short:"试新方案",when:"想比较几套实验条件",
+ question:"两种物质一起加，哪组变化最大？",card:"先预测没见过的组合，再用实测找出误差。",level:"组合需单独验证",
+ answer:"让模型学习其他组合的表现，预演一个没见过的组合。一次比较九种浓度搭配，看它选中的方案实测排第几。",
+ example:"没见过的两种药搭配，能提前排出顺序吗？",system:"NCI-60 人肿瘤细胞系",tool:"comboFM",
+ source:"Julkunen 等 · Nature Communications · 2020 · 图 2、4",url:"https://www.nature.com/articles/s41467-020-19950-z",
+ prior:"研究者拿到 60 种细胞系、50 种药物的单独处理记录和 617 组搭配的实验数据。",
+ model:"测试时把一部分药物搭配整体留出，让 comboFM 学习其余搭配的规律，再预测未见搭配下的细胞生长读数。",
+ observed:"研究者用留出的数据逐项核对，还另外做了实验验证。网页可以看见，模型可能选对最强的一格，却把其他格子的数值估偏。",
+ lesson:"预测最值得试哪一组，和准确预测每个数值，是两个问题。要说两种物质有协同作用，还得另外检验。",
+ steps:[["指定要比较的条件","选同一细胞系和一对物质，先读单独处理时的结果。"],["隐藏整对组合","让模型看其他搭配。现在选一格你最想试的方案，对照模型给出的九格预测。"],["比较名次和误差","查实测最强的是哪一格，再看全部九格的误差，和简单办法比较。"]],
+ data:"单独处理、其他组合、不同浓度的生长读数，以及各组对应的细胞系信息。",
+ public:"练习用作者公布的组合留出预测和 NCI-ALMANAC 实测。可切换 5 对组合与 60 种细胞系。",
+ verify:"同一组合的两种书写顺序只算一次。这里比较生长，不据此判断临床疗效或协同作用。",
+ kgn:"分别做过 A 和 D，可以预演一起加吗？",transfer:"如果还有相似搭配的实测，可以检验模型对新搭配的表现。只有两个单独处理组，难以知道它们会不会相互影响。",
+ missing:"要下结论，还需要真实合用组和独立重复。",
+ say:"模型可以缩小下一轮要做的范围。选得准不准、数值差多少、有没有协同，需要分别回答。",
+ check:"合用后的生长比单用更低，就能说有协同作用吗？",choices:["还不能，要比较预先定义的合用预期","可以，只要比两种单用都低"],correct:0,reason:"即使两者互不影响，合用也可能比单用更强。需要合适的参照和独立验证。"
+}
 ];
 
 const useURL=u=>'#use/'+u.id;
 const labURL=u=>'#simulate/'+u.id;
+const primaryLab=u=>u.id==='screen'?'#simulate/cellgemma':labURL(u);
 const useImage=u=>`<img src="${art(u.art)}" alt="">`;
 const useType=u=>'t'+u.art;
 const talkURL=n=>n===1?'#seminar':'#seminar/'+n;
 const useSite='https://axy2333axy.github.io/Mlab-virtual-cell/';
-const teachLine='虚拟细胞是细胞的计算模型。把已知规律和实验数据放进电脑，就能试算改变条件后，细胞的某些反应会怎样变化。';
-const useIntro='它可以帮我们挑候选、估算少测的指标、检验解释、预演新方案。每次都要说清楚，模型算的是什么，又拿什么实验核对。';
+const teachLine='把细胞的部分规律放进电脑，再改变一个条件。真正要问的是，模型能否提前指出一件我们还没测过、也没想到要查的事？';
+const useIntro='先看模型能用什么数据，再看它给出了什么新预测，最后用没参与预测的实验核对。';
 const showRefs={
- arc:['https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up','Arc 2026 挑战赛总结'],
+ arc:['https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up','Arc 2026 挑战赛'],
  review:['https://pubmed.ncbi.nlm.nih.gov/42715312/','25 份数据的独立评测'],
- cell:['https://pubmed.ncbi.nlm.nih.gov/41806832/','Cell · 2026 年整细胞研究'],
+ gemma:['https://huggingface.co/google/cellgemma-e4b','Google 模型说明'],
+ study:[uses[0].url,'Google 研究报告'],
  kgn:['https://pmc.ncbi.nlm.nih.gov/articles/PMC5598505/','KGN 实测研究 · 2017']
 };
 const limits=[
- ['比较成熟','在已验证的一段反应里改条件，或在测过的范围内估中间值。先确认模型在这种细胞和指标上表现可靠。'],
- ['有条件能做','用可比的公开数据筛候选，或用同一批样本测过的两项指标推算其中一项。换一批要重新核对。'],
- ['仍在探索','同时换细胞和处理，或预测从没见过的组合会不会互相增强。与已知实验相差越大，越要谨慎。'],
- ['尚不可靠','任意输入一种新物质，就精确算出人细胞所有变化，或还原某一管样本里从未测过的真实数值。']
+ ['有实际用途','在经过检验的细胞和条件里，给候选排序，挑出值得追加实验的少数对象。'],
+ ['能预测一部分','同一种刺激在不同细胞里可能引起相似反应。某类细胞特有的变化容易漏掉。'],
+ ['机制要再查','虚拟敲除能提示应该查谁。模拟改变一处，现实中还会有其他环节一起变化。'],
+ ['还做不到','给人 KGN 任意加一种新物质，就准确预测每个基因、蛋白和雌二醇分泌量。']
 ];
 const examples2026=()=>[
- ['一定要自己训练 AI 吗？','有已知反应规则时，可以直接计算一段通路。关系很复杂时，AI 也能从大量实例中学规律。先看已有模型和公开数据是否匹配，通常不需要从零训练大模型。'],
- ['比赛里的 AI 已经有多准？',`2026 年 Arc 挑战赛让选手预测 3 种新细胞系里，分别降低 300 个基因的活动后，其他基因的读数会怎样变。前三名都参考了其他细胞的实测反应。冠军得分 0.440，表示从平均反应到独立重复这段距离走了 44%，不能读成“猜对了 44%”。${ref(...showRefs.arc)}`],
- ['为什么换一种细胞就要当心？',`一项研究在 25 份数据上比较了 13 种方法和简单算法，没有一种能在不同细胞类型间一直表现好。能预测基因读数的模型，还要另外检验能否预测分泌量。${ref(...showRefs.review)}`],
- ['现在有完整的虚拟人细胞吗？',`2026 年已有团队在电脑里模拟一种基因组很小的细菌从生长到分裂的过程。人源 KGN 复杂得多，目前不能把它当成能接受任意处理、准确输出所有指标的完整细胞。${ref(...showRefs.cell)}`]
+ ['Google 的 CellGemma 能做什么？',`它用人细胞起始基因读数和处理信息，找出相对常见反应更特殊的基因变化。团队筛出的部分候选得到了蛋白和细胞实验支持。${ref(...showRefs.study)}`],
+ ['它能直接算 KGN 的雌二醇吗？',`模型主要输出基因变化。官方报告的 32 项测试优于平均反应参照，仍缺少对 KGN 分泌量的直接验证。${ref(...showRefs.gemma)}`],
+ ['换一种细胞还准吗？',`2026 年 Arc 挑战赛冠军得到 0.440。以常见反应为 0，独立重复实验为 1，冠军在这段距离上走了 44%。这和猜对多少基因是两回事。${ref(...showRefs.arc)}`],
+ ['要自己训练大模型吗？',`可以先用已有记录和小模型看能不能预测留出的实验。在 25 份数据的比较中，没有一种方法能在不同细胞类型间一直表现好。${ref(...showRefs.review)}`]
 ];
-const kgnProof=`有研究发现，在 KGN 细胞中，一种叫 8-PN 的物质让合成雌激素相关基因的 RNA 增多，相关酶的活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。`;
+const kgnProof='一项 KGN 研究发现，8-PN 使合成雌激素相关基因的 RNA 增多，相关酶活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。';
 const situations=[
- ['只有文献线索','先决定 A 值不值得试','把 A、蛋白 B、蛋白 C 和雌二醇连起来，逐段查证据来自哪种细胞，作用方向是否清楚。可以提出假设，暂时不知道激素会升还是降。'],
- ['只测过基因','先查有没有同批的激素实测','有相似的配对资料，才有机会检验能估多准。缺少参照时，最多看合成激素的相关基因变没变。'],
- ['已测到分泌增加','先区分两种可能','活细胞变多，和每个细胞分泌变多，都可能让培养液里的雌二醇增加。查活细胞数量，可以帮助区分这两种解释。'],
- ['两种物质各试过','先算两种作用相加会怎样','这给合用实验提供了比较标准。还需要实际的合用组，才能判断两者是互相增强，还是互相抵消。']
+ ['有一批候选物','哪几种先做？','明确要提高的指标。能查到同类细胞的干预记录时，先筛出少数候选，给实验留出验证名额。'],
+ ['已经选定 A','还有哪些变化值得查？','从相似细胞对 A 的反应，找出可能一起变化的基因。若没有相近的参考，先承认缺少预测依据。'],
+ ['分泌量已改变','哪些环节可能在起作用？','找出几条不同解释。让每条解释都预言一项额外变化，再挑出最能区分它们的指标。'],
+ ['准备联合干预','哪组搭配值得先试？','先看模型在其他已做过的组合里，能否找回效果较强的那几组。只有 A 和 D 单用结果，还缺合用的信息。']
 ];
 function setKGN(i){
  const u=uses[i];
  $('kgnChoices').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
- $('kgnAnswer').innerHTML=`<h3>${situations[i][1]}</h3><p>${situations[i][2]}</p><a class="uLink" href="${useURL(u)}">看第 ${i+1} 种用途 · ${u.name} ${sym('right')}</a>`;
+ $('kgnAnswer').innerHTML=`<h3>${situations[i][1]}</h3><p>${situations[i][2]}</p><a class="uLink" href="${useURL(u)}">第 ${i+1} 种用途 · ${u.name} ${sym('right')}</a>`;
 }
 function useHome(){
  $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="uCard ${useType(u)}">
@@ -1661,7 +1550,7 @@ function useHome(){
  <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
 }
 function highlight(s){
- return s.replace(/脊索前板细胞比例上升|59 种蛋白|减少超过 40%|最多只少了 10%|5 种组合/g,t=>'<strong>'+t+'</strong>');
+ return s.replace(/1.5 万种药物|同一种刺激|232 个基因|617 组搭配|相对增加约 39%/g,t=>'<strong>'+t+'</strong>');
 }
 function caseEvidence(u){
  return [['已有的观察',u.prior],['模型的预测',u.model],['实测与核对',u.observed]];
@@ -1678,8 +1567,8 @@ function useNav(i){
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
  el.className='wrap '+useType(u);
- el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${talkURL(i+2)}">${sym('book')} 组会讲解</a><a class="tryLab" href="${labURL(u)}">${sym('flask')} 动手模拟</a></div></div>${useNav(i)}
- <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p></div>${useImage(u)}</header>
+ el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${talkURL(i+2)}">${sym('book')} 组会讲解</a><a class="tryLab" href="${primaryLab(u)}">${sym('flask')} 动手模拟</a></div></div>${useNav(i)}
+ <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div>${useImage(u)}</header>
  <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
  <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
  <div class="uTake">${u.lesson}</div><div class="uCite">原文　${ref(u.url,u.source)}</div></article>
@@ -1688,7 +1577,7 @@ function showUse(i){
  ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
  <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
  <section class="uSay"><p>${u.say}</p></section>
- <div class="uBottom"><a class="uLink" href="${labURL(u)}">${sym('flask')} 试一试 · ${u.short}</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <div class="uBottom"><a class="uLink" href="${primaryLab(u)}">${sym('flask')} 试一试 · ${u.short}</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
@@ -1706,12 +1595,12 @@ function showTalk(page){
  let body='';
  if(page===1){
   body=`<div class="uLabel">组会讲解　/　四种科研用途</div><h1>虚拟细胞能帮我们做什么？</h1><p class="talkLead">${teachLine}</p>
-  <div class="talkRows">${talkRows()}</div><p class="talkFoot">第一种帮你决定先研究谁，第四种帮你比较选定对象的不同处理方案。</p>`;
+  <div class="talkRows">${talkRows()}</div><p class="talkFoot">点开一种用途，先看论文，再用“现场模拟”核对没给模型看的数据。</p>`;
  }else if(u){
   body=`<div class="uLabel">${no(i+1)}　${u.name}　/　${u.system}</div><h1>${u.example}</h1>
    <p class="talkLead">${u.answer}</p><div class="talkPoints">${caseEvidence(u).map(([h,p])=>`<div><b>${h}</b><p>${highlight(p)}</p></div>`).join('')}</div>
    <div class="talkFoot">${u.lesson}</div>
-   <div class="talkSource">${ref(u.url,u.source)}<div class="demoLinks"><a class="uLink" href="${useURL(u)}">做法和数据</a><a href="${labURL(u)}" class="tryLab">${sym('flask')} 现场模拟</a></div></div>`;
+   <div class="talkSource">${ref(u.url,u.source)}<div class="demoLinks"><a class="uLink" href="${useURL(u)}">做法和数据</a><a href="${primaryLab(u)}" class="tryLab">${sym('flask')} 现场模拟</a></div></div>`;
  }else{
   body=`<div class="uLabel">总结　/　KGN 假设举例</div><h1>没有人测过 A 对雌二醇的影响，还能研究吗？</h1><p class="talkLead">可以先提出可检验的新假设。下面每条关系都假设有文献支持。</p>
   <div class="uChain">${['营养物 A','蛋白 B','蛋白 C','雌二醇合成'].map(x=>`<b>${x}</b>`).join(sym('right'))}</div>
@@ -1734,7 +1623,7 @@ function printUses(){
  const first=paper(1,'虚拟细胞能帮我们做什么？',`<div class="uQuote">${teachLine}${useIntro}</div>
  <h2>从手里的问题出发</h2>${talkRows(false)}
  <h2>现在能做到哪一步？</h2><div class="uPrintLevels">${limits.map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
- <div class="uQuote">同样是做预测，第一种帮你决定先研究谁，第四种帮你比较选定对象的不同处理方案。每个案例的原文链接都可以直接点击。</div>`);
+ <div class="uQuote">四个实验均可从讲义进入。既可重看 Google 的候选物筛选，也能让浏览器现场拟合模型。所有核对值来自公开研究。</div>`);
  const middle=uses.map((u,i)=>paper(i+2,`${no(i+1)}　${u.name}`,`
  <div class="uQuote"><b>${u.question}</b><p>${u.answer}</p></div>
  <h2>真实案例　·　${u.system}　/　${u.tool}</h2>
@@ -1743,7 +1632,7 @@ function printUses(){
  <h2>具体怎么做？</h2>${caseSteps(u)}
  <h2>需要哪些数据？</h2>${caseData(u)}
  <div class="uQuote"><b>KGN 假设　·　${u.kgn}</b><p>${u.transfer}${u.missing}</p></div>
- <div class="pdfSay"><b>组会可以这样讲</b><p>${u.say}</p></div>`,useURL(u),useType(u))).join('');
+ <div class="pdfSay"><b><a href="${useSite+primaryLab(u)}">动手核对公开数据 ↗</a></b><p>${u.say}</p></div>`,useURL(u),useType(u))).join('');
  const end=paper(6,'回到同一个问题，证据够吗？',`<div class="uQuote"><b>假设　营养物 A → 蛋白 B → 蛋白 C → 雌二醇合成</b><p>KGN 是人卵巢颗粒细胞瘤来源的细胞系。以下用假设的 A、B、C 说明不同资料可以支持的判断，没有给出这项干预的实测结论。</p></div>
  <h2>手里有什么，就从哪里开始</h2>
  ${situations.map(([h,a,p])=>`<div class="pdfQA"><b>${h}　·　${a}</b><p>${p}</p></div>`).join('')}
@@ -1764,404 +1653,326 @@ function initUses(){
  });
 }
 
-// Four deliberately simple classroom models. No experimental measurements or trained weights.
-// Keep unmeasured values separate from measured zero, including during edits.
-function labExample(name){
- switch(name){
-  case 'screen':return {goal:1,A:1,D:-1,F:0,relay:1,focus:'A'};
-  case 'estimate':return {pairs:[[20,26],[40,55],[60,72],[80,104],[100,117]],target:70,actual:null};
-  case 'why':return {base:100,treated:150,before:10,after:null};
-  case 'compare':return {base:100,a:125,d:115,rule:'add',actual:null};
-  default:throw RangeError('Unknown classroom exercise');
- }
-}
-function labNumber(raw,label,positive=false){
- const x=Number(raw);
- if(raw===null||raw===undefined||String(raw).trim()===''||!Number.isFinite(x))throw RangeError('请填好「'+label+'」。空白和 0 的意思不同。');
- if(x<0||x>100000||(positive&&x<.1))throw RangeError('「'+label+'」在演示中可填 '+(positive?'0.1':'0')+' 到 100000。');
- return x;
-}
-function labDirections(s){
- // 0 means unknown here, not 'no effect'. F acts directly on C.
- if(![1,-1].includes(s.goal)||![s.A,s.D,s.F,s.relay].every(x=>[-1,0,1].includes(x)))throw RangeError('请选择作用方向。');
- const paths=['A','D','F'].map(key=>{
-  const direct=key==='F',edge=s[key],effect=direct?edge:edge*s.relay||0;
-  const gap=!edge?key+' 对 '+(direct?'C':'B'):!direct&&!s.relay?'B 对 C':'';
-  return {key,direct,edge,effect,gap,rank:!effect?'unknown':effect===s.goal?'match':'reverse'};
- });
- const group=k=>paths.filter(p=>p.rank===k).map(p=>p.key);
- return {paths,match:group('match'),unknown:group('unknown'),reverse:group('reverse')};
-}
-function labEstimate(s){
- const pairs=s.pairs.map(([a,b],i)=>[labNumber(a,'第 '+(i+1)+' 批活性'),labNumber(b,'第 '+(i+1)+' 批雌二醇')]).sort((a,b)=>a[0]-b[0]);
- if(pairs.length<2)throw RangeError('至少需要两批不同活性的配对数据。');
- if(pairs.some((p,i)=>i&&pairs[i-1][0]===p[0]))throw RangeError('有两批活性相同。这个练习需要不同的活性值，才能找出两侧参照。');
- const x=labNumber(s.target,'新一批的活性');
- const actual=s.actual===null?null:labNumber(s.actual,'核对值');
- const next=pairs.findIndex(p=>p[0]>=x);
- let estimate=null,near=[];
- if(next>=0&&pairs[next][0]===x){
-  near=[pairs[next]];estimate=pairs[next][1];
- }else if(next>0){
-  near=pairs.slice(next-1,next+1);
-  const [lo,hi]=near;
-  estimate=lo[1]+(hi[1]-lo[1])*(x-lo[0])/(hi[0]-lo[0]);
- }
- return {pairs,x,near,estimate,actual,error:estimate===null||actual===null?null:Math.abs(estimate-actual)};
-}
-function labExplain(s){
- // Equal observation time. Amounts are net accumulated pg, counts are time-averaged in 10^4 cells.
- const b=labNumber(s.base,'对照组总量',true),t=labNumber(s.treated,'处理组总量');
- const n=labNumber(s.before,'对照组活细胞数',true);
- const m=s.after===null?null:labNumber(s.after,'处理组活细胞数',true);
- const predictedCount=n*t/b,perBase=b/n,perTreated=m===null?null:t/m;
- const expected=m===null?null:perBase*m;
- const perChange=m===null?null:100*(perTreated/perBase-1);
- return {b,t,n,m,predictedCount,perBase,perTreated,expected,perChange,totalChange:100*(t/b-1)};
-}
-function labCompare(s){
- const b=labNumber(s.base,'对照组',true),a=labNumber(s.a,'只加 A'),d=labNumber(s.d,'只加 D');
- const actual=s.actual===null?null:labNumber(s.actual,'合用核对值');
- if(!['add','multiply'].includes(s.rule))throw RangeError('请选择计算假设。');
- const add=a+d-b,multiply=a*d/b;
- const raw=s.rule==='add'?add:multiply;
- // A negative 'concentration' invalidates that model here. Never silently cut it off at zero.
- const prediction=raw < -1e-9?null:Math.max(0,raw);
- return {b,a,d,add,multiply,prediction,actual,delta:prediction===null||actual===null?null:actual-prediction};
-}
-const labModels={screen:labDirections,estimate:labEstimate,why:labExplain,compare:labCompare};
+// Derived from public data only. See README.md and tools/prepare_atlas.py.
+const atlasData = {"screen":{"lines":["786-0","A498","A549/ATCC","ACHN","BT-549","CAKI-1","CCRF-CEM","COLO 205","DU-145","EKVX","HCC-2998","HCT-116","HCT-15","HL-60(TB)","HOP-62","HOP-92","HS 578T","HT29","IGROV1","K-562","KM12","LOX IMVI","M14","MALME-3M","MCF7","MDA-MB-231/ATCC","MDA-MB-435","MDA-MB-468","MOLT-4","NCI-H226","NCI-H23","NCI-H322M","NCI-H460","NCI-H522","NCI/ADR-RES","OVCAR-3","OVCAR-4","OVCAR-5","OVCAR-8","PC-3","RPMI-8226","RXF 393","SF-268","SF-295","SF-539","SK-MEL-2","SK-MEL-28","SK-MEL-5","SK-OV-3","SN12C","SNB-19","SNB-75","SR","SW-620","T-47D","TK-10","U251","UACC-257","UACC-62","UO-31"],"agents":["2-Fluoro Ara-A","Amifostine","Arsenic trioxide","Axitinib","Bortezomib","Cabazitaxel","Carmustine","Chlorambucil","Cladribine","Crizotinib","Cytarabine hydrochloride","Dacarbazine","Dactinomycin","Daunorubicin hydrochloride","Erlotinib hydrochloride","Estramustine phosphate sodium","Everolimus","Exemestane","Floxuridine","Fulvestrant","Gefitinib","Hydroxyurea","Ifosfamide","Lenalidomide","Lomustine","Megestrol acetate","Melphalan","Methoxsalen","Mitotane","Mitoxantrone","Oxaliplatin","Pemetrexed Disodium","Procarbazine hydrochloride","Quinacrine hydrochloride","Romidepsin","Ruxolitinib","Sorafenib tosylate","Tamoxifen citrate","Teniposide","Thalidomide","Thioguanine","Thiotepa","Uracil mustard","Valrubicin","Vandetanib","Vinblastine sulfate","Vincristine sulfate","Vinorelbine tartrate","Vismodegib","pralatrexate"],"dose":[6e-07,1e-05,5e-07,1e-07,5e-09,5e-09,2e-06,1e-05,2e-08,1e-07,5e-08,5e-06,1e-09,2e-08,2e-07,1e-05,1e-08,1e-05,7e-08,4e-07,1e-06,1e-05,1e-05,3e-06,5e-06,3e-06,1e-06,6e-07,2e-06,5e-08,5e-07,1e-07,2e-06,3e-07,1e-09,1e-06,2e-06,7e-07,1e-07,1e-06,1e-06,1e-06,5e-06,1e-08,2e-07,5e-09,3e-09,1e-07,2.5e-06,6e-11],"growth":[[101.158,101.575,74.838,99.949,99.558,20.227,100.16,95.891,98.31,99.875,101.675,99.1825,98.909,98.769,101.952,101.438,101.675,103.403,84.053,99.41,93.182,100.127,99.327,96.649,96.969,103.225,103.214,103.186,100.291,58.8595,83.18,70.939,102.783,99.059,100.038,100.219,106.26,95.38,94.168,94.751,78.366,100.275,93.467,98.12,98.302,100.505,104.08,95.499,98.668,100.408],[102.31,100.389,92.536,97.701,101.84,36.145,101.79,99.779,101.09,102.536,97.598,102.4535,101.785,100.769,83.373,103.352,97.26,100.611,51.913,99.35,74.27,100.762,99.599,96.781,100.62,96.097,109.238,103.552,101.278,54.543,72.54,60.003,101.704,98.42,94.491,103.366,107.99,98.07,72.973,102.679,100.635,98.804,92.67,101.96,90.211,101.443,104.112,96.721,100.223,102.064],[104.132,102.406,101.557,101.326,91.79,32.51,99.795,92.567,103.382,105.031,64.065,100.709,100.593,99.932,88.821,100.94,78.8,96.1895,36.541,99.61,76.569,102.677,101.475,94.176,99.091,89.024,102.6085,100.155,99.996,41.6705,99.65,77.94,102.481,98.348,96.15,103.465,108.07,95.31,68.352,103.121,85.271,88.85,90.799,102.827,98.057,102.949,100.975,98.301,103.635,97.985],[94.765,99.419,101.465,106.436,97.46,36.803,102.26,83.234,94.393,104.473,56.215,95.709,100.415,99.185,76.154,101.09,102.105,103.465,87.384,101.7,63.005,100.581,97.094,99.304,97.144,98.274,99.1135,105.901,104.627,33.739,87.77,92.088,98.947,95.361,108.345,107.326,100.48,102.1,69.306,100.41,81.205,87.167,72.5435,99.367,95.563,104.592,101.753,98.925,109.021,105.393],[98.881,101.367,84.743,102.94,100.242,4.017,95.03,90.3045,95.331,102.778,97.451,100.3845,96.483,95.984,106.386,104.233,88.475,96.175,89.727,91.62,94.135,104.824,99.616,95.6,100.237,101.874,102.898,103.656,101.695,57.899,91.32,67.425,104.174,103.408,61.211,106.847,106.52,104.8,72.777,104.526,99.067,103.516,79.916,104.475,102.316,100.917,96.52,80.943,102.29,101.964],[93.789,93.019,23.982,106.233,90.895,32.283,102.615,75.541,99.093,99.195,60.651,93.433,95.5,88.837,88.573,98.02,104.185,98.3995,76.97,103.325,68.584,92.078,99.117,93.52,90.448,107.841,91.708,93.471,88.392,46.61,59.69,74.074,96.269,93.161,100.693,95.309,133.57,102.39,70.365,77.945,80.5235,93.094,67.3,92.082,91.101,88.45,98.371,89.983,102.217,97.089],[93.801,96.591,56.131,105.837,99.231,76.579,96.405,74.273,79.459,104.245,-53.512,77.288,96.408,89.566,97.551,103.18,92.725,105.395,0.762,99.865,99.549,90.919,104.042,87.908,94.823,94.259,90.535,96.299,97.987,20.927,72.59,27.608,111.51,98.743,100.1,106.694,104.53,94.12,32.435,87.246,24.501,90.953,47.57,102.052,103.499,96.568,101.847,93.146,104.772,100.165],[109.712,101.3795,82.385,111.376,90.17,28.401,93.04,92.651,99.332,107.424,40.778,101.786,102.005,99.073,107.537,106.852,92.025,104.532,30.621,98.58,97.857,104.266,104.603,96.772,94.164,101.154,106.91,110.833,108.139,26.3715,69.36,33.293,102.232,102.976,98.242,113.285,105.91,92.22,75.646,109.139,90.517,102.156,74.91,101.055,115.02,109.292,101.761,94.814,112.897,101.369],[100.373,99.911,79.436,105.855,87.154,60.115,99.665,100.024,100.697,106.126,97.755,105.384,100.575,102.476,86.907,99.829,91.125,98.54,48.441,96.305,69.501,101.829,99.997,96.322,103.57,104.508,105.974,102.136,101.291,73.507,94.57,82.609,101.123,97.113,89.678,97.423,95.91,93.52,95.969,99.316,51.141,100.99,100.178,98.013,96.254,101.667,101.56,97.007,105.712,98.318],[106.774,103.66,55.133,102.079,99.181,76.934,101.125,103.178,110.343,103.132,103.286,102.418,95.423,101.335,91.175,101.763,110.86,94.904,109.569,99.67,74.186,102.526,101.612,95.069,99.266,92.085,106.263,98.117,98.727,93.14,108.49,110.346,101.086,94.6,87.713,100.337,96.86,99.13,97.688,81.34,80.918,97.789,100.291,95.292,92.025,97.01,99.349,92.807,102.073,99.915],[97.7,103.564,104.029,107.79,97.963,36.813,103.255,102.016,95.494,107.24,80.223,102.729,96.822,101.175,98.843,109.399,98.56,102.084,35.41,106.025,97.263,92.926,103.794,100.742,103.698,106.021,107.013,103.601,99.047,75.0315,89.47,45.736,98.319,95.367,98.679,116.983,111.65,95.47,93.91,102.083,89.255,106.605,95.032,102.861,101.982,98.859,104.104,88.697,106.105,99.397],[100.35,97.963,98.745,101.434,96.814,31.845,97.04,94.893,101.979,101.756,70.791,98.825,99.759,98.387,98.81,100.819,97.34,95.704,44.922,97.91,97.115,96.385,100.307,98.529,93.304,96.639,100.032,102.123,101.783,54.011,94.53,35.766,103.671,92.541,98.426,107.611,102.83,84.57,82.634,90.149,54.851,92.516,90.682,97.871,104.147,99.28,103.691,93.205,103.766,99.302],[105.663,101.475,92.324,105.259,99.386,77.907,102.325,102.6395,98.592,103.291,94.26,103.815,100.486,103.437,102.341,107.493,110.705,97.991,33.498,95.865,92.09,102.16,103.337,98.521,100.107,101.196,107.1345,102.596,99.488,73.326,97.44,69.504,102.327,99.821,100.327,105.915,94.7,98.56,93.869,102.245,70.041,100.79,95.9945,102.225,99.903,101.22,101.677,96.584,103.615,97.393],[119.512,101.642,68.344,99.488,86.046,37.626,97.4,73.07,95.855,113.485,89.763,65.2135,115.542,89.274,101.005,101.184,94.315,103.106,34.085,98.55,97.419,106.883,102.566,85.407,95.179,108.987,98.696,107.953,106.477,-46.2665,90.95,12.123,102.164,120.33,104.556,107.878,140.7,72.09,20.993,105.198,65.494,98.032,46.373,98.959,112.34,105.514,100.954,94.974,113.186,98.186],[99.669,101.3295,92.275,108.275,98.146,49.384,99.08,100.3025,100.984,105.665,60.451,101.786,98.804,105.59,99.362,102.349,96.07,100.565,23.628,91.77,91.4695,102.306,101.774,94.338,102.807,107.552,109.781,102.769,103.766,41.744,107.66,84.567,102.217,98.586,85.252,109.443,67.83,94.45,89.77,100.124,55.666,99.594,95.841,105.412,103.432,101.924,100.985,96.778,106.617,99.206],[98.875,105.058,66.845,105.598,90.935,72.83,101.98,84.902,89.062,102.76,79.664,99.512,95.65,93.281,96.258,108.035,106.165,100.6735,34.008,100.38,83.313,95.476,94.884,97.721,88.779,122.374,98.842,98.012,100.264,47.87,95.08,100.048,98.937,89.386,103.562,102.527,83.48,84.39,73.268,95.707,95.851,97.037,78.238,101.743,96.618,100.976,98.121,89.407,105.966,102.444],[100.761,106.005,79.054,103.824,100.186,-10.848,98.16,94.356,101.519,108.878,86.115,99.149,101.241,100.046,103.002,109.098,99.935,100.146,36.994,92.72,96.191,102.931,104.801,99.73,96.231,109.168,105.999,103.544,98.914,43.461,103.5,90.645,105.179,102.998,48.833,111.662,108.59,97.83,61.842,102.353,93.609,97.266,91.216,100.468,108.189,101.443,105.568,97.027,109.407,102.463],[100.581,102.555,41.436,107.785,106.387,30.483,99.555,96.783,100.061,106.479,78.891,99.539,108.131,97.846,100.724,102.479,84.35,95.9915,48.516,97.14,96.603,103.148,101.933,97.62,99.125,101.813,104.068,99.841,97.808,89.823,90.66,58.204,103.706,101.918,101.869,109.002,105.95,91.72,96.224,99.205,83.246,101.559,94.608,103.17,105.745,99.182,101.638,96.896,106.998,104.569],[96.769,104.082,6.459,100.599,95.33,58.539,100.41,71.801,96.06,102.314,94.98,94.675,98.231,94.993,54.169,104.557,82.48,93.327,81.542,99.21,18.951,96.588,100.382,94.203,93.279,103.119,83.371,94.498,98.879,66.809,94.73,107.232,98.569,101.374,94.607,99.243,99.65,93.09,78.706,98.092,94.494,79.052,65.794,100.168,75.592,96.978,101.892,93.336,101.972,98.103],[102.203,108.828,89.553,90.914,100.588,37.94,85.75,102.193,104.667,95.434,67.14,93.677,99.344,96.716,99.63,100.41,106.17,102.2525,70.575,97.475,96.583,103.04,106.716,95.752,95.529,101.666,107.959,103.703,101.556,68.749,101.96,27.143,99.52,96.894,96.148,107.935,110.74,75.65,74.754,101.749,58.761,100.016,89.899,101.049,97.323,98.199,91.943,77.033,100.269,101.684],[76.19,101.243,16.599,99.276,85.823,48.911,98.54,95.4125,76.902,70.824,107.588,86.432,79.386,89.266,86.675,101.529,97.195,73.575,101.3,96.935,89.834,95.506,79.42,94.33,90.458,101.317,95.119,92.21,84.342,77.5195,116.24,54.535,75.03,95.408,75.76,96.286,102.23,99.43,87.402,91.359,74.482,83.144,96.282,90.777,103.623,83.549,74.546,85.607,87.618,94.316],[100.687,100.288,-63.362,98.678,94.443,63.486,98.965,89.714,98.023,96.692,90.448,76.664,74.583,92.534,98.484,98.358,85.45,94.914,27.948,101.0,95.345,95.952,98.926,95.357,87.062,96.698,96.224,95.007,94.315,45.011,97.3,25.347,96.289,99.303,59.966,94.096,106.67,80.12,66.662,95.455,12.069,97.686,77.466,91.467,97.75,94.062,96.723,92.722,96.357,98.377],[100.276,106.517,101.509,105.355,99.114,27.683,96.35,107.1,104.945,105.855,102.069,108.768,104.274,99.931,106.234,108.074,95.985,100.886,102.363,93.75,98.448,101.067,101.898,98.504,102.079,106.77,109.281,104.379,101.571,84.966,95.37,57.047,104.475,103.555,104.614,109.373,106.71,99.13,99.51,96.927,83.115,105.223,102.296,102.826,105.604,100.683,102.318,95.543,105.518,103.086],[105.786,104.145,118.238,105.188,96.629,73.28,101.56,89.08,105.951,104.481,75.031,104.784,101.384,104.049,100.039,107.71,73.935,105.0965,84.387,93.52,92.734,102.673,107.396,100.837,102.383,109.809,102.327,107.943,107.244,71.758,96.42,86.59,114.522,103.937,-18.322,105.352,98.94,82.61,90.038,103.586,100.15,100.773,87.434,103.024,103.661,101.344,109.115,67.786,106.799,102.496],[104.089,104.166,98.158,99.002,99.16,38.247,103.13,86.5,103.098,100.397,99.25,100.369,101.754,100.074,99.877,114.731,83.345,104.655,51.746,60.24,95.426,94.743,113.013,97.076,102.646,117.445,96.0595,97.895,102.653,67.902,93.76,39.591,100.494,100.262,96.091,103.273,115.02,94.5,75.985,103.557,68.1415,95.568,79.671,100.994,96.214,101.514,101.532,91.62,100.982,101.362],[104.25,107.118,65.69,107.144,99.741,37.796,99.755,83.946,100.263,101.632,84.387,105.1125,101.708,97.462,99.814,103.725,88.185,99.766,41.827,100.23,95.124,100.719,101.134,98.445,87.441,116.121,100.122,105.964,103.403,61.445,90.32,99.77,102.879,99.095,53.053,103.365,96.14,87.47,80.991,103.873,92.875,96.252,77.05,101.489,101.526,103.477,101.853,94.983,102.463,101.941],[105.382,101.249,100.8,105.087,99.28,-14.419,92.97,108.1735,105.752,107.175,103.254,105.244,103.49,105.871,109.912,107.638,96.88,102.3455,103.228,96.525,97.632,107.463,105.965,98.383,108.473,107.527,109.579,104.34,105.135,97.433,99.87,88.891,103.998,102.367,94.178,107.33,97.77,93.33,105.991,99.037,90.905,107.391,104.117,103.667,104.287,95.009,101.837,25.056,111.25,105.907],[100.879,103.833,43.538,97.457,97.464,19.552,100.605,90.383,99.925,100.219,98.399,99.547,97.923,101.039,102.284,101.539,101.495,97.154,23.424,102.83,74.842,97.038,101.555,98.469,99.549,106.565,104.311,100.75,100.804,82.296,89.29,36.225,104.937,100.97,98.504,103.197,118.13,105.7,91.573,99.018,74.432,100.153,79.421,101.478,99.556,99.016,102.244,93.945,100.521,102.046],[114.953,101.97,99.654,98.099,102.603,15.656,95.07,40.6065,94.673,100.608,-87.886,100.655,89.139,73.031,96.488,101.604,96.13,104.6715,-42.494,99.335,98.038,99.776,100.787,104.945,95.674,91.281,62.969,108.77,105.408,-74.203,58.98,-24.285,105.077,94.98,97.19,99.732,103.11,95.58,-78.665,102.673,35.416,53.026,18.86,100.027,102.102,100.746,99.698,78.309,105.49,99.269],[103.906,112.369,78.359,112.936,96.15,50.325,100.6,90.248,104.936,106.117,99.48,106.263,107.094,102.105,96.306,103.884,101.315,97.923,102.06,95.095,91.8935,99.317,101.694,99.628,95.346,113.334,98.705,101.106,102.827,58.265,95.5,93.835,99.804,107.795,75.02,106.01,113.48,97.72,88.285,100.218,95.466,95.593,90.558,97.428,103.535,100.993,109.037,99.738,103.535,100.5],[101.079,97.488,54.546,106.309,87.992,82.524,94.995,92.9165,101.92,104.801,82.311,99.387,97.984,96.295,98.087,102.095,98.295,95.662,80.256,98.97,93.815,100.226,101.888,100.669,96.298,102.266,103.0345,101.083,99.444,76.171,84.48,97.466,101.805,93.233,98.93,100.547,89.54,86.72,78.635,97.534,76.609,94.704,84.831,92.735,103.409,100.49,101.705,92.473,105.343,99.721],[100.551,103.7305,97.64,106.275,98.256,93.031,100.46,106.985,102.92,108.358,98.047,107.728,102.157,101.475,77.617,107.282,102.65,96.9335,89.48,97.58,18.399,102.143,98.669,101.348,104.38,109.65,106.494,100.822,102.88,90.634,106.07,98.673,99.653,101.987,96.955,103.29,102.21,103.62,101.24,96.916,91.688,115.302,106.45,93.452,91.931,100.355,98.226,98.217,105.768,99.269],[103.273,99.734,96.581,100.996,97.397,84.179,101.145,93.2755,106.218,100.216,73.889,97.7425,100.38,97.073,97.8,101.203,91.765,96.7415,22.429,101.82,93.086,98.878,103.233,95.666,100.756,99.348,100.519,100.604,98.343,28.7605,104.55,45.756,106.664,89.674,97.029,99.852,91.68,101.51,46.722,97.891,65.334,86.728,86.4075,100.259,97.105,100.375,104.852,96.655,98.953,98.233],[101.538,104.782,78.737,103.231,96.872,93.78,92.24,77.553,103.308,105.868,74.358,101.015,88.194,98.072,83.45,104.095,93.395,97.995,93.872,91.92,49.6765,99.002,103.87,95.323,91.449,100.57,87.01,98.976,98.241,58.19,81.54,95.862,104.025,95.221,72.107,102.853,93.48,105.13,81.719,97.989,86.088,87.367,67.676,100.415,98.076,98.504,96.802,80.23,104.107,99.513],[97.013,103.471,72.424,106.579,102.289,102.604,96.64,92.323,86.323,105.328,84.794,98.925,101.525,102.42,94.916,104.07,105.09,99.0465,92.299,97.045,89.129,98.548,101.605,94.548,102.624,99.941,103.075,98.762,97.709,96.94,85.24,77.285,101.569,99.613,101.258,104.532,122.0,83.24,101.223,95.928,73.358,100.764,90.428,102.199,102.937,98.957,100.43,99.499,102.178,105.158],[104.408,103.2685,91.84,111.045,100.305,32.885,100.64,95.079,104.993,108.217,92.788,98.869,101.541,102.179,89.477,104.739,116.525,101.039,66.887,104.37,77.705,101.22,103.191,98.553,103.961,107.21,105.774,106.609,102.149,65.275,116.19,67.229,100.816,102.179,96.036,111.419,111.1,87.76,95.721,100.193,71.271,102.914,87.186,100.015,98.307,98.741,103.715,79.807,108.38,101.227],[97.688,102.375,90.182,104.68,98.778,73.333,105.925,104.728,99.682,105.32,102.196,99.9945,101.056,96.824,91.141,102.093,100.535,100.1445,65.625,99.885,87.772,107.84,98.619,101.499,97.292,100.039,108.454,97.739,99.135,86.955,96.88,55.235,97.427,98.908,93.622,108.748,105.57,100.51,95.417,101.026,77.935,101.063,98.254,95.568,101.047,100.389,98.308,94.292,103.948,101.646],[99.418,105.42,84.706,104.137,98.529,29.432,96.93,101.347,102.616,105.547,94.013,101.4675,101.902,102.917,94.012,103.305,82.615,98.312,88.835,99.325,81.989,103.327,102.853,96.555,103.898,108.2,108.0,103.027,102.477,83.001,91.54,87.894,100.092,99.046,86.169,106.711,110.36,79.37,96.853,103.145,61.6355,107.721,94.232,106.246,95.15,102.891,105.981,97.626,102.308,103.184],[97.525,101.69,60.637,102.518,99.221,9.274,101.61,92.633,78.177,101.426,76.172,104.869,96.297,105.165,100.558,106.034,104.21,96.2605,51.266,97.175,88.815,98.339,101.558,99.661,99.224,101.974,105.16,100.722,106.353,64.024,90.33,51.1,102.814,99.747,91.313,106.131,103.51,98.55,91.16,101.958,92.187,96.336,86.808,102.531,99.213,103.364,108.216,98.765,100.938,102.948],[103.574,100.091,99.926,103.662,98.398,88.831,98.2,92.858,101.992,100.679,84.257,103.75,103.371,98.75,101.266,102.505,80.28,94.822,27.085,97.69,92.452,101.08,103.069,93.903,98.945,103.305,101.442,103.027,102.937,72.9795,92.47,29.863,103.045,99.88,97.407,103.038,107.34,89.96,94.76,101.823,92.43,99.171,85.803,92.331,100.73,98.175,102.503,90.683,101.455,99.518],[112.975,79.702,66.209,109.297,104.323,-86.599,94.39,75.309,115.219,113.157,106.263,83.549,102.313,72.112,101.057,103.522,71.5,101.277,-29.004,100.685,106.827,107.902,110.341,82.454,84.697,85.649,108.674,108.115,110.015,28.037,54.43,8.64,119.691,106.944,93.988,108.955,100.71,86.77,27.62,109.105,88.505,96.43,67.712,110.765,111.482,80.528,107.93,57.657,115.527,106.738],[96.342,103.4,61.705,102.189,100.032,77.084,99.67,79.059,94.861,102.128,95.973,99.098,88.983,94.767,96.619,102.054,89.875,94.733,85.487,98.93,91.322,101.27,100.154,95.599,96.099,111.995,96.7815,106.629,103.14,61.366,91.1,78.334,103.993,97.303,66.56,105.198,109.16,87.32,86.027,101.619,98.2755,96.634,70.808,101.872,99.044,100.713,96.062,88.504,96.896,100.55],[105.916,103.178,86.521,107.466,103.42,55.488,97.03,94.266,103.449,108.751,95.75,106.747,101.51,103.385,106.263,106.647,97.315,100.076,78.017,101.27,95.736,103.578,106.908,95.923,92.992,104.524,109.049,103.642,105.492,45.5645,100.37,90.661,108.42,98.636,87.659,112.684,109.78,91.02,86.63,102.439,97.729,95.397,89.048,98.547,107.395,99.772,105.682,91.121,109.341,102.937],[96.65,100.03,100.275,99.612,82.521,65.294,103.67,93.813,96.222,98.313,91.105,97.609,96.915,95.695,98.237,100.564,103.98,97.0,32.349,98.86,94.609,97.546,97.787,93.547,92.504,100.982,98.5085,96.362,96.711,53.603,101.9,68.964,99.268,98.345,109.34,101.157,93.56,99.02,92.91,82.953,61.6975,97.472,93.756,96.764,100.862,93.448,96.12,92.821,101.058,99.07],[100.049,102.087,94.885,78.125,98.252,55.012,101.49,94.54,99.294,101.108,99.227,97.761,103.455,98.813,100.078,104.058,100.785,97.101,34.314,102.92,95.4985,101.14,100.582,95.346,96.78,100.644,102.975,100.96,104.283,36.03,90.2,1.815,100.955,104.151,89.805,100.996,112.65,91.73,92.179,99.118,59.049,98.547,90.562,98.693,100.085,101.106,102.346,91.72,101.246,101.034],[104.971,104.923,79.257,107.093,97.94,27.816,96.75,103.4435,103.316,107.545,91.417,107.568,100.472,97.722,106.683,97.808,100.955,99.7615,81.246,103.885,95.281,103.479,101.237,100.128,102.1,103.393,107.749,104.674,102.165,72.504,95.68,102.49,104.071,102.416,92.037,107.779,97.2,73.43,79.76,104.019,103.474,101.657,103.643,102.016,104.421,101.419,90.418,84.241,108.139,96.367],[103.225,101.626,89.051,106.056,101.977,43.911,96.015,105.496,106.27,109.454,93.457,98.695,100.578,101.47,106.069,101.975,103.57,98.463,95.667,97.515,98.67,98.183,106.026,97.383,102.782,106.955,107.214,106.942,102.164,82.839,96.46,90.248,103.611,99.567,51.817,106.198,95.91,100.23,97.009,104.153,101.92,97.462,98.61,102.545,107.143,104.072,94.35,89.417,111.85,108.066],[105.724,108.19,65.475,113.192,103.492,31.291,90.35,99.709,105.039,108.605,104.224,103.7615,105.818,107.532,101.481,117.527,99.205,96.2375,79.295,92.875,93.709,107.661,105.846,98.661,108.368,116.407,110.5755,108.505,109.559,79.609,89.79,111.339,106.165,110.13,41.418,138.186,96.24,103.03,85.071,110.463,93.3505,106.873,87.9865,103.429,111.761,107.751,97.63,86.477,109.92,107.68],[98.195,100.616,101.983,102.228,96.906,39.218,96.73,100.307,102.0,99.87,98.646,100.417,100.139,99.322,96.854,102.373,106.2,97.9495,19.725,102.355,73.667,101.187,98.552,96.973,100.139,99.632,103.23,102.183,100.349,67.203,101.9,33.406,100.749,99.01,93.395,100.696,112.05,95.85,95.34,91.801,86.967,94.989,100.361,100.998,91.093,101.902,100.216,93.711,101.25,98.057],[104.284,100.895,104.193,99.193,97.715,72.757,100.95,89.941,105.659,97.71,100.035,101.919,101.592,100.44,103.071,102.145,76.4,94.774,49.043,103.64,84.8325,103.078,101.18,92.395,98.415,97.202,102.718,98.568,100.96,44.056,89.55,34.081,97.668,100.94,105.607,94.612,111.54,93.87,88.724,86.804,91.304,94.852,82.082,99.266,95.268,100.899,99.135,94.284,102.324,98.48],[104.76,106.785,91.456,101.289,97.538,36.467,99.81,95.2355,98.324,102.05,85.895,100.462,95.836,98.079,95.429,101.629,84.37,97.3635,62.128,97.46,92.415,99.489,100.2,95.843,96.141,106.996,105.412,102.217,100.678,35.742,97.8,72.44,101.253,97.946,100.592,104.711,108.35,102.96,83.036,99.512,100.747,98.215,88.413,98.74,100.293,97.731,101.194,95.466,101.881,102.88],[100.894,104.784,100.561,97.557,100.356,70.996,103.71,104.354,100.396,103.579,95.792,99.889,100.432,101.842,94.383,101.378,81.88,96.631,74.025,97.49,85.5605,97.819,104.432,90.457,99.638,104.759,106.412,98.173,96.824,58.527,98.88,47.981,103.082,98.097,80.735,110.446,99.88,90.89,97.758,96.557,96.998,99.918,97.546,103.296,99.91,96.777,102.282,96.329,107.313,102.094],[99.71,97.487,74.64,94.376,96.832,-15.287,74.12,22.916,95.586,23.545,99.149,94.521,33.24,42.066,99.358,101.25,102.055,95.403,2.142,95.8,97.662,97.58,99.563,80.477,16.754,99.596,57.461,96.57,93.135,-82.1425,49.0,50.164,99.476,87.273,83.39,109.351,103.2,92.7,-58.921,93.125,39.0,54.663,4.121,97.714,102.58,59.251,70.153,-82.182,98.011,106.756],[103.07,102.995,103.942,108.242,90.325,62.969,97.765,92.58,102.539,104.543,90.019,105.641,98.687,102.633,104.302,105.587,104.375,99.797,52.249,94.82,98.798,105.233,102.241,95.243,98.702,102.93,106.1575,101.209,101.427,68.44,76.07,47.711,102.834,100.677,106.245,108.868,145.95,92.09,84.687,100.564,87.31,102.371,89.546,95.344,107.076,100.925,98.783,93.736,107.251,98.209],[99.214,100.07,80.626,99.954,96.021,39.82,104.14,99.7525,98.23,102.992,102.16,99.431,104.655,99.947,101.306,109.551,82.03,102.08,102.64,76.095,91.186,100.457,101.806,98.53,97.929,79.174,108.871,105.083,104.189,73.766,91.26,92.37,95.977,107.264,107.943,103.803,91.0,83.88,86.595,101.102,100.832,106.596,95.355,104.869,96.625,101.702,101.352,96.096,99.789,101.411],[101.154,102.795,102.371,103.096,99.199,24.873,100.63,95.883,104.209,102.889,86.816,101.257,106.577,98.772,88.59,99.873,99.33,102.568,42.078,100.285,51.207,99.039,102.714,99.549,99.578,105.586,107.191,99.96,99.339,61.603,95.6,16.8,99.883,99.649,95.001,102.363,106.06,100.9,80.903,99.579,89.363,104.462,97.183,99.583,97.806,99.356,102.533,98.261,101.166,100.344],[98.364,99.9835,90.729,93.798,84.908,39.737,104.435,84.916,99.251,101.645,96.62,98.218,99.467,98.062,101.001,105.222,89.49,95.0305,52.922,99.58,92.914,98.427,99.875,92.208,94.458,98.046,100.38,96.317,98.034,33.2405,100.35,59.479,99.617,96.617,92.809,100.297,110.0,86.68,73.665,98.566,78.58,92.977,75.6115,95.017,100.184,100.399,100.884,94.83,101.947,100.731],[103.389,100.785,101.973,104.463,98.25,68.505,102.635,106.65,107.723,102.623,113.155,105.628,103.93,100.839,103.643,101.738,99.21,100.1,100.318,99.49,96.762,103.721,105.217,98.606,106.461,104.995,110.8465,101.621,101.516,102.196,89.97,101.295,106.854,101.31,62.838,109.199,95.36,90.75,97.491,98.449,86.654,108.062,98.547,102.076,104.187,100.431,107.478,100.447,106.038,102.022],[100.326,104.6245,96.94,101.629,101.497,63.473,90.6,94.795,100.764,101.653,92.371,98.837,101.679,98.668,99.212,103.732,100.595,100.311,80.718,94.415,94.126,99.996,101.653,98.321,91.377,102.153,98.509,101.696,102.837,63.374,89.76,86.796,102.083,96.286,89.773,116.708,97.06,91.2,82.82,82.52,77.038,91.678,88.517,101.152,99.268,95.804,101.474,81.538,102.469,98.18],[96.317,99.84,102.877,101.432,96.07,77.897,100.985,92.6065,96.753,98.874,84.611,88.196,99.862,94.184,80.565,101.656,96.37,101.122,55.558,107.215,73.0565,98.493,95.601,101.422,96.255,97.984,100.0155,100.16,98.963,79.2315,102.25,66.241,97.012,95.6,100.407,96.185,130.71,103.99,93.828,99.761,53.94,97.64,90.154,96.394,86.22,98.88,96.327,93.275,96.406,98.58]]},"combo":[{"x":"Bortezomib","y":"Gefitinib","a":[5e-11,5e-10,5e-09],"b":[1e-07,1e-06,1e-05],"fold":2,"p":[[93.6274,89.5983,64.3615,93.8314,89.8587,67.7953,92.2126,86.2411,67.4244],[81.0487,71.4916,47.5638,79.8089,71.7787,49.1187,78.4884,70.2817,51.6503],[82.412,64.5712,47.2151,79.6134,64.1668,50.7615,83.3841,67.5968,51.5689],[82.1767,61.801,27.9873,83.7237,63.0307,27.0332,83.6281,65.5224,36.5473],[87.2452,85.6406,52.1586,90.1843,88.344,55.5268,83.8243,78.4997,51.7048],[86.3313,68.879,10.6975,87.8047,72.2408,13.3727,86.2627,70.8646,18.9899],[95.5985,96.1567,80.9943,95.2812,100.526,91.3575,92.6618,88.6376,66.1738],[82.8807,83.9671,56.1355,83.5131,84.6347,60.2859,85.037,79.4003,54.0943],[74.4182,55.9613,27.3298,75.2249,58.672,32.0523,69.849,50.8976,26.6269],[85.3805,74.5097,51.487,85.4485,74.1358,54.4765,84.974,73.0223,52.3744],[93.7053,99.2315,79.6075,91.8394,99.4639,85.1126,95.7336,97.5396,84.0127],[93.3657,92.5916,69.4174,90.1752,91.0579,69.2564,94.1368,90.3063,69.0694],[92.0351,84.2643,45.6259,93.9562,87.9266,46.7711,94.1247,86.2237,51.8345],[84.1237,85.3326,70.9559,82.4122,90.547,77.5399,80.1544,71.5481,47.937],[94.4003,93.2128,80.3823,93.9811,94.3777,84.6834,88.7959,88.059,76.5124],[86.7698,78.3037,54.9496,89.2326,81.0743,60.5852,90.6484,81.6533,57.1386],[95.2714,96.0885,64.461,90.795,93.1226,65.0641,94.1966,91.2688,67.4442],[90.0702,90.5399,46.8763,89.8908,90.7934,44.7727,90.0931,86.9507,45.4025],[75.6343,29.5599,4.0742,74.7481,30.3738,9.2215,79.4708,37.6225,17.7457],[94.734,92.6851,64.8454,99.1562,100.6124,73.7863,92.0283,87.2257,58.2415],[88.1522,87.9026,67.3645,85.4799,90.6662,70.7795,90.6825,87.4173,70.9613],[92.9013,91.8445,79.5174,92.8168,90.1454,80.2454,93.0741,89.1922,76.1027],[90.6918,90.5857,62.961,91.9453,91.2163,65.7361,92.4782,89.2266,67.7407],[90.0859,91.8012,-3.9688,89.3794,92.4389,-7.5679,88.6121,89.9407,2.6405],[94.1528,92.6395,75.1858,93.5017,92.1345,80.3261,94.9314,88.9966,76.7711],[90.1734,91.3042,73.3303,89.8651,91.2144,74.4318,90.766,88.3069,74.9217],[89.4687,92.0872,69.2134,89.5765,95.816,73.4557,95.8025,93.0343,75.4309],[84.1376,69.1985,43.2323,86.399,71.944,50.1742,82.9319,65.0909,40.9417],[94.6849,86.5087,50.0539,97.5858,93.9644,57.4345,84.601,70.934,21.3858],[87.4735,79.2355,46.1264,91.7797,83.9988,57.2731,89.3634,81.5098,53.4712],[90.5362,79.6676,58.7279,88.0466,83.1987,65.3471,85.5826,73.6492,53.5105],[68.9085,21.3241,0.498,72.0182,26.0964,13.2769,73.4164,29.969,17.7487],[94.8732,88.3718,67.5161,93.0199,88.3462,72.1574,94.1518,85.3592,63.5701],[83.6728,48.0608,15.783,85.4348,50.6042,21.4519,84.1975,50.9248,23.1444],[97.2995,89.2311,59.0232,96.292,91.1547,62.4174,99.9155,90.009,62.9192],[87.1214,81.1376,45.3945,85.7363,79.5764,44.279,83.4113,77.6948,46.3807],[90.7774,85.5172,65.7373,89.6605,84.5544,68.8041,90.1061,82.6254,71.1852],[88.7513,80.2435,23.8382,89.9468,81.5447,20.6152,88.5502,80.5088,32.59],[92.4015,89.6753,59.1982,91.6627,90.0434,59.5396,93.7989,89.8098,64.984],[94.3713,90.1957,67.8048,91.5802,89.5754,67.6717,94.4951,86.7398,65.292],[99.312,103.7855,16.0386,95.421,100.2576,3.6746,90.6983,93.2183,12.2803],[87.6465,84.4408,45.7034,89.3016,83.0702,47.5952,83.1777,79.2009,44.0066],[90.7845,89.2046,75.9326,88.3231,89.21,79.6637,90.2372,86.7716,74.5314],[85.0616,76.5711,71.8283,84.4705,77.0741,78.5534,80.0734,71.4461,65.5358],[93.2937,96.7052,84.1765,92.2108,96.942,85.8442,92.5003,90.2267,77.2736],[84.3037,90.7637,63.861,80.6119,89.1295,63.8091,84.6001,86.7253,66.3671],[89.9382,93.9525,53.7172,90.3121,94.9939,56.7392,91.6049,91.8583,63.9059],[96.4461,99.7065,21.8611,97.1815,101.9174,29.2561,93.0383,92.2997,25.9833],[90.8071,72.26,38.7373,91.9587,71.767,37.9504,93.5758,77.3362,49.8457],[92.1238,85.1513,59.2855,91.1138,82.5023,57.4477,90.2435,81.7669,60.1881],[90.5451,86.1214,77.9911,89.4249,83.2191,80.356,91.8137,84.0064,75.8571],[97.6001,84.3453,42.9909,98.124,85.7601,46.3508,97.1783,83.2187,46.8489],[93.0369,79.4961,-10.9406,95.017,91.8442,-5.7057,92.0504,73.9812,-11.8305],[85.0543,87.7466,80.2912,86.0346,88.884,85.2073,86.2185,84.7505,78.4127],[89.8925,82.3585,56.823,87.3353,80.1683,61.77,87.4047,77.399,61.3659],[85.851,53.4495,26.0207,88.5388,56.7042,28.0171,87.0715,58.8491,35.2168],[84.0076,80.716,69.4011,82.5963,79.2056,75.5996,83.0769,77.8924,66.2009],[88.6061,91.2589,46.4817,87.6335,90.2876,52.9441,87.2097,87.4371,56.6926],[96.7439,89.8657,56.486,93.5402,87.9695,59.3345,92.5983,85.4686,55.9697],[86.8256,73.4178,52.8237,85.4854,73.7396,54.3799,82.1692,70.6363,52.6568]],"v":[[93.129,89.838,66.977,99.748,89.265,73.051,93.471,95.103,72.921],[87.03,77.953,52.82,91.02,73.439,48.197,97.424,77.803,52.758],[93.617,73.368,53.769,97.4,72.504,53.903,98.18,76.22,58.92],[84.059,57.11,23.492,83.176,62.413,21.527,84.736,59.839,23.388],[101.808,104.326,59.755,95.058,92.593,61.953,94.969,97.345,59.577],[86.381,66.576,14.115,89.923,75.898,13.992,93.117,83.161,16.077],[91.337,97.295,87.839,92.318,98.245,86.677,95.276,94.68,78.935],[102.174,89.177,66.514,120.956,105.695,74.679,105.51,97.051,71.434],[100.213,54.106,25.593,101.309,54.846,22.858,101.851,54.833,23.623],[86.611,72.173,52.531,84.815,80.966,53.325,90.914,80.554,55.291],[104.036,99.818,97.41,105.714,103.398,103.513,102.867,109.973,105.308],[103.532,89.381,67.822,98.592,97.272,83.632,117.2,96.092,85.743],[91.095,105.637,49.292,90.128,95.399,58.075,97.51,97.414,56.121],[110.374,99.203,78.788,98.693,100.687,76.143,110.87,100.589,67.852],[94.275,93.694,77.003,105.398,96.269,85.115,101.007,88.724,84.146],[99.939,94.608,73.599,88.178,79.756,64.982,106.851,81.117,67.531],[75.839,93.579,63.345,88.333,95.78,73.294,94.642,100.395,59.875],[97.831,87.537,53.333,101.274,89.989,43.666,97.439,95.846,36.705],[78.798,25.094,1.807,88.248,20.73,1.73,92.977,26.165,6.984],[97.344,97.764,66.73,95.777,103.061,66.134,95.506,102.039,65.764],[81.657,84.412,84.785,76.173,97.878,88.007,110.764,89.655,87.25],[99.555,97.787,78.976,99.349,97.235,81.712,104.044,95.506,85.269],[94.449,94.112,77.191,94.82,95.17,68.147,99.811,97.207,79.949],[102.04,101.706,-18.829,86.618,96.425,-15.886,90.004,103.639,5.074],[96.114,86.187,80.181,87.257,101.45,80.464,100.96,103.214,88.138],[99.205,95.344,83.339,95.0,96.582,79.53,103.635,97.452,86.503],[95.651,96.641,74.47,96.274,100.103,70.582,98.028,93.996,75.678],[101.739,82.08,51.213,101.164,70.334,41.937,99.582,71.685,45.307],[98.864,97.727,53.033,99.618,102.256,54.784,103.205,93.951,54.24],[79.526,69.793,36.339,89.946,79.123,45.818,82.809,85.232,51.561],[97.93,99.942,64.365,113.776,91.833,71.191,116.595,93.489,66.126],[70.223,14.58,-2.856,86.019,11.519,-4.626,77.435,18.721,0.859],[93.374,91.041,76.572,96.269,92.756,81.199,98.478,93.732,80.918],[93.013,48.821,8.62,90.755,51.495,6.676,93.694,39.825,8.287],[89.807,85.941,58.703,89.769,85.427,55.049,93.461,90.356,59.006],[91.629,87.905,54.31,91.612,82.634,48.127,96.769,78.553,47.939],[95.335,81.011,63.375,99.703,91.399,60.062,101.399,83.291,62.732],[91.278,76.194,18.133,102.767,79.499,16.442,96.876,76.866,14.655],[97.97,94.991,56.753,95.082,83.891,56.868,93.51,96.459,60.971],[90.194,92.392,66.617,93.045,91.791,72.077,101.847,85.32,80.717],[93.456,101.127,47.998,109.056,96.958,58.854,100.911,103.514,50.361],[105.014,92.466,54.989,109.236,90.256,62.921,97.095,96.693,54.4],[113.162,91.919,71.428,102.561,89.337,77.235,105.474,101.691,74.226],[106.122,97.21,85.989,113.977,96.942,88.181,111.646,94.6,92.19],[95.752,93.757,84.71,91.317,91.084,85.591,98.509,92.762,93.855],[98.317,86.531,72.214,95.119,95.132,60.285,104.636,84.979,67.788],[94.555,106.415,71.76,92.324,94.549,75.272,95.952,103.12,78.843],[98.61,109.809,36.084,100.102,89.926,31.228,95.459,100.629,51.052],[97.734,74.288,29.694,91.206,72.957,37.331,97.868,77.449,38.866],[86.462,75.511,55.564,92.496,82.23,65.442,98.529,89.293,65.634],[94.132,91.897,74.692,93.93,88.02,88.538,105.312,87.679,83.212],[76.828,84.272,14.166,96.14,74.991,15.634,97.921,89.023,24.824],[87.611,93.297,-43.046,91.693,82.532,-22.367,112.637,89.188,-22.82],[103.213,98.366,99.707,96.668,102.668,93.665,103.897,95.297,95.255],[103.652,95.499,72.067,95.113,91.279,54.258,96.279,90.775,71.425],[92.701,51.744,34.208,100.026,57.507,29.054,105.861,58.022,30.949],[104.999,93.608,73.683,104.438,96.873,74.328,105.177,95.139,74.594],[100.23,94.19,59.382,91.626,97.066,53.554,105.795,106.518,68.124],[97.384,93.354,68.327,87.594,94.208,69.352,100.896,91.693,65.391],[86.891,70.411,44.814,86.771,70.514,44.639,87.221,68.887,45.018]],"sa":[[97.174,102.782,99.558],[103.082,104.842,101.84],[91.593,93.4,91.79],[96.499,100.284,97.46],[98.943,103.432,100.242],[90.761,92.377,90.895],[100.144,97.626,99.231],[91.526,93.667,90.17],[87.845,86.749,87.154],[99.876,98.667,99.181],[101.912,107.902,97.963],[97.644,95.001,96.814],[99.245,97.002,99.386],[85.265,84.705,86.046],[99.446,98.749,98.146],[90.86,99.808,90.935],[101.223,98.696,100.186],[103.001,101.016,106.387],[96.758,95.461,95.33],[101.401,99.591,100.588],[86.6,88.104,85.823],[95.275,92.85,94.443],[100.089,102.764,99.114],[96.782,99.768,96.629],[96.791,103.152,99.16],[99.31,100.568,99.741],[98.07,101.535,99.28],[96.458,102.041,97.464],[103.74,103.702,102.603],[95.378,96.877,96.15],[87.512,88.059,87.992],[97.947,100.816,98.256],[97.19,97.4,97.397],[96.161,102.272,96.872],[102.083,103.037,102.289],[100.156,105.476,100.305],[98.139,97.061,98.778],[100.228,104.664,98.529],[100.837,103.181,99.221],[95.971,98.68,98.398],[103.072,102.399,104.323],[101.283,104.261,100.032],[102.412,101.267,103.42],[84.618,83.735,82.521],[97.784,98.831,98.252],[97.597,100.54,97.94],[100.336,108.174,101.977],[103.879,106.053,103.492],[95.642,100.942,96.906],[99.096,98.695,97.715],[98.712,94.167,97.538],[97.413,99.072,100.356],[95.969,96.971,96.832],[90.775,90.729,90.325],[95.668,106.064,96.021],[98.315,101.952,99.199],[85.174,84.808,84.908],[100.618,102.72,98.25],[100.227,101.384,101.497],[96.672,98.112,96.07]],"sb":[[92.829,93.264,75.166],[86.629,75.668,54.828],[94.306,74.661,56.116],[81.546,64.017,25.887],[94.042,88.876,63.525],[88.409,75.261,18.465],[94.742,99.509,87.393],[96.341,96.725,73.126],[91.929,58.003,31.43],[84.976,75.816,54.037],[98.515,100.902,93.849],[97.169,95.853,79.259],[94.65,94.073,64.413],[94.447,97.432,86.101],[98.448,91.893,84.76],[92.162,85.868,62.502],[97.723,102.016,68.719],[94.655,98.549,42.215],[92.843,29.596,7.783],[98.409,96.028,70.498],[101.77,93.225,95.428],[101.139,96.051,85.499],[96.256,103.335,76.921],[95.913,98.101,-8.915],[91.315,95.464,81.591],[95.331,98.658,83.985],[95.783,97.848,74.881],[96.508,74.524,44.454],[97.014,96.025,59.392],[89.068,83.599,55.626],[103.227,87.412,74.898],[78.88,15.805,1.706],[98.828,92.212,80.498],[89.301,48.003,11.902],[94.617,89.256,63.898],[88.351,77.137,50.549],[93.467,90.936,70.601],[96.374,85.34,22.95],[92.014,86.664,54.636],[96.95,91.081,76.451],[97.438,106.827,20.135],[95.451,95.727,54.843],[103.913,100.886,78.094],[104.553,91.845,91.299],[93.444,94.247,86.958],[98.459,96.259,68.545],[92.363,111.263,70.492],[95.386,97.871,43.229],[93.407,77.963,38.852],[95.408,80.857,61.121],[97.549,94.704,89.314],[98.294,80.348,28.088],[104.621,90.051,-10.516],[95.283,95.522,95.97],[92.518,96.398,69.712],[96.45,56.411,31.13],[94.124,90.617,80.578],[93.513,106.716,60.556],[91.724,92.372,69.428],[85.859,72.324,46.926]]},{"x":"Cabazitaxel","y":"Crizotinib","a":[5e-10,5e-09,5e-08],"b":[1e-08,1e-07,1e-06],"fold":7,"p":[[72.7126,77.8951,67.8329,24.1736,26.9622,25.6002,9.386,13.0738,18.9284],[86.0209,89.8162,70.6554,44.411,45.8372,30.7202,17.5544,22.3814,23.0184],[65.7687,65.6854,31.5563,32.7068,30.9269,1.1363,21.5757,19.7324,12.093],[88.4855,94.2687,65.6347,37.0138,34.53,14.8916,25.3928,22.5141,28.4293],[76.329,84.7449,85.1734,5.6987,11.6348,11.3229,-32.444,-28.8045,-6.8331],[80.749,86.4354,46.6897,26.3093,24.5629,-4.6027,3.8245,1.4016,-1.5973],[97.1792,93.3156,15.7884,54.2698,50.2091,-31.5744,-55.8611,-60.1289,-87.6203],[89.6264,88.4511,58.0755,15.217,10.3372,-19.3229,-19.4943,-22.0146,-16.9774],[98.9838,101.5127,81.226,52.5367,53.9693,28.3536,-19.6358,-19.703,-21.8652],[72.8555,76.2109,64.3831,26.9634,27.8486,14.5431,-8.2583,-6.4304,6.9061],[69.0048,73.7644,52.5448,35.6004,38.4487,13.2063,-1.5853,5.2586,2.9433],[68.1225,67.9646,35.016,30.5799,27.4407,-0.6574,3.2345,1.429,0.2427],[85.4091,88.9064,74.6097,55.8465,57.6988,42.3676,12.9095,12.7337,11.3682],[93.9091,97.4896,33.25,12.7703,16.5127,-53.9084,-59.5261,-64.8896,-80.4894],[67.1015,73.8219,66.1657,24.2216,27.6113,24.198,11.5701,12.9234,28.9557],[90.1886,91.0255,65.4981,67.5046,65.6906,40.9929,43.3357,42.2538,40.8728],[58.6552,65.1214,60.8308,-27.2276,-21.5806,-22.1655,-64.8148,-61.7357,-36.7891],[73.9819,73.9588,53.9683,21.8149,20.0212,3.7323,4.1209,1.2157,10.7927],[92.0831,94.2292,80.1949,59.8179,61.0687,45.6671,26.1248,30.2177,30.8728],[79.7098,69.4989,-49.5376,6.6784,-3.9572,-105.1008,-6.8083,-14.5106,-73.5017],[88.1482,71.4356,5.9309,41.492,20.9334,-16.7332,11.4509,-8.04,-10.6275],[89.4076,94.0333,73.3323,46.715,41.4083,20.5077,28.9041,29.9318,33.477],[84.2288,93.8133,90.6291,18.1979,25.1486,21.218,-31.6968,-27.4611,-16.2276],[68.7136,73.1893,53.0397,34.4045,33.4239,15.0299,29.4609,30.8752,42.6718],[71.3956,77.1846,51.8124,38.6945,40.9106,17.039,16.018,21.1839,20.762],[77.8144,81.1602,62.5747,39.4653,40.6968,22.7796,21.0067,24.4826,31.3881],[60.9338,63.8126,18.482,-22.8072,-19.0604,-65.3621,-34.2133,-29.4967,-43.5092],[75.5358,81.577,72.883,13.3717,18.0483,7.4027,-7.2477,-4.8974,10.9457],[87.2593,80.2461,-68.8162,30.7517,23.5153,-106.5188,-67.2723,-67.6775,-115.2233],[60.0612,70.2543,44.2044,15.548,16.9928,-6.662,-6.7013,-1.5097,-3.7965],[77.8304,75.2329,36.4085,24.9842,17.2916,-18.2613,-20.8721,-26.4874,-30.913],[101.2787,101.98,91.5842,93.5369,94.463,75.2867,20.9053,22.115,25.6062],[90.1476,92.9309,65.6784,69.6805,70.0255,36.5112,6.5373,8.5006,1.1948],[94.5934,101.0325,72.3088,81.8118,88.545,50.8996,-5.098,-0.2223,4.181],[95.4568,100.1925,92.2342,92.0438,91.3836,77.1708,67.5658,70.2233,70.5491],[83.2181,83.8885,74.3757,18.6182,14.4194,4.2834,-47.4206,-50.256,-32.9412],[87.0298,90.3897,83.6515,59.7194,61.494,49.4167,23.3452,29.5836,37.4657],[75.4217,80.1297,62.5713,31.1834,32.8517,15.254,-0.9821,1.6878,-3.1771],[63.3654,68.2625,55.5389,10.4771,12.2427,6.4396,-1.134,1.7777,7.1451],[94.9907,98.5934,72.8024,88.1605,90.5462,55.8844,33.1842,33.906,27.2324],[51.2612,56.2342,30.9888,-71.219,-75.4988,-94.0128,-88.206,-89.1647,-86.8116],[92.1002,100.3346,86.3787,79.6267,81.778,61.2478,15.1024,17.7031,16.3585],[52.6985,61.8251,47.7214,10.1711,12.9895,-0.0014,-2.1568,0.1537,9.7889],[87.798,90.5016,60.508,51.1218,47.1657,18.959,11.667,11.7853,2.5497],[82.017,91.4622,82.8088,40.5881,41.567,38.023,-29.3937,-29.1938,-15.4216],[74.1076,79.9835,60.1042,21.4175,27.152,2.8998,-23.4648,-18.2588,-16.7869],[78.0344,85.9082,69.7177,39.6281,44.5947,28.3019,24.5561,30.5649,37.7153],[85.5954,95.2416,85.7486,10.945,11.1085,-1.8887,-15.3838,-6.6965,13.6267],[89.3554,91.8659,80.3592,37.0776,39.5514,30.2743,10.7414,14.418,20.7431],[97.7822,94.4117,75.7368,75.5583,73.9531,48.6736,11.7475,10.6783,10.2297],[76.7568,80.5613,62.9333,30.9769,33.7969,14.5374,3.1637,7.2956,9.6812],[89.9509,99.038,81.7688,55.6708,59.5044,41.508,-20.5038,-18.134,-10.4352],[80.9658,10.94,-89.1603,-40.2202,-93.8826,-128.6562,-86.6454,-116.6519,-119.521],[57.7476,62.6896,33.7036,17.3986,17.436,-10.7537,18.1561,16.6141,15.9551],[79.838,81.1083,73.029,38.7951,40.5598,30.2546,27.1483,29.9589,46.2475],[61.9212,67.1326,60.745,23.6379,25.889,23.2636,9.1883,9.9611,17.2368],[85.5305,90.8719,77.9382,35.3245,33.3809,19.4815,2.2879,3.8167,9.8483],[80.8833,91.6498,83.4511,47.422,53.6904,40.2322,37.4965,43.8567,54.5708],[83.4782,92.7671,64.9007,58.9863,63.0804,31.1451,14.2134,16.9671,10.0118],[96.5209,96.5084,88.8402,76.6173,75.1591,67.0981,20.917,17.993,21.7167]],"v":[[90.247,83.383,64.774,28.041,28.486,34.349,12.27,13.959,26.211],[81.879,97.428,67.162,50.253,47.81,46.645,28.368,35.204,33.758],[37.92,71.594,49.255,28.832,32.339,24.536,16.448,14.664,24.97],[64.418,49.943,43.453,29.559,35.582,26.732,23.136,24.044,28.894],[72.694,107.412,92.138,15.035,19.508,38.14,-17.158,-23.11,6.247],[56.105,60.185,33.866,16.69,28.666,7.39,7.098,4.224,10.032],[90.014,91.286,9.807,79.788,75.915,-28.468,-59.136,-59.426,-45.262],[68.286,85.006,52.464,8.495,10.223,-14.685,-15.772,-30.49,-4.095],[87.693,83.663,64.083,47.052,39.923,5.426,-37.233,-31.81,-33.839],[80.451,95.175,77.497,36.497,42.219,43.558,-4.759,0.46,25.806],[58.681,93.709,63.13,35.144,40.64,38.083,2.531,5.189,27.152],[65.397,77.372,48.471,33.453,35.917,21.943,6.422,7.697,18.29],[87.448,88.91,65.244,65.391,79.176,17.536,12.697,10.724,10.26],[93.561,92.132,18.635,19.281,43.945,-59.044,-68.929,-69.507,-67.879],[60.959,51.635,59.855,33.011,29.072,33.284,16.181,12.922,19.105],[84.199,85.513,69.807,62.25,71.319,44.678,46.241,43.665,40.549],[57.06,77.341,71.886,0.217,8.684,13.311,-65.039,-57.104,-43.638],[94.783,83.992,73.308,23.276,24.802,18.982,5.036,3.951,4.729],[90.61,87.716,73.943,56.097,56.855,51.199,21.221,33.759,33.949],[99.436,83.709,-53.083,16.252,16.463,-59.706,3.599,2.895,-59.763],[94.73,56.928,16.06,46.672,42.482,13.865,10.543,10.094,5.541],[92.064,99.173,66.478,50.114,40.043,33.589,33.322,37.305,35.604],[50.222,68.546,68.568,17.971,17.482,32.258,-29.086,-23.045,21.14],[54.947,79.25,58.646,39.23,39.616,34.058,33.744,33.316,42.644],[58.626,94.759,43.311,49.084,47.227,44.872,19.177,20.531,24.547],[94.457,92.912,72.978,34.897,39.669,51.552,22.376,20.326,35.403],[36.172,40.237,17.476,-8.8,-24.563,3.743,-32.133,-39.376,-13.977],[64.894,100.159,72.355,24.205,34.683,41.202,3.415,2.541,12.214],[96.189,108.065,-74.135,46.623,17.753,-69.257,-76.614,-80.603,-80.79],[62.419,67.544,33.681,26.67,22.416,17.481,10.447,0.276,-0.254],[84.456,79.054,50.167,36.685,33.235,23.725,-29.502,-28.398,-27.128],[90.843,101.58,91.991,93.286,92.784,63.43,20.784,19.704,19.072],[99.353,99.349,69.638,95.716,51.323,27.473,3.92,6.036,11.732],[97.56,108.489,75.681,83.229,81.714,37.173,-4.135,3.883,3.707],[96.258,99.674,92.969,89.709,94.092,77.48,82.614,74.906,67.155],[68.365,79.321,52.141,16.399,18.567,2.812,-43.244,-54.869,-48.041],[84.102,85.357,83.724,48.714,56.098,41.352,26.553,27.549,35.529],[68.033,74.855,62.885,29.081,31.781,29.397,6.94,6.899,8.897],[33.068,35.776,51.888,6.244,9.905,14.806,6.943,3.053,16.908],[95.435,101.406,68.624,93.243,84.092,50.657,28.548,41.507,26.624],[29.373,69.517,14.598,-74.501,-64.614,-67.945,-87.503,-86.318,-83.7],[94.659,80.242,70.365,68.149,61.179,49.449,15.348,23.415,25.875],[36.565,49.726,48.893,12.027,17.504,16.433,2.218,1.767,19.432],[97.648,93.498,47.27,35.447,38.923,33.625,10.618,0.461,13.064],[90.029,88.167,75.391,19.909,23.112,30.537,-58.874,-53.867,-40.089],[57.33,61.346,45.879,17.548,24.365,37.456,-12.131,-9.505,2.801],[71.046,69.703,61.393,50.658,44.253,51.074,46.893,43.435,53.399],[73.886,81.342,63.22,5.127,10.021,12.244,-11.029,-10.15,23.594],[101.294,97.983,74.944,41.715,41.133,50.464,10.381,14.48,29.695],[100.287,93.75,78.763,85.644,81.779,25.368,3.932,5.413,7.348],[83.886,72.676,69.257,38.34,38.148,46.983,7.132,11.932,23.074],[95.73,90.179,83.194,62.546,52.375,50.434,-19.946,-21.65,0.191],[95.901,0.027,-87.903,-50.936,-77.14,-86.624,-83.189,-86.935,-86.386],[39.81,75.508,25.647,23.158,26.574,30.747,25.143,19.465,28.997],[59.746,88.469,80.787,45.658,49.057,47.915,18.452,23.974,31.311],[36.931,38.088,52.838,26.264,21.25,33.426,13.765,19.138,19.315],[76.427,83.958,56.241,27.09,26.008,28.699,3.603,3.765,12.144],[89.215,92.113,75.819,55.966,61.752,50.801,52.712,49.315,63.102],[100.499,94.396,54.881,63.405,55.467,38.749,6.998,6.655,12.764],[100.166,102.06,89.502,90.661,85.072,49.272,10.945,30.829,12.809]],"sa":[[93.958,23.411,12.694],[98.209,47.578,30.884],[87.787,32.51,16.278],[91.162,37.04,19.818],[93.018,18.424,-24.838],[86.037,32.283,6.867],[92.746,76.579,-62.504],[99.538,28.401,-21.202],[98.833,61.145,-25.144],[90.213,39.269,-8.549],[87.313,36.813,0.939],[88.735,31.845,6.751],[95.357,77.907,11.943],[98.49,37.626,-68.669],[79.077,29.447,13.707],[90.78,72.83,42.765],[91.219,-4.864,-57.522],[97.277,30.483,4.374],[96.644,58.539,30.581],[95.963,16.321,2.56],[98.362,48.911,10.286],[100.038,48.026,34.797],[98.875,27.683,-28.79],[80.938,38.362,34.346],[93.568,44.446,19.878],[93.191,37.796,23.099],[85.472,-14.419,-33.415],[96.846,23.944,-1.93],[100.293,48.569,-69.46],[68.397,18.827,-3.369],[89.01,32.733,-29.331],[99.974,94.904,29.479],[104.005,84.179,12.433],[100.155,93.78,14.028],[96.443,97.629,75.699],[89.498,32.885,-47.438],[93.352,73.333,26.43],[92.378,29.432,6.575],[88.701,9.274,2.847],[101.283,95.123,43.346],[85.188,-76.489,-88.419],[100.656,82.559,22.577],[66.072,14.961,1.876],[93.926,65.294,21.404],[91.827,55.012,-11.303],[89.276,27.816,-16.428],[89.954,42.455,32.143],[97.427,31.291,-11.808],[99.241,39.218,15.358],[99.041,84.497,10.587],[89.93,36.467,9.321],[100.588,70.996,-17.777],[94.907,-15.287,-77.848],[78.455,23.245,20.186],[95.442,47.184,26.043],[71.23,24.873,15.125],[92.614,39.737,9.03],[97.771,68.505,53.059],[100.093,71.962,23.457],[96.697,83.779,25.039]],"sb":[[102.779,99.52,97.193],[106.962,102.536,81.927],[98.638,105.031,62.988],[101.717,105.418,79.539],[106.11,101.388,109.853],[91.147,99.195,58.601],[101.233,105.689,12.293],[106.685,107.424,75.082],[106.279,110.682,92.816],[96.824,103.132,84.546],[98.497,107.24,78.047],[101.752,101.075,64.559],[97.722,102.569,94.663],[105.917,108.72,53.925],[100.789,105.665,100.243],[98.716,102.76,77.003],[110.577,101.34,111.079],[101.683,102.507,86.32],[102.086,102.314,91.715],[99.441,95.406,-30.678],[98.657,70.824,18.847],[98.19,96.692,82.396],[104.85,105.855,107.545],[102.417,103.219,86.132],[103.21,100.055,78.936],[96.141,99.938,80.562],[110.248,110.096,64.797],[100.046,96.135,96.871],[103.488,100.608,-53.797],[99.834,104.806,73.497],[104.771,106.253,63.289],[100.427,105.984,97.971],[102.531,100.216,86.643],[101.841,105.868,88.844],[98.982,104.495,99.915],[96.203,107.433,96.647],[96.22,104.438,96.225],[102.137,101.965,87.359],[105.463,104.489,96.715],[103.247,100.679,87.652],[122.611,113.157,94.527],[95.844,97.217,99.755],[104.622,106.749,89.986],[97.418,98.313,73.509],[97.794,101.863,93.274],[106.948,107.545,85.959],[111.219,109.454,100.884],[107.82,108.605,118.476],[103.487,99.605,90.24],[97.371,97.71,88.448],[99.399,101.926,90.642],[103.104,103.579,92.593],[103.145,32.577,-75.034],[99.436,103.571,70.768],[104.357,99.94,102.031],[102.592,102.889,96.278],[99.256,103.883,80.713],[98.967,102.623,97.736],[103.554,101.653,78.798],[97.541,95.364,92.299]]},{"x":"Oxaliplatin","y":"Chlorambucil","a":[1e-08,1e-07,1e-06],"b":[1e-06,1e-05,0.0001],"fold":7,"p":[[103.5921,98.8413,24.4949,98.4285,94.2397,17.1025,72.5004,67.8987,8.9156],[110.1744,107.4424,64.2276,105.7517,101.8452,57.7882,71.5321,66.0295,38.139],[101.5205,93.8336,36.6252,100.3155,91.5181,33.3325,79.6698,70.4132,29.1275],[98.8566,88.1441,-0.6374,97.5166,85.1993,-7.1451,78.3953,65.44,-8.2717],[118.7532,106.4832,55.5924,112.7451,100.3611,51.3769,93.2286,83.5273,51.3655],[91.2945,80.6513,13.4719,90.3139,78.4177,7.0231,65.4216,54.334,3.3821],[103.7817,73.4342,-60.0933,91.4011,62.6555,-69.8552,54.7015,34.0309,-72.0194],[107.8133,96.3732,33.0722,101.3944,89.0256,28.9956,69.2649,61.3766,24.2432],[96.2697,100.8107,22.8393,95.5195,97.8638,15.4415,91.1401,91.6048,20.9975],[99.082,104.64,73.1041,95.2509,100.3708,71.682,95.8005,100.4587,80.1469],[107.0191,104.0336,80.983,104.1832,100.8825,78.5893,77.7133,72.7717,67.2505],[94.4584,91.7663,33.7396,90.829,87.3586,27.1749,64.0809,61.753,22.8038],[111.1112,108.7876,44.8925,110.5451,108.2468,42.823,94.2418,90.3059,43.5355],[95.1649,72.0071,-74.1944,86.016,66.4309,-77.4002,61.2192,44.3465,-77.8348],[107.3118,109.822,13.3554,105.5564,107.0809,5.4452,100.612,101.7776,17.006],[100.4335,87.8843,35.7453,98.9973,86.3088,33.6902,80.4089,67.5388,28.6955],[111.9968,103.9373,71.3053,112.1631,104.297,73.7007,107.456,100.3671,80.8811],[106.5896,102.1108,55.7578,100.0088,96.5507,51.0721,60.1955,57.0207,29.2423],[97.1534,75.8968,50.9655,96.4495,76.0074,50.7569,76.2851,55.2653,45.3065],[103.0901,97.0788,48.9923,99.7427,92.9033,46.5293,80.8295,75.739,50.2117],[89.3381,90.7703,87.0097,91.8032,90.5514,82.0355,84.405,83.9941,81.8757],[108.3738,101.1071,55.5704,107.167,100.2997,55.3298,101.1941,93.5125,65.6416],[108.87,112.7411,46.8259,105.0543,108.4684,40.4549,100.5063,101.6293,44.7076],[108.3935,98.5513,57.2697,107.078,98.2372,57.7046,69.1872,61.768,36.223],[105.2718,85.0042,47.7871,100.9421,81.0977,44.3852,66.7065,49.8269,33.045],[106.6236,92.435,67.1219,104.6275,90.2634,64.5319,100.1417,84.8447,70.5195],[111.4382,116.8779,94.0103,111.9025,117.1036,95.3122,99.6992,101.9671,90.9715],[106.9941,98.4162,28.639,103.5325,93.8339,24.5573,82.0045,74.0437,17.8929],[95.5741,28.9965,-84.8671,85.2868,18.4841,-89.3422,21.6712,-33.7983,-110.2361],[114.1111,105.3167,75.2101,113.2091,102.7716,73.115,99.5126,87.9565,72.1388],[88.0511,84.9558,-16.2396,82.5131,78.7932,-21.8361,71.1153,68.765,-15.3473],[95.7046,93.2289,89.5677,95.2214,91.5988,87.8421,97.7346,91.5087,92.3165],[100.1884,94.2329,32.5837,101.2887,93.2122,31.8284,92.596,83.0552,37.7961],[101.9665,84.6218,50.3428,97.8145,79.7439,44.5851,82.1105,67.6163,49.6859],[112.3221,105.3507,66.1804,106.9115,99.9793,56.484,89.4783,81.5136,53.4794],[104.0695,98.7402,46.7766,105.0116,97.9998,44.0681,94.4339,89.1683,47.8995],[107.8151,113.7556,100.2479,107.1731,111.8039,97.8357,101.9197,103.0692,99.7718],[111.749,111.6008,76.4701,110.8862,110.7527,73.1271,75.3498,75.1519,53.3339],[108.3103,101.5369,59.9218,107.7561,100.2115,53.2511,83.1202,75.0322,44.6516],[87.7454,85.1351,61.5193,87.1627,83.5985,58.2328,86.0173,80.6475,65.8696],[108.0877,78.106,-12.5459,106.2666,75.4185,-15.6335,27.5555,3.4824,-56.2448],[112.8868,99.8739,63.3457,109.7154,96.2551,57.3816,97.5137,84.6992,58.037],[104.4428,99.1387,29.5821,106.4133,100.1172,29.7344,93.5714,87.5878,33.118],[98.5473,99.1289,42.0266,98.4167,97.6988,37.3035,87.6463,86.2059,41.0183],[109.5149,103.7916,26.9368,107.2806,101.5977,21.8539,97.2378,92.3359,27.583],[106.9827,108.7397,76.95,105.6145,108.3434,79.6314,105.8299,104.1525,87.4351],[114.7896,111.9113,71.4407,110.9987,108.6105,68.1127,98.7483,95.155,66.0504],[117.759,105.1916,28.9251,113.3107,101.3984,27.328,95.2452,84.8121,26.7072],[102.6052,106.2314,79.6639,103.5564,105.0402,75.0947,103.9276,102.8172,80.507],[98.7262,99.9382,33.8503,99.87,98.0279,25.9907,98.1378,96.8414,39.5642],[109.0421,105.699,58.6639,108.2944,103.0837,54.111,93.6152,87.0399,54.0764],[114.1677,114.7893,59.828,114.2984,114.5507,54.6772,108.9825,106.8525,59.3713],[104.4429,33.7177,-80.7771,96.9814,35.0955,-81.6261,25.3493,-25.9051,-99.7831],[93.2728,84.182,27.9018,88.7593,78.2814,20.5918,45.3129,36.9301,2.1616],[106.7732,102.056,45.5124,108.8968,103.1579,47.0109,102.3149,96.8004,54.3621],[105.6925,103.5658,79.0356,106.5141,103.4872,76.0293,93.3306,88.2094,72.8495],[91.9804,84.4984,24.3211,90.9914,82.4204,23.1895,88.9826,80.3609,36.3352],[107.8898,107.9807,80.296,108.1157,109.4828,81.2803,107.56,106.635,89.1611],[103.6286,95.1595,41.7893,102.7773,94.3348,41.932,89.8964,80.0284,44.176],[101.3995,98.3131,69.5785,100.1234,97.3709,64.5904,99.0323,94.5938,72.2015]],"v":[[98.846,96.409,19.614,83.703,100.922,23.003,71.994,60.333,22.807],[112.893,105.883,54.935,104.753,111.512,60.31,64.516,53.94,44.503],[98.299,90.787,33.298,104.807,90.743,32.591,87.549,61.711,22.87],[98.521,95.052,2.955,96.712,83.206,-12.603,85.808,77.515,0.155],[112.287,95.161,53.613,110.71,86.745,60.681,87.662,80.413,50.632],[94.073,83.382,13.822,91.757,76.347,12.361,66.932,58.849,11.616],[99.546,62.068,-70.676,96.855,58.568,-72.344,61.31,37.083,-72.855],[94.433,93.704,30.402,89.512,86.989,31.639,68.885,49.422,31.085],[83.829,84.898,28.059,83.981,93.759,22.126,80.897,82.254,16.55],[85.414,96.712,80.016,86.34,89.829,74.337,80.322,87.942,79.67],[100.724,92.034,81.506,99.327,84.567,72.235,71.734,74.706,73.122],[84.872,90.399,39.647,88.628,83.725,30.649,67.82,50.482,23.367],[107.474,109.868,39.087,110.752,101.068,39.819,86.024,87.837,39.436],[94.13,79.165,-72.75,84.548,62.771,-73.862,62.757,36.179,-74.158],[101.448,108.294,12.107,102.33,104.399,5.279,101.168,106.324,16.412],[92.467,84.276,25.326,103.539,90.037,32.489,77.885,78.392,29.649],[118.591,104.016,72.59,126.821,100.206,59.442,101.753,111.701,67.524],[115.31,115.29,54.925,85.56,81.758,57.603,52.835,55.591,29.717],[95.942,70.928,47.587,87.754,78.146,45.531,66.241,59.087,30.103],[95.663,101.832,49.677,102.347,101.228,49.431,88.687,81.288,41.011],[83.193,91.771,86.057,85.297,83.138,80.548,89.633,100.074,86.902],[90.382,94.866,59.791,91.065,92.592,59.005,90.306,90.626,63.344],[106.071,112.258,26.687,105.875,110.509,29.911,96.415,97.109,34.472],[94.49,94.047,47.459,94.44,96.052,45.435,57.075,58.101,49.219],[105.174,83.631,56.326,102.985,78.618,48.86,61.431,53.041,44.734],[104.129,85.371,64.612,99.14,78.694,64.003,95.607,84.054,69.469],[106.049,108.651,90.11,102.067,105.142,78.776,104.807,95.099,72.821],[100.158,96.255,27.953,104.938,99.797,28.054,80.2,72.516,26.929],[102.672,23.118,-87.566,85.544,4.068,-89.261,9.63,-79.722,-90.724],[111.954,108.663,77.913,105.009,95.38,78.213,96.189,83.986,75.584],[69.377,70.991,-13.444,71.194,50.875,-19.842,56.079,60.673,-15.967],[93.579,84.133,95.058,85.026,96.184,99.636,84.091,88.803,100.403],[105.659,99.91,25.68,104.023,101.344,27.365,99.247,96.437,25.38],[97.336,72.366,48.693,93.026,78.589,44.616,80.548,80.095,44.512],[98.286,103.906,68.259,105.203,106.413,63.828,82.834,79.681,62.668],[103.182,104.542,52.798,95.233,101.717,45.787,94.493,92.52,41.552],[105.755,106.042,96.398,102.398,110.611,90.58,111.184,96.829,75.523],[105.319,102.979,73.807,99.764,103.329,69.939,74.765,70.799,56.435],[114.663,102.351,55.983,98.189,103.909,62.152,90.709,77.573,48.45],[71.265,74.119,56.719,75.648,76.308,57.612,70.04,68.814,53.93],[109.066,71.054,0.16,99.141,79.805,1.688,15.047,14.391,-46.495],[128.257,103.468,45.205,105.864,98.254,50.461,99.499,79.189,45.905],[106.757,108.399,26.038,100.424,85.995,28.496,96.063,85.83,38.776],[95.939,95.809,43.787,97.741,100.754,41.148,89.821,87.116,42.324],[92.628,99.941,29.992,101.364,94.543,28.069,92.674,87.534,39.475],[104.695,99.327,86.604,93.466,97.178,71.299,110.964,102.34,85.099],[101.329,96.535,59.115,106.577,95.953,66.101,89.125,77.258,54.032],[111.656,101.271,45.787,109.568,97.359,31.407,90.585,100.085,35.726],[116.592,98.467,61.659,115.062,101.434,68.428,102.185,100.12,68.147],[95.319,103.825,31.627,99.961,103.256,32.918,103.682,97.346,30.146],[107.505,106.023,55.912,101.967,112.196,53.202,95.153,97.256,56.184],[114.624,110.143,65.587,108.51,107.864,61.478,99.454,110.285,60.733],[102.128,64.721,-83.601,96.524,42.935,-85.181,10.293,-33.979,-86.352],[74.365,82.061,35.357,87.772,65.668,30.212,34.85,28.453,9.684],[107.347,103.619,38.473,100.828,100.668,46.013,112.828,86.343,52.249],[105.566,99.404,73.913,94.557,101.548,64.175,88.522,96.787,69.686],[89.207,80.998,28.714,89.796,82.017,30.42,85.68,69.387,32.159],[111.683,111.42,74.543,101.102,109.575,77.72,112.019,117.532,71.374],[100.743,91.407,33.088,103.283,91.3,33.189,87.987,84.903,40.234],[100.015,96.884,69.519,100.257,100.471,64.489,101.947,99.014,73.941]],"sa":[[103.014,96.773,67.47],[105.293,104.61,59.015],[99.547,99.836,78.842],[95.73,98.153,77.567],[110.06,103.642,82.831],[91.323,93.751,63.344],[100.212,93.721,56.475],[100.521,93.319,64.449],[89.333,92.17,85.396],[93.821,94.646,92.952],[102.547,97.93,69.597],[93.468,89.719,64.588],[105.575,104.254,88.612],[93.657,86.572,65.88],[102.387,100.247,97.973],[95.18,97.486,76.748],[106.848,99.565,98.582],[102.065,95.218,56.092],[98.462,95.232,65.809],[98.061,100.213,78.861],[85.504,87.736,82.894],[98.101,102.646,97.769],[103.209,105.642,96.14],[102.232,103.044,57.225],[98.711,98.36,51.322],[102.321,99.505,95.362],[100.279,100.402,93.612],[100.042,100.164,77.019],[95.41,92.623,11.729],[102.669,99.127,83.37],[85.032,83.05,70.774],[91.323,90.459,93.435],[99.792,99.723,95.386],[96.681,99.277,76.581],[99.878,97.797,81.849],[94.197,101.222,88.404],[98.347,99.708,94.804],[102.39,104.108,66.6],[98.98,102.052,77.061],[85.09,84.907,83.154],[104.786,102.473,2.891],[102.789,103.392,83.204],[99.915,96.61,86.059],[95.322,93.786,84.359],[97.664,97.931,85.299],[97.767,100.571,98.974],[103.217,105.067,88.424],[98.513,102.434,82.4],[96.211,101.481,98.673],[98.838,97.613,100.383],[99.858,99.29,88.619],[101.797,101.009,94.583],[98.201,92.135,6.967],[89.315,82.263,36.414],[101.33,101.809,96.544],[101.51,101.567,88.485],[93.166,92.496,89.709],[101.964,99.942,99.748],[98.987,97.653,84.769],[94.416,96.31,92.534]],"sb":[[98.021,87.337,19.383],[106.257,99.644,59.04],[102.885,87.327,30.348],[93.729,80.578,-0.693],[106.027,87.575,52.557],[89.744,75.541,12.787],[102.709,57.428,-73.812],[110.108,96.063,32.729],[102.391,100.123,25.217],[92.261,100.99,83.875],[103.786,104.314,85.366],[102.488,98.372,34.826],[112.069,110.107,39.169],[106.252,72.626,-68.369],[110.707,104.646,6.433],[102.42,79.731,27.251],[116.027,91.531,63.102],[102.904,97.349,57.542],[94.577,77.512,46.848],[97.665,103.835,48.485],[87.342,92.516,86.731],[93.989,83.938,41.508],[108.543,100.226,29.092],[101.421,86.131,54.277],[101.322,82.504,49.218],[106.184,85.953,70.558],[106.589,107.537,89.0],[106.738,94.253,25.86],[108.163,12.461,-88.186],[104.916,99.29,77.017],[98.652,89.324,-2.302],[102.832,105.525,104.954],[104.163,99.132,24.487],[98.694,78.682,45.351],[106.121,104.71,65.346],[101.853,95.668,43.39],[107.275,109.972,101.01],[105.919,104.461,70.543],[108.494,98.068,55.754],[100.493,90.843,67.516],[113.315,84.527,-5.835],[110.595,94.347,59.61],[101.346,95.402,29.303],[97.346,98.442,43.429],[99.816,94.229,24.079],[105.417,102.496,75.339],[105.365,105.559,69.035],[112.749,101.794,30.609],[104.0,102.649,63.056],[100.813,101.82,28.203],[102.921,102.852,60.609],[109.042,106.54,68.194],[94.959,54.707,-84.781],[108.566,95.408,38.982],[106.11,98.779,51.318],[99.638,95.187,78.246],[98.346,89.024,29.467],[115.778,112.248,77.043],[101.125,92.414,37.014],[99.767,97.84,67.926]]},{"x":"Bortezomib","y":"Dacarbazine","a":[5e-11,5e-10,5e-09],"b":[5e-07,5e-06,5e-05],"fold":4,"p":[[95.8278,99.3019,98.4733,97.5639,105.7849,113.204,99.2247,102.695,96.6219],[107.1724,105.1865,100.6035,107.3863,108.5074,107.0975,107.535,105.5963,97.9226],[96.3055,90.5252,90.3706,92.8155,94.2508,100.6196,95.7097,88.8914,85.9874],[95.3252,95.2122,76.9562,94.6439,96.2169,81.4735,95.8116,95.2098,73.8583],[99.7197,100.6631,99.5048,103.0946,109.3528,114.8317,98.5941,101.0887,93.4037],[95.9649,92.3085,90.7886,94.4025,93.1826,95.3547,94.0552,91.8269,86.8542],[101.9027,81.0365,60.6794,100.7875,82.9134,61.5175,97.9287,78.5579,52.2475],[89.7608,87.1464,86.1198,91.7676,88.1228,92.3569,95.7628,91.4828,85.7631],[92.0015,85.8705,80.7715,91.9176,86.9973,84.8502,87.4456,85.3449,81.0673],[104.0563,101.0261,114.4284,101.6007,99.7635,113.2584,101.5417,101.0154,113.8523],[105.8169,102.7761,101.106,106.2121,106.3467,105.4832,100.685,100.9277,103.8164],[95.8133,92.4147,82.4598,94.2875,96.2136,89.5909,99.7714,97.557,83.4601],[103.2756,98.8108,95.6163,102.5702,98.3305,100.034,102.1685,98.2629,90.6794],[94.4147,76.669,56.7323,90.3036,74.002,54.1966,102.8428,80.8702,59.0555],[105.0667,104.6861,107.5444,105.2853,105.9367,113.2266,101.1653,100.3536,99.3504],[101.2252,95.3708,94.4507,102.7899,99.2831,105.677,98.7907,95.7397,90.2803],[106.6551,104.6076,103.6943,105.2045,106.1549,110.9781,106.1614,102.6772,92.9468],[110.8687,104.8229,97.6575,107.8224,105.3347,100.696,108.6757,104.2273,95.1537],[101.727,93.0306,72.8336,97.2625,89.9912,71.4445,98.4863,94.854,70.2695],[104.8236,91.1732,86.1656,104.9399,96.553,93.309,107.6023,91.527,79.1485],[93.671,85.0556,79.6674,99.9234,92.5229,91.6694,85.6004,80.9765,74.8271],[94.3454,76.4238,45.7643,89.0998,72.8662,45.5242,101.7044,87.4318,53.184],[103.1005,104.9082,112.6177,103.0691,103.8768,111.5871,101.4245,103.2788,110.2318],[108.8309,109.0883,106.0468,108.3986,109.1013,109.5166,105.2863,105.233,94.1728],[103.0542,101.1563,102.64,107.1502,106.8625,109.9414,106.5259,106.1731,98.2463],[108.4433,103.2165,105.595,105.4937,104.1831,115.5785,103.8567,100.4639,99.7779],[102.0757,99.8674,104.3787,105.2357,104.8897,113.6359,101.3927,98.0072,99.5876],[100.6715,103.0487,101.8506,101.2774,108.1316,112.6523,98.3724,102.6453,102.0137],[100.6305,92.9666,80.451,95.8869,101.5629,91.0816,103.5778,94.2473,74.4665],[100.4824,90.9027,94.1862,101.5108,96.7515,104.798,99.1011,90.4021,93.3523],[91.1222,88.1981,90.645,88.2767,87.4143,98.181,86.2162,86.6319,82.268],[101.8934,100.0025,108.0546,104.9513,103.5229,108.2065,103.0765,105.8176,115.4699],[99.2436,95.6101,88.9084,97.113,97.4563,92.1244,98.2924,96.4396,84.9641],[108.1942,102.6722,95.3624,110.1333,105.601,96.8678,106.0323,104.3023,90.163],[108.8127,106.0529,108.3227,106.9466,103.1607,110.0909,109.6913,107.8593,106.4667],[110.9862,108.7297,100.978,109.0313,109.6048,102.23,105.8593,103.2336,91.7704],[98.1584,98.7981,103.0105,94.9944,96.8737,100.344,97.4425,98.4956,100.3427],[103.2053,101.2992,100.4081,102.7906,102.6862,101.0081,103.8163,104.0538,103.8899],[104.3826,101.5259,101.2947,99.1511,100.7854,105.7234,108.4486,105.9231,103.6157],[100.0133,96.2871,97.4579,95.7828,96.4234,100.6246,99.3432,99.8528,92.9305],[102.0683,94.7775,65.3826,92.5508,92.9508,76.7416,108.0543,99.6168,65.3734],[104.1245,100.8093,104.5526,105.7497,104.5237,110.4518,99.3629,99.0436,99.9836],[108.5378,105.3395,108.8241,106.2054,106.7507,118.5597,110.5725,105.6349,101.8827],[89.295,85.0919,77.4295,87.7187,86.3645,82.1856,89.6104,87.4906,76.898],[101.2061,97.3508,92.9462,99.1232,98.5514,94.8442,103.0163,101.928,92.0428],[100.7382,96.9755,107.1983,95.3358,95.7454,110.3396,99.9698,97.8373,105.7454],[106.3475,104.3996,111.2101,108.4043,108.8353,119.9867,109.3947,107.0425,107.2463],[110.6793,109.6644,89.1258,109.275,108.3818,78.5354,113.5474,111.5234,91.1869],[95.3903,95.5603,95.6757,98.3894,99.7006,99.2065,96.165,97.5052,92.3764],[101.0001,100.4557,99.8823,100.7484,101.5798,105.9759,102.4279,100.8001,98.2218],[104.9517,100.2949,99.3435,99.8316,99.0053,105.992,105.6843,102.8656,97.7845],[107.6767,102.9557,94.929,106.8815,103.4739,100.2829,108.408,105.714,97.0971],[106.3138,73.2968,63.4457,101.141,83.3956,99.0316,108.1279,77.7019,64.2075],[96.0455,89.907,99.6763,93.722,88.5152,105.0891,96.3903,91.2254,93.3589],[101.2599,103.1276,96.5614,100.3415,104.9305,102.2089,101.8823,105.5447,93.9507],[102.0577,99.1637,98.4854,105.1687,103.3289,103.4455,104.5988,101.5625,97.6905],[89.4286,82.4204,69.7111,87.3242,82.1276,73.5054,91.1921,85.3073,66.862],[101.621,104.9576,114.9879,104.3759,107.6749,118.1798,102.8717,104.5906,109.0867],[105.2423,104.1433,103.2499,104.1179,107.1918,111.2934,104.575,105.2168,102.1121],[97.8368,90.3416,77.7558,98.4503,91.8481,77.6595,99.7036,92.5747,72.5242]],"v":[[102.393,110.958,102.466,91.313,98.77,101.854,107.19,92.957,95.783],[109.19,108.539,97.415,104.346,104.833,100.151,103.214,94.713,103.32],[86.877,85.341,79.521,86.879,83.378,76.44,86.44,80.051,77.645],[83.348,98.462,68.514,92.405,78.264,56.323,104.555,91.854,63.639],[108.477,92.615,114.379,104.518,116.519,107.518,98.54,102.343,104.857],[91.706,84.235,78.087,85.22,89.344,73.464,88.305,81.764,78.369],[96.196,73.192,56.389,91.888,73.152,55.759,94.608,72.567,55.381],[81.609,75.805,87.371,74.577,76.032,89.456,86.309,79.546,85.644],[81.777,75.577,49.182,79.658,73.706,48.591,79.322,76.253,48.35],[99.008,95.894,102.159,98.717,95.333,108.228,102.587,94.082,98.218],[106.831,104.752,91.639,92.303,99.084,94.785,108.199,106.094,101.315],[90.274,95.237,94.954,88.124,81.902,94.038,102.463,91.855,88.971],[106.646,101.208,85.035,100.287,96.481,93.483,99.548,97.116,89.427],[76.483,65.945,57.317,75.318,63.068,55.037,69.904,65.149,53.669],[114.15,101.857,96.799,110.045,92.343,110.602,102.568,91.52,105.31],[91.69,106.916,85.064,79.132,96.48,88.683,89.307,84.16,98.846],[109.619,102.571,98.482,101.364,104.41,93.104,99.126,92.629,101.64],[98.949,94.525,96.729,109.484,102.06,99.411,103.275,90.428,96.037],[100.439,87.746,57.655,97.297,89.63,61.331,96.52,89.451,60.992],[85.873,99.92,90.281,86.545,101.888,94.62,94.148,101.451,87.356],[94.686,74.88,93.521,104.862,72.804,86.817,105.29,64.251,81.254],[98.032,73.228,45.405,96.589,75.271,46.952,96.932,72.723,45.601],[104.443,108.421,102.871,101.208,104.322,103.358,106.378,102.095,99.009],[93.853,90.592,101.313,108.064,105.943,102.683,104.01,98.959,101.434],[101.843,101.377,99.482,108.138,105.776,99.878,103.062,95.934,106.438],[96.685,97.986,99.082,100.328,99.561,100.894,98.892,97.82,101.622],[101.424,100.603,104.653,101.871,101.392,102.825,104.625,98.102,107.869],[101.939,100.213,102.08,97.903,97.75,99.954,103.574,98.662,100.879],[111.245,103.875,85.639,112.973,106.954,83.414,122.367,114.137,86.282],[104.753,93.917,93.806,116.97,99.499,103.78,105.453,97.963,91.532],[76.898,83.489,78.684,83.706,80.644,75.909,87.297,66.377,92.084],[107.19,95.578,104.607,108.103,96.76,102.443,109.16,97.598,108.718],[97.137,89.347,66.998,96.585,89.827,66.145,96.416,89.51,65.642],[106.309,99.105,96.578,97.724,113.091,90.618,100.285,102.004,101.828],[108.673,100.459,103.336,104.293,101.905,111.205,108.591,102.802,103.061],[103.552,100.633,97.25,108.684,95.524,85.055,110.054,90.168,101.318],[96.535,102.027,97.569,101.665,101.046,98.408,98.592,95.137,98.344],[100.17,103.593,101.828,99.341,96.825,100.948,107.976,100.174,100.471],[108.129,104.021,101.939,103.711,108.748,98.492,99.712,110.739,108.754],[101.14,93.271,92.393,98.694,96.397,87.986,95.485,92.458,93.961],[101.901,107.335,56.323,103.022,88.471,71.965,85.802,90.613,72.235],[113.276,106.92,99.945,102.714,100.542,99.242,92.28,93.008,97.705],[94.724,104.507,99.012,89.763,108.717,105.913,88.97,96.363,94.7],[75.955,65.19,53.529,73.092,71.367,53.447,76.919,67.925,52.749],[102.92,96.464,89.879,93.166,97.113,89.18,101.208,99.192,91.103],[87.552,113.026,92.018,99.043,99.524,92.188,100.21,97.905,93.586],[111.083,107.766,107.11,96.969,100.89,100.568,103.046,104.598,104.885],[111.432,125.474,70.187,100.515,95.175,69.68,114.779,105.412,74.891],[101.121,97.525,86.838,92.279,99.138,82.479,91.851,96.88,87.77],[103.669,91.021,103.848,101.972,103.324,96.889,95.576,97.168,100.375],[102.774,90.088,99.101,98.28,93.217,95.199,98.306,95.328,101.544],[106.145,97.608,100.523,108.406,96.029,98.861,109.727,100.836,101.769],[105.589,98.987,104.202,104.637,99.087,100.486,101.449,101.48,98.155],[83.444,85.438,91.092,84.186,80.825,88.914,87.558,75.455,91.687],[112.695,92.277,102.041,94.767,93.591,93.097,104.393,94.303,97.376],[102.266,104.656,98.632,102.619,100.397,97.519,108.104,101.661,98.302],[73.441,69.453,59.771,74.351,67.088,59.486,73.455,69.126,59.819],[88.619,93.991,86.386,105.605,99.604,93.416,93.506,92.073,90.746],[112.086,107.128,99.873,104.732,103.926,100.121,105.954,99.121,107.217],[97.938,88.755,68.03,93.92,90.113,65.434,97.412,89.317,68.474]],"sa":[[97.174,102.782,99.558],[103.082,104.842,101.84],[91.593,93.4,91.79],[96.499,100.284,97.46],[98.943,103.432,100.242],[90.761,92.377,90.895],[100.144,97.626,99.231],[91.526,93.667,90.17],[87.845,86.749,87.154],[99.876,98.667,99.181],[101.912,107.902,97.963],[97.644,95.001,96.814],[99.245,97.002,99.386],[85.265,84.705,86.046],[99.446,98.749,98.146],[90.86,99.808,90.935],[101.223,98.696,100.186],[103.001,101.016,106.387],[96.758,95.461,95.33],[101.401,99.591,100.588],[86.6,88.104,85.823],[95.275,92.85,94.443],[100.089,102.764,99.114],[96.782,99.768,96.629],[96.791,103.152,99.16],[99.31,100.568,99.741],[98.07,101.535,99.28],[96.458,102.041,97.464],[103.74,103.702,102.603],[95.378,96.877,96.15],[87.512,88.059,87.992],[97.947,100.816,98.256],[97.19,97.4,97.397],[96.161,102.272,96.872],[102.083,103.037,102.289],[100.156,105.476,100.305],[98.139,97.061,98.778],[100.228,104.664,98.529],[100.837,103.181,99.221],[95.971,98.68,98.398],[103.072,102.399,104.323],[101.283,104.261,100.032],[102.412,101.267,103.42],[84.618,83.735,82.521],[97.784,98.831,98.252],[97.597,100.54,97.94],[100.336,108.174,101.977],[103.879,106.053,103.492],[95.642,100.942,96.906],[99.096,98.695,97.715],[98.712,94.167,97.538],[97.413,99.072,100.356],[95.969,96.971,96.832],[90.775,90.729,90.325],[95.668,106.064,96.021],[98.315,101.952,99.199],[85.174,84.808,84.908],[100.618,102.72,98.25],[100.227,101.384,101.497],[96.672,98.112,96.07]],"sb":[[101.571,96.738,97.242],[101.2,102.767,95.496],[99.916,96.819,94.281],[96.934,91.059,61.445],[101.319,99.846,97.888],[93.884,88.315,81.443],[93.792,74.742,57.548],[95.522,96.236,96.433],[96.356,90.201,65.033],[102.254,96.249,98.622],[102.506,100.215,91.253],[100.541,94.942,90.532],[103.282,100.417,89.923],[93.183,80.858,69.502],[102.322,99.165,109.17],[100.283,103.887,92.565],[104.048,102.843,91.894],[103.738,98.744,89.737],[101.816,94.382,62.683],[102.607,101.67,100.922],[100.832,86.432,91.469],[102.816,85.128,51.299],[104.244,106.989,101.346],[110.919,106.52,104.109],[103.058,97.53,98.405],[100.064,104.49,99.763],[104.339,105.305,102.155],[98.412,98.088,98.052],[106.521,102.036,84.828],[108.884,103.459,102.337],[98.774,92.871,96.584],[105.242,100.384,105.562],[96.239,91.252,66.447],[100.529,101.415,92.436],[105.079,100.275,104.811],[98.647,97.236,86.102],[97.95,96.636,96.084],[97.932,100.97,96.853],[104.351,99.136,94.327],[102.283,96.833,94.288],[106.378,83.549,57.586],[101.958,99.098,95.806],[87.247,101.967,102.976],[94.024,92.119,74.341],[97.843,97.377,87.574],[103.375,97.136,96.959],[100.98,104.543,102.472],[109.941,105.633,72.811],[97.053,100.379,86.213],[99.52,98.905,100.225],[101.706,97.337,102.841],[111.109,103.726,104.899],[108.696,97.06,97.14],[100.372,98.54,109.06],[100.164,104.478,93.036],[104.171,102.448,92.711],[95.831,93.625,78.812],[99.646,96.453,95.735],[103.53,105.593,101.937],[97.891,90.988,66.976]]},{"x":"Bortezomib","y":"Lomustine","a":[5e-11,5e-10,5e-09],"b":[5e-07,5e-06,5e-05],"fold":8,"p":[[99.2532,105.016,56.7511,98.5628,107.6343,53.7176,97.193,100.1274,54.8502],[103.672,107.5456,87.9203,99.4692,108.364,84.4584,103.6232,106.3519,85.7477],[95.0337,95.684,63.8711,89.3124,93.1778,56.2259,93.2059,93.6698,57.8774],[100.3581,103.3647,78.8709,99.7541,104.2572,77.646,99.9006,99.5608,69.0812],[102.5311,103.2587,65.5237,104.4959,108.4848,61.6776,101.9851,100.1253,61.0649],[92.8743,94.6522,62.8979,94.4361,95.4299,58.5622,91.6992,95.263,58.096],[102.4919,93.1562,19.7233,100.6584,89.3735,16.3357,94.7473,89.8072,5.5361],[95.4327,89.5259,54.9342,93.7801,87.4153,46.7034,95.829,93.6141,52.9883],[90.9834,90.5067,73.2983,91.7424,91.1051,72.7852,87.4708,87.7763,75.1714],[99.8716,101.9827,91.7598,96.2401,100.5565,88.4174,98.9857,103.8456,92.3424],[103.5931,108.63,96.0602,102.2292,109.5306,91.3632,102.7883,107.3941,92.3234],[94.0298,95.2173,50.3963,91.3016,95.2525,46.2292,95.5354,96.6036,48.2108],[94.429,97.1093,60.8442,91.476,95.7047,56.4793,93.9342,94.7052,59.1076],[82.9541,78.5109,-23.386,79.199,70.7329,-34.0047,84.3586,83.5915,-30.8737],[94.2085,103.6878,81.8995,92.6829,103.448,80.9635,90.5697,98.176,79.2286],[96.3574,95.2448,54.3126,93.3393,95.7835,47.361,94.7014,91.3234,47.877],[102.3626,101.4356,76.4226,99.7714,100.3493,68.1187,101.037,97.4699,70.0104],[104.6002,104.3142,73.2508,102.1657,104.5793,66.5925,102.484,102.0797,71.5567],[93.8405,92.3982,59.9861,92.166,92.9395,58.1693,98.1383,94.694,59.1712],[103.6361,99.445,58.3069,105.1654,102.7661,55.0413,104.8052,100.4858,56.1419],[82.7071,83.1255,76.9215,87.372,87.2688,73.674,81.9924,84.7356,76.2315],[92.9804,91.1796,41.6558,92.5355,90.0227,38.9438,97.7295,94.8926,41.2362],[101.0685,110.1898,98.6838,99.1778,108.234,91.57,99.9299,104.2113,95.8167],[102.3269,106.3468,79.058,103.3111,107.2788,72.7984,104.0672,106.5367,78.2408],[102.4405,104.2678,71.89,101.9316,107.4369,69.3405,102.7103,108.5629,70.9182],[100.5771,99.2724,76.0602,99.1811,98.787,71.6893,96.6902,95.176,71.1683],[97.387,104.0539,97.2628,101.357,107.8288,94.7139,98.6154,102.5947,99.0706],[107.1917,106.5434,71.7065,105.6085,108.6801,67.0613,102.3242,102.3198,66.2035],[114.2148,110.1896,-10.8814,112.1097,106.397,-18.8935,116.3687,122.7972,-13.9568],[94.596,89.627,59.1794,98.3738,94.453,57.2709,93.8633,90.0978,55.1487],[82.7862,83.4441,45.6361,81.1021,83.0247,43.1953,81.5189,81.9544,47.4452],[98.3973,100.9316,94.84,96.4714,101.5738,88.3427,98.9049,101.927,97.5126],[96.0614,103.1366,88.1267,93.2249,102.9704,86.7345,93.4559,100.56,84.7141],[98.7223,95.0716,66.2388,101.4602,98.9059,64.7591,97.4722,95.1298,69.2824],[103.2464,108.566,80.2909,101.8976,107.9114,80.8376,104.9717,109.6685,77.9597],[104.0395,106.9463,73.6741,101.6226,106.0075,68.8075,101.6398,106.7187,72.1071],[95.0856,100.6001,103.4031,92.3316,99.2083,102.286,94.6685,101.4484,102.9892],[100.5791,107.3925,90.6208,100.6715,106.6704,87.5323,101.223,106.9879,88.2554],[106.3249,108.3381,72.8809,103.6561,107.9156,71.4754,105.4506,105.1205,71.7122],[96.5682,102.2982,83.5416,92.8394,98.8017,78.6694,96.5609,100.8489,77.8031],[102.6482,88.2959,-14.1609,101.1446,86.6635,-23.0593,101.9536,91.8942,-15.2875],[104.5848,106.7923,76.0697,104.5904,108.9362,68.7808,99.8968,99.9903,67.2105],[96.2138,94.428,40.9861,94.0256,93.5543,32.7032,92.9288,91.1651,35.3395],[76.0992,79.3786,16.3673,75.6833,79.9388,14.2839,73.8368,78.5494,13.0458],[98.0326,101.8356,48.0357,95.0233,100.2391,44.8141,96.2779,97.8438,39.9938],[99.973,101.0174,64.032,94.8055,97.0073,57.4434,99.395,98.7113,61.7873],[103.6114,109.9004,77.5021,102.1237,109.6536,72.6374,106.1053,109.7506,77.0089],[107.4339,112.0749,68.0812,106.3182,108.399,62.7831,109.3892,113.7774,71.0258],[98.8267,103.066,100.4421,99.0371,105.283,97.0235,101.3974,103.4332,98.8357],[94.4137,105.9659,77.9306,92.2181,104.5996,76.418,90.2969,98.543,75.9864],[93.7214,95.9583,43.2813,89.9182,94.4793,37.8072,91.5069,94.7136,39.3957],[99.4412,103.031,33.939,101.3781,104.3098,27.7307,103.681,107.9576,31.7431],[93.9333,-1.0395,-73.0924,98.3182,-0.5608,-84.8701,94.4639,9.0866,-69.5348],[89.4814,87.7384,53.4972,88.8343,89.8537,49.5181,86.2873,85.0863,50.9602],[101.7328,101.4358,83.1527,101.4596,102.5012,79.6673,103.4682,100.0072,79.3472],[105.4374,106.1385,87.8812,102.7099,105.0767,83.0365,105.7848,106.3924,87.3816],[84.6067,78.7886,38.3674,81.4836,79.0366,37.4498,85.8399,80.8094,38.6769],[94.371,101.2411,78.7733,92.3533,98.7795,71.9974,94.3351,101.5702,79.2577],[99.2304,101.8025,57.4786,96.8546,99.1072,49.0015,98.8152,98.6459,55.7613],[99.8216,105.4049,95.7047,96.3918,103.3756,94.4658,99.9919,102.2612,92.2424]],"v":[[98.615,95.031,43.879,88.43,92.94,46.223,105.231,92.581,50.576],[103.261,100.319,80.686,97.409,104.418,75.055,102.652,100.933,75.617],[81.154,79.473,45.719,77.831,77.497,43.378,90.712,79.994,42.156],[99.45,90.069,69.923,94.421,95.406,70.328,99.779,98.514,75.891],[99.267,83.093,47.348,94.755,98.081,43.88,101.794,90.306,45.917],[91.452,84.63,53.91,88.76,85.485,49.884,87.147,93.025,60.179],[96.267,85.785,-22.298,98.794,86.946,-43.71,105.431,93.623,-37.216],[88.988,73.281,33.971,82.289,81.998,36.068,78.446,81.616,36.25],[79.31,79.939,68.512,82.797,78.63,73.022,82.378,79.485,72.922],[105.102,97.623,72.997,99.893,100.263,81.086,96.929,96.214,76.48],[106.105,102.137,79.408,115.279,100.873,83.361,111.835,97.967,103.044],[83.373,90.002,40.856,78.922,81.297,47.916,78.845,94.885,38.016],[89.592,92.755,69.352,86.4,85.687,58.746,87.046,93.987,65.696],[80.536,70.121,-74.078,81.227,72.39,-72.21,74.713,70.182,-73.963],[95.466,98.928,83.639,99.809,95.82,78.268,87.333,93.86,61.427],[87.043,77.254,42.178,86.068,74.8,43.616,101.99,83.524,35.48],[106.423,96.143,64.346,115.221,104.735,59.037,114.34,78.966,64.765],[102.204,98.449,61.098,109.391,100.34,57.558,105.463,112.807,60.238],[85.609,90.048,48.212,85.426,88.507,45.118,84.384,89.687,44.506],[103.58,84.087,38.689,121.403,94.099,40.983,102.253,101.554,46.454],[101.778,78.003,64.832,88.617,80.929,64.876,63.558,74.152,65.063],[91.611,86.6,32.995,89.711,75.148,28.259,78.921,84.57,29.568],[104.923,101.367,94.021,99.893,97.532,93.41,95.966,102.085,98.61],[100.374,86.839,67.551,88.926,102.111,68.236,90.171,91.302,71.108],[108.975,102.73,68.403,102.526,106.531,74.869,110.937,99.254,68.181],[106.353,93.05,64.973,101.835,106.103,64.443,99.367,95.696,58.517],[95.799,94.95,92.298,93.108,97.356,82.503,99.81,96.708,90.583],[91.725,95.192,49.403,93.985,103.368,52.092,99.975,96.261,55.621],[102.346,102.258,23.385,107.311,101.917,13.26,104.388,101.687,9.66],[85.665,75.704,40.521,89.308,79.65,34.363,71.627,85.071,43.061],[78.728,79.161,53.914,71.147,68.632,27.998,65.171,72.795,45.735],[92.661,98.96,81.579,85.292,97.156,76.594,82.241,104.813,82.077],[94.065,95.78,87.325,92.79,95.04,86.315,89.947,93.618,84.051],[106.074,91.916,71.142,98.121,98.512,60.241,98.845,89.022,68.361],[97.945,105.085,57.159,104.624,102.565,62.37,92.039,103.888,52.915],[97.227,114.233,72.378,111.334,104.749,71.958,100.526,102.257,64.347],[95.435,87.64,86.968,100.204,94.559,86.97,92.325,95.44,88.492],[100.39,102.001,84.419,97.441,100.9,79.382,105.544,103.149,76.084],[101.035,100.101,58.27,96.757,99.682,54.283,94.912,98.11,68.975],[95.187,92.886,70.314,84.112,98.206,66.175,90.072,100.018,72.215],[100.059,88.987,-9.504,101.907,73.375,-2.164,96.833,80.638,-8.096],[107.775,98.158,61.625,104.963,103.231,59.351,100.449,97.171,65.787],[99.895,98.898,38.744,95.469,95.619,30.162,103.991,100.411,37.261],[64.778,68.176,3.926,62.46,68.08,0.628,67.117,62.31,2.878],[95.81,94.564,31.514,93.622,92.633,32.957,96.662,92.984,31.535],[97.43,99.501,60.275,105.298,90.84,56.819,99.768,96.547,51.062],[101.338,113.986,68.379,102.316,111.876,66.143,115.567,105.156,73.502],[106.658,110.814,61.632,106.051,109.788,56.7,112.666,105.955,54.792],[94.364,99.498,78.068,96.007,97.545,81.402,95.84,96.707,87.214],[90.148,86.815,73.596,88.421,91.662,73.635,87.365,92.805,66.934],[92.54,82.569,21.454,88.361,96.075,18.924,94.163,83.424,23.901],[98.276,94.158,-6.684,82.999,95.8,2.346,79.298,94.61,-2.604],[84.221,-5.015,-88.284,86.217,-17.272,-88.45,86.846,-5.589,-88.516],[83.517,79.396,47.62,86.271,79.749,39.42,77.99,76.754,37.431],[102.021,98.76,65.782,94.659,98.582,67.817,94.115,120.591,76.554],[92.629,94.748,74.039,98.866,101.359,72.865,96.815,98.22,75.042],[72.822,65.591,24.995,71.806,67.004,25.103,70.837,69.677,26.524],[95.16,94.004,70.367,98.948,101.563,66.958,98.441,90.27,69.834],[104.937,89.594,45.985,98.022,93.043,41.973,102.74,90.836,42.504],[97.077,95.704,84.769,96.84,97.934,83.469,99.204,94.28,88.081]],"sa":[[97.174,102.782,99.558],[103.082,104.842,101.84],[91.593,93.4,91.79],[96.499,100.284,97.46],[98.943,103.432,100.242],[90.761,92.377,90.895],[100.144,97.626,99.231],[91.526,93.667,90.17],[87.845,86.749,87.154],[99.876,98.667,99.181],[101.912,107.902,97.963],[97.644,95.001,96.814],[99.245,97.002,99.386],[85.265,84.705,86.046],[99.446,98.749,98.146],[90.86,99.808,90.935],[101.223,98.696,100.186],[103.001,101.016,106.387],[96.758,95.461,95.33],[101.401,99.591,100.588],[86.6,88.104,85.823],[95.275,92.85,94.443],[100.089,102.764,99.114],[96.782,99.768,96.629],[96.791,103.152,99.16],[99.31,100.568,99.741],[98.07,101.535,99.28],[96.458,102.041,97.464],[103.74,103.702,102.603],[95.378,96.877,96.15],[87.512,88.059,87.992],[97.947,100.816,98.256],[97.19,97.4,97.397],[96.161,102.272,96.872],[102.083,103.037,102.289],[100.156,105.476,100.305],[98.139,97.061,98.778],[100.228,104.664,98.529],[100.837,103.181,99.221],[95.971,98.68,98.398],[103.072,102.399,104.323],[101.283,104.261,100.032],[102.412,101.267,103.42],[84.618,83.735,82.521],[97.784,98.831,98.252],[97.597,100.54,97.94],[100.336,108.174,101.977],[103.879,106.053,103.492],[95.642,100.942,96.906],[99.096,98.695,97.715],[98.712,94.167,97.538],[97.413,99.072,100.356],[95.969,96.971,96.832],[90.775,90.729,90.325],[95.668,106.064,96.021],[98.315,101.952,99.199],[85.174,84.808,84.908],[100.618,102.72,98.25],[100.227,101.384,101.497],[96.672,98.112,96.07]],"sb":[[99.635,96.969,48.415],[102.692,99.795,73.858],[99.941,98.124,55.387],[98.151,99.295,71.336],[102.863,98.38,49.428],[89.937,89.117,59.111],[101.783,92.331,-10.177],[97.498,93.526,47.775],[96.777,92.852,84.781],[101.904,99.457,80.771],[104.251,103.698,85.916],[87.177,88.654,37.175],[89.966,98.234,57.757],[95.486,89.106,-50.323],[89.063,98.32,72.805],[99.897,95.046,46.206],[99.926,103.362,59.082],[104.72,99.066,58.318],[95.871,95.403,60.388],[101.165,92.889,49.811],[87.034,90.958,61.108],[94.821,90.644,35.914],[99.721,99.262,93.514],[100.484,102.43,66.784],[99.612,98.433,68.425],[101.765,101.074,64.452],[101.602,103.076,91.297],[98.251,100.109,52.801],[102.843,99.567,25.431],[85.921,88.348,44.353],[90.271,91.812,54.06],[92.858,100.335,83.75],[93.377,95.283,85.224],[97.653,93.556,62.513],[101.351,104.848,62.085],[97.419,101.937,65.87],[95.662,97.593,88.81],[99.471,100.914,76.996],[105.808,97.993,58.228],[91.292,96.856,76.21],[97.808,84.697,-18.819],[103.008,101.896,61.48],[92.682,82.784,31.928],[83.353,83.529,22.647],[97.756,93.733,34.587],[101.722,97.364,53.738],[103.913,104.275,68.836],[111.364,108.368,67.982],[96.052,99.464,85.699],[92.072,96.582,64.669],[93.215,96.141,28.747],[95.301,99.638,15.884],[78.933,-1.513,-86.49],[89.384,90.656,50.458],[107.342,102.693,76.982],[102.106,100.602,76.749],[95.566,91.203,45.036],[101.127,101.564,66.945],[102.336,96.496,47.745],[99.114,97.134,86.375]]}],"immune":{"names":["CD4 T cells","CD8 T cells","NK cells","B cells","CD14+ Monocytes","FCGR3A+ Monocytes"],"counts":[[5161,1082,916,1307,2785,739],[5228,960,1077,1266,2600,860]],"genes":["ISG15","IFIT1","IFIT2","IFIT3","IFITM1","IFITM2","IFITM3","MX1","MX2","OAS1","OAS2","OAS3","OASL","IRF1","IRF7","STAT1","STAT2","IFI6","IFI27","IFI35","IFI44","IFI44L","IFIH1","BST2","RSAD2","XAF1","LY6E","USP18","GBP1","GBP2","CXCL9","CXCL10","CXCL11","CCL2","CCL3","CCL4","IFIT5","EIF2AK2","IL1B","IL6","IL7R","CD14","CD3D","NKG7","LYZ","CD74","GBP4","B2M","GAPDH","ACTB"],"markers":["TIMP1","GNLY","HLA-DRA","C15orf48","CCL5","FCER1G","SOD2","NKG7","TYROBP","FTL","GZMB","IL8","CCL2","LYZ","HLA-DRB1","S100A8","CST3","VMO1","CST7","CD14","PLAUR","S100A4","FCGR3A","TYMP","S100A9","LGALS3","MS4A7","CD74","CD3D","S100A11","CD7","CCR7","CD79A","FGFBP2","CD63","APOBEC3G","SPI1","ANXA5","SAT1","LGALS1","KYNU","CXCL16","ANXA1","CLIC3","NPC2","CTSL","AIF1","GIMAP7","HLA-DPA1","CTSB","PSAP","LST1","CD2","S100A10","ANXA2","CD68","FTH1","IL1B","CXCL3","MARCKSL1","HLA-DQB1","LTB","HLA-DQA1","CCL3","RP11-290F20.3","KLRD1","GZMH","MAFB","CFP","GPX1","HLA-DPB1","CD83","FCN1","PLA2G7","RARRES3","GZMA","IGSF6","CXCR4","PRF1","CTSW","C3AR1","CARD16","MS4A1","CD247","CFD","PILRA","SERPINA1","S100A6","CHST12","ID3","IL32","LIMS1","CXCR3","ITM2A","COTL1","NPM1","CD8A","CTSS","CEBPB","DUSP2","LDHB","CXCL10","OCIAD2","ACTB","CCL4","SH2D2A","PTPRCAP","IL7R","GLUL","FGL2","IER3","PTMA","ADA","CLEC5A","RAC1","FYN","NINJ1","OLR1","IFI30","ATP6V0B","APMAP","GSTO1","LCK","CYBB","IFNGR2","GRN","CD3E","SDCBP","RPSA","CREM","SLC16A3","TRAT1","RPL3","GCHFR","CD86","GBP1","DUSP1","HERPUD1","HMOX1","CCL7","CXCL2","SELL","GIMAP5","BID","EVL","HOPX","VCAN","CD9","STK17A","KLRC1"],"features":[[1.665095,0.541565,0.661404,0.27612,1.604517,0.331183,1.050765,0.229421,0.24754,4.555819,0.117647,0.333741,0.213651,0.200169,0.507847,0.124183,0.124848,0.045283,0.588378,0.114089,0.364486,0.958158,0.060858,0.533277,0.080012,1.026331,0.062692,2.146528,3.35077,3.016703,2.663022,3.792384,0.228959,0.065384,0.995124,0.84363,0.094486,1.173072,2.137623,1.017451,0.114892,0.129358,4.158666,0.158122,1.078706,0.701908,0.289842,3.663068,0.48388,0.6013,1.284867,0.137283,2.649832,2.608939,1.52582,0.132638,8.312618,0.082861,0.058128,1.314605,0.273702,3.763075,0.07939,0.088085,0.028342,0.076611,0.045825,0.035119,0.08697,0.979505,0.911599,0.190756,0.049961,0.041638,1.883806,0.102008,0.052259,4.294675,0.060948,0.273209,0.136164,0.799818,0.028251,1.459209,0.061678,0.045068,0.020209,2.673893,0.354717,1.133746,1.890845,0.904304,0.697894,2.516202,1.17751,3.835411,0.69859,0.853029,1.156208,1.708177,3.490962,0.02439,2.690336,4.465338,0.056709,0.977401,1.871315,2.703,0.297941,0.07863,0.157523,5.481416,0.497539,0.020007,1.29313,1.83894,0.379629,0.032686,0.047406,1.33279,0.746501,1.618407,2.248471,0.033821,0.283222,0.180103,2.24662,1.607111,4.435378,3.213294,0.320216,2.38611,6.848451,0.580092,0.031812,0.477849,0.662684,1.519057,0.016024,0.026981,0.036782,2.743353,2.141917,0.431841,1.987881,0.306876,0.044229,0.074071,2.394692,0.051764],[1.393806,5.199746,1.556581,0.280316,5.412749,0.448319,0.721776,4.321096,1.067743,4.732872,3.372236,0.420334,0.143452,0.084552,1.542911,0.056068,0.16611,0.069048,3.50864,0.023093,0.15402,1.565842,0.499612,0.626788,0.046302,1.527151,0.047738,3.07444,3.803979,2.792596,2.805753,1.267408,0.020693,1.980544,2.431475,3.607076,0.009037,2.174193,2.027013,1.685735,0.175162,0.104406,4.765775,1.470984,0.816165,0.141409,0.034207,3.012229,1.831002,0.524557,1.54666,0.139995,3.375068,2.48021,1.96051,0.225064,8.10153,0.029877,0.017642,0.788872,0.458956,1.702725,0.391512,0.331127,0.021984,2.025328,2.310033,0.020112,0.043972,1.004101,2.492579,0.318938,0.007165,0.016202,2.67012,2.079889,0.032627,4.878216,1.542387,1.791751,0.621837,1.083891,0.036132,1.505788,0.082176,0.025536,0.016202,3.032086,1.950562,0.732284,2.616675,0.782693,2.421425,2.592536,1.628533,3.381097,2.885741,0.744531,1.055911,3.436127,2.483288,0.007165,2.270054,4.338171,1.718664,2.117597,2.321457,1.98728,0.435576,0.056902,0.11415,5.604578,0.888774,0.012655,1.640194,2.637126,0.485009,0.007165,0.138276,1.722178,2.016458,1.74309,2.041149,0.030536,0.007165,0.427501,2.176209,1.612591,3.848526,3.070565,0.658725,1.781085,6.673815,1.826636,0.026918,0.422007,0.789283,1.917717,0.023093,0.038913,0.058752,0.681206,1.914286,0.872515,1.933136,1.257477,0.02126,0.036499,2.350693,0.861154],[2.239792,7.121047,1.024157,1.157882,5.717147,3.143424,0.765224,5.544626,3.328578,4.760046,5.417672,0.514191,0.204044,0.244764,0.706957,0.244048,0.430667,0.094619,4.160091,0.075966,0.347424,1.728463,2.077595,1.072963,0.116421,1.176939,0.102494,3.02893,0.865185,2.455742,3.713817,1.066609,0.040779,3.806593,3.511661,4.154269,0.181247,1.388211,1.531494,2.228694,0.09637,0.145557,3.768526,3.79255,0.791885,0.025302,0.025285,3.274572,1.245857,0.58273,1.617335,0.140457,2.489289,2.011769,0.997228,0.39818,7.609056,0.100294,0.044961,0.745667,0.159716,0.3541,0.129663,1.284498,0.0,3.006802,2.764166,0.025592,0.025392,1.402005,1.554086,0.733012,0.047613,0.050984,3.36193,2.75822,0.029762,4.707173,2.979262,2.906689,0.806273,1.344058,0.007754,2.986439,0.007754,0.067491,0.105068,2.708504,2.869051,0.326287,2.16672,0.260122,2.468497,1.961261,1.22881,2.941619,1.228088,1.165276,1.347835,3.019032,2.046148,0.0,2.261616,4.380388,2.760354,2.438021,2.328135,0.294366,0.598389,0.062642,0.48147,5.794179,1.291874,0.040797,1.85335,1.739016,0.882455,0.127312,0.041882,1.924081,2.890948,1.927255,1.617427,0.058501,0.0,0.409954,0.723596,1.794581,3.538227,2.734341,1.703476,0.455699,6.23445,2.40158,0.061872,0.279459,0.979382,1.659056,0.007754,0.0,0.022328,0.881027,2.000211,0.928426,2.841227,2.478432,0.025592,0.105656,2.836103,2.33727],[0.809823,0.320502,6.110785,0.358247,0.585444,0.185713,0.877596,0.247444,0.306077,5.525332,0.32071,0.252444,0.2941,0.182165,4.968233,0.174861,0.071967,0.046007,0.117558,0.10883,0.093003,0.73372,0.074752,1.75447,0.025909,1.198062,0.249873,6.677746,0.304604,1.68005,0.188807,4.213803,3.977756,0.038211,1.942094,1.641963,1.179815,1.835319,2.359834,1.924768,0.505316,0.411482,0.664632,0.08099,1.706757,0.089784,0.057439,0.336351,4.12323,0.55369,1.719655,0.211907,0.155233,1.436317,1.916532,0.235443,7.821996,0.035287,0.057909,1.351504,3.610196,2.646743,3.601799,2.014366,0.003235,0.017369,0.025887,0.0497,0.157447,1.104315,4.286885,3.511681,0.027432,0.034756,0.446562,0.016216,0.0,4.905588,0.020478,0.018515,0.021142,0.616089,2.951543,0.05259,0.039681,0.031356,0.05313,1.937402,0.36463,3.592301,0.120753,0.388819,0.152818,0.525852,1.269319,4.091546,0.027442,1.843503,0.970262,1.692208,2.298901,0.193394,1.731034,5.178008,1.985845,0.148131,2.232488,0.275707,0.484517,0.109909,0.044745,5.857623,0.867929,0.044259,1.482876,0.205752,0.434591,0.021279,0.228368,2.134534,0.559138,1.271603,0.162902,0.480468,1.280255,0.759692,0.211595,1.715296,4.506434,2.84846,0.488159,0.147459,6.674455,0.280162,0.263806,0.600418,0.574145,4.04669,0.193867,0.031557,0.037112,1.48392,0.071027,0.805195,1.075739,0.463618,0.060478,0.579687,2.437683,0.0],[7.24475,0.366542,5.636893,5.806869,0.522366,5.235903,5.372665,0.440722,5.248506,9.683056,0.14677,5.601927,5.409612,4.609601,4.408503,4.984069,3.731077,0.682545,0.161219,4.010378,3.900725,4.974424,2.044984,4.252779,4.296197,4.895976,2.026128,4.5693,0.426296,5.476541,0.232369,0.56038,0.063393,0.052475,5.287722,0.434154,3.209359,4.892207,4.703985,5.001343,3.292572,2.249346,4.529122,0.05699,4.197761,3.528293,2.249501,0.660611,3.022268,3.882106,4.414591,2.273672,0.297357,5.264516,4.605073,2.958369,10.576847,3.308138,3.266382,4.145959,1.939543,0.543913,1.380519,2.908784,2.344555,0.017772,0.049339,2.663379,2.685127,4.014217,3.300771,0.681206,2.82393,2.990403,0.403212,0.050249,2.586449,2.132495,0.033699,0.056609,2.03824,2.895213,0.039749,0.090864,1.920463,1.756557,1.813647,5.051185,0.107186,1.199943,0.184429,3.059759,0.063236,0.208149,3.174698,1.679949,0.060517,2.764095,3.374071,0.565385,0.713685,0.716002,0.255549,6.542183,2.416095,0.069648,0.174893,0.520317,2.237314,1.494332,2.646136,3.555755,1.991476,2.516472,3.690599,0.300049,2.672292,2.178568,2.137271,3.914329,0.43224,3.785786,0.178057,2.046925,1.905081,2.684328,0.15898,3.826114,2.232488,1.060485,2.275198,0.125691,4.698567,0.101278,1.47613,1.476887,2.521322,1.625925,1.852942,2.426928,2.347278,0.223078,0.39827,2.284806,0.228121,0.028008,2.337017,2.355171,0.913889,0.002127],[7.633554,0.367182,5.433948,4.881495,0.581159,5.256953,5.728028,0.555407,5.099395,8.765145,0.252157,3.508527,1.753027,3.525832,4.265589,1.756016,4.16666,4.697252,0.239268,3.143756,3.62516,4.312654,4.52984,4.193153,1.580032,3.99895,4.15002,4.822156,0.25503,5.493637,0.197453,0.901267,0.075978,0.083026,4.192725,0.925031,3.348361,4.22388,5.213554,4.079033,3.074989,3.712515,4.028761,0.075144,3.614288,2.547612,3.525332,0.974426,3.885388,2.787618,4.272287,3.465873,0.313197,4.221191,3.877764,2.956934,10.676056,1.89723,1.748267,2.882355,1.953699,0.818153,1.587263,3.354608,2.799004,0.057738,0.056198,2.384042,2.427052,3.002273,3.573894,1.793832,2.020374,1.693568,0.78246,0.059414,2.230202,2.609372,0.077545,0.030484,3.114145,3.536895,0.057702,0.032456,2.677908,2.742216,2.720651,4.38035,0.072988,0.756304,0.120414,2.457956,0.050835,0.23613,3.760843,1.386668,0.033129,3.505798,3.185769,1.022074,0.600646,2.807496,0.180367,6.672282,3.062343,0.10654,0.156733,0.378394,2.669706,2.511448,1.404282,3.868181,3.29732,1.160492,3.333055,0.358165,2.30326,1.855647,2.041549,3.412136,0.50941,3.275044,0.145031,2.090029,2.287605,1.902683,0.174231,3.343137,2.379088,1.105379,2.60634,0.208241,4.803874,0.149758,2.332935,2.795997,2.701059,1.722417,2.004354,0.42637,1.145233,0.217274,0.395275,2.806689,0.784019,0.05518,1.041771,1.447426,0.532175,0.0]],"start":[[1.611516,0.215912,0.248644,0.260872,0.354019,1.412338,0.165921,0.624668,0.384615,0.31649,0.204247,0.079155,0.680935,1.027441,0.736888,0.330082,0.126982,0.627669,0.225162,0.403311,0.365205,0.301861,0.183295,0.989093,0.143843,0.198622,0.953055,0.003974,0.477849,1.560574,0.0,0.02439,0.005228,0.213651,0.088085,0.056709,0.273203,0.531922,0.082861,0.002758,2.703,0.114089,3.35077,0.229421,0.200169,2.146528,0.418267,8.077054,3.61527,4.465338],[1.905444,0.332173,0.320832,0.304883,0.466538,1.74268,0.23811,0.532522,0.450202,0.427676,0.123029,0.078201,2.249701,1.487696,0.922646,0.126317,0.127732,0.87329,0.313078,0.729149,0.496508,0.254807,0.192754,1.485844,0.109326,0.38291,1.392959,0.0,0.422007,1.176313,0.0,0.007165,0.0,0.143452,0.331127,1.718664,0.251416,0.596419,0.029877,0.003618,1.98728,0.023093,3.803979,4.321096,0.084552,3.07444,0.425184,8.629667,4.772368,4.338171],[2.331673,0.353107,0.539075,0.704067,0.863243,2.570397,0.901919,0.994732,0.467059,0.578349,0.220218,0.134069,2.074396,2.049468,1.509636,0.296234,0.041986,1.017224,0.280354,0.892855,0.429517,0.501063,0.294909,2.225221,0.190074,0.850839,2.139591,0.0,0.279459,1.169283,0.0,0.0,0.0,0.204044,1.284498,2.760354,0.271664,0.628276,0.100294,0.0,0.294366,0.075966,0.865185,5.544626,0.244764,3.02893,0.776837,8.771724,4.322973,4.380388],[1.490289,0.265689,0.182726,0.268162,0.081014,1.324896,0.088989,0.627573,0.319998,0.41028,0.111102,0.04091,0.112318,1.427388,1.066062,0.45694,0.101052,0.497895,0.067306,0.546261,0.195511,0.374768,0.328992,1.781505,0.027579,0.464633,1.037521,0.0,0.600418,1.870437,0.0,0.193394,0.0,0.2941,2.014366,1.985845,0.301691,0.588556,0.035287,0.479318,0.275707,0.10883,0.304604,0.247444,0.182165,6.677746,1.318289,8.089986,3.322709,5.178008],[2.071805,0.252777,0.219716,0.380386,0.031929,0.590789,1.245016,0.507268,0.334204,0.734591,0.158262,0.12495,0.744376,1.114195,1.535857,0.866836,0.269874,1.320618,0.623606,0.823337,0.295007,0.204572,0.327767,2.062487,0.362689,0.456878,0.927353,0.001067,1.476887,1.013993,0.010257,0.716002,0.109957,5.409612,2.908784,2.416095,0.099206,0.297744,3.308138,0.003617,0.520317,4.010378,0.426296,0.440722,4.609601,4.5693,0.450474,8.045639,5.401798,6.542183],[2.469054,0.51909,0.732736,1.164516,0.134037,2.209395,2.392203,0.752748,0.263649,1.974306,0.261121,0.172203,0.687797,1.3191,1.7514,1.044344,0.228528,1.440951,0.704178,1.181296,0.394022,0.324937,0.494434,2.448478,0.433281,0.600541,1.787167,0.024182,2.795997,2.512724,0.003061,2.807496,0.113899,1.753027,3.354608,3.062343,0.136001,0.4544,1.89723,0.060911,0.378394,3.143756,0.25503,0.555407,3.525832,4.822156,1.439888,8.350939,4.467452,6.672282]],"delta":[[4.357355,3.804674,3.189488,4.043928,1.022912,1.024123,1.72745,3.338787,1.609208,2.776153,1.074399,1.192344,2.080846,0.914473,2.262647,1.862725,0.423021,4.056859,1.236795,1.907647,1.870312,2.560395,1.152678,1.62247,2.874926,1.563775,3.081776,0.062976,2.17857,1.049906,0.009293,2.382455,0.330289,0.719266,0.174068,0.182578,1.15237,1.998103,-0.072394,0.001707,-0.018048,-0.084008,-0.351098,0.097381,-0.009489,0.154442,1.394656,0.603428,-0.635257,-0.389444],[4.316689,3.786371,2.927528,3.929464,1.139742,1.202567,1.617619,3.549429,1.759356,2.825763,1.40097,1.503121,1.588157,0.497388,2.176369,1.603683,0.195814,4.163826,0.903648,1.834753,1.553616,2.3224,1.275964,1.727114,2.840101,1.555678,2.936004,0.127582,1.564749,0.536745,0.010754,1.593705,0.163683,0.664386,0.196175,-0.246267,0.704993,1.924427,-0.029877,-0.003618,-0.233851,0.049941,-0.559767,-0.283672,0.066773,0.190661,0.643665,0.500236,-0.554745,0.00246],[4.369255,4.059649,2.988463,4.238849,0.908878,1.181134,2.823926,3.269435,1.970164,3.002553,1.39253,1.508742,1.692742,0.262937,2.271795,1.30476,0.783641,4.313455,0.772252,2.227653,2.010045,2.687273,1.288639,1.634174,2.810297,1.507509,2.816546,0.157232,1.794755,0.735251,0.017645,2.11371,0.595106,0.993268,1.160068,0.39108,1.194351,2.156117,-0.100294,0.011076,0.195078,-0.067909,-0.045373,-0.308974,0.025512,0.106467,1.04021,0.47485,-0.624745,-0.056492],[4.854283,4.042269,3.760164,4.639891,1.313909,2.239265,2.25612,3.728949,2.222344,2.763831,1.483246,1.467286,2.207327,0.935972,2.850335,1.588488,0.74911,4.277182,1.265103,2.379101,1.63759,2.684511,1.407933,1.743383,2.42702,1.796375,3.224885,0.128567,2.588254,1.242825,0.089885,5.175507,1.660854,0.686408,1.115751,1.258881,1.168735,2.14278,-0.031205,-0.090191,0.000657,-0.085666,-0.19957,-0.052469,0.025845,-0.267045,1.711537,0.708052,-0.715199,-0.383198],[6.752931,5.004892,4.82315,5.033679,1.161818,3.019438,4.614939,3.783572,2.322222,3.314956,1.693431,1.63442,2.784975,0.402675,2.492699,1.121367,0.845553,3.634348,3.553528,2.415243,1.851091,2.306276,2.034692,2.027107,5.090691,1.867175,4.178583,0.145705,2.389852,0.776832,0.433373,7.316671,5.028373,2.08523,1.798249,2.155322,0.835547,1.910424,-2.670093,0.140841,0.279555,-2.442838,-0.149749,-0.153662,0.111514,0.327788,2.091947,0.383449,-1.074618,-1.254342],[5.901843,4.989004,4.016842,4.263722,1.043506,2.076956,3.504584,3.552266,2.304033,2.197987,1.584349,1.390793,3.142835,0.484279,2.577315,0.778789,0.875321,3.37883,3.013633,2.08485,1.556681,2.267003,1.833077,1.593988,4.106699,1.453841,3.381601,0.139094,1.736628,0.207034,0.179621,4.933779,4.737326,3.562214,0.722123,0.718479,0.770946,1.803781,-1.486093,0.24017,0.421652,-2.130359,-0.092892,-0.024818,-0.139423,0.527118,1.570798,0.272575,-0.656757,-1.09835]]},"fish":[[[0.0100456952201349,0.00226343704604574],[0.0084862551679118,0.000168913212391473],[0.0112062087473707,0.0155400155400155]],[[0.0140180878552971,0.00707675557974959],[0.0213393626184323,0.0025040827436037],[0.0174849267872523,0.0317909635274904]],[[0.014193243,0.024154271],[0.018486667,0.015664078],[0.017016136,0.012812075]]]};
 
-const demoLab=(()=>{
-// Fictional check values are kept separate from the data used for prediction.
- const exercises=[
-  {
-   title:'想让雌二醇合成增加，先试谁？',given:'三种成分的作用方向',hint:'先把 B 对 C 从“促进”改成“抑制”，看看名单会不会换。',
-   need:'要查每条关系的方向、证据来自哪种细胞，以及 KGN 里是否有这些蛋白。没有依据时选“未知”。',
-   how:'A、D 经过 B 再影响 C，F 直接影响 C。假设 C 促进雌二醇合成，每遇到一次抑制，方向就反过来。只按方向筛选，不计算强度或成功概率。真实细胞还可能有其他途径。',
-   check:'对入选和未入选的成分分别核对处理组与对照组。是否真的增加分泌量，还要测培养液里的雌二醇。'
-  },
-  {
-   title:'只测了蛋白 C 的活性，能估出雌二醇吗？',given:'同批测过的两项数据',hint:'拖动新一批的活性值，试试超出参考范围时，电脑还会不会报数。',
-   need:'每行来自一个独立批次，同一行两项要同时测过。处理条件、时间和培养液体积要可比。这里选的是蛋白活性，单有 RNA 不能直接代入。',
-   how:'拿活性值一低一高、离新样本最近的两批，按距离估计中间值。碰到相同活性就直接参考那批。超出范围时停止估算。教学表每行的活性须不同。',
-   check:'用另一批两项都测过、但未参与估算的样本核对。多批误差足够小才值得继续。估计值要另存，不能补成实测记录。'
-  },
-  {
-   title:'雌二醇总量的变化，能用细胞数解释吗？',given:'两组总量和活细胞数',hint:'先不填处理组的活细胞数，再试 10 万和 15 万。总量相同，解释为什么变了？',
-   need:'比较同一时段内培养液净新增的雌二醇总量（pg）和期间平均活细胞数（万）。若原表是浓度，要先考虑体积和起始量。终点细胞数未必代表期间平均数。',
-   how:'先假设每万个活细胞贡献一样多，推算处理组需要多少细胞。再用你补的计数，把两组总量分别除以活细胞数，比较每万个活细胞对应的量。',
-   check:'这只能检查“全靠细胞数量变化”是否说得通。还需考虑误差和独立重复。要查某条蛋白通路，还需要能区分具体机制的实验。'
-  },
-  {
-   title:'A 和 D 分别试过了，一起加会怎样？',given:'三组雌二醇浓度',hint:'先试“变化量相加”，再试“倍数相乘”。看看同一批数据会给出什么答案。',
-   need:'需要同一时间、相同培养条件下的对照、单加 A、单加 D 三组。比较合用结果时，A 和 D 的用量应与各自单加时一致。',
-   how:'相加时，把两组各自相对对照的变化加回对照。相乘时，把两组各自相对对照的倍数相乘，再乘对照。这是两种比较标准，三组数据无法告诉你哪一种最合适。',
-   check:'先选好比较标准，再核对真实合用组和独立重复。高于一种预期不等于已经证实协同。出现负浓度时，这个算法在当前条件下就不适用。'
-  }
- ];
- const sessions=new Map();
- const dir=x=>x>0?'促进':x<0?'抑制':'未知';
- const arrow=x=>x>0?'↑':x<0?'↓':'?';
- const dirWord=x=>x>0?'增加':x<0?'减少':'未知';
- const num=x=>x===null?'—':Math.abs(x)<1e-10?'0':Math.abs(x)<.01||Math.abs(x)>999999?x.toPrecision(3):String(+x.toFixed(2));
- const plus=x=>(x>=-1e-10?'+ ':'− ')+num(Math.abs(x));
- const change=x=>Math.abs(x)<1e-8?'不变':(x>0?'增加 ':'减少 ')+num(Math.abs(x))+'%';
- let idx,u,id,def,s,exportRows;
- const answer={estimate:96,compare:158};
- const canReveal=()=>id==='estimate'?
-  JSON.stringify(s.pairs)===JSON.stringify(labExample(id).pairs)&&s.target===70:
-  id==='compare'&&s.base===100&&s.a===125&&s.d===115;
- const field=(key,name,value,opts='')=>`<input type="number" inputmode="decimal" step="any" min="0" max="100000" data-input="${key}" aria-label="${name}" value="${value??''}" ${opts}>`;
- const numberRow=(key,label,unit,placeholder='')=>`<label class="simRow"><span>${label}</span>${field(key,label,s[key],`placeholder="${placeholder}"`)}<small>${unit}</small></label>`;
- function buttons(key,items,label){
-  return `<div class="simSwitch" role="group" aria-label="${label}">${items.map(([v,t])=>`<button type="button" data-set="${key}" data-value="${v}" aria-pressed="${s[key]===v}">${t}</button>`).join('')}</div>`;
- }
- function inputs(){
-  if(id==='screen'){
-   const signs=[[1,'促进'],[-1,'抑制'],[0,'未知']];
-   return `<div class="simGoal"><b>想看到</b>${buttons('goal',[[1,'合成增加'],[-1,'合成减少']],'希望看到的变化')}</div>
-    <div class="simSignRows">${[['A','A 对 B'],['D','D 对 B'],['F','F 对 C'],['relay','B 对 C']].map(([k,t])=>`<div><b>${t}</b>${buttons(k,signs,t)}</div>`).join('')}</div>
-    <p class="simFixed">${sym('lock')} 先假设蛋白 C 促进雌二醇合成</p>`;
-  }
-  if(id==='estimate'){
-   return `<div class="simPairHead"><span>批次</span><span>C 活性<small>相对值</small></span><span>雌二醇<small>pg/mL</small></span></div>
-    ${s.pairs.map(([a,b],i)=>`<div class="simPair"><span>${no(i+1)}</span>${field('x'+i,'第 '+(i+1)+' 批活性',a)}${field('y'+i,'第 '+(i+1)+' 批雌二醇',b)}</div>`).join('')}
-    <div class="simNew"><label>新一批的 C 活性 ${field('target','新一批的 C 活性',s.target)}</label>
-    <input id="simRange" type="range" min="0" step="1" aria-label="拖动新一批活性值" value="${Math.round(s.target||0)}"></div>`;
-  }
-  if(id==='why'){
-   return `<div class="simGroup">同一时段内，净新增的雌二醇</div>
-    ${numberRow('base','对照组总量','pg')}${numberRow('treated','处理组总量','pg')}
-    <div class="simGroup simLine">这段时间内，平均有多少活细胞？</div>
-    ${numberRow('before','对照组细胞数','万')}${numberRow('after','处理组细胞数','万','未测')}
-    ${buttons('after',[[null,'未测'],[10,'10 万'],[12,'12 万'],[15,'15 万']],'补上处理组的活细胞数')}`;
-  }
-  return `<div class="simGroup">同一时间点的雌二醇读数</div>
-   ${numberRow('base','对照组','pg/mL')}${numberRow('a','只加 A','pg/mL')}${numberRow('d','只加 D','pg/mL')}
-   <div class="simGroup simLine">你想按哪种假设算？</div>
-   ${buttons('rule',[['add','变化量相加'],['multiply','倍数相乘']],'合用计算规则')}
-   <p id="simRule" class="simFixed"></p>`;
- }
- function verifyBlock(){
-  if(!(id in answer))return '';
-  return `<div class="simVerify"><div><b>${id==='estimate'?'这批的雌二醇':'A + D 合用组'}</b><small>仅用于核对，不参与预测</small></div>
-  <label>${field('actual','雌二醇核对值',s.actual,'placeholder="未测"')}<small>pg/mL</small></label>
-  <button id="simReveal" type="button"></button></div>`;
- }
- function topLine(label,value,note=''){
-  return `<div class="simRead"><div><small>${label}</small><div class="simBig">${value}</div></div>${note?`<div class="simReadNote">${note.split('<br>').map(part=>'<span>'+part+'</span>').join('')}</div>`:''}</div>`;
- }
- function svg(body,desc,view='0 0 560 190'){
-  return `<svg class="simPlot" role="img" aria-label="${desc}" viewBox="${view}">${body}</svg>`;
- }
- const line=(x,y,x2,y2,color='#6684a9',attr='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${color}" ${attr}/>`;
- const txt=(x,y,t,color='#dce8fe',size=15,pos='middle')=>`<text x="${x}" y="${y}" text-anchor="${pos}" font-size="${size}" fill="${color}">${t}</text>`;
- const mint='#69f4d4',blue='#99bfff',peach='#ffbb89',dim='#b5c9e6';
- const tint=n=>n>0?mint:n<0?peach:dim;
- const packet=(scene,sentence,mini,rows)=>({scene,sentence,mini,rows});
-function circuit(p){
-  const nodes=[[48,p.key,1],...(p.direct?[]:[[191,'B',p.edge]]),[p.direct?270:343,'C',p.effect],[507,arrow(p.effect),p.effect]];
-  const edges=p.direct?[p.edge,1]:[p.edge,s.relay,1];
-  let g=`<defs><radialGradient id="simHalo"><stop stop-color="#4c86ce" stop-opacity=".4"/><stop offset="1" stop-color="#75b1ff" stop-opacity=".04"/></radialGradient></defs>
-  <ellipse cx="274" cy="92" rx="178" ry="84" stroke="#6595c3" stroke-opacity=".55" fill="url(#simHalo)"/>
-  <ellipse cx="274" cy="92" rx="171" ry="78" stroke="#a6cafd" stroke-opacity=".4" stroke-dasharray="2 6" fill="none"/>
-  ${txt(272,34,'KGN 细胞内',dim,15)}`;
-  nodes.forEach(([x,k,v],i)=>{
-   const color=i===0?blue:tint(v),y=89;
-   if(i>0){
-    const edge=edges[i-1],x1=nodes[i-1][0]+38,x2=x-38,c=tint(edge);
-    g+=line(x1,y,x2,y,c,`stroke-width="2.5" ${!edge?'stroke-dasharray="4 5"':''}`);
-    if(edge>0)g+=`<path d="M${x2-9} 82l10 7-10 7" fill="none" stroke="${c}" stroke-width="3"/>`;
-    if(edge<0)g+=line(x2,78,x2,100,c,'stroke-width="4"');
-    g+=txt((x1+x2)/2,74,dir(edge),c,16);
-   }
-   g+=`<circle cx="${x}" cy="${y}" r="34" fill="${color}" opacity=".08"/>
-    <circle cx="${x}" cy="${y}" r="28" fill="${color}" fill-opacity=".13" stroke="${color}" stroke-width="1.8"/>
-    ${txt(x,98,k,color,i===nodes.length-1?32:26)}
-    ${txt(x,146,i===0?'成分':i===nodes.length-1?'雌二醇合成':'蛋白 '+arrow(v),color,16)}`;
-  });
-  return svg(g,'成分 '+p.key+' 经过'+(p.direct?'蛋白 C':'蛋白 B、C')+'，推算合成方向为'+dirWord(p.effect));
- }
- function screen(r){
-  const p=r.paths.find(x=>x.key===s.focus),join=xs=>xs.join('、');
-  const result=r.match.length?'优先试 '+join(r.match):'暂无符合项';
-  const missing=r.unknown.length?join(r.unknown)+' 还缺作用方向。':'';
-  const scene=topLine('候选名单 · 只看方向',result,`希望合成${dirWord(s.goal)}<br>点下方成分看推演过程`)+circuit(p)
-   +`<div class="simPick">${r.paths.map(q=>`<button data-pick="${q.key}" aria-pressed="${p.key===q.key}" style="--tag:${tint(q.effect)}"><b>${q.key} ${arrow(q.effect)}</b> ${q.rank==='match'?'符合':q.rank==='reverse'?'相反':'待查'}</button>`).join('')}</div>`;
-  const logic=p.gap?`还不清楚 ${p.gap} 的作用方向，不能判断 ${p.key} 的效果。`:`${p.key} ${dir(p.edge)}${p.direct?' C':' B，B 又'+dir(s.relay)+' C'}，按这条路线，雌二醇合成可能${dirWord(p.effect)}。`;
-  const sentence=logic+(p.gap?'':missing)+' 只靠这些关系，无法算出分泌量。';
-  return packet(scene,sentence,result,[['希望合成',dirWord(s.goal)],['B 对 C',dir(s.relay)],['C 对合成','假定促进'],['成分','直接作用对象','输入方向','合成方向推测','筛选结果','待查关系'],...r.paths.map(q=>[q.key,q.direct?'C':'B',dir(q.edge),dirWord(q.effect),{match:'优先验证',reverse:'方向相反',unknown:'待补证据'}[q.rank],q.gap])]);
- }
- function scatter(r){
-  const xmax=Math.max(...r.pairs.map(v=>v[0]),r.x,1)*1.05;
-  const ymax=Math.max(...r.pairs.map(v=>v[1]),r.actual||0,1)*1.08;
-  const x=a=>64+465*a/xmax,y=b=>167-131*b/ymax;
-  let g=txt(60,18,'雌二醇（pg/mL）',dim,15,'start')+txt(528,208,'C 活性（相对值）',dim,15,'end');
-  for(const q of [0,.5,1]){
-   const v=q*ymax/1.08;
-   g+=line(64,y(v),538,y(v),'#6581a5','opacity=".55" stroke-dasharray="3 5"')+txt(55,y(v)+5,num(v),dim,14,'end');
-  }
-  g+=line(64,33,64,167)+line(64,167,538,167);
-  const pts=r.pairs.map(([a,b])=>[x(a),y(b)]);
-  g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" stroke="#9ebefa" fill="none" stroke-width="2" opacity=".68"/>`;
-  if(r.near.length===2)g+=line(...r.near.flatMap(([a,b])=>[x(a),y(b)]),mint,'stroke-width="3"');
-  let last=-Infinity;
-  for(const [a,b] of r.pairs){
-   g+=`<circle cx="${x(a)}" cy="${y(b)}" r="5" fill="${blue}" stroke="#16305a" stroke-width="1.5"/>`;
-   if(x(a)-last>58){g+=txt(x(a),186,num(a),dim,14);last=x(a)}
-  }
-  const u=x(r.x);
-  g+=line(u,30,u,167,mint,'stroke-dasharray="4 4"');
-  if(r.estimate!==null){
-   const v=y(r.estimate);
-   g+=`<circle cx="${u}" cy="${v}" r="12" fill="${mint}" opacity=".2"/><circle cx="${u}" cy="${v}" r="6" fill="${mint}" stroke="#14364c"/>`;
-  }
-  if(r.actual!==null)g+=`<path d="M${u} ${y(r.actual)-7}l7 7-7 7-7-7Z" fill="none" stroke="${peach}" stroke-width="2.5"/>`;
-  return svg(g,`参考批次的活性和雌二醇浓度。新活性 ${num(r.x)}，${r.estimate===null?'超出参考范围':'估算值 '+num(r.estimate)}`,'0 0 560 217');
- }
- function estimate(r){
-  const value=r.estimate===null?'超出范围，暂不估算':num(r.estimate)+' pg/mL';
-  const where=r.near.length===2?`参考活性 ${r.near[0][0]} 和 ${r.near[1][0]} 的两批`:r.near.length?'参考同活性的一批':`参考范围 ${r.pairs[0][0]} 至 ${r.pairs.at(-1)[0]}`;
-  const note=r.error===null?where:`与核对值相差 ${num(r.error)} pg/mL`;
-  const scene=topLine('新一批的雌二醇估计值',value,`C 活性 ${num(r.x)}<br>${note}`)+scatter(r)+`<div class="simLegend"><span>● 配对数据</span><span>● 估计值</span>${r.actual===null?'':'<span>◇ 核对值</span>'}</div>`;
-  const bracket=r.near.length===2?`C 活性 ${r.near[0][0]} 和 ${r.near[1][0]} 对应 ${r.near[0][1]} 和 ${r.near[1][1]} pg/mL。沿两点间的直线，活性 ${num(r.x)} 对应 ${value}。`:`参考同活性的一批，估计这批为 ${value}。`;
-  const sentence=r.estimate===null?`已有数据的活性只覆盖 ${r.pairs[0][0]} 到 ${r.pairs.at(-1)[0]}。要估 ${r.x}，需要再找接近这个水平的配对数据。`:
-   bracket+(r.actual===null?'这批还没核对，不能当成测量结果。':`核对值是 ${num(r.actual)} pg/mL，差了 ${num(r.error)} pg/mL。一批的误差不能代表以后每一批。`);
-  return packet(scene,sentence,value,[['批次','C活性_相对值','雌二醇输入_pg_mL'],...s.pairs.map(([a,b],i)=>[i+1,a,b]),['新批次活性',r.x],['雌二醇估算_pg_mL',r.estimate??'超出参考范围'],['仅供核对_pg_mL',r.actual??'未提供'],['绝对误差_pg_mL',r.error??'无法计算']]);
- }
-function wells(r){
-  let g='';
-  for(const [i,n,total,unit] of [[0,r.n,r.b,r.perBase],[1,r.m,r.t,r.perTreated]]){
-   const x=i?418:141,c=i?mint:blue;
-   const count=n===null?0:Math.max(1,Math.round(n/Math.max(2*r.n,r.m||0)*28));
-   g+=`<ellipse cx="${x}" cy="82" rx="108" ry="43" fill="#0e2244" stroke="${c}" stroke-opacity=".7"/>
-     <path d="M${x-108},63v19a108 43 0 0 0 216 0V63" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".6"/>
-     <ellipse cx="${x}" cy="63" rx="108" ry="43" fill="#194068" stroke="${c}" stroke-width="2"/>
-     <ellipse cx="${x}" cy="63" rx="100" ry="37" fill="#0b294b" stroke="${c}" stroke-opacity=".36"/>`;
-   for(let j=0;j<count;j++){
-    const z=j*2.39996,rad=Math.sqrt((j+.45)/28);
-    const xx=x+88*Math.cos(z)*rad,yy=63+31*Math.sin(z)*rad;
-    g+=`<ellipse cx="${xx}" cy="${yy}" rx="8" ry="5.8" fill="${c}" fill-opacity=".41" stroke="${c}" stroke-width=".9"/><circle cx="${xx+1.25}" cy="${yy}" r="3" fill="${c}"/>`;
-   }
-   if(n===null)g+=txt(x,74,'?',dim,36);
-   g+=txt(x,151,(i?'处理组':'对照组')+' · '+num(total)+' pg',c,19);
-   g+=txt(x,179,n===null?'尚未补入活细胞数':`${num(n)} 万个 · 每万 ${num(unit)} pg`,dim,16);
-  }
-  return svg(g,'两组活细胞数量对比，按比例近似示意，详细数值见图下。','0 0 560 191');
- }
- function why(r){
-  const first=r.m===null,value=first?num(r.predictedCount)+' 万个':change(r.perChange);
-  const label=first?'若只靠数量变化，处理组应有':'每万个活细胞对应的雌二醇';
-  const scene=topLine(label,value,`总量${change(r.totalChange)}<br>${first?'还缺处理组细胞计数':'按相同时段比较'}`)+wells(r)+`<div class="simLegend">${first?'补入处理组细胞数，检查这个解释':'亮点按两组细胞数的比例示意'}</div>`;
-  const note=first?`假如每万个细胞贡献一样多，处理组要有 ${num(r.predictedCount)} 万个细胞才能得到 ${num(r.t)} pg。只知道总量，还分不清原因。`:
-   `按对照组水平，${num(r.m)} 万个细胞预计对应 ${num(r.expected)} pg。`+(Math.abs(r.perChange)<1e-8?'和输入总量一致，单靠数量就能解释这组数字，但别的机制仍可能存在。':`输入的是 ${num(r.t)} pg，每万个细胞对应的量${change(r.perChange)}。只用细胞数量解释不了全部差异。`);
-  return packet(scene,note,label+' '+value,[['分组','净新增雌二醇_pg','平均活细胞数_万','每万对应量_pg'],['对照组',r.b,r.n,r.perBase],['处理组',r.t,r.m??'未测',r.perTreated??'未知'],['只改变数量时所需细胞数_万',r.predictedCount],['按对照每万贡献计算的预期总量_pg',r.expected??'未知'],['总量变化_百分比',r.totalChange],['每万对应量变化_百分比',r.perChange??'未知']]);
- }
- function bars(r){
-  const values=[r.b,r.a,r.d,r.prediction,...(r.actual===null?[]:[r.actual])];
-  let g='';
-  const top=Math.max(...values.map(v=>v??0));
-  g+=line(12,156,548,156,'#6986a8');
-  values.forEach((v,i)=>{
-   const x=18+(i+.5)*524/values.length,h=v===null?0:118*v/top;
-   const c=i===4?peach:i===3?mint:blue;
-   g+=`<rect x="${x-30}" y="${156-h}" width="60" height="${h}" rx="5" fill="${c}" fill-opacity="${i===3 ? .16 : .7}" stroke="${c}" stroke-width="2" ${i===3?'stroke-dasharray="5 3"':''}/>`;
-   g+=txt(x,145-h,num(v),c,17)+txt(x,182,['对照','只加 A','只加 D','合用预期','合用核对'][i],c,16);
-  });
-  return svg(g,`雌二醇浓度，从左到右依次为 ${values.map(num).join('，')} pg/mL`);
- }
- function compare(r){
-  const add=s.rule==='add',valid=r.prediction!==null;
-  const value=valid?num(r.prediction)+' pg/mL':'相加假设不适用';
-  const formula=add?`${num(r.b)} ${plus(r.a-r.b)} ${plus(r.d-r.b)}`:`${num(r.b)} × (${num(r.a)} ÷ ${num(r.b)}) × (${num(r.d)} ÷ ${num(r.b)})`;
-  const scene=topLine('A + D 合用预期',value,`${add?'按变化量相加':'按倍数相乘'}<br>${!valid?'算出的值为负数':r.delta===null?'虚线柱为推算结果':'与预期相差 '+num(Math.abs(r.delta))+' pg/mL'}`)+bars(r)+`<div class="simLegend">${formula} = ${num(add?r.add:r.multiply)} ${valid?'pg/mL':'（舍弃）'}</div>`;
-  const note=!valid?'两种下降量相加会算出负浓度。这说明相加假设在这里不适用，不能把这个数当作浓度。':
-    (r.actual===null?`先按选定规则得到 ${value}。合用这一组还没测，不能从单加结果直接判断两者是否互相增强。`:
-    `合用核对值为 ${num(r.actual)} pg/mL，`+(Math.abs(r.delta)<1e-8?'与当前预期相同。':`比当前预期${r.delta>0?'高':'低'} ${num(Math.abs(r.delta))} pg/mL。`)+'换一个假设再看。只凭这次差值，不能断定协同或拮抗。');
-  return packet(scene,note,value,[['对照_pg_mL',r.b],['只加A_pg_mL',r.a],['只加D_pg_mL',r.d],['假设',add?'变化量相加':'倍数相乘'],['合用预期_pg_mL',r.prediction??'假设不适用'],['合用核对值_pg_mL',r.actual??'未提供'],['核对值减去预期_pg_mL',r.delta??'无法计算']]);
- }
-function sync(){
-  const root=$('simulate');
-  root.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(String(s[b.dataset.set])===b.dataset.value)));
-  if(id==='estimate'){
-   const range=$('simRange');
-   const max=Math.max(1,...s.pairs.map(p=>p[0]||0));
-   range.max=Math.min(100000,Math.max(Math.ceil(max*1.2),Math.ceil(s.target||0)));
-   range.step=range.max<10?'0.01':range.max<50?'0.1':'1';
-   range.value=s.target||0;
-   range.setAttribute('aria-valuetext',range.value+' 相对活性');
-  }
-  if(id==='compare')$('simRule').textContent=s.rule==='add'?'把两种成分各自带来的增减量，加回对照值。':'把两种成分相对对照的倍数相乘，再乘对照值。';
-  if($('simReveal')){
-   const enabled=canReveal();
-   $('simReveal').textContent=s.actual!==null?'清空核对值':enabled?'揭晓示例答案':'填入核对值';
-   $('simReveal').disabled=false;
-  }
-  const area=$('simScene'),focused=document.activeElement?.dataset.pick;
-  const defaults=labExample(id);
-  const edited=Object.keys(defaults).some(k=>k!=='focus'&&JSON.stringify(s[k])!==JSON.stringify(defaults[k])&&!(k==='actual'&&s.fromExample));
-  $('simDataType').textContent=edited?'KGN 教学推算 · 已改输入':'KGN 教学推算 · 虚构示例';
-  $('simQuestion').textContent=id==='screen'?`想让雌二醇合成${dirWord(s.goal)}，先试谁？`:def.title;
-  try{
-   const result=labModels[id](s);
-   const packet={screen,estimate,why,compare}[id](result);
-   area.innerHTML=packet.scene;
-   if(focused)area.querySelector(`[data-pick="${focused}"]`)?.focus({preventScroll:true});
-   $('simSummary').textContent=packet.sentence;
-   $('simMini').textContent=packet.mini;
-   exportRows=[['Mlab','教学推算','不代表真实 KGN 实验'],['用途',u.name],['来源',$('simDataType').textContent],...packet.rows,
-    ...(id in answer?[['核对值来源',s.actual===null?'未填写':s.fromExample?'留出的虚构示例':'手动填写']]:[]),['解读',packet.sentence]];
-  }catch(error){
-   if(!(error instanceof RangeError))throw error;
-   area.innerHTML=`<div class="simWait">${sym('data')}<b>还需要检查输入</b><p>${error.message}</p></div>`;
-   $('simSummary').textContent='修正输入后会自动重算。';
-   $('simMini').textContent=error.message;exportRows=null;
-  }
-  $('simExport').disabled=!exportRows;
-  if($('simReveal')&&!exportRows&&s.actual===null)$('simReveal').disabled=true;
- }
- function csv(){
-  if(!exportRows)return;
-  const str=exportRows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
-  const href=URL.createObjectURL(new Blob(['\uFEFF',str],{type:'text/csv;charset=utf-8'}));
-  const a=document.createElement('a');a.href=href;a.download='Mlab_'+id+'_教学推算.csv';a.click();
-  setTimeout(()=>URL.revokeObjectURL(href),5000);
- }
- function fill(k,v){
-  const el=$('simulate').querySelector(`[data-input="${k}"]`);
-  if(el)el.value=v??'';
- }
- function update(k,v){
-  if(/^[xy]\d$/.test(k))s.pairs[+k[1]][k[0]==='x'?0:1]=v;
-  else s[k]=v;
-  if(k==='actual')s.fromExample=false;
-  if(id==='screen')s.focus=(k==='relay'||k==='goal')?(labDirections(s).match[0]||'A'):k;
-  // Any change in the samples invalidates the previous held-out value.
-  if(id in answer&&k!=='actual'&&k!=='rule'){
-   s.actual=null;s.fromExample=false;fill('actual',null);
-  }
-  sync();
- }
- function interact(e){
-  const b=e.target.closest('button');
-  if(!b||b.disabled)return;
-  if(b.dataset.set){
-   const raw=b.dataset.value,k=b.dataset.set;
-   const v=raw==='null'?null:k==='rule'?raw:Number(raw);
-   fill(k,v);update(k,v);
-  }else if(b.dataset.pick){
-   s.focus=b.dataset.pick;sync();
-  }else if(b.id==='simReset'){
-   sessions.delete(id);open(idx);$('simReset').focus({preventScroll:true});
-  }else if(b.id==='simReveal'){
-   if(s.actual!==null){s.actual=null;s.fromExample=false}
-   else if(canReveal()){s.actual=answer[id];s.fromExample=true}
-   else{$('simulate').querySelector('[data-input=actual]').focus();return}
-   fill('actual',s.actual);sync();
-  }else if(b.id==='simExport')csv();
-  else if(b.id==='quickOutput')$('simResult').scrollIntoView({block:'start'});
- }
- function onInput(e){
-  const el=e.target,k=el.dataset.input;
-  if(el.id==='simRange'){const n=+el.valueAsNumber.toFixed(el.max<10?2:el.max<50?1:0);fill('target',n);update('target',n)}
-  else if(k){
-   const optional=k==='after'||k==='actual';
-   update(k,el.value===''?(optional&&!el.validity.badInput?null:''):el.valueAsNumber);
+// Functions that fit the two teaching models never receive hidden target responses.
+function labMean(xs){return xs.reduce((s,v)=>s+v,0)/xs.length}
+function labError(rows,key='p'){return labMean(rows.map(r=>Math.abs(r[key]-r.v)))}
+function labOrder(rows,key='p',desc=false){
+ return [...rows].sort((a,b)=>(desc?-1:1)*(a[key]-b[key])||a.j-b.j)
+}
+function labSplit(data,line,part){
+ const seen=[],hidden=[];
+ data.agents.forEach((_,j)=>(j%2===part?hidden:seen).push(j));
+ const get=(row,idx)=>idx.map(j=>row[j]);
+ return {seen,hidden,reference:data.growth.flatMap((r,i)=>i===line?[]:[{x:get(r,seen),y:get(r,hidden)}]),
+         input:get(data.growth[line],seen)}
+}
+// Solve (X'X + 10I)w = x. Apply Xw to the 25 centered response vectors.
+function labFit({reference,input}){
+ const n=reference.length,d=input.length;
+ const avg=input.map((_,i)=>labMean(reference.map(r=>r.x[i])));
+ const scale=avg.map((u,i)=>Math.sqrt(labMean(reference.map(r=>(r.x[i]-u)**2)))||1);
+ const z=x=>x.map((v,i)=>(v-avg[i])/scale[i]);
+ const X=reference.map(r=>z(r.x)),test=z(input);
+ const M=test.map((val,i)=>[...test.map((_,j)=>X.reduce((s,r)=>s+r[i]*r[j],0)+(i===j?10:0)),val]);
+ for(let i=0;i<d;i++){
+  const a=M[i],diag=a[i];
+  for(let k=i;k<=d;k++)a[k]/=diag;
+  for(let j=0;j<d;j++)if(i!==j){
+   const b=M[j],q=b[i];for(let k=i;k<=d;k++)b[k]-=q*a[k];
   }
  }
- function open(index){
-  idx=index;u=uses[idx];id=u.id;def=exercises[idx];
-  if(!sessions.has(id))sessions.set(id,labExample(id));
-  s=sessions.get(id);
-  const el=$('simulate');
-  el.className='wrap simRoom '+useType(u);
-  const secondary=id==='why'?['ko','再试虚拟敲除 IRS-1']:id==='compare'?['split','再试分两次加胰岛素']:null;
-  el.innerHTML=`<div class="simTop"><a href="#uses">${sym('left')} 四种用途</a><b>${sym('flask')} 动手模拟细胞</b><a href="${talkURL(idx+2)}">${sym('book')} 组会第 ${idx+2} 页</a></div>
-   <nav class="uNav" aria-label="选择模拟用途">${uses.map((v,j)=>`<a class="${useType(v)}" href="${labURL(v)}" ${j===idx?'aria-current="page"':''}><b>${no(j+1)}</b>${v.name}</a>`).join('')}</nav>
-   <div class="simTitle"><h1 id="simQuestion"></h1><span id="simDataType"></span></div>
-   <div class="simLayout">
-    <section class="simForm"><div class="simHdr"><h2>${sym('data')} 输入数据</h2><button type="button" id="simReset">${sym('reset')} 恢复示例</button></div>
-     <p class="simSub">${def.given} · 改动即重算</p>
-     <div class="simInputs">${inputs()}</div>
-     <button type="button" id="quickOutput"><span>看结果</span><b id="simMini"></b>${sym('right')}</button>
-    </section>
-    <section class="simOut" id="simResult"><div class="simHdr"><h2>${sym('scope')} 模拟结果</h2><button id="simExport" type="button">${sym('pdf')} 导出数据 CSV</button></div>
-     <div id="simScene"></div>
-     ${verifyBlock()}
-     <div class="simWords"><b>${sym('idea')} 怎么解释</b><p id="simSummary" role="status"></p></div>
-    </section>
-   </div>
-   <div class="simTip"><span>试一试</span><p>${def.hint}</p></div>
-   <details class="simGuide"><summary>真实研究要给什么数据？这里怎么算的？</summary>
-    <div>${[['要准备',def.need],['怎么算',def.how],['怎么验证',def.check]].map(([h,p])=>`<div><b>${h}</b><p>${p}</p></div>`).join('')}</div>
-    <p>这是简化的教学规则，不调用 AI，也没有运行原论文的软件。输入只在当前页面计算，切换用途时保留，刷新后恢复示例。${id in answer?'示例答案是留作核对的虚构值。改动基础数据后，请自行填写核对值。':''}</p>
-   </details>
-   <div class="simLinks"><a href="${useURL(u)}">${sym('book')} 读真实案例</a>${secondary?`<a href="#simulate/${secondary[0]}">${secondary[1]} ${sym('chevron')}</a>`:''}<a class="btn" href="${idx===3?'#seminar/6':labURL(uses[idx+1])}">${idx===3?'回顾四种用途':'下一项 · '+uses[idx+1].short} ${sym('right')}</a></div>`;
-  el.onclick=interact;el.oninput=onInput;sync();
+ const weights=X.map(r=>1/n+r.reduce((s,v,j)=>s+v*M[j][d],0));
+ return reference[0].y.map((_,i)=>({p:reference.reduce((s,r,j)=>s+r.y[i]*weights[j],0),
+                                  base:labMean(reference.map(r=>r.y[i]))}));
+}
+function labScreen(d,line,part){
+ const split=labSplit(d,line,part);
+ const fit=labFit(split);
+ return labOrder(split.hidden.map((j,i)=>({j,label:d.agents[j],dose:d.dose[j],...fit[i]})));
+}
+function labNeighbours(features,line,n){
+ return features.flatMap((v,i)=>i===line?[]:[{i,dist:Math.sqrt(v.reduce((s,x,j)=>s+(x-features[line][j])**2,0))}])
+ .sort((a,b)=>a.dist-b.dist).slice(0,n);
+}
+function labTransfer(reference){
+ const w=reference.map(r=>1/Math.max(r.dist,1e-9)),W=w.reduce((s,v)=>s+v,0);
+ return reference[0].response.map((_,j)=>reference.reduce((s,r,i)=>s+w[i]*r.response[j],0)/W);
+}
+function labImmune(d,line,n){
+ const other=labNeighbours(d.features,line,n);
+ const fit=labTransfer(other.map(r=>({...r,response:d.delta[r.i]})));
+ return labOrder(d.genes.map((label,j)=>({j,label,p:fit[j],base:0,start:d.start[line][j]})),'p',true);
+}
+function labGrid(c,line){
+ return c.p[line].map((p,j)=>({j,p,a:c.a[Math.floor(j/3)],b:c.b[j%3],x:c.sa[line][Math.floor(j/3)],
+                       y:c.sb[line][j%3],base:Math.min(c.sa[line][Math.floor(j/3)],c.sb[line][j%3])}));
+}
+function labAnswers(rows,values){return rows.map(r=>({...r,v:values[r.j]}))}
+function labHits(rows,n,down=true){
+ const truth=new Set(labOrder(rows,'v',!down).slice(0,n).map(r=>r.j));
+ return labOrder(rows,'p',!down).slice(0,n).filter(r=>truth.has(r.j)).length;
+}
+
+// DeepMind report, Table A.21. Five of the ten joint leads were tested.
+// Rank, compound, reported predicted RNA LFC, target, measured surface marker outcome.
+const labGemData=[
+ [1,'NVP-BHG712',3.67,'EPHA2','三种细胞系均升高'],
+ [2,'Tesaglitazar',4.10,'PPARA','未见明显升高'],
+ [3,'TGX-221',4.78,'PIK3CB','未见明显升高'],
+ [7,'Marimastat',3.03,'MMP2','在 B-CPAP 中升高'],
+ [8,'DMH-1',3.89,'BMPR1B','在 B-CPAP 中升高']
+];
+const cgReport='https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf';
+const gemState={stage:0,choice:1};
+function rxGoogle(s){
+ const answer=s.stage===2,g=labGemData,best=g[0],chosen=g[s.choice];
+ const options=g.map(x=>x[1]).sort(),scale=`<div class="rxContext">${['B-CPAP','IHH-4','TPC-1'].map((c,i)=>`<div><i></i><b>${c}</b><span>细胞系 0${i+1}</span></div>`).join('')}</div>`;
+ let csv=[],panel=labStory('能把细胞表面的标记变多吗？','有些肿瘤细胞的 GPNMB 标记很少，免疫细胞难以认出它们。研究者想找到能让这个标记增多的物质。看看你会先试哪一种。')+scale+
+  labHint('从约 1.5 万种物质到 5 个实验对象','先按基因和药物两条线索综合排序，再从前十名中挑出五个不同类别的候选。这里隐藏了它们的排名和实验结果。上图为三种细胞系的示意图。这里重温已公开的研究。');
+ if(s.stage===1)panel=labStory('只看基因读数，和看综合排名会选出不同的候选',`只挑预测升幅最大的一项会选 TGX-221。结合基因和药物两轮筛选，第一名变成了 ${best[1]}。你选的 ${chosen[1]} 综合排第 ${chosen[0]}。`)+
+  rxAxes(g.map(x=>({label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','#305ac5']],v=>labSigned(v),'按综合排名排列')+
+  labHint('实验要查另一件事','图中是模型估计的 RNA 对数变化。真正关心的是细胞表面的蛋白标记有没有增加。两者未必同步。');
+ if(answer){
+  panel=labStory('5 个送检候选中，3 个出现了预期的变化',`你选择的 <b>${chosen[1]}</b> ${chosen[4]}。只挑预测基因升幅最大的 TGX-221，在这里会选空。综合第一名在三种细胞系里都有反应。`)+
+   `<div class="rxDelta">${g.map((x,j)=>`<div class="${s.choice===j?'myPick':''}"><div><b>${x[1]}</b><small>综合第 ${x[0]} 名　·　预测 RNA ${labSigned(x[2])}</small></div><strong class="${j===1||j===2?'miss':''}">${x[4]}</strong></div>`).join('')}</div>`+
+   labHint('为什么不能说模型准确率是 60%？','只测了前十里的五个，它们经过人工挑选。其他候选缺少同样的核对，算不出整体命中率。表面蛋白升高也不能直接推断临床效果。');
+  csv=[['综合排名','候选物','关联靶点（待验证）','模型预测 GPNMB RNA 对数变化','表面蛋白实验观察','我的选择'],...g.map((x,j)=>[x[0],x[1],x[3],x[2],x[4],s.choice===j?'是':'否'])];
  }
- return {open};
-})();
-function openLab(index){demoLab.open(index)}
+ return {panel,csv,controls:labSelect('choice','挑一个你想先验证的候选',options,options.indexOf(chosen[1])),
+ given:'三种人甲状腺癌细胞系原有的基因读数、候选物结构和基因调控线索。',hidden:'五个候选经实验核对后，细胞表面的 GPNMB 蛋白是否升高。',note:'Google DeepMind 技术报告，2026 年 12 月。这里逐步打开原报告的预测与验证记录，不在网页启动 CellGemma。',
+ method:'按技术报告表 A.21 整理已送检的五项。综合名次基于基因筛选与药物筛选的一致性，不能用 RNA 预测幅度直接替代。实验观察按作者图 5 和附图 A.12–15 概括，不把未送检的名次算成失败。研究者另外做了免疫细胞共培养实验。这里没有把模型输出当成蛋白实测或人体结论。',refs:[[cgReport+'#page=85','技术报告 · 表 A.21'],[cgReport+'#page=12','图 5 · 细胞实验'],['https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/','Google 研究介绍']],try:'点上方“用公开数据现算”，换一套数据，在自己浏览器里训练一个小模型，再和简单平均比。'};
+}
+// Lab controls and labels. Each activity keeps its own state until a refresh.
+const labDefaults=[
+ {line:atlasData.screen.lines.indexOf('HT29'),part:0},
+ {line:4,k:3},
+ {run:0,guess:0},
+ {line:atlasData.screen.lines.indexOf('A549/ATCC'),pair:2,choice:4}
+];
+const labState=labDefaults.map(x=>({...x,stage:0}));
+const labTitle=[
+ ['从 25 种候选里，先选哪三种？','在 60 种肿瘤细胞系中，给一种细胞留出半张药物反应表，试着找回生长读数最低的候选。','现场拟合','拟合小模型，筛候选'],
+ ['只看刺激前，能预见哪些变化？','把一类免疫细胞受到干扰素 β 刺激后的结果全部藏起来。让其他细胞帮你预测 50 个基因的变化。','现场推算','预测 50 个基因'],
+ ['关掉一个基因，细胞会走向哪里？','在斑马鱼胚胎中，逐一比较关键基因失去作用后的发育变化。先猜一猜，再看论文模型和实验各说了什么。','论文复盘','查看 CellOracle 预测'],
+ ['没试过的搭配，九组里先试哪一组？','一个药物组合，两个方向各有三档浓度。选一格，再看作者当年把这个组合藏起来时，模型选了哪格。','论文复盘','查看 comboFM 预测']
+];
+const labRef={
+ drug:['https://zenodo.org/records/4135059','Julkunen 等 · NCI-ALMANAC 数据与逐项预测'],
+ growth:['https://dctd.cancer.gov/drug-discovery-development/assays/high-throughput-screening-services/nci60/submitting-compounds/screening-methodology.pdf','NCI 生长读数说明'],
+ geo:['https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583','GEO · GSE96583'],
+ kang:['https://pmc.ncbi.nlm.nih.gov/articles/PMC5784859/','Kang 等 · 2018'],
+ cc:['https://creativecommons.org/licenses/by/4.0/','CC BY 4.0']
+};
+const cellCN=['CD4 T 细胞','CD8 T 细胞','自然杀伤细胞','B 细胞','CD14⁺ 单核细胞','FCGR3A⁺ 单核细胞'];
+const fishTypes=['早期脊索','成熟脊索','脊索前板'];
+const fishRuns=['noto · 突变体','noto · 另一组实验','lhx1a · 新候选'];
+const drugWords={'Arsenic trioxide':'三氧化二砷','Floxuridine':'氟尿苷','Bortezomib':'硼替佐米','Gefitinib':'吉非替尼','Chlorambucil':'苯丁酸氮芥','Dacarbazine':'达卡巴嗪','Lomustine':'洛莫司汀','Cabazitaxel':'卡巴他赛','Crizotinib':'克唑替尼','Oxaliplatin':'奥沙利铂','Mitoxantrone':'米托蒽醌','Cytarabine hydrochloride':'盐酸阿糖胞苷','Thioguanine':'硫鸟嘌呤','Teniposide':'替尼泊苷'};
+const labDrug=name=>drugWords[name]||name;
+const labNum=(v,d=1)=>Number(v).toFixed(d);
+const labSigned=(v,n=2)=>(v>0?'+':'')+labNum(v,n);
+const labDose=a=>+((a*1e9).toPrecision(6));
+const labSlot=j=>['A','B','C'][Math.floor(j/3)]+(j%3+1);
+const labTable=(cols,rows)=>`<div class="rxScroll" tabindex="0" role="region" aria-label="数据明细"><table><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const labDetails=(title,s)=>`<details class="rxDetail"><summary>${title}</summary>${s}</details>`;
+const labSelect=(key,label,opts,val)=>`<label class="rxInput">${label}<select data-field="${key}" id="rx-${key}">${opts.map((x,j)=>`<option value="${j}" ${val===j?'selected':''}>${x}</option>`).join('')}</select></label>`;
+const labChoice=(key,label,opts,val,values)=>`<fieldset class="rxInput"><legend>${label}</legend><div>${opts.map((x,j)=>`<button data-pick="${key}" data-num="${values?values[j]:j}" aria-pressed="${val===(values?values[j]:j)}">${x}</button>`).join('')}</div></fieldset>`;
+const labHint=(tag,body)=>`<div class="rxHint"><b>${tag}</b><p>${body}</p></div>`;
+const labStory=(a,b)=>`<div class="rxStory"><h3>${a}</h3><p>${b}</p></div>`;
+const labScore=(rows,unit)=>{const m=labError(rows),b=labError(rows,'base');
+ return `平均差距为 <b>${labNum(m,2)}</b>${unit}，简单参照为 <b>${labNum(b,2)}</b>${unit}。这一次${Math.abs(m-b)<.005?'两者接近':m<b?'模型误差更小':'简单参照误差更小'}。`};
+const growthInfo='生长读数越低，抑制越强。100 表示与对照生长相当，0 表示没有净增长，负值表示低于起点。这里的读数不能当作存活率。';
+function rxAxes(rows,keys,fmt,extra=''){
+ const ns=rows.flatMap(r=>keys.map(([key])=>r[key])),lo=Math.min(0,...ns),hi=Math.max(0,...ns),range=hi-lo||1;
+ const x=n=>Math.max(0,Math.min(100,(n-lo)/range*100));
+ return `<div class="rxChart"><div class="rxLegend">${keys.map(([,name,color])=>`<span style="--dot:${color}">${name}</span>`).join('')}${extra}</div>
+ ${rows.map(r=>`<div class="rxRow"><div class="rxName">${r.label}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
+}
+const rxP=['p','模型预测','#305ac5'],rxV=['v','实验实测','#007969'],rxO=['base','对照占比','#647597'];
+const rxLine=(s)=>labSelect('line','选择目标细胞系',atlasData.screen.lines,s.line);
+const rxSources=(linked)=>linked.map(pair=>ref(...pair)).join('　');
+const rxShared='公开研究的历史数据。课堂选择只改变这一轮对照，不会提交到服务器。';
+function rxBenchmarks(part){
+ const d=atlasData.screen;
+ let win=0,first=0,avg=0;
+ d.lines.forEach((_,i)=>{
+  const r=labAnswers(labScreen(d,i,part),d.growth[i]),best=labOrder(r,'v')[0].j;
+  win+=Number(labError(r)<labError(r,'base'));
+  first+=Number(r[0].j===best);avg+=Number(labOrder(r,'base')[0].j===best)
+ });
+ return {win,first,avg};
+}
+function rxScreen(s){
+ const d=atlasData.screen, name=d.lines[s.line],split=labSplit(d,s.line,s.part);
+ const training=split.seen.map(j=>({label:labDrug(d.agents[j]),sub:d.agents[j],v:d.growth[s.line][j],dose:d.dose[j]}));
+ let panel='';
+ const answer=s.stage===2;
+ const data=['药物','实验档位 (nM)','生长读数'];
+ let csv=[];
+ if(!s.stage){
+  const order=labOrder(training,'v');
+  panel=labStory(name+' 已有的 25 种反应','先看这张细胞的反应记录。这里展示已测组中生长读数最低的四种，接下来要预测另外 25 种。')+
+   rxAxes(order.slice(0,4).map(r=>({...r,sub:labDose(r.dose)+' nM'})),[['v','已知实测','#6176a1']],v=>labNum(v))+
+   labDetails('查看 25 种已测数据和 25 个候选名称',labTable(data,order.map(r=>[r.sub,labDose(r.dose),labNum(r.v,2)]))+'<p>待筛选的候选</p><p>'+split.hidden.map(j=>d.agents[j]).join('、')+'</p>');
+ }else{
+  const guess=labScreen(d,s.line,s.part),r=answer?labAnswers(guess,d.growth[s.line]):guess;
+  const easy=labOrder(r,'base')[0],best=r[0],real=answer&&labOrder(r,'v')[0],hit=answer&&labHits(r,3);
+  panel=answer?labStory(`预测前三，${hit} 个进入实测前三`,
+    `优先选的是 <b>${labDrug(best.label)}</b>。${real.j===best.j?'实测它也排第一。':'实测第一是 <b>'+labDrug(real.label)+'</b>，在预测中排第 '+(r.indexOf(real)+1)+'。'} 按其他细胞的平均值会选 ${labDrug(easy.label)}。`):
+    labStory(`优先核对${labDrug(best.label)}`,`下图是模型认为生长最慢的三种处理。只按其他 59 种细胞的平均读数，首选${labDrug(easy.label)}。${easy.j!==best.j?'两种选法不同，实测支持谁？':'这次两种选法相同。看看数值能差多少。'}`);
+  panel+=rxAxes(r.slice(0,3).map(v=>({...v,sub:labDose(v.dose)+' nM',label:labDrug(v.label)})),answer?[rxP,rxV]:[rxP],v=>labNum(v),'越低越靠前');
+  if(answer){
+   const bench=rxBenchmarks(s.part);
+   const actualTop=labOrder(r,'v').slice(0,3).map(q=>labDrug(q.label)).join('、');
+   panel+=`<p class="rxFocus">实测前三依次是 ${actualTop}。</p>`;
+   panel+=labHint('不能只看猜中的一个',`25 个候选对实测的${labScore(r,' 点')} 将 60 种细胞轮流留出，模型在其中 ${bench.win} 种误差更小。按首选是否命中，模型为 ${bench.first}/60，平均值为 ${bench.avg}/60。`);
+   csv=[['细胞系','用途','药物','原始实验浓度 nM','模型估计','其他细胞平均','实测生长读数'],...training.map(r=>[name,'输入',r.sub,labDose(r.dose),'','',r.v]),...r.map(v=>[name,'留出',v.label,labDose(v.dose),v.p,v.base,v.v])];
+  }
+  panel+=labDetails('按预测顺序查看全部 25 种候选',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])])));
+ }
+ return {panel,csv,controls:rxLine(s)+labChoice('part','藏起哪一批候选？',['A 组','B 组'],s.part),
+ given:'另外 59 种细胞的反应表，以及目标细胞对 25 种已测物质的反应。',hidden:name+' 对剩余 25 种的实测生长读数。',
+ note:growthInfo,method:'网页现场训练岭回归。它从 59 种细胞学习已知 25 项与待筛 25 项的关系，再给留出的细胞打分。按药物英文名排序，奇偶位置轮流藏起。各药取本研究已测浓度排序的中间档，偶数时用靠上的一档。同一细胞、药物和浓度在不同配对表中出现多次时取中位数。每种物质的档位不同，不能比较药物本身的效力。默认 HT29 展示选对首位的情形，换成 MCF7 看反例。',refs:[labRef.drug,labRef.growth,labRef.cc],try:'切换 MCF7 或交换 A、B 两组。看看模型会不会输给平均值。'};
+}
+
+function rxImmune(s){
+ const d=atlasData.immune,t=s.line,name=cellCN[t],other=labNeighbours(d.features,t,s.k);
+ const names=other.map(r=>cellCN[r.i]).join('、'),answer=s.stage===2;
+ const cols=['基因','刺激前','预测变化',...(answer?['实测变化']:[])];
+ let panel='',csv=[];
+ if(!s.stage){
+  const refs=other.map(r=>({label:cellCN[r.i],v:d.delta[r.i][0]}));
+  panel=labStory('先看参考细胞怎样回应信号',`按刺激前 150 个基因的读数，最接近${name}的是${cellCN[other[0].i]}。下面是各参考细胞中 ISG15 这一个基因的变化，待会儿模型会同时预测 50 个。`)+
+     rxAxes(refs,[['v','参考细胞实测变化','#6276a2']],v=>labSigned(v))+
+     labDetails('查看 50 个基因的输入',labTable(['基因',name+' 刺激前',...other.map(r=>cellCN[r.i]+' 变化')],d.genes.map((g,j)=>[g,labNum(d.start[t][j],3),...other.map(r=>labSigned(d.delta[r.i][j]))])));
+ }else{
+  const pred=labImmune(d,t,s.k),r=answer?labAnswers(pred,d.delta[t]):pred;
+  const first=answer&&labOrder(r,'v',true)[0],err=answer&&[...r].sort((x,y)=>Math.abs(y.p-y.v)-Math.abs(x.p-x.v))[0];
+  const extra=answer&&!r.slice(0,5).includes(first)?[first]:[];
+  panel=answer?labStory(`实测升幅第一是 ${first.label}`,`预测前五有 <b>${labHits(r,5,false)} 个</b>进了实测前五。${first.label} 在预测里排第 ${r.indexOf(first)+1}。${first===r[0]?'方向和首位都对，还要看幅度。':'如果只测模型的第一名，就会漏掉它。'}`):
+    labStory(`模型把 ${r[0].label} 排在第一`,`它根据${names}的反应，推测${name}受刺激后的变化。这是预测升幅最大的五个基因，实测排第一的也会是它吗？`);
+  panel+=rxAxes([...r.slice(0,5),...extra],answer?[rxP,rxV]:[rxP],v=>labSigned(v),extra.length?'末行补入实测第一':'按预测升幅');
+  if(answer){
+   const refError=labMean(r.map(q=>Math.abs(q.v-labMean(d.delta.filter((_,i)=>i!==t).map(v=>v[q.j])))));
+   panel+=labHint('哪一个最意外？',`偏差最大的是 <b>${err.label}</b>，预测 ${labSigned(err.p)}，实测 ${labSigned(err.v)}。50 项的平均误差为 <b>${labNum(labError(r),2)}</b>，直接平均其余 5 类细胞的变化为 ${labNum(refError,2)}，全部猜不变为 ${labNum(labError(r,'base'),2)}。这次${labError(r)<refError?'按相似程度参考更准。':'直接平均至少一样准。'}`);
+   csv=[['目标','基因','刺激前','预测变化','实测变化',...other.map(e=>cellCN[e.i]+' 参考变化')],...r.map(v=>[name,v.label,v.start,v.p,v.v,...other.map(e=>d.delta[e.i][v.j])])];
+  }
+  panel+=labDetails('检查全部 50 个基因',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])])));
+ }
+ return {panel,csv,controls:labSelect('line','选择要预测的细胞',cellCN,t)+labChoice('k','参考几类相似的细胞？',['最近 1 类','最近 3 类','全部 5 类'],s.k,[1,3,5]),
+ given:`8 位供者，6 类细胞。${name}刺激前的读数，以及参考细胞前后的变化。`,hidden:name+' 刺激后的基因读数，刺激为干扰素 β。',
+ note:'正数表示升高，负数表示降低。图中用的是经过对数换算的基因读数变化，不能直接读成倍数。',
+ method:`GSE96583 第二批。选取六类明确的单个细胞，共 23,981 个。每位供者按细胞类型和处理汇总计数，换算成每万份读数，取 log₂(1+读数)，再对 8 人等权平均。目标细胞刺激前 ${d.counts[0][t]} 个，刺激后 ${d.counts[1][t]} 个。按未刺激细胞中差别最大的 150 个基因计算距离，越相似的参考细胞权重越高。用距离倒数加权推测 50 个指定基因的变化。这里考的是同一批供者跨细胞类型预测，基因面板偏重干扰素反应，不能推及整个转录组或新供者。此处使用教学模型，未运行 scGen。`,
+ refs:[labRef.geo,labRef.kang,[uses[1].url,'scGen 原研究']],try:'把 CD14⁺ 单核细胞换成 CD4 T 细胞，看看同一个信号下 CXCL10 的升幅。'};
+}
+function rxFish(s){
+ const test=atlasData.fish[s.run],lh=s.run===2,g=lh?'lhx1a':'noto',answer=s.stage===2;
+ const data=test.map(([v,w],j)=>({label:fishTypes[j],base:100*v,...(answer?{v:100*w}:{})}));
+ const guess=['另一支增多','早期细胞积累','仅凭已知说不准'];
+ const fate=lh?'早期细胞可能积累，成熟受阻':'脊索发育受阻，脊索前板分支增强';
+ const step=`<div class="rxFate" role="img" aria-label="两条发育分支的简图。${s.stage?fate:'正常发育示意'}">
+ <div class="rxSeed"><i></i>共同起点</div><div class="rxFork">↗<br>↘</div>
+ <div class="rxBranches"><div><span>早期脊索</span><i>→</i><span>成熟脊索</span></div>
+ <div><span>脊索前板</span></div></div>
+ ${s.stage?`<div class="rxBadge"><b>${lh?'分化受阻':'分支减弱'}</b><b>${lh?'分化受阻':'分支增强'}</b></div>`:''}</div>`;
+ let panel=labStory('正常发育有两条分支','这里用简图表示两条发育路线。脊索在早期起支撑作用，脊索前板是旁边另一类组织。若成熟脊索细胞减少，你会先查哪一支？')+step+
+  rxAxes(data,[rxO],v=>labNum(v,3)+'%','占全部细胞的比例');
+ let csv=[];
+ if(s.stage===1)panel=labStory(g+' 失去作用后',`论文模型提示，<b>${fate}</b>。模型根据正常胚胎的调控关系推演发育方向，没有报一个精确的占比。`)+step+labHint('接下来该查什么？',lh?'如果发育在早期受阻，早期脊索细胞可能堆积。比较早期和成熟两组的占比。':'过去已知脊索会受影响。请特别看另一支，脊索前板细胞的占比会升高吗？');
+ if(answer){
+  const a=data[lh?0:2],change=(a.v/a.base-1)*100;
+  panel=labStory(lh?'早期积累，成熟细胞减少':'另一条分支的占比确实升高',`${a.label}从 ${labNum(a.base,3)}% 变为 ${labNum(a.v,3)}%，增加 ${labNum(a.v-a.base,3)} 个百分点，相对增加约 <b>${labNum(change,1)}%</b>。${s.guess===2?'你选择了保留判断。':s.guess===(lh?1:0)?'你关注的变化在实测中出现了。':'你选择的解释和这次数据不吻合。'}`)+
+   rxAxes(data,[rxO,['v','失去作用后','#007969']],v=>labNum(v,3)+'%')+
+   labHint('模型多告诉了我们什么？',lh?'研究者从 232 个基因中筛出了 lhx1a。实测支持它可能参与成熟过程，仍需分清它是直接调控，还是通过其他环节起作用。':'它指出了一个原先没料到的变化，脊索前板这一支可能增多。占比的分母是全部细胞，单凭占比还无法证明细胞从一支转到了另一支。');
+  csv=[['实验','细胞群','对照占比 %','失去功能后占比 %','相差百分点','论文方向（整组）','我的预判'],...data.map(v=>[fishRuns[s.run],v.label,v.base,v.v,v.v-v.base,fate,guess[s.guess]])];
+ }
+ return {panel,csv,controls:labSelect('run','选择失去作用的基因和实验',fishRuns,s.run)+labSelect('guess','若成熟脊索细胞变少，你猜？',guess,s.guess),
+ given:'论文采用正常胚胎的细胞图谱与基因调控信息。下图用对应实验的对照组帮助读图。',hidden:g+' 失去作用后三类细胞的实测占比。',
+ note:'发育方向来自原论文。百分数是独立实验中各类细胞占全部细胞的比例，图表由公开附表重新绘制。',
+ method:'CellOracle 从正常发育数据推断调控网络，模拟基因失效后细胞状态可能往哪里变。网页按原文图 3–5 复盘方向，未重新训练模型。三组实测分别取附表 4 第二张表的第 9、12、11 行，第 30、29、27 行和第 39、41、45 行。各用自身对照，不跨实验比较绝对值。阶段积累是结合实验观察提出的解释，不能单凭图示追踪单个细胞。',refs:[[uses[2].url,'Kamimoto 等 · 图 3–5 与附表 4'],labRef.cc],try:'换到另一个基因。两组的成熟脊索都减少，早期脊索却怎样变化？'};
+}
+
+function rxCompare(s){
+ const c=atlasData.combo[s.pair],name=atlasData.screen.lines[s.line],guess=labGrid(c,s.line),answer=s.stage===2;
+ const rows=answer?labAnswers(guess,c.v[s.line]):guess;
+ const picked=rows[s.choice],best=labOrder(rows)[0],win=answer&&labOrder(rows,'v')[0];
+ const color=v=>Math.max(.03,Math.min(.29,(110-v)/520));
+ const matrix=`<div class="rxMatrix"><div class="rxCorner">nM</div>${c.b.map((v,j)=>`<strong>${j+1}<small>${labDose(v)} nM</small></strong>`).join('')}
+ ${rows.map((q,j)=>`${j%3===0?`<strong>${labSlot(j)[0]}<small>${labDose(q.a)} nM</small></strong>`:''}
+ <button class="rxSquare" data-square="${j}" aria-pressed="${s.choice===j}" style="--shade:${s.stage?color(q.p):.035}">
+ <span>${labSlot(j)}${s.stage&&q===best?' · 预测首选':''}${answer&&q===win?' · 实测最低':''}</span>
+ ${!s.stage?`<b>${s.choice===j?'已选':'?'}</b>`:`<b>${labNum(q.p)}</b>${answer?`<em>${labNum(q.v)}</em>`:''}`}</button>`).join('')}</div>`;
+ let panel=labStory('选一格，记下你的判断',`竖排 A–C 是${labDrug(c.x)}的三档浓度，横排 1–3 是${labDrug(c.y)}的三档浓度。每一格代表两种物质一起加的一次实验条件。`);
+ if(s.stage===1)panel=labStory(`模型首选 ${labSlot(best.j)}，你选了 ${labSlot(s.choice)}`,`色块越深，预测生长越慢。整对组合没有参与这轮模型训练。点选格子可以对照单独处理的结果。`);
+ if(answer)panel=labStory(`实测最低是 ${labSlot(win.j)} · ${labNum(win.v)}`,`模型选了 ${labSlot(best.j)}，实测排第 ${labOrder(rows,'v').indexOf(best)+1}。你当前选择的 ${labSlot(s.choice)} 排第 ${labOrder(rows,'v').indexOf(picked)+1}。${best===win?'首选命中，还要比较九格整体误差。':'实测最强的搭配与模型首选不同。'}`);
+ panel+=`<div class="rxLegend"><span>↓ ${labDrug(c.x)}</span><span>→ ${labDrug(c.y)}</span>${s.stage?'<b>上 · 预测</b>':''}${answer?'<em>下 · 实测</em>':''}</div>`+matrix+
+  `<p class="rxFocus"><b>${labSlot(s.choice)} 单用参照</b>　${labDrug(c.x)} ${labNum(picked.x)}，${labDrug(c.y)} ${labNum(picked.y)}。${answer?'合用实测 '+labNum(picked.v)+'。':''}</p>`;
+ let csv=[];
+ if(answer){
+  panel+=labHint('选对一格，等于每格都准吗？',`九格对实测的${labScore(rows,' 点')}参照取两次单用中较低的生长读数，不能据此判定协同作用。`);
+  csv=[['细胞系','格子','物质 A','A 浓度 nM','A 单用','物质 B','B 浓度 nM','B 单用','comboFM 预测','合用实测','核对分组','当前选择'],...rows.map(r=>[name,labSlot(r.j),c.x,labDose(r.a),r.x,c.y,labDose(r.b),r.y,r.p,r.v,c.fold,r===picked?'是':'否'])];
+ }
+ return {panel,csv,controls:rxLine(s)+labSelect('pair','选择研究中测过的搭配',atlasData.combo.map(q=>labDrug(q.x)+' ＋ '+labDrug(q.y)),s.pair),
+ given:`${name} 两种单独处理的结果，以及其他组合、浓度和细胞系的反应。`,hidden:`${c.x} ＋ ${c.y} 这一整对的联合反应。`,
+ note:growthInfo,method:`取 comboFM 论文图 2 “新药物组合”任务的 5 阶模型，第 ${c.fold} 折。作者在训练时留出整对药物。公开表中两种书写顺序共用同一个实测值，核实后对两个预测取平均。这里展示 5 对组合，覆盖 60 种细胞系，原始浓度从 mol/L 换算到 nM。网页读取原有预测，重新计算名次和差距，不在网页运行原模型。实验读数只对应所选细胞和浓度。`,refs:[labRef.drug,[uses[3].url,'comboFM 论文'],labRef.growth,labRef.cc],try:'试着换一对物质。在 A549/ATCC 中对比第一对和第三对，简单参照有时会赢。'};
+}
+function labCSVFile(i,r){
+ const clean=x=>'"'+String(typeof x==='number'?Number(x.toFixed(7)):x).replaceAll('"','""')+'"';
+ const lines=[
+  ['Mlab',uses[i].name,location.hash==='#simulate/cellgemma'?'CellGemma 复盘':labTitle[i][2]],['数据出处',...r.refs.map(pair=>pair[0])],
+  ['模型输入',r.given],['核对对象',r.hidden],['读数说明',r.note],['方法与限制',r.method],[],...r.csv
+ ].map(a=>a.map(clean).join(','));
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='Mlab-'+(location.hash==='#simulate/cellgemma'?'cellgemma':uses[i].id)+'.csv';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function openLab(i){
+ const gem=location.hash==='#simulate/cellgemma';
+ const u=uses[i],s=gem?gemState:labState[i],el=$('simulate'),info=gem?['Google 挑出的候选，哪些通过了实验？','从已送检的五个候选里挑一个。看 CellGemma 当时怎么排，再揭晓细胞实验。','CellGemma 复盘','查看 Google 的排名']:labTitle[i];
+ const r=gem?rxGoogle(s):[rxScreen,rxImmune,rxFish,rxCompare][i](s);
+ const previous=talkURL(i+2),forecast=!gem&&i<2?'生成预测':'查看预测',last=s.stage===2;
+ el.className='wrap simRoom '+useType(u);
+ el.innerHTML=`<div class="uBar rxBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${useURL(u)}">${sym('book')} 案例与做法</a><a href="${previous}">组会第 ${i+2} 页 ${sym('right')}</a></div></div>
+ <nav class="uNav" aria-label="切换模拟">${uses.map((item,j)=>`<a href="${labURL(item)}" ${i===j?'aria-current="page"':''} class="${useType(item)}"><b>${no(j+1)}</b>${item.name}</a>`).join('')}</nav>
+ ${i===0?`<div class="rxSwitch"><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a><a href="#simulate/screen" ${!gem?'aria-current=page':''}>用公开数据现算</a></div>`:''}
+ <header class="rxHeader"><div><span class="uLabel">动手模拟　/　${info[2]}　·　公开数据</span><h1>${info[0]}</h1><p>${info[1]}</p></div>${useImage(u)}</header>
+ <div class="rxShell">
+ <aside class="rxSide"><div class="rxCap"><h2>实验条件</h2><button id="rxReset">${sym('reset')} 重置</button></div>${r.controls}
+ <div class="rxKnown"><b>${sym('data')} 给模型看</b><p>${r.given}</p></div>
+ <div class="rxKnown blind"><b>${sym(last?'done':'lock')} ${last?'已揭晓':'先藏起来'}</b><p>${r.hidden}</p></div>
+ <p class="rxTip">${r.note}</p></aside>
+ <section class="rxPanel" id="rxPanel" tabindex="-1" aria-label="实验过程">
+ <div class="rxProgress">${['看输入',forecast,'核对实测'].map((txt,n)=>`<button data-stage="${n}" ${s.stage===n?'aria-current="step"':''} ${n>s.stage+1?'disabled':''}><i>${n+1}</i> ${txt}</button>`).join('')}</div>
+ <div class="rxResult" aria-live="polite">${r.panel}</div>
+ <div class="rxActions">${s.stage?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
+ ${last?`<button class="btn" id="rxCsv">导出核对表 CSV ${sym('right')}</button>`:`<button id="rxNext" class="btn">${s.stage?'揭晓真实实验结果':info[3]} ${sym('right')}</button>`}</div>
+ </section></div>
+ ${last?`<div class="rxMore"><b>再试一次</b><p>${r.try}</p></div>`:''}
+ <div class="rxSource"><h3>数据来源与计算方式</h3><p>${rxSources(r.refs)}</p>${labDetails('这些结果是怎么算出来的？','<p>'+r.method+'</p>')}<small>${rxShared} 与人 KGN 没有直接对应关系。${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
+ <div class="rxEnd"><a href="${previous}">${sym('book')} 返回组会</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
+ function rerender(focus,scroll=false){
+  openLab(i);const next=el.querySelector(focus);
+  next?.focus({preventScroll:true});
+  if(scroll){
+   const panel=$('rxPanel'),rect=panel.getBoundingClientRect();
+   if(rect.top<0||rect.top>innerHeight*.38)panel.scrollIntoView({block:'start'});
+  }
+ }
+ el.querySelectorAll('select').forEach(x=>x.onchange=()=>{s[x.dataset.field]=gem?labGemData.findIndex(row=>row[1]===x.selectedOptions[0].textContent):Number(x.value);s.stage=0;rerender('#'+x.id)});
+ el.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{
+  s[x.dataset.pick]=Number(x.dataset.num);s.stage=0;rerender('[data-num="'+x.dataset.num+'"]')
+ });
+ el.querySelectorAll('[data-square]').forEach(x=>x.onclick=()=>{s.choice=Number(x.dataset.square);rerender('[data-square="'+x.dataset.square+'"]')});
+ const advance=n=>{s.stage=n;rerender('#rxPanel',true)};
+ el.querySelectorAll('[data-stage]').forEach(x=>x.onclick=()=>advance(Number(x.dataset.stage)));
+ $('rxReset').onclick=()=>{Object.assign(s,gem?{choice:1}:labDefaults[i],{stage:0});rerender('#rxReset')};
+ if(s.stage)$('rxBack').onclick=()=>advance(s.stage-1);
+ if(last)$('rxCsv').onclick=()=>labCSVFile(i,r);
+ else $('rxNext').onclick=()=>advance(s.stage+1);
+}
 
 const $=id=>document.getElementById(id);
 const no=i=>String(i).padStart(2,'0');
@@ -2185,11 +1996,12 @@ function hop(key){
 function go(){
  const hash=location.hash.slice(1)||'home';
  if(hash==='content'){$('content').focus();return}
+ if(['use/estimate','simulate/estimate'].includes(hash))return location.replace('#'+hash.replace('estimate','effect'));
  if(hash==='talk')return location.replace('#seminar');
  const selected=uses.findIndex(u=>hash==='use/'+u.id);
  const talking=hash.match(/^seminar(?:\/([1-6]))?$/);
  const slide=talking?Number(talking[1]||1):0;
- const work=hash==='simulate'?0:uses.findIndex(u=>hash==='simulate/'+u.id);
+ const work=hash==='simulate'||hash==='simulate/cellgemma'?0:uses.findIndex(u=>hash==='simulate/'+u.id);
  const simulation=hash.match(/^simulate\/(split|ko|add)$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);

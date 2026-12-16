@@ -41,11 +41,11 @@ await assert.rejects(read('quick.html'),{code:'ENOENT'});
 const root=await read('index.html');
 for(const id of ['simulate','labPlay','labPlot','labCSV','labClock','modeNote'])assert(root.includes('id="'+id+'"'));
 const purposes=vm.runInNewContext((await read('src/uses-data.js'))+';uses');
-assert.deepEqual([...purposes.map(u=>u.id)],['screen','estimate','why','compare']);
+assert.deepEqual([...purposes.map(u=>u.id)],['screen','effect','why','compare']);
 assert.equal(new Set(purposes.map(u=>u.url)).size,4);
 for(const u of purposes){
  for(const k of ['name','level','answer','data','public','verify','source','prior','model','observed','lesson','kgn','transfer','missing','say','check','reason'])assert(u[k]?.trim(),u.id+' '+k);
- assert(u.url.startsWith('https://')&&u.source.includes('图'));
+ assert(u.url.startsWith('https://')&&u.source.length>9);
  assert(u.steps.length===3&&u.steps.every(pair=>pair.length===2&&pair.every(s=>s.trim())));
  assert(u.choices.length===2&&[0,1].includes(u.correct));
  assert(!u.simulation,'Every case should link to its own worksheet');
@@ -62,41 +62,60 @@ for(const name of ['four-uses','brief','roadmap']){
 }
 console.log('四种用途、原文、交互题和讲义检查通过。');
 const sandbox={};
-vm.runInNewContext(await read('src/lab-models.js'),sandbox);
-const {labExample:sample,labDirections:direction,labEstimate:estimate,labExplain:why,labCompare:compare}=sandbox;
-for(const goal of [1,-1])for(const relay of [1,0,-1])for(const A of [1,0,-1])for(const D of [1,0,-1])for(const F of [1,0,-1]){
- const r=direction({A,D,F,goal,relay});
- assert.equal(r.match.length+r.reverse.length+r.unknown.length,3);
- for(const p of r.paths){
-  const input={A,D,F}[p.key];
-  if(!input||(!p.direct&&!relay))assert(p.gap&&r.unknown.includes(p.key));
-  else assert.equal(p.rank,(p.direct?input:input*relay)===goal?'match':'reverse');
+const {d,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError}=vm.runInNewContext(
+ (await read('src/atlas.js'))+(await read('src/lab-models.js'))+
+ ';({d:atlasData,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError})',sandbox);
+const leads=vm.runInNewContext((await read('src/lab-ui.js')).split('const labDefaults')[0]+';labGemData',{});
+assert.deepEqual(Array.from(leads,r=>r[0]),[1,2,3,7,8]);
+assert.equal(leads.filter(r=>r[4]==='未见明显升高').length,2);
+assert(root.includes('#simulate/cellgemma'));
+assert.equal(d.screen.lines.length,60);assert.equal(d.screen.agents.length,50);
+assert(!/估算未测指标|讲给老师听|揭晓示例答案|示例数据和核对值均为虚构/.test(root));
+for(const key of ['screen','effect','why','compare'])assert(root.includes('id:"'+key+'"'));
+for(const part of [0,1]){
+ let wins=0,first=0,base=0;
+ for(const [i,name] of d.screen.lines.entries()){
+  const ds=d.screen,split=labSplit(ds,i,part);
+  assert.equal(split.reference.length,59);assert.equal(split.hidden.length,25);
+  assert(!split.hidden.some(j=>split.seen.includes(j)));
+  const p=labScreen(ds,i,part);
+  const masked=structuredClone(ds);
+  for(const j of split.hidden)masked.growth[i][j]=NaN;
+  assert.equal(JSON.stringify(labScreen(masked,i,part)),JSON.stringify(p));
+  assert(p.every(v=>Number.isFinite(v.p)&&Number.isFinite(v.base)));
+  const r=labAnswers(p,ds.growth[i]),best=labOrder(r,'v')[0];
+  first+=Number(best.j===r[0].j);base+=Number(best.j===labOrder(r,'base')[0].j);wins+=Number(labError(r)<labError(r,'base'));
+  if(name==='HT29'&&!part){
+   assert.equal(r[0].label,'Arsenic trioxide');approx(r[0].p,68.3125337804);approx(r[0].v,41.436);
+   assert.equal(labHits(r,3),2);
+  }
+ }
+ assert.deepEqual([wins,first,base],part?[43,26,28]:[39,32,29]);
+}
+assert.equal(d.immune.counts.flat().reduce((x,y)=>x+y,0),23981);
+assert.equal(d.immune.markers.length,150);
+for(const [i] of d.immune.names.entries())for(const k of [1,3,5]){
+ const masked=structuredClone(d.immune);masked.delta[i].fill(NaN);
+ const guess=labImmune(masked,i,k);
+ assert.equal(guess.length,50);assert(guess.every(r=>Number.isFinite(r.p)));
+ const values=labAnswers(guess,d.immune.delta[i]);
+ if(i===4&&k===3){
+  assert.equal(guess[0].label,'ISG15');assert.equal(labOrder(values,'v',true)[0].label,'CXCL10');assert.equal(labHits(values,5,false),3);
  }
 }
-const oldBatches=sample('estimate');
-approx(estimate(oldBatches).estimate,88);
-approx(estimate({...oldBatches,actual:96}).error,8);
-approx(estimate({...oldBatches,target:20}).estimate,26);
-approx(estimate({...oldBatches,target:100}).estimate,117);
-approx(estimate({...oldBatches,target:65,pairs:oldBatches.pairs.slice().reverse()}).estimate,80);
-for(const target of [0,19,101,99999])assert.equal(estimate({...oldBatches,target,actual:0}).estimate,null);
-assert.throws(()=>estimate({...oldBatches,pairs:[[2,19],[2,1]]}),/相同/);
-assert.throws(()=>estimate({...oldBatches,target:''}),/空白/);
-const cells=sample('why');
-approx(why(cells).predictedCount,15);
-assert.equal(why(cells).perChange,null);
-for(const [after,value] of [[10,50],[12,25],[15,0],[20,-25]])approx(why({...cells,after}).perChange,value);
-assert.throws(()=>why({...cells,after:0}),/活细胞/);
-const plan=sample('compare');
-approx(compare(plan).prediction,140);
-approx(compare({...plan,actual:158}).delta,18);
-approx(compare({...plan,rule:'multiply',actual:158}).prediction,143.75);
-assert.equal(compare({...plan,a:6,d:70}).prediction,null);
-approx(compare({...plan,a:0,d:100,actual:0}).delta,0);
-assert.throws(()=>compare({...plan,base:0}),/对照组/);
-assert.throws(()=>compare({...plan,d:-4}),/只加 D/);
-for(const k of ['screen','estimate','why','compare'])assert(root.includes("case '"+k+"'"));
-console.log('四种教学推算、缺失值、边界与留出核对测试通过。');
+assert(d.fish.every(trial=>trial.flat().every(v=>0<v&&v<1)));
+assert(d.fish.slice(0,2).every(row=>row[2][1]>row[2][0]&&row[1][1]<row[1][0]));
+assert(d.fish[2][0][1]>d.fish[2][0][0]&&d.fish[2][1][1]<d.fish[2][1][0]);
+assert.equal(d.combo.length,5);
+for(const c of d.combo){
+ for(const i of d.screen.lines.keys()){
+  const pred=labGrid(c,i);assert.equal(pred.length,9);
+  assert(pred.every(x=>x.v===undefined&&Number.isFinite(x.base)&&Number.isFinite(x.p)));
+  const solved=labAnswers(pred,c.v[i]);assert(Number.isFinite(labError(solved)));
+  assert.equal(new Set(solved.map(x=>x.a+','+x.b)).size,9);
+ }
+}
+console.log('120 轮单药留出、18 轮免疫细胞迁移、3 组发育实验、300 张组合矩阵与答案隔离检查通过。');
 const m={};vm.runInNewContext(await read('src/insulin.js'),m);
 const {insulinDesign,insulinTrace}=m;
 const trace=spec=>insulinTrace(spec.pulses,spec.irs);

@@ -1,233 +1,144 @@
-/* Four hands-on experiments. The controls and conclusions use the course colours. */
-.demoLinks,.tryLab,.simTop,.simTop a,.simTop b,.simTitle,.simHdr,.simHdr h2,.simHdr button,.simGoal,.simSignRows>div,.simFixed,.simRead,.simLegend,.simWords b,.simVerify,.simNew label,.simLinks,.simLinks a,.simTip,#quickOutput,.simWait{display:flex;align-items:center;gap:8px}
-.demoLinks{gap:20px}
-.demoLinks .tryLab,.demoLinks .tryLab:first-child{color:var(--strong);background:var(--pale);padding:6px 13px;border-radius:9px;font-size:.92rem;font-weight:650;white-space:nowrap}
-.demoLinks .tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
-body[data-view=simulate]>.bar{display:none}
-.simRoom{padding-bottom:30px;--hair:#dee6ef;--fade:#f5f8fd;--navy:#0e2346}
-.simTop,.simTitle,.simHdr,.simRead,.simNew label{justify-content:space-between}
-.simTop{height:62px}
-.simTop b{font-size:1.08rem}
-.simTop b .ic{color:var(--strong)}
-.simTop a{font-size:.9rem;font-weight:590}
-.simTop a:first-child{color:#4c6280}
-.simTitle{margin:24px 0 18px}
-.simTitle h1{font-size:clamp(1.45rem,2.1vw,1.94rem);letter-spacing:0}
-.simTitle span{border-radius:7px;font-size:.84rem;line-height:1.6;font-weight:610;white-space:nowrap;color:#3e5c84;background:#e9eff8;padding:5px 11px}
-.simLayout{display:grid;grid-template-columns:minmax(354px,37fr) minmax(0,63fr);gap:18px;align-items:stretch}
-.simForm,.simOut,.simGuide{border-radius:20px;box-shadow:var(--shadow);background:white;border:1px solid var(--hair);min-width:0}
-.simForm,.simOut{padding:clamp(19px,1.8vw,28px)}
-.simHdr h2{font-size:1.125rem;letter-spacing:.015em}
-.simHdr h2 .ic{color:var(--strong);font-size:1.075em}
-.simHdr button{font-size:.86rem;gap:5px;font-weight:580;color:#4d6788;padding:4px 0}
-.simHdr button:hover{color:var(--blue)}
-.simRoom button:disabled{cursor:default;opacity:.57}
-.simRoom :is(button,input,a):focus-visible{outline:3px solid #60a6ff;outline-offset:3px}
-.simSub{font-size:.9rem;color:#60728a;margin:5px 0 20px}
-.simInputs{font-size:.99rem}
-.simSwitch{display:flex;gap:4px;background:#eef2f8;border-radius:11px;padding:4px;flex:1;min-width:0}
-.simSwitch button{display:block;padding:8px 4px;font-weight:580;flex:1 1 0;color:#475f7e;font-size:.92rem;text-align:center;white-space:nowrap;border-radius:8px;transition:background .14s,box-shadow .14s}
-.simSwitch button:hover{background:#ffffffaa}
-.simSwitch button[aria-pressed=true]{background:white;color:var(--strong);box-shadow:0 2px 7px #29497419,inset 0 0 0 1px #557bac19;font-weight:690}
-.simSwitch button[data-value="1"][aria-pressed=true]{color:#087468}
-.simSwitch button[data-value="-1"][aria-pressed=true]{color:#b54e16}
-.simSwitch button[data-value="0"][aria-pressed=true]{color:#4b5672}
-.simGoal,.simSignRows>div{gap:12px}
-.simGoal>b,.simSignRows b{font-weight:630;min-width:4.4em}
-.simGoal{padding-bottom:15px;border-bottom:1px solid var(--hair)}
-.simGoal .simSwitch button[aria-pressed=true]{color:white;background:var(--strong)}
-.simSignRows{display:grid;gap:12px;margin-top:15px}
-.simSignRows>div:last-child{margin-top:3px;padding-top:14px;border-top:1px solid var(--hair)}
-.simFixed{font-size:.86rem;color:#586e8e;margin-top:15px}
-.simFixed .ic{color:#69809f}
-.simForm input[type=number],.simVerify input{appearance:textfield;-moz-appearance:textfield;border:1px solid #cbd8e8;border-radius:9px;background:#f9fbff;min-width:0;width:100%;padding:7px 8px;text-align:center;color:#233c62;font:650 1rem/1.35 system-ui;font-variant-numeric:tabular-nums}
-.simRoom input[type=number]::-webkit-inner-spin-button,.simRoom input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
-.simRoom input::placeholder{color:#7586a1;font-size:.9rem;font-weight:480}
-.simRoom input[type=number]:focus{background:white}
-.simRoom input[type=number]:invalid{border-color:#d98067}
-.simPair,.simPairHead{display:grid;grid-template-columns:2.6em 1fr 1fr;gap:10px;text-align:center;align-items:center;font-size:.89rem;color:#647a94;font-weight:570}
-.simPairHead{color:#3a5273;margin-bottom:8px}
-.simPairHead small{margin-left:5px;font-weight:470;color:#637795;font-size:.78rem}
-.simPair{margin-top:6px;font-family:system-ui}
-.simPair input[type=number]{padding:5px 3px;font-weight:580}
-.simNew{padding-top:13px;border-top:1px solid var(--hair);margin-top:14px}
-.simNew label{font-size:.95rem;font-weight:650}
-.simNew input[type=number]{width:34%;background:var(--pale);color:var(--strong);border-color:color-mix(in srgb,var(--strong) 35%,white)}
-#simRange{accent-color:var(--strong);margin:8px 0 0;display:block;width:100%;height:24px;cursor:pointer}
-.simRow{display:grid;grid-template-columns:minmax(0,1fr) 31% 3em;align-items:center;gap:11px;margin:10px 0;font-size:.96rem;color:#415c7d}
-.simRow small,.simVerify label small{font-size:.83rem;color:#61758f}
-.simGroup{font-weight:660;font-size:.96rem;margin:14px 0 9px}
-.simLine{padding-top:17px;margin-top:17px;border-top:1px solid var(--hair)}
-.simOut{display:flex;flex-direction:column}
-#simScene{position:relative;margin-top:14px;flex:auto;display:flex;flex-direction:column;justify-content:space-between;color:white;background:radial-gradient(ellipse at 70% 90%,#173e6b,transparent 74%),linear-gradient(116deg,#0a1a38,#0d2953);border-radius:15px;padding:18px 24px 16px;overflow:hidden;isolation:isolate}
-#simScene:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#83c1e426 .8px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(160deg,transparent 3%,black 65%)}
-.simRead{line-height:1.45}
-.simRead small{color:#c3d5f3;font-size:.89rem}
-.simReadNote span{display:block}
-.simReadNote{color:#c6dbf6;font-size:.88rem;text-align:right;line-height:1.7}
-.simBig{font-size:clamp(1.47rem,2.1vw,1.92rem);font-weight:690;color:#91f9e4;line-height:1.4;font-variant-numeric:tabular-nums}
-.simPlot{display:block;width:100%;height:clamp(175px,14.6vw,218px);margin-inline:auto;overflow:visible;font-weight:560;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
-.simPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.simPick button{border:1px solid #a7c4ff40;background:#c6e2ff09;font-size:.88rem;border-radius:10px;text-align:center;padding:8px 4px;color:#d5e4fd;line-height:1.5}
-.simPick button[aria-pressed=true],.simPick button:hover{border-color:var(--tag);background:#cde5ff16;color:white}
-.simPick b{font:700 1.06rem system-ui;color:var(--tag);margin-right:5px}
-.simLegend{justify-content:center;color:#d1e5ff;font-size:.89rem;line-height:1.5;gap:22px;text-align:center}
-.simLegend>span:nth-child(2){color:#69f4d4}
-.simLegend>span:nth-child(3){color:#ffc18b}
-.simWords{margin-top:14px;display:flex;align-items:baseline;gap:9px;font-size:.943rem}
-.simWords b{display:inline-flex;flex:none;gap:5px;color:var(--strong)}
-.simWords p{color:#384e6f;line-height:1.7}
-.simVerify{margin-top:15px;gap:12px}
-.simVerify div{flex:1}
-.simVerify b{display:block;font-size:.95rem}
-.simVerify div small{display:block;color:#63758c;font-size:.8rem}
-.simVerify label{display:flex;align-items:center;gap:7px;max-width:33%}
-.simVerify input{max-width:104px}
-#simReveal{padding:8px 12px;border-radius:9px;background:var(--pale);color:var(--strong);font-weight:620;font-size:.9rem;white-space:nowrap}
-#simReveal:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--strong)}
-.simWait{color:white;justify-content:center;flex:1;flex-direction:column;min-height:222px;text-align:center}
-.simWait>.ic{font-size:2rem;color:#afcfff}
-.simWait p{color:#c6dafc;font-size:.95rem}
-#quickOutput{display:none}
-.simTip{padding:13px 17px;gap:13px;background:var(--pale);border-radius:12px;margin:16px 0;font-size:.95rem}
-.simTip span{color:var(--strong);font-weight:670;flex:none}
-.simTip p{color:#304763}
-.simGuide{border-radius:13px;padding:0 21px}
-.simGuide summary{padding:14px 0}
-.simGuide>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:4px 0 10px}
-.simGuide b{color:var(--strong)}
-.simGuide p{margin:4px 0 9px}
-.simGuide>p{border-top:1px solid var(--hair);font-size:.87rem;color:#546c89;padding:13px 0 6px}
-.simLinks{margin-top:20px;gap:24px}
-.simLinks a{font-weight:600;font-size:.94rem}
-.simLinks .btn{margin-left:auto}
-@media screen and (min-width:990px) and (max-height:805px){
- .simTop{height:50px}.simTitle{margin:13px 0}.simTitle h1{font-size:1.46rem}
- .simRoom .uNav a{padding-block:7px}
- .simForm,.simOut{padding:17px 21px}
- .simSub{margin:2px 0 11px}
- .simSignRows{gap:8px;margin-top:10px}.simSignRows>div:last-child{padding-top:10px}
- .simGoal{padding-bottom:10px}
- .simSwitch button{padding-block:7px}
- .simPair{margin-top:5px}.simPair input[type=number]{padding:4px 3px}
- .simNew{margin-top:10px;padding-top:9px}
- .simPlot{height:177px}
- #simScene{padding:12px 20px;margin-top:8px}
- .simBig{font-size:1.48rem}.simReadNote,.simRead small{font-size:.845rem}
- .simVerify,.simWords{margin-top:10px}.simWords{font-size:.91rem}
- .simTip{margin:12px 0;padding:11px 17px}
- .simGroup{margin-top:10px}.simLine{padding-top:12px}
- .simRoom .simFixed{margin-top:10px}
- .talkPaper .talkSource{margin-top:8px}
+/* Discoveries, four independent activities. */
+.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxBar a,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
+.demoLinks{gap:18px}.demoLinks .tryLab,.caseStart{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
+.caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
+.rxHeader{margin:26px 0 23px;justify-content:space-between}
+.rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
+.rxHeader img{width:120px;height:98px;object-fit:contain}
+.rxHeader p{font-size:1.02rem;max-width:54em}
+.rxShell{display:grid;grid-template-columns:minmax(295px,32fr) minmax(0,68fr);gap:22px;align-items:start}
+.rxPanel,.rxSide,.rxSource{border:1px solid #dbe4f0;background:white;border-radius:20px;box-shadow:var(--shadow);min-width:0}
+.rxPanel{scroll-margin-top:15px;padding:0 clamp(20px,2.4vw,35px) 20px;overflow-wrap:anywhere}
+.rxSide{background:linear-gradient(155deg,#fff 70%,var(--pale) 155%);padding:23px 25px}
+.rxCap{justify-content:space-between;margin-bottom:16px}
+.rxCap button,.rxBack{color:#445f80;font-size:.92rem;font-weight:560}
+.rxCap button:hover,.rxBack:hover,.rxBack .ic{color:var(--blue)}
+.rxSide h2,.rxSource h3{font-size:1.16rem}
+.rxInput{display:block;border:0;margin:0 0 15px;padding:0;min-inline-size:0;font-size:.91rem;font-weight:640;color:#364f71}
+.rxInput legend{padding:0}
+.rxInput select,.rxInput>div{display:flex;margin-top:6px;width:100%;padding:3px;border-radius:10px;background:#eef3fa}
+.rxInput select{border:1px solid #d3deed;padding:10px;font:inherit;max-width:100%;color:var(--ink);background-color:white;text-overflow:ellipsis;cursor:pointer}
+.rxInput select:focus-visible{outline:3px solid #add4ff;outline-offset:2px}
+.rxInput button{font-size:.9rem;text-align:center;flex:1;padding:8px 2px;border-radius:8px;font-weight:530}
+.rxInput button[aria-pressed=true]{color:var(--strong);background:white;box-shadow:0 1px 4px #26477524;font-weight:680}
+.rxKnown{padding:15px 0;border-top:1px solid var(--line);font-size:.936rem;overflow-wrap:anywhere}
+.rxKnown p{line-height:1.66;margin-top:5px}.rxKnown b{color:#107365;gap:7px}.rxKnown.blind b{color:#9a541e}
+.rxTip{font-size:.858rem;line-height:1.7;padding:13px 15px;background:#f1f5fb;border-radius:11px;color:#526681}
+.rxProgress{gap:4%;height:66px;border-bottom:1px solid var(--line);justify-content:space-around}
+.rxProgress button{color:#62768d;font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
+.rxProgress button[disabled]{cursor:default;color:#697d97;font-weight:500}
+.rxProgress button[aria-current]{color:var(--strong)}
+.rxProgress button[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:var(--strong)}
+.rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#edf2fa}
+.rxProgress [aria-current] i{background:var(--strong);color:white}
+.rxStory{margin:22px 0 14px}.rxStory h3{font-size:clamp(1.15rem,1.6vw,1.42rem);margin-bottom:6px}
+.rxStory p,.rxFocus{font-size:.96rem;line-height:1.68}
+.rxChart{padding:14px 20px 11px;background:#f7f9fd;border:1px solid #e7edf6;border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
+.rxLegend{flex-wrap:wrap;gap:6px 14px;color:#546986;font-size:.827rem;margin-bottom:8px;line-height:1.5}
+.rxLegend span{font-weight:630;display:inline-flex;align-items:center;gap:5px}
+.rxChart .rxLegend span:before{content:'';height:9px;width:9px;background:var(--dot);border-radius:3px}
+.rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid #e0e9f5;padding:9px 0}
+.rxName{font-size:.94rem;font-weight:650;line-height:1.38}
+.rxName small,.rxMatrix strong small{display:block;color:#586d87;font-weight:470;font-size:.79rem;margin-top:3px}
+.rxBars>div{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:8px;text-align:right;font:610 .906rem/1.42 system-ui}
+.rxTrack{background:#e6edf7;border-radius:6px;position:relative;height:9px}
+.rxTrack i{position:absolute;top:0;bottom:0;border-radius:5px;animation:rxGrow .26s ease-out;transform-origin:left}
+.rxTrack:before{content:'';height:15px;width:1px;background:#a9b8cc;position:absolute;left:var(--zero);top:-3px}
+@keyframes rxGrow{from{transform:scaleX(.1)}}
+.rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
+.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:#364e6b}
+.rxActions{justify-content:flex-end;padding-top:12px;gap:20px}
+.rxActions .btn{background:#1a4ec8;min-height:44px;color:white}.rxActions .btn:hover{background:#103d9b}
+.rxActions .rxBack{margin-right:auto;white-space:nowrap}
+.rxDetail{border:none}.rxDetail summary{color:var(--blue);font-size:.91rem;padding:7px 0;width:fit-content}
+.rxDetail p{font-size:.91rem;overflow-wrap:anywhere}
+.rxScroll{max-height:345px;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:9px}
+.rxScroll table{min-width:100%;font-size:.87rem;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid #e3eaf5}
+.rxScroll th{position:sticky;top:0;background:#e9f1ff;color:#385576}.rxScroll :is(td,th):first-child{text-align:left}
+.rxScroll tbody tr:nth-child(even){background:#f6f9fe}
+.rxFate,.rxBranches>div,.rxSeed{display:flex;align-items:center;justify-content:center}
+.rxFate{gap:12px;padding:18px 14px;background:linear-gradient(113deg,#151e48,#332969);color:#fff;border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
+.rxFork{line-height:1.8;color:#b3b1e6;font-size:1.43rem}
+.rxSeed{flex-direction:column;gap:6px}
+.rxSeed i{display:block;border-radius:56% 44% 54% 46%;width:40px;height:38px;background:radial-gradient(circle at 61% 46%,#5534a0 18%,#aa95f1 24%,#7666d6 50%,#a9b8ff 77%);border:1px solid #ccdaff;box-shadow:0 0 16px #979dfa45}
+.rxBranches,.rxBadge{display:grid;gap:10px}.rxBranches>div{justify-content:flex-start;gap:7px}
+.rxBranches span,.rxBadge b{background:#ffffff16;border:1px solid #ffffff30;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
+.rxBadge b{background:none;color:#9cf0e3;border-color:transparent;padding-inline:4px}
+.rxMatrix{display:grid;grid-template-columns:15% repeat(3,1fr);font-variant-numeric:tabular-nums;gap:7px;text-align:center;margin:0 auto 10px;align-items:stretch}
+.rxCorner{align-self:center;color:#6a7c96;font-size:.79rem}
+.rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:#284978}
+.rxMatrix strong small{font-size:.78rem}
+.rxSquare{padding:7px 1px;border:1px solid #d3dded;border-radius:10px;min-height:60px;background:rgba(41,101,214,var(--shade));text-align:center;color:#16418c;line-height:1.36}
+.rxSquare:hover{border-color:var(--blue)}
+.rxSquare[aria-pressed=true]{outline:2px solid #2852bf;outline-offset:-2px}
+.rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#415677}
+.rxSquare b,.rxSquare em{display:block;font:700 1.06rem/1.35 system-ui}
+.rxSquare em,.rxLegend em{color:#00685c;font-style:normal;font-weight:700}.rxLegend b{color:#214fba}
+.rxMore{gap:20px;background:var(--pale);padding:14px 24px;border-radius:14px;margin-top:18px}
+.rxMore b{white-space:nowrap}
+.rxSource{padding:20px 25px;font-size:.92rem;margin:20px 0 22px}
+.rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:#57708c;font-size:.84rem}.rxSource p{line-height:1.85}
+.rxEnd{justify-content:space-between;font-weight:580;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.rxEnd a:nth-child(2):not(:last-child){color:#607492;font-size:.9rem}
+@media(max-width:1000px){
+ .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}.rxHeader img{width:94px}
+ .rxProgress{gap:6px}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
+ .rxBranches span,.rxBadge b{padding-inline:5px}
 }
-@media screen and (max-width:1050px){
- .simRoom{width:94%}.simLayout{grid-template-columns:minmax(314px,36fr) minmax(0,64fr);gap:13px}
- .simForm,.simOut{padding:16px}
- .simWords{display:block}
- .simWords p{margin-top:3px}
- .simGoal>b,.simSignRows b{min-width:3.3em}
- #simScene{padding:15px}
- .simPlot{height:auto;min-height:145px}
- .simReadNote{font-size:.8rem}
- .simVerify{gap:9px;flex-wrap:wrap}
- .simVerify div{min-width:130px}
- .simVerify div small{font-size:.72rem}
- .simVerify input{max-width:80px}
- #simReveal{font-size:.84rem;padding-inline:8px}
- .simPair,.simPairHead{gap:7px}
- .simPairHead small{font-size:.7rem}
+@media(max-width:840px){
+ .rxShell{grid-template-columns:100%}.rxSide{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:16px}
+ .rxCap,.rxTip{grid-column:1/-1}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
+ .rxHeader img{display:none}.rxShell{gap:14px}.rxMore{display:block}
 }
-@media screen and (max-width:880px){
- .simForm,.simOut{padding:14px}
- .simTitle h1{font-size:1.25rem}
- .simLayout{grid-template-columns:308px minmax(0,1fr)}
- .simGoal,.simSignRows>div{gap:7px}
- .simSignRows{gap:8px}
- .simRead{display:block}
- .simReadNote{margin-top:6px;text-align:left}
- .simReadNote span{display:inline}.simReadNote span+span:before{content:" · "}
- .simPick{gap:5px}.simPick b{font-size:.94rem;margin-right:0}
- .simPick button{font-size:.8rem}
- .simWords,.simSub,.simGroup,.simInputs,.simTip,.simSwitch button,.simRow{font-size:.88rem}
- .simLegend{font-size:.82rem;gap:12px}
- .simLinks{gap:16px}
- .simLinks a{font-size:.87rem}
- .simVerify label{max-width:50%}
- .simGuide p{font-size:.91rem}
+@media(max-width:700px){
+ .demoLinks{gap:12px;flex-wrap:wrap}.demoLinks .tryLab{padding:6px 8px}
+ .talkSource .demoLinks{margin-top:12px}
+ .uBar .demoLinks a{font-size:.8rem;gap:4px}.caseStart{font-size:.91rem}
+ .rxHeader{margin:19px 0 15px}.rxHeader h1{font-size:1.39rem}
+ .rxHeader p,.rxStory p,.rxFocus,.rxMore p{font-size:.89rem}
+ .rxPanel,.rxSide,.rxSource{border-radius:15px;padding-inline:14px}
+ .rxCap h2{font-size:1rem}.rxInput,.rxCap button,.rxKnown{font-size:.84rem}
+ .rxInput select{height:41px;font-size:.86rem;padding:7px}.rxInput button{font-size:.79rem}
+ .rxSide:has([data-pick=k]) .rxInput,.rxSide:has(#rx-run) .rxInput,.rxSide:has(#rx-pair) .rxInput{grid-column:1/-1}
+ .rxKnown{font-size:.815rem}.rxTip{font-size:.8rem;padding:9px 10px}
+ .rxProgress{height:52px}.rxProgress i{width:20px;height:20px;font-size:.72rem}.rxProgress button{font-size:.79rem}
+ .rxStory{margin:15px 0 12px}.rxChart{padding:12px}.rxName{font-size:.835rem}.rxName small{font-size:.74rem}
+ .rxRow{grid-template-columns:32% 1fr}.rxBars>div{grid-template-columns:1fr 53px;font-size:.785rem;gap:5px}
+ .rxHint{font-size:.86rem;padding:12px}.rxLegend{font-size:.75rem}
+ .rxActions{gap:8px}.rxActions button,.rxEnd a,.rxEnd a:nth-child(2):not(:last-child){font-size:.83rem}
+ .rxActions .btn{padding:9px 13px}
+ .rxFate{font-size:.75rem;gap:3px;padding:13px 4px;min-height:107px}
+ .rxSeed i{width:28px;height:28px}.rxFork{font-size:1rem}.rxBranches>div{gap:2px}
+ .rxBranches span,.rxBadge b{padding:6px 3px}.rxBadge b{padding-inline:0}
+ .rxMatrix{gap:4px;grid-template-columns:16% repeat(3,1fr)}
+ .rxMatrix strong small,.rxSquare span{font-size:.66rem}.rxSquare b,.rxSquare em{font-size:.92rem}
+ .rxSource{font-size:.845rem;margin-block:14px}.rxSource small{font-size:.79rem}.rxEnd{justify-content:space-between}
+ .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
 }
-@media screen and (max-width:760px){
- .demoLinks{gap:11px}
- .demoLinks .tryLab,.demoLinks .tryLab:first-child{font-size:.82rem;padding:5px 9px;gap:4px}
- .talkSource .demoLinks{margin-top:14px;justify-content:space-between}
- .talkSource .demoLinks .uLink{margin-top:0}
- .simRoom{width:min(92%,610px);padding-bottom:20px}
- .simRoom .uNav a{display:flex;padding:8px 3px}
- .simTop{height:52px}.simTop b{font-size:.925rem;gap:5px}
- .simTop a{font-size:.79rem;gap:3px}
- .simTitle{margin:15px 0 12px;align-items:flex-start;flex-direction:column-reverse;gap:6px}
- .simTitle h1{font-size:1.24rem}
- .simTitle span{font-size:.78rem;line-height:1.4;padding:3px 8px}
- .simLayout{grid-template-columns:minmax(0,1fr);gap:12px}
- .simForm,.simOut{padding:16px;border-radius:16px}
- .simHdr h2{font-size:1rem}
- .simHdr button{font-size:.82rem}
- .simSub{margin:2px 0 10px}
- .simGoal,.simSignRows>div{gap:13px}
- .simSignRows{margin-top:10px;gap:7px}
- .simGoal{padding-bottom:10px}
- .simGoal>b,.simSignRows b{min-width:3.9em}
- .simSignRows>div:last-child{padding-top:10px}
- .simFixed{margin-top:10px;font-size:.81rem}
- .simSwitch button{padding:7px 3px}
- .simForm .simRow{margin-top:8px;margin-bottom:8px}
- .simGroup{margin-top:9px}.simLine{padding-top:10px;margin-top:12px}
- .simNew{margin-top:11px;padding-top:10px}
- #quickOutput{display:flex;width:100%;margin-top:12px;border-radius:10px;background:var(--pale);color:var(--strong);font-size:.88rem;justify-content:space-between;padding:10px 12px;line-height:1.55}
- #quickOutput span{white-space:nowrap}#quickOutput b{margin-left:auto;text-align:right}
- #quickOutput .ic{transform:rotate(90deg)}
- #simScene{padding:14px 12px;border-radius:12px;margin-top:8px}
- .simPlot{min-height:0;margin:8px 0}
- .simPick button{padding:7px 3px}
- .simBig{font-size:1.3rem}
- .simReadNote{margin-top:2px}
- .simRead small,.simReadNote,.simLegend{font-size:.8rem}
- .simWords{margin-top:11px}
- .simOut{scroll-margin-top:10px}
- .simVerify{margin-top:12px;gap:8px}
- .simVerify label{max-width:45%}
- .simVerify b{font-size:.88rem}
- .simVerify div small{font-size:.76rem}
- #simReveal{flex:auto}
- .simTip{align-items:baseline;margin:12px 0;padding:12px 14px;gap:10px}
- .simGuide{padding-inline:14px}
- .simGuide summary{font-size:.87rem;padding:11px 0}
- .simGuide>div{grid-template-columns:1fr;gap:6px}
- .simGuide b,.simGuide p{font-size:.875rem}
- .simLinks{display:grid;grid-template-columns:1fr auto;row-gap:12px;margin-top:14px}
- .simLinks a{font-size:.84rem}
- .simLinks .btn{grid-column:2;grid-row:1;padding:8px 12px;min-height:40px}
- .simLinks>a:nth-child(2):not(.btn){grid-column:1/-1}
+@media(max-width:390px){
+ .uBar .demoLinks .ic{display:none}.rxFate{font-size:.675rem}.rxBranches span{padding:6px 1px}
+ .rxProgress i{display:none}.rxChart{padding:9px}.rxKnown p{line-height:1.55}
+ .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
-@media screen and (max-width:430px){
- .simTop .ic,.demoLinks .ic{display:none}
- .simRoom{width:93%}
- .simForm,.simOut{padding:13px}
- .simTitle h1{font-size:1.13rem}
- .simPairHead small{margin-left:3px}
- .simLegend{gap:9px}
- .simReadNote,.simLegend{font-size:.76rem}
- .simPlot text{font-size:18px}.simPlot text[font-size="26"],.simPlot text[font-size="32"]{font-size:28px}
- .simPlot{width:106%;margin-left:-3%}
-}
-@media screen and (max-width:350px){
- .simTop a,.simTop b,.simLegend{font-size:.74rem}
- .simRoom .uNav a{font-size:.78rem}
- .simGoal,.simSignRows>div{gap:6px}
- .simPick button,.simReadNote{font-size:.71rem}
- .simPairHead small{font-size:.66rem}
- .simSwitch button{font-size:.82rem}
- .simVerify div{min-width:115px}
- .simVerify input{max-width:65px}
- .simLinks{gap:9px}
- .simLinks .btn{padding:8px;font-size:.78rem}
+@media(prefers-reduced-motion:reduce){.rxTrack i{animation:none}}
+.rxSwitch{display:flex;align-items:center;gap:6px;width:fit-content;margin:20px 0 -6px;padding:4px;border:1px solid #dae4f4;border-radius:12px;background:#eef3fa}
+.rxSwitch a{padding:7px 18px;font-size:.93rem;color:#405979;font-weight:600;border-radius:8px}
+.rxSwitch a[aria-current]{background:white;color:#1f51c1;box-shadow:0 1px 5px #233e681c}
+.rxContext,.rxDelta{margin:16px 0}
+.rxContext{background:radial-gradient(ellipse at 50% 140%,#214e8b,#0d224b);display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;color:white;padding:24px 6px;gap:10px}
+.rxContext div{display:grid;justify-items:center;align-content:center}
+.rxContext i{width:65px;height:63px;background:radial-gradient(ellipse at 52% 54%,#ad90d9 2%,#57599d 28%,#3b99c8 32%,#32609c 61%,#69c3fe 73%);border:1px solid #82cfe5;border-radius:53% 50% 41% 60%;box-shadow:inset 0 0 8px #81d9f7,0 0 18px #7de2f03a;margin-bottom:12px}
+.rxContext div:nth-child(2) i{transform:rotate(47deg);filter:hue-rotate(28deg)}
+.rxContext div:nth-child(3) i{transform:rotate(-80deg);filter:hue-rotate(-25deg)}
+.rxContext span{font-size:.81rem;color:#c0d6ee}
+.rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e9edf2;align-items:center;font-size:.955rem}
+.rxDelta small{display:block;color:#61768d}.rxDelta strong{font-size:.895rem;color:#007768}
+.rxDelta strong.miss{color:#9a4b14}.rxDelta .myPick{background:#edf4ff;border-radius:10px;box-shadow:inset 3px 0 #2860d2}
+.rxProgress button:enabled:hover{color:var(--strong)}
+@media(max-width:700px){
+.rxSwitch{width:100%;margin:13px 0 0}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
+.rxDelta>div{font-size:.82rem;padding:9px 7px}.rxDelta strong{font-size:.81rem;text-align:right}.rxDelta small{font-size:.76rem}
+.rxContext b{font-size:.9rem}.rxContext i{width:45px;height:45px}
+.rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
 }

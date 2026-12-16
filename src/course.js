@@ -20,11 +20,12 @@ function hop(key){
 function go(){
  const hash=location.hash.slice(1)||'home';
  if(hash==='content'){$('content').focus();return}
+ if(['use/estimate','simulate/estimate'].includes(hash))return location.replace('#'+hash.replace('estimate','effect'));
  if(hash==='talk')return location.replace('#seminar');
  const selected=uses.findIndex(u=>hash==='use/'+u.id);
  const talking=hash.match(/^seminar(?:\/([1-6]))?$/);
  const slide=talking?Number(talking[1]||1):0;
- const work=hash==='simulate'?0:uses.findIndex(u=>hash==='simulate/'+u.id);
+ const work=hash==='simulate'||hash==='simulate/cellgemma'?0:uses.findIndex(u=>hash==='simulate/'+u.id);
  const simulation=hash.match(/^simulate\/(split|ko|add)$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
