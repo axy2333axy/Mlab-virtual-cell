@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f9ff">
-<title>Mlab 虚拟细胞 · 研究路线</title>
-<meta name="description" content="先选一个想回答的问题，再看每一步该做什么、能说明什么、能用哪些公开数据、何时需要实测和显卡。">
+<title>虚拟细胞能做什么？四种科研用途 · Mlab</title>
+<meta name="description" content="用四篇真实研究讲清虚拟细胞如何筛选候选、估算未测指标、寻找机制和预演方案。附组会讲义、KGN 教学假设与交互模拟。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%232658ee'/%3E%3Ccircle cx='15' cy='19' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='10' r='4' fill='%2364e6d5'/%3E%3C/svg%3E">
 <style>:root{--ink:#12233d;--text:#41546e;--muted:#62748e;--blue:#2356d9;--dark:#103da1;--line:#e0e7ef;--paper:#f5f8fc;--shadow:0 6px 23px #20376309;--accent:var(--blue);--pale:#f1f5ff;--soft:#50627f;--mint:#067f77}
 *{box-sizing:border-box}
@@ -627,6 +627,298 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .heroActions{flex-wrap:wrap}
  .timeJumps button{padding-inline:6px}
 }
+
+/* Research questions and seminar */
+#usePrint{display:none}
+#nav{gap:clamp(20px,2.6vw,42px)}
+#discuss{background:#b9f6ee;color:#103450}
+#discuss .ic{color:#08786d}
+#discuss:hover{background:white}
+#heroLab{background:#cce9ff0a;color:#f3f8ff}
+#heroLab:hover{background:#ffffff1c}
+#heroLab .ic{color:#aaddff}
+.useHome{padding-top:34px;scroll-margin-top:14px}
+.uLink,.uBar a,.uLabel,.uFoot,.uStoryHead,.uSay b,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
+.uLink{font-size:.94rem;font-weight:600;width:fit-content}
+#useGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.uCard{border:1px solid #dce5f0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 92% -12%,var(--pale),transparent 68%),#fff;box-shadow:var(--shadow);border-radius:20px;padding:20px 23px;position:relative;overflow:hidden;isolation:isolate;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+.uArt{height:64px;display:flex;align-items:flex-start}
+.uArt span,.uNav b,.uBriefRow span{font:680 .9rem/1.4 system-ui,sans-serif;color:var(--strong);letter-spacing:.05em}
+.uArt span{background:var(--pale);padding:5px 11px;border-radius:9px}
+.uArt img{width:45%;object-fit:contain;height:95px;position:absolute;right:3%;top:0;transition:transform .32s}
+.uCard h3{font-size:clamp(1.22rem,1.65vw,1.46rem);letter-spacing:0;margin-bottom:7px}
+.uCard p{color:#50637d;font-size:.945rem;line-height:1.6;flex:1}
+.uFoot{margin-top:18px;justify-content:space-between;color:var(--strong);font-size:.84rem;font-weight:650}
+.uFoot i{display:grid;place-items:center;width:32px;height:32px;background:var(--pale);border-radius:50%;transition:background .25s,color .25s;font-size:1rem}
+@media(hover:hover){
+ .uCard:is(:hover,:focus-visible){transform:translateY(-4px);border-color:color-mix(in srgb,var(--strong) 36%,white);box-shadow:0 15px 30px #24467511;color:var(--ink)}
+ .uCard:is(:hover,:focus-visible) img{transform:rotate(-5deg) scale(1.07)}
+ .uCard:is(:hover,:focus-visible) i{background:var(--strong);color:white}
+}
+.kgnTry{margin:32px 0 40px;display:grid;grid-template-columns:36% 1fr;gap:5%;background:linear-gradient(105deg,#0c234a,#142e5c);border-radius:22px;padding:32px 36px;color:white;align-items:center}
+.kgnTry h2{font-size:1.5rem;margin:10px 0}
+.kgnTry p{color:#c5d6ed;line-height:1.75;font-size:.965rem}
+.kgnTry .kicker{letter-spacing:.07em}
+#kgnChoices{display:flex;flex-wrap:wrap;gap:9px}
+#kgnChoices button{border-radius:9px;font-size:.9rem;padding:8px 14px;background:#ffffff0a;border:1px solid #ffffff3b}
+#kgnChoices button:hover{background:#ffffff20}
+#kgnChoices button[aria-pressed=true]{background:#adefe6;color:#0e384d;font-weight:680}
+#kgnAnswer h3{font-size:1.15rem;margin:17px 0 4px}
+#kgnAnswer a{color:#8de6ed;margin-top:10px}
+.uBorders{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:27px}
+.uBorders h3{display:flex;align-items:center;gap:9px;font-size:1.08rem}
+.uBorders h3:before{content:"";height:10px;width:10px;border-radius:50%;background:#139588}
+.uBorders>div:nth-child(2) h3:before{background:#466ce2}
+.uBorders>div:nth-child(3) h3:before{background:#c48023}
+.uBorders>div:nth-child(4) h3:before{background:#cb5873}
+.uBorders p{margin-top:7px;font-size:.95rem}
+.uQAs{background:white;padding:3px 24px;border-radius:16px;border:1px solid var(--line)}
+.uQAs details:first-child{border:none}
+.uQAs p{max-width:65em}
+#path{border-top:1px solid #dce4f0;margin-top:40px}
+.pathActions{gap:16px}
+#state{order:3}
+#state .pickHelp{margin-right:8px}
+.pathActions:has(#suggest a) #state .autokeep{display:none}
+.pathActions .pickHelp{font-size:.92rem}
+#caseView,#talk{padding-bottom:40px}
+.uBar{justify-content:space-between;height:68px;font-size:.928rem}
+.uBar a{font-weight:580}
+.uBar a:first-child{color:#476184}
+.uNav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:white;border-radius:15px;padding:5px;border:1px solid var(--line)}
+.uNav a{color:#485d7c;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:10px;gap:11px;font-weight:620}
+.uNav a[aria-current],.uNav a:hover{background:var(--pale);color:var(--strong)}
+.uNav a[aria-current]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--strong) 26%,transparent)}
+.uNav b{font-size:.84rem}
+.uHeadline{display:flex;justify-content:space-between;gap:28px;align-items:center;margin:32px 0 25px}
+.uLabel{color:var(--strong);font-size:.9rem;font-weight:670;letter-spacing:.045em;gap:11px}
+.uHeadline h1,.talkPaper h1{font-size:clamp(1.8rem,2.7vw,2.4rem);margin:6px 0 10px}
+.uHeadline p{font-size:1.065rem;max-width:48em;line-height:1.77}
+.uHeadline img{height:141px;width:18%;object-fit:contain;margin-right:2%}
+.uStory,.uPair section,.uKgn,.uCheck,.talkPaper{padding:clamp(22px,2.5vw,35px);border:1px solid var(--line);background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+#caseView h2{font-size:1.39rem;line-height:1.45;letter-spacing:0}
+.uStoryHead,.uBar,.uBottom,.talkNav,.talkSource{justify-content:space-between}
+.uStoryHead>span{color:var(--strong);font-size:.95rem;background:var(--pale);padding:5px 13px;border-radius:8px;font-weight:630}
+.uStory h2,.uKgn h2,.uCheck h2{margin-top:6px}
+.uTriplet{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0}
+.uTriplet section{padding:0 clamp(16px,2.1vw,31px);border-left:1px solid #e4eaf2}
+.uTriplet section:first-child{border:none;padding-left:0}
+.uTriplet section:last-child{padding-right:0}
+.uTriplet h3{font-size:1.01rem;display:flex;gap:9px;align-items:center;color:#4c617e;margin-bottom:10px}
+.uTriplet section:nth-child(2) h3{color:#2c57cb}
+.uTriplet section:nth-child(3) h3{color:#03796e}
+.uTriplet p,.uKgn p,.uSteps p,.uData dd{line-height:1.82}
+.uTake,.talkFoot{color:#1d446f;background:#eff5ff;padding:13px 18px;border-radius:11px;font-weight:550}
+.uCite{font-size:.87rem;margin-top:13px;color:#667b98}
+.uPair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.uSteps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:15px}
+.uSteps li{display:flex;gap:15px}
+.uSteps i{font:670 .9rem/1.1 system-ui;color:var(--strong);background:var(--pale);width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:9px}
+.uSteps p,.uData dd,.uKgn aside p{font-size:.96rem}
+.uData{margin-top:20px;display:grid;gap:15px}
+.uData>div{display:grid;grid-template-columns:4.3em auto;gap:15px}
+.uData dt{color:var(--strong);font-weight:620}
+.uKgn{background:linear-gradient(107deg,var(--pale),white);border:none}
+.uKgn p{margin-top:10px}
+.uKgn aside{margin-top:14px;border-left:3px solid var(--strong);padding-left:16px}
+.uKgn aside p{margin-top:4px}
+.uCheck{margin:20px 0}
+#uChoices{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#uChoices button{border-radius:10px;border:1px solid #d1ddec;padding:10px 18px;font-size:1rem}
+#uChoices button:hover{border-color:var(--strong)}
+#uChoices button.uYes{color:#006753;background:#ecfcf7;border-color:#56bf9b}
+#uChoices button.uNo{color:#93451f;background:#fff4ed;border-color:#ecae77}
+#uFeedback:not(:empty){margin-top:12px}
+.uSay{background:#102851;border-radius:16px;padding:21px 28px}
+.uSay b{color:#99efe4;font-size:.95rem}
+.uSay p{color:#f4f8fe;font-size:1.08rem;margin-top:6px}
+.uBottom{margin-top:25px;gap:15px}
+.uBottom>div{display:flex;gap:14px 30px;flex-wrap:wrap}
+.talkPaper{border-radius:22px;box-shadow:0 15px 40px #2139740b;padding:clamp(25px,3.25vw,52px);position:relative;overflow:hidden}
+.talkPaper:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--strong),var(--pale))}
+.talkLead{font-size:clamp(1.08rem,1.45vw,1.28rem);line-height:1.7}
+.talkRows,.talkPoints{margin:21px 0}
+.uBriefRow{display:grid;grid-template-columns:2em 7.2em 1fr 1.14fr 22px;gap:14px;align-items:center;padding:14px 6px;border-top:1px solid var(--line);font-size:clamp(1rem,1.3vw,1.145rem);color:var(--ink)}
+.uBriefRow:hover{background:linear-gradient(90deg,#fff,var(--pale))}
+.uBriefRow b,.uBriefRow .ic{color:var(--strong)}
+.uBriefRow p{font-size:.95em}
+.talkFoot{background:var(--pale);font-size:1.07rem}
+.talkPoints>div{display:grid;grid-template-columns:7em 1fr;column-gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:clamp(1.04rem,1.45vw,1.25rem);line-height:1.7}
+.talkPoints>div:last-child{padding-bottom:0}
+.talkPoints b{color:#4b6583}
+.talkPoints>div:nth-child(2) b{color:#2959ce}
+.talkPoints>div:last-child b{color:#007966}
+.talkPoints p{color:#263e5c}
+.talkSource{margin-top:19px;font-size:.9rem}
+.talkNav{margin-top:22px}
+.talkNav>div a{font-size:.9rem;font-weight:600;color:#526985;padding:6px 13px;border-radius:8px}
+.talkNav>div a[aria-current]{background:#204fae;color:white}
+.talkNav>div a:hover{background:#e7eefc;color:#143099}
+.uChain{margin:20px 0;align-items:center;justify-content:center;padding:19px 8px;border-radius:12px;background:#f2f7ff;color:#3870c6;gap:3%}
+.uChain b{color:#1c437c;font-size:1.13rem}
+@media screen and (max-width:1120px){
+ #useGrid{gap:12px}.uCard{padding:17px}.uArt{height:60px}.uArt img{height:85px}
+ .uBorders{gap:20px}.kgnTry{grid-template-columns:33% 1fr;gap:4%;padding:26px}
+ .kgnTry h2{font-size:1.28rem}
+ #kgnChoices button{font-size:.84rem;padding:8px 10px}
+ .pathActions .autokeep{display:none}
+ .uPair{gap:14px}
+ .talkNav>div a{padding:5px 9px}
+}
+@media screen and (max-width:960px){
+ #nav{gap:16px}.navline{gap:14px}
+ #nav a,.handout{font-size:.865rem}
+ #useGrid,.uBorders{grid-template-columns:repeat(2,1fr)}
+ .uArt{height:45px}.uArt img{height:98px;width:30%;top:-2%;right:2%}
+ .uFoot{margin-top:10px}
+ .uCard p{margin-top:3px}
+ .kgnTry{grid-template-columns:1fr;gap:18px}
+ .uNav a{font-size:.94rem;gap:7px}
+ .uTriplet p,.uKgn p,.uSteps p,.uData dd{font-size:.93rem}
+ .uData>div{gap:3px;display:block}
+ .uPair section{padding:19px}
+ .uBriefRow{grid-template-columns:1.7em 6.1em 1fr 1fr 20px;gap:8px}
+ .talkNav>div a{padding:5px 8px;font-size:.8rem}
+ .talkNav>div{gap:2px}
+ .talkNav .subtle,.talkNav .btn{font-size:.8rem;padding:8px 11px}
+}
+@media screen and (max-width:760px){
+ #nav.open{gap:0}
+ .useHome{padding-top:23px}
+ .useHome .cap>a{display:none}
+ .uBorders{gap:15px}
+ .uBorders h3{font-size:.99rem}
+ .uBorders p{font-size:.87rem;margin-top:5px}
+ .uQAs{padding:2px 16px}
+ .uCard{padding:13px 14px;border-radius:15px}
+ .uArt{height:55px}.uArt span{font-size:.75rem;padding:4px 8px}
+ .uArt img{height:75px;width:51%;right:0;top:0}
+ .uCard h3{font-size:1.06rem;line-height:1.5;margin-bottom:3px}
+ .uCard p{font-size:.87rem}.uFoot{font-size:.75rem;gap:3px}
+ .uFoot i{width:24px;height:24px;font-size:.82rem}
+ .kgnTry{margin:21px 0 26px;padding:21px;border-radius:17px;gap:14px}
+ .kgnTry h2{font-size:1.19rem;margin:7px 0}
+ .kgnTry p{font-size:.895rem}.kgnTry .kicker{font-size:.73rem}
+ #kgnChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #kgnChoices button{text-align:center;padding:8px 4px;font-size:.83rem}
+ #kgnAnswer h3{font-size:1.05rem}.uLink{font-size:.865rem}
+ #path{margin-top:24px}.cap .pathActions{gap:6px}.pathActions .pickHelp,.pathActions .uLink{font-size:.78rem}
+ #path .cap{display:block}#path .pathActions{flex-direction:row;justify-content:flex-start;align-items:center;gap:13px;flex-wrap:wrap;margin-top:10px}
+ #path .pathActions #state:only-child,#path .pathActions #state:not(:has(.pickHelp)){display:none}
+ #path .pathActions #state{min-height:0;align-self:center}
+ .uBar{height:55px;font-size:.83rem}
+ .uNav{gap:5px;grid-template-columns:repeat(2,1fr);padding:4px;border-radius:12px}
+ .uNav a{font-size:.84rem;padding:8px 4px;gap:6px}
+ .uNav b{font-size:.73rem}
+ .uHeadline{margin:20px 0 18px}.uHeadline img{display:none}
+ .uLabel{font-size:.78rem;gap:8px}
+ .uHeadline h1,.talkPaper h1{font-size:1.45rem;line-height:1.44;margin:6px 0}
+ .uHeadline p,.talkLead,.talkFoot,.uSay p{font-size:.96rem}
+ .uStory,.uPair section,.uCheck,.uKgn,.uSay,.talkPaper{padding:18px;border-radius:15px}
+ #caseView h2{font-size:1.15rem}
+ .uStoryHead,.uBottom,.talkSource{display:block}
+ .uStoryHead>span{font-size:.8rem;margin-top:8px;display:inline-block;padding:3px 10px}
+ .uTriplet,.uPair{display:grid;grid-template-columns:1fr;margin:14px 0;gap:14px}
+ .uTriplet section{padding:13px 0 0;border:0;border-top:1px solid var(--line)}
+ .uTriplet section:first-child{padding-top:0}
+ .uTriplet h3{margin-bottom:5px;font-size:.95rem}
+ .uTriplet p,.uKgn p,.uSteps p,.uData dd{font-size:.9rem}
+ .uTake,.talkFoot{padding:11px 13px;font-size:.91rem}
+ .uCite,.talkSource{font-size:.79rem}
+ .uData,.uSteps{margin-top:14px;gap:12px}
+ .uSteps li{gap:10px}.uSteps i{width:24px;height:24px}
+ .uCheck{margin:14px 0}
+ #uChoices{gap:9px;flex-direction:column}
+ #uChoices button,#uFeedback{font-size:.9rem}
+ .uBottom>div{gap:9px}.uBottom>.btn,.talkSource .uLink{margin-top:15px}
+ .talkPaper{padding:24px 18px 17px}
+ .uBriefRow{grid-template-columns:1.6em 1fr 1em;gap:3px 6px;padding:10px 0}
+ .uBriefRow div,.uBriefRow p{grid-column:2/4;font-size:.89rem}
+ .uBriefRow .ic{grid-column:3;grid-row:1}
+ .talkPoints,.talkRows{margin:15px 0}
+ .talkPoints>div{display:block;padding:12px 0;font-size:.95rem}
+ .talkPoints p{margin-top:4px}
+ .uChain{gap:1.5%;padding:14px 2px;margin:14px 0}
+ .uChain b{font-size:.8rem}.uChain .ic{width:13px}
+ .talkNav{background:#f5f8fc;padding:12px 0;margin-top:8px}
+ .talkNav>div a{width:15px;padding:0 2px;height:40px;display:flex;align-items:center;justify-content:center;font-size:0}
+ .talkNav>div a[aria-current],.talkNav>div a:hover{background:none}
+ .talkNav>div a:after{content:"";width:9px;height:9px;background:#acbbd6;border-radius:100%}
+ .talkNav>div a[aria-current]:after{background:#2156cd}
+ .talkNav .subtle,.talkNav .btn{font-size:.8rem;padding:8px;min-height:40px;gap:4px}
+ #talk{padding-bottom:8px}
+}
+@media screen and (max-width:400px){
+ #useGrid{gap:9px}.uCard{padding:11px}.uCard h3{font-size:.98rem}.uCard p{font-size:.82rem}.uFoot{font-size:.71rem}.uArt{height:48px}.uArt img{height:65px}
+ .talkNav>div a{width:11px;padding:0 1px}
+ .uBar{font-size:.77rem}.uBar a{gap:3px}.uChain b{font-size:.73rem}
+ .kgnTry{padding:17px}
+}
+@media screen{
+ body[data-view=talk]>.bar,body[data-view=talk]>.end{display:none}
+ body[data-view=talk]{background:linear-gradient(135deg,#eaf2ff,#f3f6fc 52%,#e4ecfc);min-height:100vh}
+ #talk .uBar span{color:#51698a;font-size:.92rem}
+ #talk .uBar small{margin-left:20px;font-size:.85rem}
+ .uData>div{padding-block:8px}
+ .uHeadline p{max-width:51em}
+}
+@media screen and (min-width:761px) and (max-height:810px){
+ #talk{padding-bottom:12px}
+ #talk .uBar{height:56px}
+ .talkPaper{padding:22px 33px}
+ .talkPaper h1{margin:4px 0 8px;font-size:clamp(1.55rem,2.35vw,2.1rem)}
+ .talkNav{margin-top:14px}
+ .talkPoints,.talkRows{margin:16px 0}
+ .talkPoints>div,.uBriefRow{padding-block:11px}
+ .talkSource{margin-top:13px}
+ .uChain{margin:14px 0;padding-block:11px}
+}
+@media screen and (max-width:760px){
+ #talk .uBar small{display:none}
+ #talk .uBar span{font-size:.8rem}
+ .talkNav{padding:9px 7px;border-radius:11px;border:1px solid var(--line)}
+ .talkNav>div a{height:32px}
+}
+@media screen and (min-width:1050px){
+ .talkPaper{min-height:clamp(450px,calc(100vh - 195px),680px)}
+ .talkPaper .talkPoints{margin-block:clamp(17px,2.55vh,26px)}
+}
+.talkPoints>div:last-child strong,.uTriplet section:last-child strong,.pdfEvidence p:last-child strong{color:#04766b}
+@media print{
+ body.printUses #print{display:none!important}
+ body.printUses #usePrint{display:block}
+ .uSheet{display:flow-root;box-sizing:border-box;width:210mm;height:295mm;break-after:page;position:relative;padding:11mm 14mm;font-size:11.25pt;line-height:1.6;background:#fff}
+ .uSheet:last-child{break-after:auto}
+ .uSheet header,.uSheet footer{font-size:10pt;display:flex;align-items:center;justify-content:space-between;color:#375da0}
+ .uSheet header{border-bottom:1px solid #d8e1ed;padding-bottom:3mm}
+ .uSheet footer{position:absolute;bottom:9mm;left:14mm;right:14mm;border-top:1px solid #d8e1ed;padding-top:3mm}
+ .uSheet h1{font-size:19pt;margin:4mm 0;letter-spacing:0;color:#112848}
+ .uSheet h2{font-size:13pt;color:var(--strong);margin:4mm 0 2mm;letter-spacing:0}
+ .uSheet .uQuote{background:var(--pale);border-radius:2.5mm;padding:3mm 4mm;color:#153363}
+ .uQuote b{font-size:11.7pt}
+ .uQuote p{color:#243e67;margin-top:1mm}
+ .uSheet .uBriefRow{grid-template-columns:7mm 30mm 1fr 1fr 4mm;gap:3mm;font-size:11pt;padding:3.5mm 0;line-height:1.64}
+ .uSheet .uBriefRow span{font-size:10pt}
+ .uSheet .uPrintLevels{display:grid;gap:3mm;margin-bottom:5mm}
+ .uSheet .uPrintLevels>div{padding:2.5mm 3mm;border:1px solid var(--line);border-radius:2mm;display:grid;grid-template-columns:32mm 1fr}
+ .pdfEvidence p+p{margin-top:1.2mm}
+ .pdfEvidence b,.pdfSay b,.pdfQA b{color:#203d66}
+ .pdfRef{font-size:9.65pt;margin-top:1.5mm}
+ .uSheet .uSteps,.uSheet .uData{gap:1.8mm;margin-top:0}
+ .uSheet .uSteps i{width:6mm;height:6mm;border-radius:2mm}
+ .uSheet .uSteps li{gap:3mm}
+ .uSheet .uData{margin-bottom:3.5mm}
+ .uSheet .uData>div{gap:3mm;grid-template-columns:18mm 1fr;padding:0;border:none}
+ .uSheet .uData dt{font-size:10.7pt}
+ .uSheet:nth-child(n+2):not(:last-child){font-size:10.8pt;line-height:1.47}
+ .uSheet:nth-child(n+2):not(:last-child) h2{margin:3mm 0 1.5mm}
+ .uSheet:nth-child(n+2):not(:last-child) h1{margin:3mm 0}
+ .uSheet .uSteps p,.uSheet .uData dd{font-size:10.5pt;line-height:1.46}
+ .pdfSay{border-left:1mm solid var(--strong);padding-left:4mm;margin-top:4mm}
+ .pdfQA{margin-bottom:2.8mm}
+ .uSheet:last-child p{font-size:10.8pt;line-height:1.5}
+ .uSheet:last-child a{font-size:10pt}
+}
 </style>
 </head>
 <body id="top">
@@ -658,9 +950,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 <header class="bar"><div class="wrap navline">
  <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#66f1db"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
  <nav aria-label="课程导航" id="nav">
-  <a href="#home" id="navHome">学习路线</a><a href="#simulate" id="navLab">动手模拟</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a>
+  <a href="#home" id="navHome">科研用途</a><a href="#path" id="navPath">七步课程</a><a href="#simulate" id="navLab">动手模拟</a><a href="#practice" id="navPractice">互动练习</a><a href="#library" id="navLib">资源库</a>
  </nav>
- <div class="barend"><a class="handout" href="roadmap.pdf" download="Mlab-虚拟细胞研究七步讲义.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>下载讲义</span></a><button type="button" id="hamburger" aria-label="展开课程菜单" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#u-menu"/></svg></button></div>
+ <div class="barend"><a class="handout" href="four-uses.pdf" download="Mlab-虚拟细胞四种科研用途.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>组会讲义</span></a><button type="button" id="hamburger" aria-label="展开课程菜单" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true"><use href="#u-menu"/></svg></button></div>
 </div></header>
 <main id="content" tabindex="-1">
  <div id="home" data-view>
@@ -676,14 +968,23 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
      </svg>
     </div>
     <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
-     <h1>虚拟细胞<span>研究指南</span></h1>
-     <p>加胰岛素，做虚拟敲除，看看细胞在一小时里怎么变。</p>
-     <div class="heroActions"><a id="heroLab" class="solid" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a><div id="suggest"></div></div>
+     <h1>虚拟细胞<span>能做什么？</span></h1>
+     <p>用四篇真实研究，看懂电脑能预测什么，哪些还得靠实验。</p>
+     <div class="heroActions"><a href="#seminar" id="discuss" class="solid"><svg class="ic" aria-hidden="true"><use href="#u-book"/></svg>开始组会讲解</a><a id="heroLab" class="outline" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a></div>
     </div>
    </div>
   </section>
+  <section class="wrap useHome" id="uses">
+   <div class="cap"><div><h2>你现在想解决什么问题？</h2><p>点开一种用途，看真实案例、所需数据和具体做法。</p></div><a class="uLink" href="#talk">对照看四种用途 <svg aria-hidden="true" class="ic"><use href="#u-right"/></svg></a></div>
+   <div id="useGrid"></div>
+   <section class="kgnTry" aria-labelledby="kgnTryTitle">
+    <div class="kgnTitle"><div class="kicker">KGN　/　假设练习</div><h2 id="kgnTryTitle">加了营养物 A，雌二醇会变吗？</h2><p>假设用人卵巢颗粒细胞瘤来源的 KGN 细胞做研究。选一选，你手里已经有什么？</p></div>
+    <div class="kgnBody"><div id="kgnChoices" role="group" aria-label="选择手里已有的资料"></div><div id="kgnAnswer" aria-live="polite"></div></div>
+   </section>
+   <div class="uState" id="uState"></div>
+  </section>
   <section id="path" class="wrap path">
-   <div class="cap"><div><h2>选择研究方向</h2><p>选一个问题，分七步学会研究。</p></div><div class="pathActions"><div id="state"></div><button type="button" id="plan" data-show="plan"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div></div>
+   <div class="cap"><div><h2>进阶学习 · 七步课程</h2><p>按想测的结果选路线，逐步了解方法和工具。</p></div><div class="pathActions"><div id="state"></div><div id="suggest"></div><button type="button" id="plan" data-show="plan"><svg class="ic" aria-hidden="true"><use href="#u-list"/></svg>七步流程速览</button></div></div>
    <div id="topics" class="topics"></div>
    <div class="onward">
     <a href="#practice"><i><svg class="ic" aria-hidden="true"><use href="#u-test"/></svg></i><div><b>试着选一次对照组</b><span>用四组真实的 KGN 资料，做一道比较题。</span></div><svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a>
@@ -691,6 +992,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
    </div>
   </section>
  </div>
+ <section class="wrap" id="caseView" data-view hidden></section>
+ <section class="wrap" id="talk" data-view hidden></section>
  <section id="simulate" data-view hidden class="wrap cellLab">
  <div class="benchHead">
   <div><div class="kicker">通路模拟　/　仅计算胰岛素信号</div>
@@ -825,10 +1128,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   <div class="inlineactions"><a href="guide.html">技术发展和论文 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a><a href="methods.html">九个方法练习 <svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></div>
  </section>
 </main>
-<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="#simulate/split">比较两种加法</a><a href="brief.pdf">单页 PDF</a></div></footer>
+<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span><div><a href="guide.html">技术全景</a><a href="methods.html">方法练习</a><a href="#simulate/split">比较两种加法</a><a href="roadmap.pdf">七步讲义 PDF</a><a href="brief.pdf">单页 PDF</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dlgTop"><h2 id="modalTitle"></h2><button type="button" aria-label="关闭" id="dismiss"><svg class="ic" aria-hidden="true"><use href="#u-close"/></svg></button></div><div id="dialogBody"></div></dialog>
 <div id="print" aria-hidden="true"></div>
-<noscript>请启用浏览器脚本查看七步课程，或打开 <a href="roadmap.pdf">完整讲义</a>。</noscript>
+<div id="usePrint" aria-hidden="true"></div>
+<noscript>请启用浏览器脚本，或直接阅读 <a href="four-uses.pdf">四种用途讲义</a> 和 <a href="roadmap.pdf">完整讲义</a>。</noscript>
 <script>'use strict';
 const stage = [
   "明确想预测什么",
@@ -1105,6 +1409,267 @@ function setupInsulinLab(){
 }
 const cellLab=setupInsulinLab();
 
+// Four questions share one set of facts across the course, the talk and the handout.
+const uses = [
+ {
+  id:"screen", art:1, name:"实验前筛候选", short:"筛候选", when:"实验还没做",
+  question:"这么多候选，先做哪一个？", card:"比较可能的反应，列出最值得先验证的候选。", level:"适合初筛，仍需验证",
+  answer:"可以预测一部分变化，排出哪些候选值得先试，并说清理由。排在第一的候选也可能无效。",
+  data:"目标细胞在正常状态下的基因读数、候选名单，以及候选可能影响哪些环节的证据。",
+  public:"公开的细胞图谱和干预研究能帮忙初筛。查到的关系如果全来自别的细胞，先标明哪里还没在目标细胞里验证。",
+  verify:"先用没参与筛选的已知结果试一下。要说新候选在这类细胞里有效，还要比较处理组和对照组的实际变化。",
+  steps:[
+   ["定下想看到的变化","先选一个可以核对的结果。例如，某类细胞的比例会不会增加？"],
+   ["逐个试，排出先后","用已有资料画出谁影响谁。每次只在模型里改变一个候选，看预测方向和理由是否稳定。"],
+   ["检查名单有没有用","把排名靠前和靠后的候选都拿去核对，看按名单挑选能否比随便挑更常命中。"]
+  ],
+  example:"一个基因失去作用，细胞会走向哪里？", system:"斑马鱼胚胎", tool:"CellOracle", source:"Kamimoto 等 · Nature · 2023 · 图 4", url:"https://www.nature.com/articles/s41586-022-05688-9",
+  prior:"研究者用正常胚胎的单细胞数据，推断哪些基因会影响其他基因。已知 noto 基因失去功能会影响脊索发育。脊索是胚胎早期支撑身体的结构。",
+  model:"用 CellOracle 在电脑里逐个模拟基因失去功能。对 noto 的新预测是，更多细胞会走向另一种组织，叫作脊索前板。",
+  observed:"研究者在 noto 失去功能的胚胎中，确实看到了脊索前板细胞比例上升。这个先前没被注意到的变化得到了实验支持。",
+  lesson:"研究者原来就知道脊索会受影响。模型多指出了一种值得查的细胞，实验支持了这条新预测。",
+  kgn:"还没加过营养物 A，能把它列为候选吗？",
+  transfer:"假设文献分别提到 A 影响蛋白 B、B 影响蛋白 C、C 参与雌二醇合成。先查 B 和 C 在 KGN 里是否存在、每一步是促进还是抑制，再和其他候选比较。只有“影响”两个字，连升降都定不了。",
+  missing:"缺的是 A 处理后 KGN 与对照的雌二醇实测。候选入选的理由可以写清楚，分泌量仍然未知。",
+  say:"别人可以只做过其中几段。我们把这些线索连起来，提出一个以前没测过的预测，再决定把第一轮实验用在哪里。",
+  check:"只知道 A 影响 B、B 影响 C，就能说 A 让雌二醇升高吗？",
+  choices:["能，三段已经连上了","还缺作用方向和细胞证据"], correct:1,
+  reason:"三段关系可能来自不同细胞，其中某一步也可能抑制下一步。能先列入候选，暂时不能判断激素升降。",
+  next:[["#simulate/ko","试一次虚拟敲除"],["#gene/1","看基因作用的七步做法"]]
+ },
+ {
+  id:"estimate", art:0, name:"估算未测指标", short:"估指标", when:"做了实验，少测一项",
+  question:"测了基因，能估出蛋白吗？", card:"先找两项都测过的样本，再看漏掉的那项能估多准。", level:"需要配对数据",
+  answer:"相近条件下，两项指标的关系经过检验，就能尝试估算。估算值要单独标记，不能填进原始实测表充当真实结果。",
+  data:"一批同时测过已知指标和目标指标的样本，以及这次只测了前一项的样本。要能对上样本、处理、时间和单位。",
+  public:"公开资料可以当参照，前提是两项来自同一样本或同一独立批次，且条件可比。两篇论文各测一项，不能随意配成一对。",
+  verify:"留出整批测过两项的样本，暂时遮住其中一项。估完再对照原数值。没有这样的检查，不能判断误差有多大。",
+  steps:[
+   ["找成对记录","例如同一个细胞既测了 RNA，也测了表面蛋白。RNA 可以粗略理解为细胞正在读取的基因信息。"],
+   ["遮住一批答案","让模型从其他批次学习两项之间的关系，再只看这一批的 RNA，估计它的蛋白水平。"],
+   ["先报误差，再决定用不用","逐项看估计和实测相差多少，与直接用平均值比较。表现差的指标保留空缺，关键结论优先补测。"]
+  ],
+  example:"只给 RNA，能找回哪些蛋白信息？", system:"人血液免疫细胞", tool:"sciPENN", source:"Lakkis 等 · Nature Machine Intelligence · 2022 · 图 5b", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9979929/",
+  prior:"研究者找来两份人血液免疫细胞资料。两份都测了 RNA 和表面蛋白，其中有 59 种蛋白两份都测过。",
+  model:"让 sciPENN 从第一份资料学习两者的关系。面对第二份资料时，只给它看 RNA，让它估计蛋白水平。",
+  observed:"揭开第二份资料里的实测值后，研究者逐项比较。部分蛋白的变化能估出来，不同蛋白的误差有差别，几种方法的总体差距也不大。",
+  lesson:"这是用数据推算未测指标的例子。它只检验了部分表面蛋白，不能据此推断培养液里的雌二醇也能估准。",
+  kgn:"KGN 做了测序，没测雌二醇，能补吗？",
+  transfer:"先找相似条件下，同批 KGN 既有基因读数、又有培养液雌二醇实测的记录。即使有这些记录，也要看换一批以后误差是否小到足以回答问题。",
+  missing:"只有 RNA 时，可以查合成激素的相关基因有没有变化。无法据此还原那一管培养液里的真实浓度，也不能把估计当成新增的实验重复。",
+  say:"实验漏测了一项，先看有没有两项都测过的样本。把已知答案遮住试一次，就知道能估到什么程度，哪些还必须补测。",
+  check:"两篇论文都用了 KGN，一篇测 RNA，一篇测激素，可以按行配对吗？",
+  choices:["不能，样本对应不上","可以，只要细胞名称相同"], correct:0,
+  reason:"同一种细胞也会有批次和条件差别。需要知道哪份 RNA 和哪份激素读数来自同一次独立实验。",
+  next:[["#expression/1","看基因表达的七步做法"],["#nutrition/1","看怎样预测分泌量"]]
+ },
+ {
+  id:"why", art:2, name:"寻找作用机制", short:"找机制", when:"已经看见结果",
+  question:"结果变了，哪一步在起作用？", card:"让不同解释给出可检验的预测，找出最有用的下一项测量。", level:"局部机制可检验",
+  answer:"对一段已知的过程，可以模拟它怎样随时间变化。用新测量排除说不通的解释，剩下的可能还不止一种。",
+  data:"确实观察到的变化、可能的作用关系，以及能区分不同解释的额外读数。想推算变化快慢，还需要多个时间点的实测。",
+  public:"文献能提供作用关系和现成的计算规则。套到另一种细胞前，要核对关键蛋白、反应方向和变化速度是否相符。",
+  verify:"用现有曲线调整模型，再找一项没有用来调模型的测量。最好让两种解释对这项测量给出明显不同的预测。",
+  steps:[
+   ["列出至少两种解释","例如观察到某种蛋白的活性下降。可能是蛋白变少了，也可能是数量没变，活跃的比例降低了。"],
+   ["问清每种解释必须满足什么","把每种说法写成计算规则。要产生同一条下降曲线，蛋白总量应该少多少？"],
+   ["挑一个能分辨的指标","再查或实测蛋白总量。如果它和某种解释必须满足的条件明显冲突，就有理由排除这套解释。"]
+  ],
+  example:"信号变弱，是蛋白被分解了吗？", system:"人脂肪细胞", tool:"通路数学模型", source:"Nyman 等 · Journal of Biological Chemistry · 2014 · 图 3D、3E", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4246081/",
+  prior:"加胰岛素后，传递信号的蛋白 ERK1/2 先活跃起来，后来活性又下降。研究者猜测，蛋白本身可能被分解了。",
+  model:"按他们提出的分解模型，要重现这条曲线，到第 90 分钟，蛋白总量必须减少超过 40%。",
+  observed:"研究者另测蛋白总量，没看到显著下降。按论文估计，90 分钟后最多只少了 10%。这套分解解释被排除了。",
+  lesson:"模拟的价值在于找出能推翻假设的一项测量。这里排除的是论文里这套分解模型，其他解释还要继续检验。",
+  kgn:"假设测到雌二醇升高，能解释为什么吗？",
+  transfer:"一种解释是每个细胞合成得更多，另一种是活细胞变多了。先比较同一时间段内的活细胞数量和每个活细胞对应的激素量，再看相关酶的活性是否也改变。",
+  missing:"想进一步说 A 通过 B 和 C 起作用，还要检验改变 B 的作用后，C 和雌二醇是否也按预测变化。",
+  say:"知道结果以后，最有用的问题是，假如这个解释为真，还必须测到什么？把这个预测拿去核对，就可能排除一个看起来很合理的机制。",
+  check:"若蛋白总量最多减少 10%，能说明什么？",
+  choices:["剩下的解释已经全部证实","要求减少超过 40% 的模型不符合实测"], correct:1,
+  reason:"一次关键测量可以排除与它冲突的模型，其他解释仍可能同时成立。",
+  next:[["#simulate","动手看另一条胰岛素通路"],["#gene/1","看怎样检查基因作用"]]
+ },
+ {
+  id:"compare", art:3, name:"预演新方案", short:"比方案", when:"准备改实验条件",
+  question:"分别试过了，一起加会怎样？", card:"在电脑里改剂量、时间或组合，比较尚未做过的方案。", level:"新组合仍在探索",
+  answer:"同一体系里，估计两个已测剂量之间的反应通常更有把握。换成全新组合、极端剂量或另一种细胞，风险就大得多。",
+  data:"同一细胞的对照、单独处理和相应的结果。要看剂量或时间就得有多个剂量或时间点，想学组合作用还需要相关组合的记录。",
+  public:"有些公开研究测了单独和合用条件，可以整组遮住其中一种组合来练习。用基因表达做的练习只能检验基因表达。",
+  verify:"拿一组完全没给模型看过的条件核对。若想判断两种物质有没有协同，还要事先定义预期效果，用独立重复检验偏差。",
+  steps:[
+   ["先定一个简单的比较办法","例如用同一单位，假定两种处理各自带来的变化能相加，先算出一个可比较的预期。"],
+   ["换一个模型没见过的条件","从其余实验学习规律，预测留出的组合。不要把同一组合的一部分细胞留在训练资料里。"],
+   ["用实际合用结果打分","看模型比简单相加好多少，哪些条件容易错。通过检查后，再预测真正没做过的方案，挑最值得检验的一组。"]
+  ],
+  example:"把两种药一起加，哪些基因会变？", system:"人肺癌细胞 A549", tool:"CPA", source:"Lotfollahi 等 · Molecular Systems Biology · 2023 · 图 3A–E", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10258562/",
+  prior:"研究者在同一种细胞上记录了 32 种单药或组合处理的结果。再从中拿出 5 种组合，让模型学习时完全看不到它们。",
+  model:"CPA 从其余实验里学习药物对基因表达的影响，再推算这 5 种组合下的基因读数，和简单算法比较。",
+  observed:"打开留出的实测数据，有的组合预测和实测很接近，有的偏差更大。例如两种药 Panobinostat 和 Alvespimycin 合用时，模型对变化最明显的那批基因预测得较差。",
+  lesson:"模型能推算部分没见过的组合如何改变基因表达。单凭这些读数，还不能断定两种药合用疗效更好。",
+  kgn:"已试过 A 和 D，想知道一起加的效果呢？",
+  transfer:"假设已有对照、单加 A、单加 D 三组的雌二醇数据，可以先估计两种变化相加会怎样。若有其他相似组合的实测，再检查模型能否比简单相加预测得更好。",
+  missing:"只有三组时，还不知道两者是否相互影响。要判断合用效果，还缺合用组及相应的独立重复。",
+  say:"这里已经选好研究对象了，想问的是换个条件会怎样。先用做过但没给模型看的组合考它，才知道值不值得让它推荐下一组。",
+  check:"两种处理分开都有效，可以直接说合用有协同吗？",
+  choices:["还需合用实测和预先定义的比较标准","可以，两种作用都会加强"], correct:0,
+  reason:"合用时可能互相增强，也可能互相抵消。只知道各自的效果，无法区分这些可能。",
+  next:[["#practice","用 KGN 四组资料练习"],["#simulate/split","比较一次加和分两次加"]]
+ }
+];
+
+const useURL=u=>'#use/'+u.id;
+const useImage=u=>`<img src="${art(u.art)}" alt="">`;
+const useType=u=>'t'+u.art;
+const talkURL=n=>n===1?'#seminar':'#seminar/'+n;
+const useSite='https://axy2333axy.github.io/Mlab-virtual-cell/';
+const teachLine='虚拟细胞是细胞的计算模型。把已知规律和实验数据放进电脑，就能试算改变条件后，细胞的某些反应会怎样变化。';
+const useIntro='它可以帮我们挑候选、估算少测的指标、检验解释、预演新方案。每次都要说清楚，模型算的是什么，又拿什么实验核对。';
+const showRefs={
+ arc:['https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up','Arc 2026 挑战赛总结'],
+ review:['https://pubmed.ncbi.nlm.nih.gov/42715312/','25 份数据的独立评测'],
+ cell:['https://pubmed.ncbi.nlm.nih.gov/41806832/','Cell · 2026 年整细胞研究'],
+ kgn:['https://pmc.ncbi.nlm.nih.gov/articles/PMC5598505/','KGN 实测研究 · 2017']
+};
+const limits=[
+ ['比较成熟','在已验证的一段反应里改条件，或在测过的范围内估中间值。先确认模型在这种细胞和指标上表现可靠。'],
+ ['有条件能做','用可比的公开数据筛候选，或用同一批样本测过的两项指标推算其中一项。换一批要重新核对。'],
+ ['仍在探索','同时换细胞和处理，或预测从没见过的组合会不会互相增强。与已知实验相差越大，越要谨慎。'],
+ ['尚不可靠','任意输入一种新物质，就精确算出人细胞所有变化，或还原某一管样本里从未测过的真实数值。']
+];
+const examples2026=()=>[
+ ['一定要自己训练 AI 吗？','有已知反应规则时，可以直接计算一段通路。关系很复杂时，AI 也能从大量实例中学规律。先看已有模型和公开数据是否匹配，通常不需要从零训练大模型。'],
+ ['比赛里的 AI 已经有多准？',`2026 年 Arc 挑战赛让选手预测 3 种新细胞系里，分别降低 300 个基因的活动后，其他基因的读数会怎样变。前三名都参考了其他细胞的实测反应。冠军得分 0.440，表示从平均反应到独立重复这段距离走了 44%，不能读成“猜对了 44%”。${ref(...showRefs.arc)}`],
+ ['为什么换一种细胞就要当心？',`一项研究在 25 份数据上比较了 13 种方法和简单算法，没有一种能在不同细胞类型间一直表现好。能预测基因读数的模型，还要另外检验能否预测分泌量。${ref(...showRefs.review)}`],
+ ['现在有完整的虚拟人细胞吗？',`2026 年已有团队在电脑里模拟一种基因组很小的细菌从生长到分裂的过程。人源 KGN 复杂得多，目前不能把它当成能接受任意处理、准确输出所有指标的完整细胞。${ref(...showRefs.cell)}`]
+];
+const kgnProof=`有研究发现，在 KGN 细胞中，一种叫 8-PN 的物质让合成雌激素相关基因的 RNA 增多，相关酶的活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。`;
+const situations=[
+ ['只有文献线索','先决定 A 值不值得试','把 A、蛋白 B、蛋白 C 和雌二醇连起来，逐段查证据来自哪种细胞，作用方向是否清楚。可以提出假设，暂时不知道激素会升还是降。'],
+ ['只测过基因','先查有没有同批的激素实测','有相似的配对资料，才有机会检验能估多准。缺少参照时，最多看合成激素的相关基因变没变。'],
+ ['已测到分泌增加','先区分两种可能','活细胞变多，和每个细胞分泌变多，都可能让培养液里的雌二醇增加。查活细胞数量，可以帮助区分这两种解释。'],
+ ['两种物质各试过','先算两种作用相加会怎样','这给合用实验提供了比较标准。还需要实际的合用组，才能判断两者是互相增强，还是互相抵消。']
+];
+function setKGN(i){
+ const u=uses[i];
+ $('kgnChoices').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ $('kgnAnswer').innerHTML=`<h3>${situations[i][1]}</h3><p>${situations[i][2]}</p><a class="uLink" href="${useURL(u)}">看第 ${i+1} 种用途 · ${u.name} ${sym('right')}</a>`;
+}
+function useHome(){
+ $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="uCard ${useType(u)}">
+ <div class="uArt"><span>${no(i+1)}</span>${useImage(u)}</div>
+ <h3>${u.name}</h3><p>${u.question}</p>
+ <div class="uFoot"><span>${u.level}</span><i>${sym('right')}</i></div></a>`).join('');
+ $('kgnChoices').innerHTML=situations.map(([choice])=>`<button type="button">${choice}</button>`).join('');
+ $('kgnChoices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setKGN(i));
+ setKGN(0);
+ $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>按具体任务判断，以下是教学归纳，更新于 2026 年 12 月。</p></div></div>
+ <div class="uBorders">${limits.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
+ <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
+}
+function highlight(s){
+ return s.replace(/脊索前板细胞比例上升|59 种蛋白|减少超过 40%|最多只少了 10%|5 种组合/g,t=>'<strong>'+t+'</strong>');
+}
+function caseEvidence(u){
+ return [['已有的观察',u.prior],['模型的预测',u.model],['实测与核对',u.observed]];
+}
+function caseSteps(u){
+ return `<ol class="uSteps">${u.steps.map(([h,s],i)=>`<li><i>${i+1}</i><div><b>${h}</b><p>${s}</p></div></li>`).join('')}</ol>`;
+}
+function caseData(u){
+ return `<dl class="uData">${[['至少要有',u.data],['公开资料',u.public],['如何核对',u.verify]].map(([h,s])=>`<div><dt>${h}</dt><dd>${s}</dd></div>`).join('')}</dl>`;
+}
+function useNav(i){
+ return `<nav class="uNav" aria-label="四种科研用途">${uses.map((u,j)=>`<a href="${useURL(u)}" ${j===i?'aria-current="page"':''} class="${useType(u)}"><b>${no(j+1)}</b><span>${u.name}</span></a>`).join('')}</nav>`;
+}
+function showUse(i){
+ const u=uses[i],el=$('caseView'),n=uses[i+1];
+ el.className='wrap '+useType(u);
+ el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><a href="${talkURL(i+2)}">${sym('book')} 用这页讲组会</a></div>${useNav(i)}
+ <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p></div>${useImage(u)}</header>
+ <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
+ <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
+ <div class="uTake">${u.lesson}</div><div class="uCite">原文　${ref(u.url,u.source)}</div></article>
+ <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
+ <section class="uKgn"><div class="uLabel">换成 KGN　/　教学假设</div><h2>${u.kgn}</h2><p>${u.transfer}</p><p><b>还缺什么？</b> ${u.missing}</p>
+ ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
+ <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
+ <section class="uSay"><b>${sym('book')} 讲给老师听</b><p>${u.say}</p></section>
+ <div class="uBottom"><div>${u.next.map(([a,v])=>`<a class="uLink" href="${a}">${v} ${sym('chevron')}</a>`).join('')}</div><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ const buttons=el.querySelectorAll('#uChoices button');
+ buttons.forEach((b,j)=>b.onclick=()=>{
+  buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
+  $('uFeedback').innerHTML=`<b>${j===u.correct?'选对了。':'再想一下。'}</b>${u.reason}`;
+ });
+}
+function talkRows(linked=true){
+ return uses.map((u,i)=>`<a class="uBriefRow ${useType(u)}" href="${linked?talkURL(i+2):useSite+useURL(u)}">
+ <span>${no(i+1)}</span><b>${u.name}</b><div>${u.question}</div><p>${u.card}</p>${sym('chevron')}</a>`).join('');
+}
+function showTalk(page){
+ const i=page-2,u=uses[i],prev=page>1?talkURL(page-1):'#uses',next=page<6?talkURL(page+1):'#uses';
+ const el=$('talk');
+ el.className='wrap '+(u?useType(u):'t1');
+ let body='';
+ if(page===1){
+  body=`<div class="uLabel">组会讲解　/　四种科研用途</div><h1>虚拟细胞能帮我们做什么？</h1><p class="talkLead">${teachLine}</p>
+  <div class="talkRows">${talkRows()}</div><p class="talkFoot">第一种帮你决定先研究谁，第四种帮你比较选定对象的不同处理方案。</p>`;
+ }else if(u){
+  body=`<div class="uLabel">${no(i+1)}　${u.name}　/　${u.system}</div><h1>${u.example}</h1>
+   <p class="talkLead">${u.answer}</p><div class="talkPoints">${caseEvidence(u).map(([h,p])=>`<div><b>${h}</b><p>${highlight(p)}</p></div>`).join('')}</div>
+   <div class="talkFoot">${u.lesson}</div>
+   <div class="talkSource">${ref(u.url,u.source)}<a class="uLink" href="${useURL(u)}">展开做法和数据 ${sym('right')}</a></div>`;
+ }else{
+  body=`<div class="uLabel">总结　/　KGN 假设举例</div><h1>没有人测过 A 对雌二醇的影响，还能研究吗？</h1><p class="talkLead">可以先提出可检验的新假设。下面每条关系都假设有文献支持。</p>
+  <div class="uChain">${['营养物 A','蛋白 B','蛋白 C','雌二醇合成'].map(x=>`<b>${x}</b>`).join(sym('right'))}</div>
+  <div class="talkPoints"><div><b>文献能帮什么</b><p>核对每段关系来自哪种细胞，是促进还是抑制。在 KGN 里找得到这条路，A 才更值得优先试。</p></div>
+  <div><b>模型能帮什么</b><p>假设这条路确实起作用，推算哪些变化应该一起出现，再挑一项最能区分不同解释的指标。</p></div>
+  <div><b>还需要测什么</b><p>要说 KGN 分泌量确实改变，仍需处理组与对照组的雌二醇实测。要说经过 B 和 C，还需分别检验这两环。</p></div></div>
+  <div class="talkFoot">模型能把几段已有线索连起来，提出一个尚未有人直接测过、又能用实验检验的新预测。</div>`;
+ }
+ el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 退出讲解</a><span>组会讲解　${page} / 6<small>按 ← → 键翻页</small></span><a href="four-uses.pdf" download>${sym('pdf')} 下载讲义</a></div>
+ <section class="talkPaper">${body}</section>
+ <nav class="talkNav" aria-label="组会翻页"><a class="subtle" href="${prev}">${sym('left')}${page===1?'返回首页':'上一页'}</a>
+ <div>${['总览',...uses.map(x=>x.short),'总结'].map((t,n)=>`<a href="${talkURL(n+1)}" aria-label="第 ${n+1} 页 ${t}" ${n+1===page?'aria-current="page"':''}>${t}</a>`).join('')}</div>
+ <a class="btn" href="${next}">${page===6?'返回首页':'下一页'}${sym('right')}</a></nav>`;
+ el.dataset.page=page;
+}
+function printUses(){
+ const paper=(n,title,body,link='#seminar',cls='t1')=>`<section class="uSheet ${cls}">
+ <header><b>Mlab　·　虚拟细胞</b><span>科研用途讲义　 /　 2026 年 12 月</span></header>
+ <h1>${title}</h1>${body}<footer><a href="${useSite+link}">打开对应的在线课程 ↗</a><span>${no(n)}　/　06</span></footer></section>`;
+ const first=paper(1,'虚拟细胞能帮我们做什么？',`<div class="uQuote">${teachLine}${useIntro}</div>
+ <h2>从手里的问题出发</h2>${talkRows(false)}
+ <h2>现在能做到哪一步？</h2><div class="uPrintLevels">${limits.map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+ <div class="uQuote">同样是做预测，第一种帮你决定先研究谁，第四种帮你比较选定对象的不同处理方案。每个案例的原文链接都可以直接点击。</div>`);
+ const middle=uses.map((u,i)=>paper(i+2,`${no(i+1)}　${u.name}`,`
+ <div class="uQuote"><b>${u.question}</b><p>${u.answer}</p></div>
+ <h2>真实案例　·　${u.system}　/　${u.tool}</h2>
+ <div class="pdfEvidence">${caseEvidence(u).map(([h,p])=>`<p><b>${h}　</b>${highlight(p)}</p>`).join('')}</div>
+ <div class="pdfRef">${ref(u.url,u.source)}</div>
+ <h2>具体怎么做？</h2>${caseSteps(u)}
+ <h2>需要哪些数据？</h2>${caseData(u)}
+ <div class="uQuote"><b>KGN 假设　·　${u.kgn}</b><p>${u.transfer}${u.missing}</p></div>
+ <div class="pdfSay"><b>组会可以这样讲</b><p>${u.say}</p></div>`,useURL(u),useType(u))).join('');
+ const end=paper(6,'回到同一个问题，证据够吗？',`<div class="uQuote"><b>假设　营养物 A → 蛋白 B → 蛋白 C → 雌二醇合成</b><p>KGN 是人卵巢颗粒细胞瘤来源的细胞系。以下用假设的 A、B、C 说明不同资料可以支持的判断，没有给出这项干预的实测结论。</p></div>
+ <h2>手里有什么，就从哪里开始</h2>
+ ${situations.map(([h,a,p])=>`<div class="pdfQA"><b>${h}　·　${a}</b><p>${p}</p></div>`).join('')}
+ <div class="uQuote"><b>为什么要小心从基因推到功能？</b><p>${kgnProof}${ref(...showRefs.kgn)}</p></div>
+ <h2>2026 年的研究进展</h2>
+ ${examples2026().map(([h,t])=>`<div class="pdfQA"><b>${h}</b><p>${t}</p></div>`).join('')}`, '#seminar/6');
+ return first+middle+end;
+}
+function initUses(){
+ useHome();
+ $('usePrint').innerHTML=printUses();
+ document.addEventListener('keydown',e=>{
+  if(view!=='talk'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+  const n=Number($('talk').dataset.page);
+  if(e.key==='Escape')hop('#uses');
+  const diff=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(diff&&n+diff>=1&&n+diff<=6){e.preventDefault();hop(talkURL(n+diff))}
+ });
+}
+
 const $=id=>document.getElementById(id);
 const no=i=>String(i).padStart(2,'0');
 const ref=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
@@ -1204,7 +1769,7 @@ function home(){
  const last=lastIndex(),finished=tracks.filter((t,i)=>progress(i).done.length===7).length;
  const resume=last!==undefined;
  $('topics').innerHTML=tracks.map((_,i)=>card(i)).join('');
- $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="outline">继续学习 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="outline">${sym('compass')}帮我选路线</button>`;
+ $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="uLink">继续 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="pickHelp">${sym('compass')}帮我选路线</button>`;
  $('state').innerHTML=(resume?`<button data-show="help" class="pickHelp">${sym('compass')}帮我选路线</button>`:'')+`<span class="autokeep">${sym(finished?'done':'lock')}${finished?'已完成 '+finished+' / 5 条路线':temporary?'当前会话内记住进度':'进度保存在此浏览器'}</span>`;
 }
 function makeSteps(){
@@ -1432,6 +1997,9 @@ function hop(key){
 function go(){
  const hash=location.hash.slice(1)||'home';
  if(hash==='content'){ $('content').focus();return }
+ const selected=uses.findIndex(u=>hash==='use/'+u.id);
+ const talking=hash.match(/^seminar(?:\/([1-6]))?$/);
+ const slide=talking?Number(talking[1]||1):0;
  const simulation=hash.match(/^simulate(?:\/(split|ko|add))?$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
@@ -1445,19 +2013,23 @@ function go(){
   step=/^[0-7]$/.test(val)?Math.max(0,Math.min(6,Number(val)-(partKey[2]==='/'?1:0))):stored.step;
   if(mode==='read')remember();
   setReader();view='learn';
- }else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
+ }else if(selected>=0){view='caseView';showUse(selected)}
+ else if(talking){view='talk';showTalk(slide)}
+ else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
  else if(simulation)view='simulate';
  else if(hash==='practice')view='practice';
  else{view='home';home()}
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
  if(simulation)cellLab.open(simulation[1]||'add');else cellLab.stop();
- const active=({home:'navHome',learn:'navHome',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
+ const advanced=hash==='path'||view==='learn';
+ document.body.classList.toggle('printUses',!advanced&&['home','talk','caseView'].includes(view));
+ const active=({home:advanced?'navPath':'navHome',caseView:'navHome',talk:'navHome',learn:'navPath',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
  for(const a of $('nav').querySelectorAll('a')){
   if(a.id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- document.title=({home:'虚拟细胞研究指南',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
- const target=hash==='path'?$('path'):null;
+ document.title=({home:advanced?'七步课程':'虚拟细胞能做什么？四种科研用途',caseView:uses[selected]?.name,talk:'虚拟细胞组会讲解 · '+slide+' / 6',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
+ const target=['path','uses'].includes(hash)?$(hash):null;
  const current=target||$(view);
  current.tabIndex=-1;
  current.focus({preventScroll:true});
@@ -1527,6 +2099,7 @@ function printed(){
  const hw=sheet(8,'准备条件','什么时候才需要专门的电脑？',`<p class="pstart">内存是普通电脑处理数据的空间。显存是显卡运行模型的空间。配置是任务示例，不能保证所有数据都能跑。</p>${$('gearTable').innerHTML}<p class="pexplain">第一次练习用普通电脑就行。核对好细胞与问题后，再决定是否需要额外实验或服务器。数据越多，先拿一小部分试跑越重要。</p>`);
  return body+pub+mod+hw;
 }
+initUses();
 $('print').innerHTML=printed();
 for(const a of document.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener noreferrer';}
 if('scrollRestoration' in history)history.scrollRestoration='manual';

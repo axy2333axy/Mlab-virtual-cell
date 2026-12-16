@@ -97,7 +97,7 @@ function home(){
  const last=lastIndex(),finished=tracks.filter((t,i)=>progress(i).done.length===7).length;
  const resume=last!==undefined;
  $('topics').innerHTML=tracks.map((_,i)=>card(i)).join('');
- $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="outline">继续学习 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="outline">${sym('compass')}帮我选路线</button>`;
+ $('suggest').innerHTML=resume?`<a href="${startLink(last)}" class="uLink">继续 · ${names[last]} ${sym('right')}</a>`:`<button data-show="help" class="pickHelp">${sym('compass')}帮我选路线</button>`;
  $('state').innerHTML=(resume?`<button data-show="help" class="pickHelp">${sym('compass')}帮我选路线</button>`:'')+`<span class="autokeep">${sym(finished?'done':'lock')}${finished?'已完成 '+finished+' / 5 条路线':temporary?'当前会话内记住进度':'进度保存在此浏览器'}</span>`;
 }
 function makeSteps(){
@@ -325,6 +325,9 @@ function hop(key){
 function go(){
  const hash=location.hash.slice(1)||'home';
  if(hash==='content'){ $('content').focus();return }
+ const selected=uses.findIndex(u=>hash==='use/'+u.id);
+ const talking=hash.match(/^seminar(?:\/([1-6]))?$/);
+ const slide=talking?Number(talking[1]||1):0;
  const simulation=hash.match(/^simulate(?:\/(split|ko|add))?$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
@@ -338,19 +341,23 @@ function go(){
   step=/^[0-7]$/.test(val)?Math.max(0,Math.min(6,Number(val)-(partKey[2]==='/'?1:0))):stored.step;
   if(mode==='read')remember();
   setReader();view='learn';
- }else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
+ }else if(selected>=0){view='caseView';showUse(selected)}
+ else if(talking){view='talk';showTalk(slide)}
+ else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
  else if(simulation)view='simulate';
  else if(hash==='practice')view='practice';
  else{view='home';home()}
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
  if(simulation)cellLab.open(simulation[1]||'add');else cellLab.stop();
- const active=({home:'navHome',learn:'navHome',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
+ const advanced=hash==='path'||view==='learn';
+ document.body.classList.toggle('printUses',!advanced&&['home','talk','caseView'].includes(view));
+ const active=({home:advanced?'navPath':'navHome',caseView:'navHome',talk:'navHome',learn:'navPath',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
  for(const a of $('nav').querySelectorAll('a')){
   if(a.id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
- document.title=({home:'虚拟细胞研究指南',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
- const target=hash==='path'?$('path'):null;
+ document.title=({home:advanced?'七步课程':'虚拟细胞能做什么？四种科研用途',caseView:uses[selected]?.name,talk:'虚拟细胞组会讲解 · '+slide+' / 6',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
+ const target=['path','uses'].includes(hash)?$(hash):null;
  const current=target||$(view);
  current.tabIndex=-1;
  current.focus({preventScroll:true});
@@ -420,6 +427,7 @@ function printed(){
  const hw=sheet(8,'准备条件','什么时候才需要专门的电脑？',`<p class="pstart">内存是普通电脑处理数据的空间。显存是显卡运行模型的空间。配置是任务示例，不能保证所有数据都能跑。</p>${$('gearTable').innerHTML}<p class="pexplain">第一次练习用普通电脑就行。核对好细胞与问题后，再决定是否需要额外实验或服务器。数据越多，先拿一小部分试跑越重要。</p>`);
  return body+pub+mod+hw;
 }
+initUses();
 $('print').innerHTML=printed();
 for(const a of document.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener noreferrer';}
 if('scrollRestoration' in history)history.scrollRestoration='manual';

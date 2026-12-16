@@ -38,6 +38,23 @@ for(const name of ['membrane', ...plans.map((_,i)=>'track'+i)]){
 await assert.rejects(read('quick.html'),{code:'ENOENT'});
 const root=await read('index.html');
 for(const id of ['simulate','labPlay','labPlot','labCSV','labClock','modeNote'])assert(root.includes('id="'+id+'"'));
+const purposes=vm.runInNewContext((await read('src/uses-data.js'))+';uses');
+assert.deepEqual([...purposes.map(u=>u.id)],['screen','estimate','why','compare']);
+assert.equal(new Set(purposes.map(u=>u.url)).size,4);
+for(const u of purposes){
+ for(const k of ['name','level','answer','data','public','verify','source','prior','model','observed','lesson','kgn','transfer','missing','say','check','reason'])assert(u[k]?.trim(),u.id+' '+k);
+ assert(u.url.startsWith('https://')&&u.source.includes('图'));
+ assert(u.steps.length===3&&u.steps.every(pair=>pair.length===2&&pair.every(s=>s.trim())));
+ assert(u.choices.length===2&&[0,1].includes(u.correct));
+ for(const [dest] of u.next)assert(/^#(practice|simulate(\/(ko|split))?|[a-z]+\/1)$/.test(dest),dest);
+}
+for(const id of ['useGrid','caseView','talk','kgnChoices','usePrint'])assert(root.includes('id="'+id+'"'));
+assert(root.includes('href="#seminar"')&&!root.includes('quick.html'));
+for(const name of ['four-uses','brief','roadmap']){
+ const buf=await fs.readFile(new URL(name+'.pdf',import.meta.url));
+ assert.equal(buf.toString('ascii',0,5),'%PDF-');
+}
+console.log('四种用途、原文、交互题和讲义检查通过。');
 const m={};vm.runInNewContext(await read('src/insulin.js'),m);
 const {insulinDesign,insulinTrace}=m;
 const trace=spec=>insulinTrace(spec.pulses,spec.irs);
