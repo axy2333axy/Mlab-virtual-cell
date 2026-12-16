@@ -24,7 +24,7 @@ const uses = [
   check:"只知道 A 影响 B、B 影响 C，就能说 A 让雌二醇升高吗？",
   choices:["能，三段已经连上了","还缺作用方向和细胞证据"], correct:1,
   reason:"三段关系可能来自不同细胞，其中某一步也可能抑制下一步。能先列入候选，暂时不能判断激素升降。",
-  next:[["#simulate/ko","试一次虚拟敲除"],["#gene/1","看基因作用的七步做法"]]
+  simulation:["#simulate/ko","试一次虚拟敲除"]
  },
  {
   id:"estimate", art:0, name:"估算未测指标", short:"估指标", when:"做了实验，少测一项",
@@ -50,7 +50,7 @@ const uses = [
   check:"两篇论文都用了 KGN，一篇测 RNA，一篇测激素，可以按行配对吗？",
   choices:["不能，样本对应不上","可以，只要细胞名称相同"], correct:0,
   reason:"同一种细胞也会有批次和条件差别。需要知道哪份 RNA 和哪份激素读数来自同一次独立实验。",
-  next:[["#expression/1","看基因表达的七步做法"],["#nutrition/1","看怎样预测分泌量"]]
+  simulation:null
  },
  {
   id:"why", art:2, name:"寻找作用机制", short:"找机制", when:"已经看见结果",
@@ -76,7 +76,7 @@ const uses = [
   check:"若蛋白总量最多减少 10%，能说明什么？",
   choices:["剩下的解释已经全部证实","要求减少超过 40% 的模型不符合实测"], correct:1,
   reason:"一次关键测量可以排除与它冲突的模型，其他解释仍可能同时成立。",
-  next:[["#simulate","动手看另一条胰岛素通路"],["#gene/1","看怎样检查基因作用"]]
+  simulation:["#simulate","动手看另一条胰岛素通路"]
  },
  {
   id:"compare", art:3, name:"预演新方案", short:"比方案", when:"准备改实验条件",
@@ -102,6 +102,6 @@ const uses = [
   check:"两种处理分开都有效，可以直接说合用有协同吗？",
   choices:["还需合用实测和预先定义的比较标准","可以，两种作用都会加强"], correct:0,
   reason:"合用时可能互相增强，也可能互相抵消。只知道各自的效果，无法区分这些可能。",
-  next:[["#practice","用 KGN 四组资料练习"],["#simulate/split","比较一次加和分两次加"]]
+  simulation:["#simulate/split","比较一次加和分两次加"]
  }
 ];

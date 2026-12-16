@@ -1,13 +1,12 @@
 /* Research questions and seminar */
 #usePrint{display:none}
-#nav{gap:clamp(20px,2.6vw,42px)}
 #discuss{background:#b9f6ee;color:#103450}
 #discuss .ic{color:#08786d}
 #discuss:hover{background:white}
 #heroLab{background:#cce9ff0a;color:#f3f8ff}
 #heroLab:hover{background:#ffffff1c}
 #heroLab .ic{color:#aaddff}
-.useHome{padding-top:34px;scroll-margin-top:14px}
+.useHome{padding-block:34px 42px;scroll-margin-top:14px}
 .uLink,.uBar a,.uLabel,.uFoot,.uStoryHead,.uSay b,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
 .uLink{font-size:.94rem;font-weight:600;width:fit-content}
 #useGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -45,7 +44,6 @@
 .uQAs{background:white;padding:3px 24px;border-radius:16px;border:1px solid var(--line)}
 .uQAs details:first-child{border:none}
 .uQAs p{max-width:65em}
-#path{border-top:1px solid #dce4f0;margin-top:40px}
 .pathActions{gap:16px}
 #state{order:3}
 #state .pickHelp{margin-right:8px}
@@ -103,7 +101,7 @@
 .uSay b{color:#99efe4;font-size:.95rem}
 .uSay p{color:#f4f8fe;font-size:1.08rem;margin-top:6px}
 .uBottom{margin-top:25px;gap:15px}
-.uBottom>div{display:flex;gap:14px 30px;flex-wrap:wrap}
+.uBottom .btn{margin-left:auto}
 .talkPaper{border-radius:22px;box-shadow:0 15px 40px #2139740b;padding:clamp(25px,3.25vw,52px);position:relative;overflow:hidden}
 .talkPaper:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--strong),var(--pale))}
 .talkLead{font-size:clamp(1.08rem,1.45vw,1.28rem);line-height:1.7}
@@ -136,8 +134,8 @@
  .talkNav>div a{padding:5px 9px}
 }
 @media screen and (max-width:960px){
- #nav{gap:16px}.navline{gap:14px}
- #nav a,.handout{font-size:.865rem}
+ .navline{gap:14px}
+ .handout{font-size:.865rem}
  #useGrid,.uBorders{grid-template-columns:repeat(2,1fr)}
  .uArt{height:45px}.uArt img{height:98px;width:30%;top:-2%;right:2%}
  .uFoot{margin-top:10px}
@@ -153,9 +151,7 @@
  .talkNav .subtle,.talkNav .btn{font-size:.8rem;padding:8px 11px}
 }
 @media screen and (max-width:760px){
- #nav.open{gap:0}
- .useHome{padding-top:23px}
- .useHome .cap>a{display:none}
+ .useHome{padding-block:23px 27px}
  .uBorders{gap:15px}
  .uBorders h3{font-size:.99rem}
  .uBorders p{font-size:.87rem;margin-top:5px}
@@ -172,7 +168,7 @@
  #kgnChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #kgnChoices button{text-align:center;padding:8px 4px;font-size:.83rem}
  #kgnAnswer h3{font-size:1.05rem}.uLink{font-size:.865rem}
- #path{margin-top:24px}.cap .pathActions{gap:6px}.pathActions .pickHelp,.pathActions .uLink{font-size:.78rem}
+ .cap .pathActions{gap:6px}.pathActions .pickHelp,.pathActions .uLink{font-size:.78rem}
  #path .cap{display:block}#path .pathActions{flex-direction:row;justify-content:flex-start;align-items:center;gap:13px;flex-wrap:wrap;margin-top:10px}
  #path .pathActions #state:only-child,#path .pathActions #state:not(:has(.pickHelp)){display:none}
  #path .pathActions #state{min-height:0;align-self:center}
@@ -200,7 +196,7 @@
  .uCheck{margin:14px 0}
  #uChoices{gap:9px;flex-direction:column}
  #uChoices button,#uFeedback{font-size:.9rem}
- .uBottom>div{gap:9px}.uBottom>.btn,.talkSource .uLink{margin-top:15px}
+ .uBottom>.btn,.talkSource .uLink{margin-top:15px}
  .talkPaper{padding:24px 18px 17px}
  .uBriefRow{grid-template-columns:1.6em 1fr 1em;gap:3px 6px;padding:10px 0}
  .uBriefRow div,.uBriefRow p{grid-column:2/4;font-size:.89rem}

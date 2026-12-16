@@ -10,13 +10,20 @@ new Function(actions);
 const home=guide.replace('/*CSS*/',()=>skin).replace('/*JS*/',()=>actions);
 await writeFile(new URL('methods.html',import.meta.url),html);
 await writeFile(new URL('guide.html',import.meta.url),home);
-const [route,look,content,logic,example,labStyle,model,viewer,useStyle,useData,useUI]=await Promise.all([
- 'roadmap.html','roadmap.css','roadmap-data.js','roadmap.js',
- 'bench.html','bench.css','insulin.js','bench.js','uses.css','uses-data.js','uses.js'
+const [route,look,router,example,labStyle,model,viewer,useStyle,useData,useUI,archive,lessonData,lessons]=await Promise.all([
+ 'roadmap.html','roadmap.css','course.js','bench.html','bench.css','insulin.js','bench.js',
+ 'uses.css','uses-data.js','uses.js','archive.html','roadmap-data.js','roadmap.js'
 ].map(read));
-const course="'use strict';\n"+[content,model,viewer,useData,useUI,logic].join('\n');
-new Function(course);
-const dashboard=route.replace('<!--LAB-->',()=>example)
- .replace('/*CSS*/',()=>look+'\n'+labStyle+'\n'+useStyle).replace('/*JS*/',()=>course);
-for(const name of ['index.html','roadmap.html'])await writeFile(new URL(name,import.meta.url),dashboard);
-console.log('Built four uses, seminar and roadmap with simulation, overview and methods',Buffer.byteLength(dashboard),Buffer.byteLength(home),Buffer.byteLength(html),'bytes');
+const [lessonViews,lessonUI]=archive.split('<!--ARCHIVE-UI-->');
+if(!lessonUI)throw Error('Missing archive markup');
+const layout=route.replace('<!--LAB-->',()=>example).replace('/*CSS*/',()=>[look,labStyle,useStyle].join('\n'));
+for(const file of ['index.html','roadmap.html']){
+ const archived=file==='roadmap.html';
+ const extra=archived?[lessonData,lessons].join('\n'):'';
+ const course="'use strict';\n"+[model,viewer,useData,useUI,router.replace('/*ARCHIVE*/',()=>extra)].join('\n');
+ new Function(course);
+ const result=layout.replace('<!--ARCHIVE-->',()=>archived?lessonViews:'')
+  .replace('<!--ARCHIVE-UI-->',()=>archived?lessonUI:'').replace('/*JS*/',()=>course);
+ await writeFile(new URL(file,import.meta.url),result);
+ console.log('Built',file,Buffer.byteLength(result),'bytes');
+}

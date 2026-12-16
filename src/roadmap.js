@@ -1,6 +1,3 @@
-const $=id=>document.getElementById(id);
-const no=i=>String(i).padStart(2,'0');
-const ref=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const series=x=>'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc='+x;
 const extras=[
  [library[2][4],'看实测案例图 7C'],
@@ -35,8 +32,6 @@ const questions=[
  '两种细胞之间，可能在传递什么信号？'
 ];
 const labels=['人源 KGN','人源 KGN','人源 KGN','小鼠 NIH/3T3','人卵巢组织'];
-const art=i=>'art/track'+i+'.webp';
-const sym=k=>'<svg class="ic" aria-hidden="true"><use href="#u-'+k+'"/></svg>';
 const mark=['test','data','scope','pc'];
 const help=[
  ['有激素、细胞活力或形态的测量表','用每批处理和对照的数据，试着预测下一批。'],
@@ -65,7 +60,7 @@ function progress(i){
 function persist(){
  try{localStorage.setItem(saveKey,JSON.stringify(record))}catch{temporary=true}
 }
-let routeIndex=0,step=0,mode='read',view='home',part='library';
+let routeIndex=0,step=0,mode='read',part='library';
 function remember(finished=false){
  const data=progress(routeIndex);
  data.step=step;
@@ -93,7 +88,7 @@ function card(i){
 function lastIndex(){
  return [record.last,0,1,2,3,4].find(i=>Number.isInteger(i)&&codes[i]&&!!record[codes[i]]&&progress(i).done.length<7);
 }
-function home(){
+function renderPaths(){
  const last=lastIndex(),finished=tracks.filter((t,i)=>progress(i).done.length===7).length;
  const resume=last!==undefined;
  $('topics').innerHTML=tracks.map((_,i)=>card(i)).join('');
@@ -284,23 +279,10 @@ modal.addEventListener('click',e=>{if(e.target===modal){
  const b=modal.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();
 }});
-function menu(open){
- $('nav').classList.toggle('open',open);
- $('hamburger').setAttribute('aria-expanded',String(open));
- $('hamburger').setAttribute('aria-label',open?'关闭课程菜单':'展开课程菜单');
- $('hamburger').innerHTML=sym(open?'close':'menu');
-}
-$('hamburger').onclick=e=>{e.stopPropagation();menu(!$('nav').classList.contains('open'))};
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-show]');
  if(btn)pop(btn.dataset.show);
- if($('nav').classList.contains('open'))menu(false);
- const a=e.target.closest('a[href^="#"]');
- if(!a||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
- if(modal.open)modal.close();
- if(a.hash==='#content'){e.preventDefault();$('content').focus();return} if(a.hash===location.hash){e.preventDefault();go()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 function filterResources(){
  const phrase=$('filter').value.toLocaleLowerCase().trim();
  let count=0;
@@ -318,53 +300,21 @@ function materials(hash){
  document.querySelectorAll('.categories a').forEach(a=>a.classList.toggle('active',a.hash==='#'+hash));
  $('filter').value='';filterResources();
 }
-function hop(key){
- if(key===location.hash)go();
- else location.hash=key;
-}
-function go(){
- const hash=location.hash.slice(1)||'home';
- if(hash==='content'){ $('content').focus();return }
- const selected=uses.findIndex(u=>hash==='use/'+u.id);
- const talking=hash.match(/^seminar(?:\/([1-6]))?$/);
- const slide=talking?Number(talking[1]||1):0;
- const simulation=hash.match(/^simulate(?:\/(split|ko|add))?$/);
- if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
- if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
+openArchive=hash=>{
+ if(hash==='path'){renderPaths();return ['path','七步课程']}
+ if(hash==='practice')return ['practice','互动练习'];
+ if(['library','models','gear'].includes(hash)){materials(hash);return ['resources','研究资源库']}
  const partKey=hash.match(/^([a-z]+)(?:([/-])(all|complete|[0-7]))?$/);
- const n=partKey?codes.indexOf(partKey[1]):-1;
- if(modal.open)modal.close();
- if(n!==-1){
-  routeIndex=n;
-  const val=partKey[3],stored=progress(n);
-  mode=(val==='all'?'all':val==='complete'&&stored.done.length===7?'complete':'read');
-  step=/^[0-7]$/.test(val)?Math.max(0,Math.min(6,Number(val)-(partKey[2]==='/'?1:0))):stored.step;
-  if(mode==='read')remember();
-  setReader();view='learn';
- }else if(selected>=0){view='caseView';showUse(selected)}
- else if(talking){view='talk';showTalk(slide)}
- else if(['library','models','gear'].includes(hash)){materials(hash);view='resources'}
- else if(simulation)view='simulate';
- else if(hash==='practice')view='practice';
- else{view='home';home()}
- document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
- document.body.dataset.view=view;
- if(simulation)cellLab.open(simulation[1]||'add');else cellLab.stop();
- const advanced=hash==='path'||view==='learn';
- document.body.classList.toggle('printUses',!advanced&&['home','talk','caseView'].includes(view));
- const active=({home:advanced?'navPath':'navHome',caseView:'navHome',talk:'navHome',learn:'navPath',resources:'navLib',practice:'navPractice',simulate:'navLab'})[view];
- for(const a of $('nav').querySelectorAll('a')){
-  if(a.id===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- }
- document.title=({home:advanced?'七步课程':'虚拟细胞能做什么？四种科研用途',caseView:uses[selected]?.name,talk:'虚拟细胞组会讲解 · '+slide+' / 6',learn:names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步'),resources:'研究资源库',practice:'互动练习',simulate:'动手模拟细胞'})[view]+' · Mlab';
- const target=['path','uses'].includes(hash)?$(hash):null;
- const current=target||$(view);
- current.tabIndex=-1;
- current.focus({preventScroll:true});
- requestAnimationFrame(()=>{
-  if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
- });
-}
+ const n=codes.indexOf(partKey[1]);
+ routeIndex=n;
+ const val=partKey[3],stored=progress(n);
+ mode=(val==='all'?'all':val==='complete'&&stored.done.length===7?'complete':'read');
+ step=/^[0-7]$/.test(val)?Math.max(0,Math.min(6,Number(val)-(partKey[2]==='/'?1:0))):stored.step;
+ if(mode==='read')remember();
+ setReader();
+ const title=names[n]+' · '+(mode==='all'?'七步全览':mode==='complete'?'路线回顾':'第 '+(step+1)+' 步');
+ return ['learn',title];
+};
 const sampleData=[
  ['A','不额外添加','GSM4923318'],
  ['B','只加脂肪酸','GSM4923319'],
@@ -427,10 +377,4 @@ function printed(){
  const hw=sheet(8,'准备条件','什么时候才需要专门的电脑？',`<p class="pstart">内存是普通电脑处理数据的空间。显存是显卡运行模型的空间。配置是任务示例，不能保证所有数据都能跑。</p>${$('gearTable').innerHTML}<p class="pexplain">第一次练习用普通电脑就行。核对好细胞与问题后，再决定是否需要额外实验或服务器。数据越多，先拿一小部分试跑越重要。</p>`);
  return body+pub+mod+hw;
 }
-initUses();
 $('print').innerHTML=printed();
-for(const a of document.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener noreferrer';}
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-window.addEventListener('hashchange',go);
-window.addEventListener('pageshow',e=>{if(e.persisted)go()});
-go();

@@ -30,7 +30,9 @@ const pages=['index.html','guide.html','methods.html','review.html','roadmap.htm
 const plans=vm.runInNewContext((await read('src/roadmap-data.js'))+';tracks');
 assert.equal(plans.length,5);
 assert(plans.every(r=>r[6].length===7&&r[6].every(s=>s.length===5&&s.every(t=>t.trim()))));
-assert.equal(await read('index.html'),await read('roadmap.html'));
+const archive=await read('roadmap.html');
+for(const id of ['path','learn','practice','resources','print'])assert(archive.includes('id="'+id+'"'));
+
 for(const name of ['membrane', ...plans.map((_,i)=>'track'+i)]){
  const content=await fs.readFile(new URL('art/'+name+'.webp',import.meta.url));
  assert.equal(content.toString('ascii',8,12),'WEBP');
@@ -46,10 +48,14 @@ for(const u of purposes){
  assert(u.url.startsWith('https://')&&u.source.includes('图'));
  assert(u.steps.length===3&&u.steps.every(pair=>pair.length===2&&pair.every(s=>s.trim())));
  assert(u.choices.length===2&&[0,1].includes(u.correct));
- for(const [dest] of u.next)assert(/^#(practice|simulate(\/(ko|split))?|[a-z]+\/1)$/.test(dest),dest);
+ if(u.simulation)assert(/^#simulate(\/(ko|split))?$/.test(u.simulation[0]));
 }
 for(const id of ['useGrid','caseView','talk','kgnChoices','usePrint'])assert(root.includes('id="'+id+'"'));
-assert(root.includes('href="#seminar"')&&!root.includes('quick.html'));
+assert(root.includes('href="#seminar"')&&root.includes('href="#simulate"'));
+for(const old of ['#path','#talk','#practice','#library','#gear','#models','roadmap.pdf','brief.pdf','guide.html','methods.html','quick.html']){
+ assert(!root.includes('href="'+old+'"'),'retired entry '+old);
+}
+assert(!/七步课程|帮我选路线|id="topics"|id="resources"|id="hamburger"|quick\.html/.test(root));
 for(const name of ['four-uses','brief','roadmap']){
  const buf=await fs.readFile(new URL(name+'.pdf',import.meta.url));
  assert.equal(buf.toString('ascii',0,5),'%PDF-');

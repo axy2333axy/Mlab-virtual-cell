@@ -75,7 +75,7 @@ function showUse(i){
  ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
  <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
  <section class="uSay"><b>${sym('book')} 讲给老师听</b><p>${u.say}</p></section>
- <div class="uBottom"><div>${u.next.map(([a,v])=>`<a class="uLink" href="${a}">${v} ${sym('chevron')}</a>`).join('')}</div><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <div class="uBottom">${u.simulation?`<a class="uLink" href="${u.simulation[0]}">${sym('flask')} ${u.simulation[1]}</a>`:''}<a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
