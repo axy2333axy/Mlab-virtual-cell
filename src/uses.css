@@ -7,7 +7,7 @@
 #heroLab:hover{background:#ffffff1c}
 #heroLab .ic{color:#aaddff}
 .useHome{padding-block:34px 42px;scroll-margin-top:14px}
-.uLink,.uBar a,.uLabel,.uFoot,.uStoryHead,.uSay b,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
+.uLink,.uBar a,.uLabel,.uFoot,.uStoryHead,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
 .uLink{font-size:.94rem;font-weight:600;width:fit-content}
 #useGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .uCard{border:1px solid #dce5f0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 92% -12%,var(--pale),transparent 68%),#fff;box-shadow:var(--shadow);border-radius:20px;padding:20px 23px;position:relative;overflow:hidden;isolation:isolate;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -98,8 +98,7 @@
 #uChoices button.uNo{color:#93451f;background:#fff4ed;border-color:#ecae77}
 #uFeedback:not(:empty){margin-top:12px}
 .uSay{background:#102851;border-radius:16px;padding:21px 28px}
-.uSay b{color:#99efe4;font-size:.95rem}
-.uSay p{color:#f4f8fe;font-size:1.08rem;margin-top:6px}
+.uSay p{color:#f4f8fe;font-size:1.08rem;margin:0}
 .uBottom{margin-top:25px;gap:15px}
 .uBottom .btn{margin-left:auto}
 .talkPaper{border-radius:22px;box-shadow:0 15px 40px #2139740b;padding:clamp(25px,3.25vw,52px);position:relative;overflow:hidden}

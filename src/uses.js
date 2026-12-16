@@ -75,7 +75,7 @@ function showUse(i){
  <section class="uKgn"><div class="uLabel">换成 KGN　/　教学假设</div><h2>${u.kgn}</h2><p>${u.transfer}</p><p><b>还缺什么？</b> ${u.missing}</p>
  ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
  <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
- <section class="uSay"><b>${sym('book')} 讲给老师听</b><p>${u.say}</p></section>
+ <section class="uSay"><p>${u.say}</p></section>
  <div class="uBottom"><a class="uLink" href="${labURL(u)}">${sym('flask')} 试一试 · ${u.short}</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
