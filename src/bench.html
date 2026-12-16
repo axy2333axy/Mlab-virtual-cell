@@ -1,15 +1,16 @@
-<section id="simulate" data-view hidden class="wrap cellLab">
+<section id="simulate" data-view hidden class="wrap simRoom" aria-label="动手模拟细胞"></section>
+<section id="insulin" data-view hidden class="wrap cellLab">
  <div class="benchHead">
   <div><div class="kicker">通路模拟　/　仅计算胰岛素信号</div>
   <h1 id="benchTitle">加入胰岛素，细胞会怎么变？</h1>
   <p>GLUT4 能帮葡萄糖进入细胞。亮点表示它的位置，数字表示有多少到了细胞表面。</p></div>
-  <a href="#uses" class="subtle"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>四种用途</a>
+  <a href="#simulate/compare" id="returnLab" class="subtle"><svg class="ic" aria-hidden="true"><use href="#u-left"/></svg>返回动手模拟</a>
  </div>
  <div class="bench">
   <section class="benchTools">
    <h2>想试哪个改变？</h2>
    <div class="labModes" role="group" aria-label="选择一次模拟">
-    <a href="#simulate" data-case="add"><b>01</b><span>加胰岛素</span></a>
+    <a href="#simulate/add" data-case="add"><b>01</b><span>加胰岛素</span></a>
     <a href="#simulate/split" data-case="split"><b>02</b><span>分两次加</span></a>
     <a href="#simulate/ko" data-case="ko"><b>03</b><span>虚拟敲除</span></a>
    </div>

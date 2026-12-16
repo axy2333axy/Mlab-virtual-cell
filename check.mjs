@@ -48,7 +48,7 @@ for(const u of purposes){
  assert(u.url.startsWith('https://')&&u.source.includes('图'));
  assert(u.steps.length===3&&u.steps.every(pair=>pair.length===2&&pair.every(s=>s.trim())));
  assert(u.choices.length===2&&[0,1].includes(u.correct));
- if(u.simulation)assert(/^#simulate(\/(ko|split))?$/.test(u.simulation[0]));
+ assert(!u.simulation,'Every case should link to its own worksheet');
 }
 for(const id of ['useGrid','caseView','talk','kgnChoices','usePrint'])assert(root.includes('id="'+id+'"'));
 assert(root.includes('href="#seminar"')&&root.includes('href="#simulate"'));
@@ -61,6 +61,42 @@ for(const name of ['four-uses','brief','roadmap']){
  assert.equal(buf.toString('ascii',0,5),'%PDF-');
 }
 console.log('四种用途、原文、交互题和讲义检查通过。');
+const sandbox={};
+vm.runInNewContext(await read('src/lab-models.js'),sandbox);
+const {labExample:sample,labDirections:direction,labEstimate:estimate,labExplain:why,labCompare:compare}=sandbox;
+for(const goal of [1,-1])for(const relay of [1,0,-1])for(const A of [1,0,-1])for(const D of [1,0,-1])for(const F of [1,0,-1]){
+ const r=direction({A,D,F,goal,relay});
+ assert.equal(r.match.length+r.reverse.length+r.unknown.length,3);
+ for(const p of r.paths){
+  const input={A,D,F}[p.key];
+  if(!input||(!p.direct&&!relay))assert(p.gap&&r.unknown.includes(p.key));
+  else assert.equal(p.rank,(p.direct?input:input*relay)===goal?'match':'reverse');
+ }
+}
+const oldBatches=sample('estimate');
+approx(estimate(oldBatches).estimate,88);
+approx(estimate({...oldBatches,actual:96}).error,8);
+approx(estimate({...oldBatches,target:20}).estimate,26);
+approx(estimate({...oldBatches,target:100}).estimate,117);
+approx(estimate({...oldBatches,target:65,pairs:oldBatches.pairs.slice().reverse()}).estimate,80);
+for(const target of [0,19,101,99999])assert.equal(estimate({...oldBatches,target,actual:0}).estimate,null);
+assert.throws(()=>estimate({...oldBatches,pairs:[[2,19],[2,1]]}),/相同/);
+assert.throws(()=>estimate({...oldBatches,target:''}),/空白/);
+const cells=sample('why');
+approx(why(cells).predictedCount,15);
+assert.equal(why(cells).perChange,null);
+for(const [after,value] of [[10,50],[12,25],[15,0],[20,-25]])approx(why({...cells,after}).perChange,value);
+assert.throws(()=>why({...cells,after:0}),/活细胞/);
+const plan=sample('compare');
+approx(compare(plan).prediction,140);
+approx(compare({...plan,actual:158}).delta,18);
+approx(compare({...plan,rule:'multiply',actual:158}).prediction,143.75);
+assert.equal(compare({...plan,a:6,d:70}).prediction,null);
+approx(compare({...plan,a:0,d:100,actual:0}).delta,0);
+assert.throws(()=>compare({...plan,base:0}),/对照组/);
+assert.throws(()=>compare({...plan,d:-4}),/只加 D/);
+for(const k of ['screen','estimate','why','compare'])assert(root.includes("case '"+k+"'"));
+console.log('四种教学推算、缺失值、边界与留出核对测试通过。');
 const m={};vm.runInNewContext(await read('src/insulin.js'),m);
 const {insulinDesign,insulinTrace}=m;
 const trace=spec=>insulinTrace(spec.pulses,spec.irs);

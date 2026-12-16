@@ -18,7 +18,7 @@ i{font-style:normal}
 [hidden],#print{display:none!important}
 .icons{position:absolute;pointer-events:none;inset:0 auto auto 0}
 .ic{width:1.18em;height:1.18em;display:inline-block;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.205em;flex-shrink:0;fill:none}
-.skip{position:fixed;z-index:100;left:12px;top:-120px;padding:10px 20px;background:white}.skip:focus{top:8px}
+.skip{position:fixed;z-index:100;left:12px;top:-120px;padding:10px 20px;background:white}.skip:not(:focus){clip-path:inset(50%);height:1px;width:1px;padding:0;overflow:hidden}.skip:focus{top:8px}
 main:focus{outline:0}
 .wrap{width:min(1200px,90%);margin-inline:auto}
 .bar{background:white;position:relative;border-bottom:1px solid #e7edf6;z-index:10}

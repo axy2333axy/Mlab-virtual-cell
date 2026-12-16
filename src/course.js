@@ -24,7 +24,8 @@ function go(){
  const selected=uses.findIndex(u=>hash==='use/'+u.id);
  const talking=hash.match(/^seminar(?:\/([1-6]))?$/);
  const slide=talking?Number(talking[1]||1):0;
- const simulation=hash.match(/^simulate(?:\/(split|ko|add))?$/);
+ const work=hash==='simulate'?0:uses.findIndex(u=>hash==='simulate/'+u.id);
+ const simulation=hash.match(/^simulate\/(split|ko|add)$/);
  if(/^lab[1-9]$/.test(hash))return location.replace('methods.html#'+hash);
  if(['map','cells','train','more','rules','pair','represent','predict','verify','fibro','muscle','granulosa','paper','photo','omics','matched'].includes(hash))return location.replace('guide.html#'+hash);
  const archived=/^(?:path|library|models|gear|practice|(?:nutrition|expression|gene|metabolism|signals)(?:[\/-](?:all|complete|[0-7]))?)$/.test(hash);
@@ -37,15 +38,18 @@ function go(){
   view='caseView';title=uses[selected].name;showUse(selected)
  }else if(talking){
   view='talk';title='虚拟细胞组会讲解 · '+slide+' / 6';showTalk(slide)
+ }else if(work>=0){
+  view='simulate';title='动手模拟 · '+uses[work].name;openLab(work)
  }else if(simulation){
-  view='simulate';title='动手模拟细胞'
+  view='insulin';title='胰岛素通路模拟';
+  $('returnLab').href=simulation[1]==='split'?'#simulate/compare':'#simulate/why';
  }else{
   view='home';title='虚拟细胞能做什么？四种科研用途'
  }
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
  document.body.classList.toggle('printUses',!archived);
- if(simulation)cellLab.open(simulation[1]||'add');else cellLab.stop();
+ if(simulation)cellLab.open(simulation[1]);else cellLab.stop();
  document.title=title+' · Mlab';
  const target=hash==='uses'?$('uses'):null;
  const current=target||$(view);

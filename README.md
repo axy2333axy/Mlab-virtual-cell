@@ -13,7 +13,20 @@
 
 ## 动手模拟细胞
 
-首页的模拟器在浏览器里计算一条胰岛素信号通路。可以比较有无胰岛素、一次和两次输入、保留或去除 IRS-1，播放一小时的变化并下载模拟 CSV。图中的亮点表示 GLUT4 的大致分布。示意位置没有做空间模拟。这些结果不能直接推断葡萄糖摄取量或 KGN、肌管的实验反应。
+[动手模拟细胞](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate)用 KGN 假设做四个课堂练习。组会第 2 至 5 页的“现场模拟”能进入对应练习，页顶可返回组会。示例数据和核对值均为虚构。练习采用可解释的简化计算，不训练 AI，也不复现原论文的预测工具。
+
+| 课堂操作 | 输入 | 网页输出 |
+| --- | --- | --- |
+| [实验前筛候选](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/screen) | 候选对 B、C 的作用方向和目标方向 | 符合、相反、待查三类候选，以及选中成分的推演图 |
+| [估算未测指标](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/estimate) | 五批配对数据和新一批的活性 | 相邻两批之间的估计、核对误差，超出范围时不估算 |
+| [寻找作用机制](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/why) | 两组净新增雌二醇和平均活细胞数 | 单靠数量变化需要的细胞数，按每万个细胞折算后的变化 |
+| [预演新方案](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/compare) | 对照、单加两种成分的数据和计算假设 | 合用预期、假设不适用时的提示、与核对值的差异 |
+
+核对值不参与推算。修改基础数据后，旧核对值自动清空。输入只保留在当前页面内，切换用途时不丢失，刷新后恢复虚构示例。各练习可导出带来源、输入和推算结果的 CSV。计算在 src/lab-models.js，交互与图在 src/lab-ui.js 和 src/lab.css。
+
+### 胰岛素通路
+
+在第三、四种用途下方可进一步[模拟胰岛素信号](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/add)。可以比较有无胰岛素、一次和两次输入、保留或去除 IRS-1，播放一小时的变化并下载模拟 CSV。图中的亮点表示 GLUT4 的大致分布。示意位置没有做空间模拟。这些结果不能直接推断葡萄糖摄取量或 KGN、肌管的实验反应。
 
 采用 [Sedaghat、Sherman 和 Quon 的模型](https://doi.org/10.1152/ajpendo.00571.2001) 与[作者公开的无反馈方程](https://artielbm.github.io/Models/Insulin/)。src/insulin.js 将受体相关浓度换算为 pM，按 0.001 分钟步长积分。默认 100 nM、15 分钟对应原文图 7D。分两次输入及 IRS-1 初始量设为零是本站的推演，未在此独立验证。交互与界面在 src/bench.js、src/bench.html、src/bench.css。页面另述的 [ERK1/2 蛋白降解假设检验](https://pmc.ncbi.nlm.nih.gov/articles/PMC4246081/) 出自另一项研究。
 

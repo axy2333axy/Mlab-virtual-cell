@@ -1,4 +1,5 @@
 const useURL=u=>'#use/'+u.id;
+const labURL=u=>'#simulate/'+u.id;
 const useImage=u=>`<img src="${art(u.art)}" alt="">`;
 const useType=u=>'t'+u.art;
 const talkURL=n=>n===1?'#seminar':'#seminar/'+n;
@@ -65,7 +66,7 @@ function useNav(i){
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
  el.className='wrap '+useType(u);
- el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><a href="${talkURL(i+2)}">${sym('book')} 用这页讲组会</a></div>${useNav(i)}
+ el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${talkURL(i+2)}">${sym('book')} 组会讲解</a><a class="tryLab" href="${labURL(u)}">${sym('flask')} 动手模拟</a></div></div>${useNav(i)}
  <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p></div>${useImage(u)}</header>
  <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
  <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
@@ -75,7 +76,7 @@ function showUse(i){
  ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
  <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
  <section class="uSay"><b>${sym('book')} 讲给老师听</b><p>${u.say}</p></section>
- <div class="uBottom">${u.simulation?`<a class="uLink" href="${u.simulation[0]}">${sym('flask')} ${u.simulation[1]}</a>`:''}<a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <div class="uBottom"><a class="uLink" href="${labURL(u)}">${sym('flask')} 试一试 · ${u.short}</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
@@ -98,7 +99,7 @@ function showTalk(page){
   body=`<div class="uLabel">${no(i+1)}　${u.name}　/　${u.system}</div><h1>${u.example}</h1>
    <p class="talkLead">${u.answer}</p><div class="talkPoints">${caseEvidence(u).map(([h,p])=>`<div><b>${h}</b><p>${highlight(p)}</p></div>`).join('')}</div>
    <div class="talkFoot">${u.lesson}</div>
-   <div class="talkSource">${ref(u.url,u.source)}<a class="uLink" href="${useURL(u)}">展开做法和数据 ${sym('right')}</a></div>`;
+   <div class="talkSource">${ref(u.url,u.source)}<div class="demoLinks"><a class="uLink" href="${useURL(u)}">做法和数据</a><a href="${labURL(u)}" class="tryLab">${sym('flask')} 现场模拟</a></div></div>`;
  }else{
   body=`<div class="uLabel">总结　/　KGN 假设举例</div><h1>没有人测过 A 对雌二醇的影响，还能研究吗？</h1><p class="talkLead">可以先提出可检验的新假设。下面每条关系都假设有文献支持。</p>
   <div class="uChain">${['营养物 A','蛋白 B','蛋白 C','雌二醇合成'].map(x=>`<b>${x}</b>`).join(sym('right'))}</div>
