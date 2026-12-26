@@ -1,0 +1,253 @@
+/* One aligned instrument for the public control, forecast and measurement. */
+@media screen{
+ .navline .barend[hidden]{display:none}
+ #vxDirect{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--blue);margin-left:auto;white-space:nowrap}
+ #vxDirect .ic{transform:none}
+ #vxDirect:hover{color:var(--ink)}
+ .cpBoard{
+  --up:#2145ce;--down:#a24528;--rule:#e3e5e9;--muted:#555e6e;
+  --inset:clamp(19px,2.3vw,32px);--height:clamp(219px,min(30.5vh,21vw),305px);
+  color:var(--ink);font-variant-numeric:tabular-nums;
+  border:1px solid #dfe1e5;isolation:isolate;position:relative;background:white;border-radius:23px;
+  scroll-margin-top:calc(var(--barH) + 10px);
+ }
+ .cpBoard:focus{outline:none}
+ .cpBar,.cpStage,.cpFilters,.cpInfo{padding-inline:var(--inset)}
+ .cpBar,.cpDecision,.cpPick,.cpFilters,.cpSelect,#cpNames,.cpFilterGroups,.cpLimit,.cpBar .vxTools{
+  display:flex;align-items:center
+ }
+ .cpBar,.cpDecision,.cpFilters{justify-content:space-between;gap:14px}
+ .cpBar{padding-block:10px;background:#f9fafb;border-radius:22px 22px 0 0;border-bottom:1px solid var(--rule)}
+ .cpBar .vxState{flex-wrap:wrap;gap:8px 10px;min-width:0}
+ .cpBar .vxState em{overflow-wrap:anywhere}
+ .cpBar .vxState i{background:var(--blue)}
+ .cpBar .vxTools{gap:5px}
+ .cpBar #vxReplay,.cpBar #rxReset{font-size:.81rem;font-weight:520;gap:6px;width:auto;padding:0 11px}
+ .cpBar #vxReplay[hidden]{display:none}
+ .cpStage{
+  padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:linear-gradient(#fff,#fafbfc 57%,#fff)
+ }
+ .cpColumn{min-width:0;position:relative;padding-block:18px 19px;text-align:center;color:var(--ink)}
+ .cpColumn+.cpColumn::before{
+  content:"";background:linear-gradient(transparent,#dee1e7 17%,#dee1e7 83%,transparent);
+  width:1px;position:absolute;top:0;bottom:0;left:-.5px
+ }
+ #simulate .cpColumn h2{font-size:clamp(.97rem,1.34vw,1.18rem);line-height:1.4;font-weight:620;margin:0}
+ .cpImage{position:relative;isolation:isolate;height:var(--height);margin:0 2px}
+ .cpImage canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom;
+  user-select:none;-webkit-user-select:none
+ }
+ .printUses .cpImage canvas:focus-visible{outline-offset:-4px;border-radius:10px}
+ .cpReadout{display:flex;align-items:center;justify-content:center;gap:11px;line-height:1.24;min-height:38px}
+ .cpReadout b{font:620 clamp(1.6rem,2.3vw,2.02rem)/1.14 "Segoe UI",system-ui,sans-serif;letter-spacing:-.034em;font-variant-numeric:tabular-nums}
+ .cpReadout span{font-weight:510;font-size:.84rem;color:#586171}
+ .cpReadout:is(.plus,.minus) span{font:600 1rem/1.2 "Segoe UI",sans-serif}
+ .cpReadout.plus span{color:var(--up)}
+ .cpReadout.minus span{color:var(--down)}
+ .cpReadout.text b{font-weight:620;line-height:1.26;font-family:inherit;font-size:1.15rem;letter-spacing:0}
+ .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{flex-direction:column;gap:5px;min-height:61px;padding-inline:8px}
+ .cpFilters{border-block:1px solid var(--rule);padding-block:11px;background:#fcfcfd}
+ .cpFilterGroups{gap:4px}
+ .cpFilterGroups button,#cpNames button,.cpLimit select,.cpSelect select,.cpDecision .rxBack{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:28px;
+  padding:9px 14px;white-space:nowrap;transition:background .22s,color .22s,box-shadow .27s
+ }
+ .cpFilterGroups button span{font:550 .88rem/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+ .cpFilterGroups button i,#cpNames button i{font:650 1.04rem/1 system-ui,sans-serif}
+ .cpFilterGroups button i:empty{display:none}
+ .cpFilterGroups [data-gene-filter=up] i,#cpNames [data-effect=up] i{color:var(--up)}
+ .cpFilterGroups [data-gene-filter=down] i,#cpNames [data-effect=down] i{color:var(--down)}
+ .cpFilterGroups [data-gene-filter=miss]{margin-left:16px;position:relative}
+ .cpFilterGroups [data-gene-filter=miss]::before{content:"";position:absolute;top:20%;left:-10px;height:60%;border-left:1px solid #dadce1}
+ .cpBoard button:disabled{cursor:default;color:#848994}
+ .cpFilterGroups button[aria-pressed=true],#cpNames button[aria-pressed=true]{
+  color:white;background:#1c2027;box-shadow:inset 0 1px 1px #ffffff30,0 1px 3px #12192820
+ }
+ .cpFilterGroups button[aria-pressed=true] i,#cpNames button[aria-pressed=true] i{color:inherit}
+ .cpLimit,.cpSelect{gap:10px;font-size:.85rem;color:var(--muted);white-space:nowrap;font-weight:510}
+ .cpLimit select,.cpSelect select{
+  appearance:none;-webkit-appearance:none;border:1px solid #d7dbe3;cursor:pointer;color:#15181e;
+  font-size:.91rem;font-weight:580;line-height:1.26;padding:9px 35px 9px 14px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%233d4149' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center
+ }
+ .cpLimit select{min-width:94px;padding-block:7px;font-size:.845rem}
+ .cpSelect select{min-width:135px;max-width:100%;text-overflow:ellipsis}
+ .cpInfo{padding-block:15px 18px}
+ .cpPick{gap:16px;flex-wrap:wrap;justify-content:space-between}
+ .cpPick .vxPicks{align-self:center}
+ .cpBoard[data-kind=effect] .cpPick{justify-content:start;align-items:flex-start}
+ #cpNames{gap:4px;flex:1;flex-wrap:wrap}
+ #cpNames button{min-height:38px;font:580 .895rem/1.3 "Segoe UI",sans-serif;padding:6px 12px}
+ #cpNames button i{font-size:.92rem}
+ #cpNames #cpExpand{margin-left:auto;border-radius:0;font-family:inherit;color:#5c626e;font-weight:500;font-size:.84rem}
+ #cpNames #cpExpand .ic{width:13px;transform:rotate(90deg);transition:transform .3s var(--ease)}
+ #cpNames #cpExpand[aria-expanded=true] .ic{transform:rotate(-90deg)}
+ .cpDecision p{margin:0;color:#393e47;font-size:.965rem;line-height:1.7;overflow-wrap:anywhere}
+ .cpDecision b{font-weight:650;color:#17191e}
+ .cpPick+.cpDecision{margin-top:12px}
+ .cpDecision .rxActions{flex-shrink:0}
+ .cpDecision .rxBack{padding:9px 11px}
+ .cpDecision .rxActions .btn{min-height:41px;font-size:.875rem;padding:9px 19px;gap:7px}
+ .cpDecision .ic{width:16px;height:16px}
+ .cpCaption{align-items:flex-start}
+ .cpHow{margin:-19px 6px 30px;max-width:78ch;color:#505967;font-size:.875rem;line-height:1.75}
+ .cpHow summary{color:#353e51;cursor:pointer;font-weight:550}
+ .cpHow p{margin:6px 0 0}
+ .cpBoard select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ @media(hover:hover){
+  .cpFilterGroups button:enabled:not([aria-pressed=true]):hover,#cpNames button:not([aria-pressed=true]):hover{background:#eef0f4;color:#191b21}
+  .cpLimit select:hover,.cpSelect select:hover{border-color:#969da9}
+  .cpDecision .rxBack:hover,.cpHow summary:hover{color:var(--blue)}
+ }
+}
+@media screen and (min-width:841px) and (max-height:810px){
+ .cpBoard{--height:clamp(185px,28vh,230px)}
+ .cpBar{padding-block:6px}
+ .cpColumn{padding-block:13px 12px}
+ .cpInfo{padding-block:12px}
+ .cpFilters{padding-block:7px}
+ .cpPick+.cpDecision{margin-top:8px}
+ .cpHow{margin-top:-16px}
+}
+@media screen and (max-width:1120px){
+ .cpBoard{--inset:20px}
+ .cpFilterGroups button{padding-inline:10px;font-size:.84rem;gap:4px}
+ .cpBoard[data-kind=effect] .cpPick{gap:10px}
+ #cpNames{gap:2px}
+ #cpNames button{padding-inline:7px;font-size:.823rem}
+ .cpLimit,.cpSelect{gap:6px}
+ .cpFilters{gap:7px}
+ .cpDecision p{font-size:.91rem}
+}
+@media screen and (max-width:975px){
+ .cpLimit select{padding-left:9px;padding-right:27px;min-width:78px;background-position:right 6px center}
+ .cpFilterGroups button{padding-inline:7px}
+ .cpFilterGroups button i,.cpFilterGroups button span{font-size:.83rem}
+ .cpLimit,.cpSelect{font-size:.8rem}
+ .cpFilterGroups [data-gene-filter=miss]{margin-left:7px}
+ .cpFilterGroups [data-gene-filter=miss]::before{left:-5px}
+ .cpBoard{--inset:15px}
+ .cpSelect select{min-width:112px;padding-left:10px;font-size:.84rem}
+}
+@media screen and (max-width:840px){
+ .cpBoard{--height:clamp(155px,24vw,201px);border-radius:20px}
+ .cpBar{padding-block:7px;border-radius:19px 19px 0 0}
+ .cpBar :is(#vxReplay,#rxReset) span{display:none}
+ .cpBar #vxReplay,.cpBar #rxReset{padding:0 7px}
+ .cpBar .vxTools{gap:1px}
+ .cpColumn{padding-block:12px 14px}
+ .cpReadout{flex-direction:column;gap:4px}
+ .cpReadout b{font-size:1.44rem}
+ .cpReadout span,.cpReadout:is(.plus,.minus) span{font-size:.81rem}
+ .cpReadout.text b{font-size:1rem}
+ .cpFilters{position:relative;display:block;padding-block:8px}
+ .cpFilterGroups{width:100%;justify-content:space-between}
+ .cpFilterGroups button{flex:1;padding:9px 4px;font-size:.81rem}
+ .cpFilterGroups [data-gene-filter=miss]{margin-left:8px}
+ .cpLimit{position:absolute;right:var(--inset);top:calc(100% + 13px)}
+ .cpLimit select{height:36px}
+ .cpSelect select{height:36px}
+ .cpInfo{padding-block:12px}
+ .cpPick{gap:9px}
+ .cpBoard[data-kind=effect] .cpPick{display:block}
+ #cpNames{margin-top:8px}
+ #cpNames button{min-height:33px;padding-inline:8px}
+ .cpDecision{flex-wrap:wrap;gap:8px}
+ .cpDecision .rxActions{width:100%}
+ .cpPick+.cpDecision{margin-top:8px}
+ .cpDecision .rxBack{padding-left:0;font-size:.83rem}
+ .cpDecision p{font-size:.88rem}
+ .cpDecision .rxActions .btn{min-height:37px;font-size:.815rem}
+ .cpHow{margin-top:-10px;font-size:.81rem}
+ .cpPick .vxPicks{margin-inline:auto}
+}
+@media screen and (max-width:610px){
+ .cpBoard{--height:clamp(112px,34vw,170px);--inset:12px;border-radius:18px}
+ .cpBar{border-radius:17px 17px 0 0;padding-block:7px;gap:5px;padding-right:5px}
+ .cpBar .vxState{font-size:.79rem;gap:4px 6px;line-height:1.4}
+ .cpBar .vxState em{font-size:.715rem;flex-basis:100%;border:none;padding-left:12px}
+ .cpBar .vxTools button{height:35px}
+ .cpBar .vxTools .ic{width:16px}
+ .cpColumn{padding-block:10px 12px}
+ #simulate .cpColumn h2{font-size:.86rem}
+ .cpReadout b{font-size:clamp(1.12rem,5vw,1.42rem)}
+ .cpReadout.text b{font-size:.81rem;line-height:1.5}
+ .cpReadout span,.cpReadout:is(.plus,.minus) span{font-size:.765rem}
+ .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{min-height:57px;padding-inline:4px}
+ .cpBoard[data-kind=gem] .cpReadout{min-height:79px}
+ .cpBoard[data-kind=why] .cpImage{height:151px}
+ .cpBoard[data-kind=why] .cpReadout b{font-size:.99rem}
+ .cpBoard[data-kind=why] .cpReadout.text b{font-size:.8rem}
+ .cpFilterGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .cpFilterGroups button{gap:5px;padding:8px 3px;font-size:.82rem}
+ .cpFilterGroups [data-gene-filter=miss]{margin:0}
+ .cpFilterGroups [data-gene-filter=miss]::before{display:none}
+ .cpPick .vxPicks{flex-wrap:wrap;max-width:100%;border-radius:18px}
+ .cpPick .vxPicks button{font-size:.74rem;padding:7px 8px}
+ .cpSelect{flex:1;width:100%;min-width:0}
+ .cpSelect select{width:100%;min-width:0}
+ .cpBoard[data-kind=effect] .cpSelect{width:49%}
+ .cpLimit,.cpSelect{font-size:.765rem}
+ .cpLimit select,.cpSelect select{background-position:right 7px center;padding-right:25px;font-size:.8rem}
+ #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #cpNames button{font-size:.765rem;padding:7px 2px;min-height:34px;gap:3px}
+ #cpNames #cpExpand{font-size:.735rem;margin:0}
+ .cpInfo{padding-bottom:13px}
+ .cpDecision p{font-size:.84rem;line-height:1.65}
+ .cpDecision .rxBack{font-size:.78rem}
+ .cpCaption span{display:block}
+ .cpHow{margin-top:-6px}
+ #vxDirect{font-size:.81rem}
+}
+@media screen and (max-width:380px){
+ .cpBoard{--inset:8px}
+ .cpBar .vxState{font-size:.735rem}
+ .cpBar .vxState em{font-size:.68rem}
+ .cpReadout:is(.plus,.minus) span,.cpReadout span{font-size:.71rem}
+ .cpSelect,.cpLimit{gap:4px;font-size:.725rem}
+ .cpLimit select,.cpSelect select{font-size:.77rem;padding-left:7px;padding-right:20px;background-position:right 4px center;min-width:67px}
+ #cpNames button{font-size:.73rem}
+ .cpPick .vxPicks button{padding-inline:5px}
+}
+@media(forced-colors:active){
+ .cpBoard button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
+@media screen{
+ .cpBasis{font-size:.82rem;color:#576077;padding-right:6px;white-space:nowrap}
+ .cpHidden .cpImage{display:grid;place-items:center}
+ #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:radial-gradient(#fff,#f3f5f9);color:#424958;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
+ #cpUnmask .ic{width:22px;height:22px}
+ #cpUnmask:hover{color:var(--up);border-color:var(--up);box-shadow:0 3px 15px #22336a12}
+ .cpBoard[data-phase="1"] .cpHow{display:none}
+ .cpBoard[data-phase="1"] .cpPick{flex-wrap:wrap}
+ .cpBoard .rxActions .btn .ic{flex-shrink:0}
+ .cpBoard .cpSelect{min-width:0}
+ .cpBoard .cpSelect select{flex:1 1 auto;min-width:0}
+ .cpBoard[data-kind=effect] .cpSelect select{min-width:115px}
+}
+@media screen and (max-width:1050px){.cpBasis{display:none}}
+@media screen and (max-width:840px){
+ .cpHidden .cpReadout{min-height:49px}
+ #cpUnmask{font-size:.77rem}
+ .cpBoard[data-kind=effect] .cpSelect select{min-width:98px}
+}
+@media screen and (max-width:610px){
+ .cpHidden .cpReadout{min-height:42px}
+ #cpUnmask{width:79%;font-size:.75rem}
+ #cpUnmask .ic{width:18px;height:18px}
+ .cpBoard[data-phase="1"] .cpFilterGroups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cpBoard[data-kind=effect] .cpSelect select{min-width:0}
+ .cpBoard[data-kind=screen] .cpSelect,.cpBoard[data-kind=compare] .cpSelect{flex-basis:100%}
+}
+@media screen{
+ .cpFilterGroups :is([data-gene-filter=up],[data-gene-filter=down]) i,
+ #cpNames button:is([data-effect=up],[data-effect=down]) i{font-size:.705rem}
+ #cpNames button[data-missed] i{display:inline-grid;place-items:center;border:1px solid currentColor;width:14px;height:14px;border-radius:100%;font-size:.585rem}
+ .cpFilterGroups button:is([data-gene-filter=miss],[data-gene-filter=flip]) i{font-weight:520}
+}
+@media screen and (max-width:610px){
+ #cpNames button[data-missed] i{width:12px;height:12px;font-size:.5rem}
+ .cpFilterGroups :is([data-gene-filter=up],[data-gene-filter=down]) i{font-size:.655rem}
+}

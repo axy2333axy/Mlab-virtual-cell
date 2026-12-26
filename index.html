@@ -1132,14 +1132,10 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .brand b{font:670 1.52rem/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.057em}
  .brand span{font-size:.94rem;letter-spacing:.035em;font-weight:500;padding-left:15px;margin-left:7px;color:#56585f;border-color:#d9dbde}
  .barend{gap:27px}
- .barend a,.barend .handout{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;font-size:.91rem;color:#27292f;font-weight:520;transition:color .2s}
+ .barend a{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;font-size:.91rem;color:#27292f;font-weight:520;transition:color .2s}
  .barend .ic{width:17px;height:17px;stroke-width:1.7;transition:transform .36s var(--spring)}
- .barend #discuss .ic{width:15px;height:15px}
  .barend a:hover{color:var(--blue)}
- .barend .handout:hover .ic{transform:translateY(2px)}
- .barend #discuss:hover .ic{transform:scale(1.12)}
  .bar:has(.uNav:not([hidden])){box-shadow:0 1px #12141e14}
- .navline:has(.uNav:not([hidden])) .handout{display:none}
  .navline:has(.uNav:not([hidden])) .barend{gap:23px}
  .navline:has(.uNav:not([hidden])) .brand span{display:none}
  .crossLink{font-weight:560;color:var(--blue)}
@@ -1299,9 +1295,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .brand span{display:none}
  .brand>svg{width:32px}
  .brand b{font-size:1.32rem}
- .barend a,.barend .handout{font-size:.825rem;gap:5px}
+ .barend a{font-size:.825rem;gap:5px}
  .barend .ic{width:16px;height:16px}
- .barend #discuss .ic{width:13px}
  .scene{display:flex;flex-direction:column;min-height:0;padding:18px 0 23px}
  .sceneIntro h1{font-size:clamp(1.95rem,7.5vw,2.85rem);white-space:normal}
  .sceneIntro p{font-size:clamp(.86rem,2.5vw,1rem);margin-top:8px;letter-spacing:0}
@@ -1354,7 +1349,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .barend{gap:13px}
  .navline:has(.uNav:not([hidden])) .barend{gap:10px}
  .uNav a{font-size:.765rem}
- .barend a,.barend .handout{font-size:.765rem}
+ .barend a{font-size:.765rem}
  .barend .ic{width:14px}
  .sceneIntro h1{font-size:8.7vw}
  .sceneIntro p{font-size:3.59vw}
@@ -1826,6 +1821,260 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  body.printUses[data-view=simulate] .bar{position:relative}
  .vxBoard{scroll-margin-top:8px}
 }
+
+/* One aligned instrument for the public control, forecast and measurement. */
+@media screen{
+ .navline .barend[hidden]{display:none}
+ #vxDirect{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--blue);margin-left:auto;white-space:nowrap}
+ #vxDirect .ic{transform:none}
+ #vxDirect:hover{color:var(--ink)}
+ .cpBoard{
+  --up:#2145ce;--down:#a24528;--rule:#e3e5e9;--muted:#555e6e;
+  --inset:clamp(19px,2.3vw,32px);--height:clamp(219px,min(30.5vh,21vw),305px);
+  color:var(--ink);font-variant-numeric:tabular-nums;
+  border:1px solid #dfe1e5;isolation:isolate;position:relative;background:white;border-radius:23px;
+  scroll-margin-top:calc(var(--barH) + 10px);
+ }
+ .cpBoard:focus{outline:none}
+ .cpBar,.cpStage,.cpFilters,.cpInfo{padding-inline:var(--inset)}
+ .cpBar,.cpDecision,.cpPick,.cpFilters,.cpSelect,#cpNames,.cpFilterGroups,.cpLimit,.cpBar .vxTools{
+  display:flex;align-items:center
+ }
+ .cpBar,.cpDecision,.cpFilters{justify-content:space-between;gap:14px}
+ .cpBar{padding-block:10px;background:#f9fafb;border-radius:22px 22px 0 0;border-bottom:1px solid var(--rule)}
+ .cpBar .vxState{flex-wrap:wrap;gap:8px 10px;min-width:0}
+ .cpBar .vxState em{overflow-wrap:anywhere}
+ .cpBar .vxState i{background:var(--blue)}
+ .cpBar .vxTools{gap:5px}
+ .cpBar #vxReplay,.cpBar #rxReset{font-size:.81rem;font-weight:520;gap:6px;width:auto;padding:0 11px}
+ .cpBar #vxReplay[hidden]{display:none}
+ .cpStage{
+  padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:linear-gradient(#fff,#fafbfc 57%,#fff)
+ }
+ .cpColumn{min-width:0;position:relative;padding-block:18px 19px;text-align:center;color:var(--ink)}
+ .cpColumn+.cpColumn::before{
+  content:"";background:linear-gradient(transparent,#dee1e7 17%,#dee1e7 83%,transparent);
+  width:1px;position:absolute;top:0;bottom:0;left:-.5px
+ }
+ #simulate .cpColumn h2{font-size:clamp(.97rem,1.34vw,1.18rem);line-height:1.4;font-weight:620;margin:0}
+ .cpImage{position:relative;isolation:isolate;height:var(--height);margin:0 2px}
+ .cpImage canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom;
+  user-select:none;-webkit-user-select:none
+ }
+ .printUses .cpImage canvas:focus-visible{outline-offset:-4px;border-radius:10px}
+ .cpReadout{display:flex;align-items:center;justify-content:center;gap:11px;line-height:1.24;min-height:38px}
+ .cpReadout b{font:620 clamp(1.6rem,2.3vw,2.02rem)/1.14 "Segoe UI",system-ui,sans-serif;letter-spacing:-.034em;font-variant-numeric:tabular-nums}
+ .cpReadout span{font-weight:510;font-size:.84rem;color:#586171}
+ .cpReadout:is(.plus,.minus) span{font:600 1rem/1.2 "Segoe UI",sans-serif}
+ .cpReadout.plus span{color:var(--up)}
+ .cpReadout.minus span{color:var(--down)}
+ .cpReadout.text b{font-weight:620;line-height:1.26;font-family:inherit;font-size:1.15rem;letter-spacing:0}
+ .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{flex-direction:column;gap:5px;min-height:61px;padding-inline:8px}
+ .cpFilters{border-block:1px solid var(--rule);padding-block:11px;background:#fcfcfd}
+ .cpFilterGroups{gap:4px}
+ .cpFilterGroups button,#cpNames button,.cpLimit select,.cpSelect select,.cpDecision .rxBack{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:28px;
+  padding:9px 14px;white-space:nowrap;transition:background .22s,color .22s,box-shadow .27s
+ }
+ .cpFilterGroups button span{font:550 .88rem/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+ .cpFilterGroups button i,#cpNames button i{font:650 1.04rem/1 system-ui,sans-serif}
+ .cpFilterGroups button i:empty{display:none}
+ .cpFilterGroups [data-gene-filter=up] i,#cpNames [data-effect=up] i{color:var(--up)}
+ .cpFilterGroups [data-gene-filter=down] i,#cpNames [data-effect=down] i{color:var(--down)}
+ .cpFilterGroups [data-gene-filter=miss]{margin-left:16px;position:relative}
+ .cpFilterGroups [data-gene-filter=miss]::before{content:"";position:absolute;top:20%;left:-10px;height:60%;border-left:1px solid #dadce1}
+ .cpBoard button:disabled{cursor:default;color:#848994}
+ .cpFilterGroups button[aria-pressed=true],#cpNames button[aria-pressed=true]{
+  color:white;background:#1c2027;box-shadow:inset 0 1px 1px #ffffff30,0 1px 3px #12192820
+ }
+ .cpFilterGroups button[aria-pressed=true] i,#cpNames button[aria-pressed=true] i{color:inherit}
+ .cpLimit,.cpSelect{gap:10px;font-size:.85rem;color:var(--muted);white-space:nowrap;font-weight:510}
+ .cpLimit select,.cpSelect select{
+  appearance:none;-webkit-appearance:none;border:1px solid #d7dbe3;cursor:pointer;color:#15181e;
+  font-size:.91rem;font-weight:580;line-height:1.26;padding:9px 35px 9px 14px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%233d4149' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center
+ }
+ .cpLimit select{min-width:94px;padding-block:7px;font-size:.845rem}
+ .cpSelect select{min-width:135px;max-width:100%;text-overflow:ellipsis}
+ .cpInfo{padding-block:15px 18px}
+ .cpPick{gap:16px;flex-wrap:wrap;justify-content:space-between}
+ .cpPick .vxPicks{align-self:center}
+ .cpBoard[data-kind=effect] .cpPick{justify-content:start;align-items:flex-start}
+ #cpNames{gap:4px;flex:1;flex-wrap:wrap}
+ #cpNames button{min-height:38px;font:580 .895rem/1.3 "Segoe UI",sans-serif;padding:6px 12px}
+ #cpNames button i{font-size:.92rem}
+ #cpNames #cpExpand{margin-left:auto;border-radius:0;font-family:inherit;color:#5c626e;font-weight:500;font-size:.84rem}
+ #cpNames #cpExpand .ic{width:13px;transform:rotate(90deg);transition:transform .3s var(--ease)}
+ #cpNames #cpExpand[aria-expanded=true] .ic{transform:rotate(-90deg)}
+ .cpDecision p{margin:0;color:#393e47;font-size:.965rem;line-height:1.7;overflow-wrap:anywhere}
+ .cpDecision b{font-weight:650;color:#17191e}
+ .cpPick+.cpDecision{margin-top:12px}
+ .cpDecision .rxActions{flex-shrink:0}
+ .cpDecision .rxBack{padding:9px 11px}
+ .cpDecision .rxActions .btn{min-height:41px;font-size:.875rem;padding:9px 19px;gap:7px}
+ .cpDecision .ic{width:16px;height:16px}
+ .cpCaption{align-items:flex-start}
+ .cpHow{margin:-19px 6px 30px;max-width:78ch;color:#505967;font-size:.875rem;line-height:1.75}
+ .cpHow summary{color:#353e51;cursor:pointer;font-weight:550}
+ .cpHow p{margin:6px 0 0}
+ .cpBoard select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ @media(hover:hover){
+  .cpFilterGroups button:enabled:not([aria-pressed=true]):hover,#cpNames button:not([aria-pressed=true]):hover{background:#eef0f4;color:#191b21}
+  .cpLimit select:hover,.cpSelect select:hover{border-color:#969da9}
+  .cpDecision .rxBack:hover,.cpHow summary:hover{color:var(--blue)}
+ }
+}
+@media screen and (min-width:841px) and (max-height:810px){
+ .cpBoard{--height:clamp(185px,28vh,230px)}
+ .cpBar{padding-block:6px}
+ .cpColumn{padding-block:13px 12px}
+ .cpInfo{padding-block:12px}
+ .cpFilters{padding-block:7px}
+ .cpPick+.cpDecision{margin-top:8px}
+ .cpHow{margin-top:-16px}
+}
+@media screen and (max-width:1120px){
+ .cpBoard{--inset:20px}
+ .cpFilterGroups button{padding-inline:10px;font-size:.84rem;gap:4px}
+ .cpBoard[data-kind=effect] .cpPick{gap:10px}
+ #cpNames{gap:2px}
+ #cpNames button{padding-inline:7px;font-size:.823rem}
+ .cpLimit,.cpSelect{gap:6px}
+ .cpFilters{gap:7px}
+ .cpDecision p{font-size:.91rem}
+}
+@media screen and (max-width:975px){
+ .cpLimit select{padding-left:9px;padding-right:27px;min-width:78px;background-position:right 6px center}
+ .cpFilterGroups button{padding-inline:7px}
+ .cpFilterGroups button i,.cpFilterGroups button span{font-size:.83rem}
+ .cpLimit,.cpSelect{font-size:.8rem}
+ .cpFilterGroups [data-gene-filter=miss]{margin-left:7px}
+ .cpFilterGroups [data-gene-filter=miss]::before{left:-5px}
+ .cpBoard{--inset:15px}
+ .cpSelect select{min-width:112px;padding-left:10px;font-size:.84rem}
+}
+@media screen and (max-width:840px){
+ .cpBoard{--height:clamp(155px,24vw,201px);border-radius:20px}
+ .cpBar{padding-block:7px;border-radius:19px 19px 0 0}
+ .cpBar :is(#vxReplay,#rxReset) span{display:none}
+ .cpBar #vxReplay,.cpBar #rxReset{padding:0 7px}
+ .cpBar .vxTools{gap:1px}
+ .cpColumn{padding-block:12px 14px}
+ .cpReadout{flex-direction:column;gap:4px}
+ .cpReadout b{font-size:1.44rem}
+ .cpReadout span,.cpReadout:is(.plus,.minus) span{font-size:.81rem}
+ .cpReadout.text b{font-size:1rem}
+ .cpFilters{position:relative;display:block;padding-block:8px}
+ .cpFilterGroups{width:100%;justify-content:space-between}
+ .cpFilterGroups button{flex:1;padding:9px 4px;font-size:.81rem}
+ .cpFilterGroups [data-gene-filter=miss]{margin-left:8px}
+ .cpLimit{position:absolute;right:var(--inset);top:calc(100% + 13px)}
+ .cpLimit select{height:36px}
+ .cpSelect select{height:36px}
+ .cpInfo{padding-block:12px}
+ .cpPick{gap:9px}
+ .cpBoard[data-kind=effect] .cpPick{display:block}
+ #cpNames{margin-top:8px}
+ #cpNames button{min-height:33px;padding-inline:8px}
+ .cpDecision{flex-wrap:wrap;gap:8px}
+ .cpDecision .rxActions{width:100%}
+ .cpPick+.cpDecision{margin-top:8px}
+ .cpDecision .rxBack{padding-left:0;font-size:.83rem}
+ .cpDecision p{font-size:.88rem}
+ .cpDecision .rxActions .btn{min-height:37px;font-size:.815rem}
+ .cpHow{margin-top:-10px;font-size:.81rem}
+ .cpPick .vxPicks{margin-inline:auto}
+}
+@media screen and (max-width:610px){
+ .cpBoard{--height:clamp(112px,34vw,170px);--inset:12px;border-radius:18px}
+ .cpBar{border-radius:17px 17px 0 0;padding-block:7px;gap:5px;padding-right:5px}
+ .cpBar .vxState{font-size:.79rem;gap:4px 6px;line-height:1.4}
+ .cpBar .vxState em{font-size:.715rem;flex-basis:100%;border:none;padding-left:12px}
+ .cpBar .vxTools button{height:35px}
+ .cpBar .vxTools .ic{width:16px}
+ .cpColumn{padding-block:10px 12px}
+ #simulate .cpColumn h2{font-size:.86rem}
+ .cpReadout b{font-size:clamp(1.12rem,5vw,1.42rem)}
+ .cpReadout.text b{font-size:.81rem;line-height:1.5}
+ .cpReadout span,.cpReadout:is(.plus,.minus) span{font-size:.765rem}
+ .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{min-height:57px;padding-inline:4px}
+ .cpBoard[data-kind=gem] .cpReadout{min-height:79px}
+ .cpBoard[data-kind=why] .cpImage{height:151px}
+ .cpBoard[data-kind=why] .cpReadout b{font-size:.99rem}
+ .cpBoard[data-kind=why] .cpReadout.text b{font-size:.8rem}
+ .cpFilterGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .cpFilterGroups button{gap:5px;padding:8px 3px;font-size:.82rem}
+ .cpFilterGroups [data-gene-filter=miss]{margin:0}
+ .cpFilterGroups [data-gene-filter=miss]::before{display:none}
+ .cpPick .vxPicks{flex-wrap:wrap;max-width:100%;border-radius:18px}
+ .cpPick .vxPicks button{font-size:.74rem;padding:7px 8px}
+ .cpSelect{flex:1;width:100%;min-width:0}
+ .cpSelect select{width:100%;min-width:0}
+ .cpBoard[data-kind=effect] .cpSelect{width:49%}
+ .cpLimit,.cpSelect{font-size:.765rem}
+ .cpLimit select,.cpSelect select{background-position:right 7px center;padding-right:25px;font-size:.8rem}
+ #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #cpNames button{font-size:.765rem;padding:7px 2px;min-height:34px;gap:3px}
+ #cpNames #cpExpand{font-size:.735rem;margin:0}
+ .cpInfo{padding-bottom:13px}
+ .cpDecision p{font-size:.84rem;line-height:1.65}
+ .cpDecision .rxBack{font-size:.78rem}
+ .cpCaption span{display:block}
+ .cpHow{margin-top:-6px}
+ #vxDirect{font-size:.81rem}
+}
+@media screen and (max-width:380px){
+ .cpBoard{--inset:8px}
+ .cpBar .vxState{font-size:.735rem}
+ .cpBar .vxState em{font-size:.68rem}
+ .cpReadout:is(.plus,.minus) span,.cpReadout span{font-size:.71rem}
+ .cpSelect,.cpLimit{gap:4px;font-size:.725rem}
+ .cpLimit select,.cpSelect select{font-size:.77rem;padding-left:7px;padding-right:20px;background-position:right 4px center;min-width:67px}
+ #cpNames button{font-size:.73rem}
+ .cpPick .vxPicks button{padding-inline:5px}
+}
+@media(forced-colors:active){
+ .cpBoard button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
+@media screen{
+ .cpBasis{font-size:.82rem;color:#576077;padding-right:6px;white-space:nowrap}
+ .cpHidden .cpImage{display:grid;place-items:center}
+ #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:radial-gradient(#fff,#f3f5f9);color:#424958;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
+ #cpUnmask .ic{width:22px;height:22px}
+ #cpUnmask:hover{color:var(--up);border-color:var(--up);box-shadow:0 3px 15px #22336a12}
+ .cpBoard[data-phase="1"] .cpHow{display:none}
+ .cpBoard[data-phase="1"] .cpPick{flex-wrap:wrap}
+ .cpBoard .rxActions .btn .ic{flex-shrink:0}
+ .cpBoard .cpSelect{min-width:0}
+ .cpBoard .cpSelect select{flex:1 1 auto;min-width:0}
+ .cpBoard[data-kind=effect] .cpSelect select{min-width:115px}
+}
+@media screen and (max-width:1050px){.cpBasis{display:none}}
+@media screen and (max-width:840px){
+ .cpHidden .cpReadout{min-height:49px}
+ #cpUnmask{font-size:.77rem}
+ .cpBoard[data-kind=effect] .cpSelect select{min-width:98px}
+}
+@media screen and (max-width:610px){
+ .cpHidden .cpReadout{min-height:42px}
+ #cpUnmask{width:79%;font-size:.75rem}
+ #cpUnmask .ic{width:18px;height:18px}
+ .cpBoard[data-phase="1"] .cpFilterGroups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cpBoard[data-kind=effect] .cpSelect select{min-width:0}
+ .cpBoard[data-kind=screen] .cpSelect,.cpBoard[data-kind=compare] .cpSelect{flex-basis:100%}
+}
+@media screen{
+ .cpFilterGroups :is([data-gene-filter=up],[data-gene-filter=down]) i,
+ #cpNames button:is([data-effect=up],[data-effect=down]) i{font-size:.705rem}
+ #cpNames button[data-missed] i{display:inline-grid;place-items:center;border:1px solid currentColor;width:14px;height:14px;border-radius:100%;font-size:.585rem}
+ .cpFilterGroups button:is([data-gene-filter=miss],[data-gene-filter=flip]) i{font-weight:520}
+}
+@media screen and (max-width:610px){
+ #cpNames button[data-missed] i{width:12px;height:12px;font-size:.5rem}
+ .cpFilterGroups :is([data-gene-filter=up],[data-gene-filter=down]) i{font-size:.655rem}
+}
 </style>
 </head>
 <body id="top" class="printUses" data-view="home">
@@ -1869,8 +2118,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   <nav class="uNav" id="chapters" aria-label="切换科研用途" hidden></nav>
   <nav class="barend" aria-label="快捷入口">
    <a id="swapStudy" class="crossLink" href="#simulate" hidden></a>
-   <a href="#seminar" id="discuss"><svg class="ic" aria-hidden="true"><use href="#u-start"/></svg>组会演示</a>
-   <a href="four-uses.pdf" class="handout" download="Mlab-虚拟细胞四种科研用途.pdf" aria-label="下载组会讲义 PDF"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg>下载讲义</a>
   </nav>
  </div>
 </header>
@@ -2373,7 +2620,8 @@ function updateChapters(view,hash){
  const brand=document.querySelector('.brand');
  brand.href=lab?'#uses/lab':enabled?'#uses':'#home';
  brand.setAttribute('aria-label',enabled?'Mlab 返回四种科研用途':'Mlab 虚拟细胞首页');
- if(!enabled){$('discuss').href='#seminar';return}
+ jump.parentElement.hidden=!enabled;
+ if(!enabled)return;
  const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
  const u=uses[i];
  if(!nav.childElementCount){
@@ -2387,7 +2635,6 @@ function updateChapters(view,hash){
  nav.style.setProperty('--index',i);
  jump.href=lab?useURL(u):primaryLab(u);
  jump.innerHTML=(lab?sym('book')+'研究案例':sym('flask')+'动手模拟');
- $('discuss').href=talkURL(i+2);
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
@@ -2614,7 +2861,7 @@ const labDefaults=[
 const labState=labDefaults.map(x=>({...x,stage:0}));
 const labTitle=[
  ['加一种物质，细胞生长会变慢吗？','从 25 种候选中选一种。模型同时给出全部候选的排名。','浏览器计算'],
- ['加入干扰素 β，哪些基因会变？','先看模型预测哪个基因升幅最大，再和 50 项实测结果对照。','浏览器计算'],
+ ['加入干扰素 β，哪些基因会变？','对照干预前、模型预测和真实实验，找出模型漏掉的变化。','浏览器计算'],
  ['关掉一个基因，细胞会走向哪里？','先看斑马鱼胚胎的两条发育路径，再用实验数据核对预测方向。','论文复盘'],
  ['两种物质一起加，会发生什么？','比较九组搭配，找出生长读数最低的一组。','论文复盘']
 ];
@@ -2821,11 +3068,12 @@ function rxCompare(s){
  given:`${name} 两种单独处理的结果，以及其他组合、浓度和细胞系的反应。`,hidden:`${c.x} ＋ ${c.y} 这一整对的联合反应。`,
  note:growthInfo,method:`取 comboFM 论文图 2 “新药物组合”任务的 5 阶模型，第 ${c.fold} 折。作者在训练时留出整对药物。公开表中两种书写顺序共用同一个实测值，核实后对两个预测取平均。这里展示 5 对组合，覆盖 60 种细胞系，原始浓度从 mol/L 换算到 nM。网页读取原有预测，重新计算名次和差距，不在网页运行原模型。实验读数只对应所选细胞和浓度。`,refs:[labRef.drug,[uses[3].url,'comboFM 论文'],labRef.growth,labRef.cc],try:'试着换一对物质。在 A549/ATCC 中对比第一对和第三对，简单参照有时会赢。'};
 }
-function labCSVFile(i,r){
+function labCSVFile(i,r,s){
+ const data=r.scene.kind==='effect'?geneTable(r,s.cut??1):r.csv;
  const clean=x=>'"'+String(typeof x==='number'?Number(x.toFixed(7)):x).replaceAll('"','""')+'"';
  const lines=[
   ['Mlab',uses[i].name,location.hash==='#simulate/cellgemma'?'CellGemma 复盘':labTitle[i][2]],['数据出处',...r.refs.map(pair=>pair[0])],
-  ['模型输入',r.given],['核对对象',r.hidden],['读数说明',r.note],['方法与限制',r.method],[],...r.csv
+  ['模型输入',r.given],['核对对象',r.hidden],['读数说明',r.note],['方法与限制',r.method],[],...data
  ].map(a=>a.map(clean).join(','));
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
@@ -2839,9 +3087,10 @@ function openLab(i,arrival){
  const info=gem?['哪一种物质能让表面标记增多？','重看 CellGemma 筛选记录，核对五个候选的表面蛋白实验。','CellGemma 复盘']:labTitle[i];
  const r=gem?rxGoogle(s):[rxScreen,rxImmune,rxFish,rxCompare][i](s);
  const last=s.stage===2;
+ const caption=i===1&&s.stage?'用其他 '+s.k+' 类免疫细胞预测反应，再与 8 位供者的实验均值对照。图中展示的是 RNA 表达变化。':info[1];
  el.className='wrap simRoom '+useType(u);
  const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
- el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${info[1]}</p></div>${i===0?modeSwitch:''}</header>
+ el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${caption}</p></div>${i===0?modeSwitch:''}</header>
  ${createViewer(r,s)}
  <div class="rxShell" id="rxEvidence" tabindex="-1" aria-label="公开数据与详细结果">
  <section class="rxPanel" data-phase="${s.stage}" aria-label="实验数据">
@@ -2861,17 +3110,18 @@ function openLab(i,arrival){
  function rerender(focus,scroll=false,impact){
   const oldStage=Number($('rxPanel').dataset.phase);
   s.showNotes=el.querySelector('.rxBoundary').open;
-  openLab(i,impact);
+  openLab(i,oldStage===1&&s.stage===2?{reveal:true}:impact);
   const next=el.querySelector(focus);
   next?.focus({preventScroll:true});
   if(oldStage===s.stage)el.querySelector('.rxResult').classList.add('refresh');
   else if(!document.body.hasAttribute('data-frozen')){
    const line=el.querySelector('.phaseLine');
-   line.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
+   line?.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
   }
   if(scroll){
    const panel=$('rxPanel'),rect=panel.getBoundingClientRect();
-   if(rect.bottom>innerHeight-10||rect.top<document.querySelector('.bar').offsetHeight+4)panel.scrollIntoView({block:'start'});
+   if(rect.bottom+scrollY<=innerHeight-6)window.scrollTo(0,0);
+   else if(rect.bottom>innerHeight-10||rect.top<document.querySelector('.bar').offsetHeight+4)panel.scrollIntoView({block:'start'});
   }
  }
  function change(j,focus){
@@ -2879,6 +3129,7 @@ function openLab(i,arrival){
  }
  el.querySelectorAll('select[data-field]').forEach(x=>x.onchange=()=>{
   const j=Number(x.value);
+  if(i===1){s.cut=1;s.gene=0}
   s[x.dataset.field]=gem?labGemData.findIndex(row=>row[1]===x.selectedOptions[0].textContent):x.dataset.field==='drug'?2*j+s.part:j;
   s.stage=0;
   rerender('#'+x.id)
@@ -2887,6 +3138,7 @@ function openLab(i,arrival){
   const value=Number(x.dataset.num);
   if(s[x.dataset.pick]===value)return;
   s[x.dataset.pick]=value;
+  if(i===1){s.cut=1;s.gene=0}
   if(x.dataset.pick==='part')s.drug=s.part?3:2;
   s.stage=0;rerender('[data-num="'+value+'"]')
  });
@@ -2896,15 +3148,20 @@ function openLab(i,arrival){
   const j=axis?Math.floor(s.choice/3)*3+k:k*3+s.choice%3;
   if(j!==s.choice)change(j,'[data-axis="'+axis+'"][data-dose-id="'+k+'"]');
  });
- const advance=(n,impact)=>{
-  if(n===s.stage||n<0||n>s.stage+1||n>2)return;
+ const advance=(n,impact,direct=false)=>{
+  if(n===s.stage||n<0||(n>s.stage+1&&!direct)||n>2)return;
+  if(n!==2&&location.hash==='#simulate/effect/results')history.replaceState(null,'','#simulate/effect');
   s.stage=n;rerender('#rxPanel',true,impact);
  };
  el.querySelectorAll('[data-stage]').forEach(x=>x.onclick=()=>advance(Number(x.dataset.stage)));
- $('rxReset').onclick=()=>{Object.assign(s,gem?{choice:1}:labDefaults[i],{stage:0,gene:0});rerender('#rxReset',true)};
+ if($('vxDirect'))$('vxDirect').onclick=()=>advance(2,null,true);
+ $('rxReset').onclick=()=>{
+  if(location.hash==='#simulate/effect/results')history.replaceState(null,'','#simulate/effect');
+  Object.assign(s,gem?{choice:1}:labDefaults[i],{stage:0,gene:0,cut:1});rerender('#rxReset',true)
+ };
  if(s.stage)$('rxBack').onclick=()=>advance(s.stage-1);
  if(last){
-  $('rxCsv').onclick=()=>labCSVFile(i,r);
+  $('rxCsv').onclick=()=>labCSVFile(i,r,s);
   $('vxRetry').onclick=()=>advance(0);
  }else $('rxNext').onclick=()=>advance(s.stage+1);
  connectViewer(r,s,advance,change,arrival);
@@ -3217,9 +3474,6 @@ function particleScene(canvas){
 /* A depth-projected point model for the teaching interface. No images,
    inferred morphology, or hidden measurements go into the geometry. */
 const specimenRange={growth:200,expression:8};
-const geneSlot=j=>(19*j)%50;
-const geneAtSlot=i=>((i*29)%50+50)%50; // Inverse of the display order.
-const geneAtAngle=angle=>geneAtSlot(Math.round((angle+Math.PI/2)*50/(Math.PI*2)));
 let cellSurface;
 function specimenLayers(){
  if(cellSurface)return cellSurface;
@@ -3245,17 +3499,64 @@ function specimenLayers(){
  }
  return cellSurface={shell:clouds(110,51,false),core:clouds(58,29,true),bud:clouds(44,23,false),kernel:clouds(24,15,true)};
 }
+// All three panels use identical surface geometry and camera angles.
+function paintSurface(ctx,x,y,r,options={}){
+ const {sub=false,nuc=true,shade=1,offsetX=0,offsetY=0,time=0,age=2,
+  ko=false,paused=false,stage=0,dose,impact,blue='#2145de'}=options;
+ const {sin,cos,sqrt,abs,min,max}=Math,A=specimenLayers(),clip=v=>min(1,max(0,v));
+ const a=-.56+.08*offsetX,ts=sin(a),tc=cos(a);
+ const active=stage===1&&!ko&&!paused&&age<1.6&&!sub;
+ const wave=active?clip((age-.14)/1.11)*2.6:0;
+ const ux=impact?.x??0,uy=impact?.y??1;
+ ctx.fillStyle=ko&&sub&&!stage?'#334787':blue;
+ function project(pts,inner,scale,az,el){
+  const co=cos(az),so=sin(az),cp=cos(el),sp=sin(el);
+  const side=(inner ? .068:0)*r,depth=inner?1:.79;
+  const stroke=inner?max(.78,min(1.65,r*.0089)):sub?max(.65,min(1,r*.024)):max(.79,min(1.57,r*.0085));
+  for(let i=0;i<pts.length;i+=4){
+   const X=pts[i]*co+pts[i+2]*so,Z=pts[i+2]*co-pts[i]*so;
+   const Y=pts[i+1]*cp+Z*sp,D=Z*cp-pts[i+1]*sp;
+   const p=scale*(1+.074*D);
+   let px=(tc*X-ts*Y)*p+side,py=(ts*X+tc*Y)*p-side*.7;
+   let alpha=(inner ? .99:pts[i+3]*depth)*(.94+D*.46);
+   let b=stroke*(1+.23*D);
+   if(active){
+    const dx=px/r-ux,dy=py/r-uy,spread=sqrt(dx*dx+dy*dy)-wave;
+    if(abs(spread)<.38){
+     const weight=1-abs(spread)/.38;
+     b*=1+.57*weight;
+     alpha+=.34*weight;
+    }
+   }
+   // Refract the same 3-D points through the small lens being dragged.
+   if(dose&&!sub&&!paused){
+    const dx=x+px-dose.x,dy=y+py-dose.y,dsq=(dx*dx+dy*dy)/1156;
+    if(dsq<1){
+     const bend=.69*(1-dsq)**2;
+     px+=dx*bend;py+=dy*bend;
+     b*=1+bend*.6;
+    }
+   }
+   ctx.globalAlpha=clip(shade*alpha);
+   ctx.fillRect(x+px-b*.5,y+py-b*.5,b,b);
+  }
+ }
+ project(sub?A.bud:A.shell,false,r,.48+time*.115+.28*offsetX,.13+.2*offsetY);
+ if(nuc&&(!ko||sub))project(sub?A.kernel:A.core,true,r*.38,.92-time*.17+offsetX*.46,.42+.23*offsetY);
+ ctx.globalAlpha=1;
+}
+const fateLabels=m=>m.lh?['分化受阻','可能减少','未定']:['未定','发育受阻','可能增加'];
 function drawSpecimen(canvas,m,stage,impact){
  const ctx=canvas.getContext('2d');
- if(!ctx)return {destroy(){},stopMotion(){},inspect(){},drag(){return false},hitGene(){return null},replay(){},control(){}};
+ if(!ctx)return {destroy(){},stopMotion(){},inspect(){},drag(){return false},replay(){},control(){}};
  const {ko,effect,gem,combo}=visualConfig(m,stage);
  const {sin,cos,sqrt,abs,PI,round,min,max}=Math,TAU=PI*2;
- const A=specimenLayers(),annotation=$('vxAnnotation'),original=stage;
- const blue='#2145de',actualInk='#171b25',ink='#15181e',light='#656a74';
+ const annotation=$('vxAnnotation'),original=stage;
+ const blue='#2145de',ink='#15181e',light='#656a74';
  const clip=v=>min(1,max(0,v)),ease=t=>{const k=clip(t);return k*k*(3-2*k)};
  let width=0,height=0,frame=0,limiter=0,visible=true,paused=false,destroyed=false;
- let time=0,age=0,aim=null,dose=null,key=m.key,measured=stage===2;
- let geometry,hover=null;
+ let time=0,age=0,aim=null,dose=null,key=m.key;
+ let geometry;
  let noteBox=null;
  let offsetX=0,offsetY=0,fixed='';
  const rowsById=m.rows?new Map(m.rows.map(r=>[r.j,r])):null;
@@ -3276,46 +3577,7 @@ function drawSpecimen(canvas,m,stage,impact){
  function pulseColor(a){return 'rgba(35,66,216,'+clip(a)+')'}
  function point(a,r,x=0,y=0){return [x+cos(a)*r,y+sin(a)*r]}
  function projection(x,y,r,sub=false,nuc=true,shade=1){
-  const a=-.56+.08*offsetX,ts=sin(a),tc=cos(a);
-  const active=stage===1&&!ko&&!paused&&age<1.6&&!sub;
-  const wave=active?clip((age-.14)/1.11)*2.6:0;
-  const ux=impact?.x??0,uy=impact?.y??1;
-  ctx.fillStyle=ko&&sub&&!stage?'#334787':blue;
-  function project(pts,inner,scale,az,el){
-   const co=cos(az),so=sin(az),cp=cos(el),sp=sin(el);
-   const side=(inner ? .068:0)*r,depth=inner?1:.79;
-   const stroke=inner?max(.78,min(1.65,r*.0089)):sub?max(.65,min(1,r*.024)):max(.79,min(1.57,r*.0085));
-   for(let i=0;i<pts.length;i+=4){
-    const X=pts[i]*co+pts[i+2]*so,Z=pts[i+2]*co-pts[i]*so;
-    const Y=pts[i+1]*cp+Z*sp,D=Z*cp-pts[i+1]*sp;
-    const p=scale*(1+.074*D);
-    let px=(tc*X-ts*Y)*p+side,py=(ts*X+tc*Y)*p-side*.7;
-    let alpha=(inner ? .99:pts[i+3]*depth)*(.94+D*.46);
-    let b=stroke*(1+.23*D);
-    if(active){
-     const dx=px/r-ux,dy=py/r-uy,spread=sqrt(dx*dx+dy*dy)-wave;
-     if(abs(spread)<.38){
-      const weight=1-abs(spread)/.38;
-      b*=1+.57*weight;
-      alpha+=.34*weight;
-     }
-    }
-    // Refract the same 3-D points through the small lens being dragged.
-    if(dose&&!sub&&!paused){
-     const dx=x+px-dose.x,dy=y+py-dose.y,dsq=(dx*dx+dy*dy)/1156;
-     if(dsq<1){
-      const bend=.69*(1-dsq)**2;
-      px+=dx*bend;py+=dy*bend;
-      b*=1+bend*.6;
-     }
-    }
-    ctx.globalAlpha=clip(shade*alpha);
-    ctx.fillRect(x+px-b*.5,y+py-b*.5,b,b);
-   }
-  }
-  project(sub?A.bud:A.shell,false,r,.48+time*.115+.28*offsetX,.13+.2*offsetY);
-  if(nuc&&(!ko||sub))project(sub?A.kernel:A.core,true,r*.38,.92-time*.17+offsetX*.46,.42+.23*offsetY);
-  ctx.globalAlpha=1;
+  paintSurface(ctx,x,y,r,{sub,nuc,shade,offsetX,offsetY,time,age,ko,paused,stage,dose,impact,blue});
  }
  // Dock the readout in the free margin, keeping the model visible.
  function note(keyName,content,anchor){
@@ -3361,7 +3623,7 @@ function drawSpecimen(canvas,m,stage,impact){
   const rootX=width*(tiny ? .17:.205),rootY=height*.46;
   const r=min(width*.134,height*.249);
   const early=[width*.51,height*.213],late=[width*.84,height*.213],plate=[width*.704,height*(tiny ? .64:.663)];
-  const shift=stage===0?0:stage===1?t:1;
+  const shift=stage?t:0;
   const nodes=[early,late,plate];
   const ready=stage===1?t:1;
   function stream(a,b,degree,id){
@@ -3405,39 +3667,16 @@ function drawSpecimen(canvas,m,stage,impact){
   txt(rootX,rootY+r+16,m.label+(stage?' 已关闭':' 正常'),ink,tiny?12:14,630);
   const fs=tiny?11.7:width<565?12.3:14;
   const nr=r*.43;
-  // The prediction is qualitative. Only the revealed endpoint uses
-  // percentages. Each node has its own control and the same denominator.
   nodes.forEach(([x,y],i)=>{
-   const d=m.data[i],direction=m.lh?['分化受阻','成熟受阻','分化受阻'][i]:['分支减弱','成熟受阻','分支增强'][i];
+   const d=m.data[i],direction=fateLabels(m)[i];
    const boosted=m.lh?i===0:i===2;
    if(stage===1&&boosted)circle(x,y,nr+5,'',pulseColor(.15+.25*ready),1);
-   if(measured){
-    // Only the sign, not a fraction of a circle, encodes the change.
-    ctx.save();ctx.globalAlpha=t;
-    const sign=d.v>d.base?-1:1;
-    const px=x+nr+8,py=y;
-    line(px,py-sign*4,px,py+sign*4,ink,1.15);
-    line(px,py+sign*4,px-3.1,py+sign*.5,ink,1.15);
-    line(px,py+sign*4,px+3.1,py+sign*.5,ink,1.15);
-    ctx.restore();
-   }
    projection(x,y,nr,true,true,stage===1&&!boosted?1-.41*t:1);
    const ty=y+nr+15;
    txt(x,ty,d.label,ink,fs,640);
-   if(stage===1){
-    txt(x,ty+fs+4,direction,boosted?blue:light,fs-1,540);
-   }else{
-    const fw=fs-.25,base=labNum(d.base,3)+'%';
-    if(!stage)txt(x,ty+fs+4,base,light,fw,560);
-    else if(tiny||width<550){
-     txt(x,ty+fs+3,base,light,fw-1,510);
-     txt(x,ty+fs*2+6,'→ '+labNum(d.v,3)+'%',actualInk,fw,650);
-    }else{
-     txt(x,ty+fs+5,base+' → '+labNum(d.v,3)+'%',actualInk,fw-.5,645);
-    }
-   }
+   if(stage)txt(x,ty+fs+4,direction,boosted?blue:light,fs-1,540);
+   else txt(x,ty+fs+4,labNum(d.base,3)+'%',light,fs-.25,560);
   });
-  if(measured)txt(rootX,rootY+r+35,'对照 → 实测',light,tiny?10.5:12,510);
  }
  function echoes(x,y,r){
   if(!stage||age>1.45||ko||paused)return;
@@ -3456,50 +3695,15 @@ function drawSpecimen(canvas,m,stage,impact){
    ctx.globalAlpha=1;
   }
  }
- function genes(x,y,r,t){
-  const baseline=1.18*r,split=measured?min(2.7,r*.027):0;
-  const p=stage===1?t:1;
-  const scale=r*.736/specimenRange.expression,sr=width<425?1.37:1.92;
-  const chosen=hover??key;
-  let selected,active;
-  circle(x,y,baseline,'','#60658055',.8);
-  for(let j=0;j<50;j++){
-   const a=geneSlot(j)*TAU/50-.5*PI;
-   const rt=stage?rowsById.get(j):null;
-   const ring=(d,off,c,g,large=false)=>{
-    const local=baseline+scale*d*g;
-    const [x0,y0]=point(a,baseline,x-sin(a)*off,y+cos(a)*off);
-    const [x1,y1]=point(a,local,x-sin(a)*off,y+cos(a)*off);
-    ctx.save();ctx.globalAlpha=large?1:g*.66+.27;
-    line(x0,y0,x1,y1,c,large?2.5:measured?1.33:1.95);
-    circle(x1,y1,large?sr+1.65:sr,c,large?'white':'',1);
-    ctx.restore();
-    if(large)selected=[x1,y1,c];
-   };
-   if(!stage){
-    const [b,c]=point(a,baseline,x,y);
-    circle(b,c,sr*(.93+.17*sin(time*1.2+j)),'#636979a6');
-   }else{
-    ring(rt.p,-split,blue,p,j===chosen);
-    if(measured)ring(rt.v,split,actualInk,t,j===chosen);
-    if(j===chosen)active=rt;
-   }
-  }
-  if(!stage){
-   if(original)note('b'+key,'<div class="vxPin idle"><b>'+m.genes[key]+' · 刺激前</b><div><span>'+labNum(m.start[key],2)+'</span></div></div>');
-   return;
-  }
-  if(selected){
-   const [px,py,c]=selected;
-   circle(px,py,6.5,'',c,.95);
-
-  }
-  if(active){
-   note('g'+chosen,`<div class="vxPin"><b>${active.label}</b><div><span>${labSigned(active.p)}</span>${measured?`<span>${labSigned(active.v)}</span>`:''}</div></div>`,selected);
+ function restingGenes(x,y,r){
+  const scale=min(1.36,max(.48,r/100));
+  for(let j=0;j<m.genes.length;j++){
+   const [a,b]=geneSite(j);
+   circle(x+a*r,y+b*r,restingSize(m.start[j])*scale,'#5b6885','#fff',1.28*scale);
   }
  }
  function growth(x,y,r,t){
-  const base=r*1.19,gap=measured?(height<260?6:8):0;
+  const base=r*1.19;
   const bound=specimenRange.growth;
   const angle=v=>-PI/2+(v/bound)*PI*.77;
   const current=rowsById?.get(key);
@@ -3516,35 +3720,27 @@ function drawSpecimen(canvas,m,stage,impact){
    ctx.restore();
   }
   for(let v=-bound;v<=bound;v+=10){
-   const a=angle(v),major=v%50===0,dist=base+gap+6;
+   const a=angle(v),major=v%50===0,dist=base+6;
    line(...point(a,dist,x,y),...point(a,dist+(major?7:3),x,y),major?'#575e69a1':'#8f98a966',major?1.35:.9);
    if(v%100===0)txt(...point(a,dist+(v?(width<400?23:26):16),x,y),String(v),light,width<400?10.5:12,550);
   }
   scaleArc(base,expected,stage?blue:'#717781',1);
-  if(measured)scaleArc(base+gap,current.p+t*(current.v-current.p),actualInk,.3+.7*t);
   const name=stage?combo?labSlot(key)+' · 生长':width<570?'生长读数':labDrug(current.label):'对照生长读数';
-  note('r'+key,`<div class="vxPin ${!stage?'idle':''}"><b>${name}</b><div><span>${labNum(pval,stage?1:0)}</span>${measured?`<span>${labNum(current.v)}</span>`:''}</div></div>`);
+  note('r'+key,`<div class="vxPin ${!stage?'idle':''}"><b>${name}</b><div><span>${labNum(pval,stage?1:0)}</span></div></div>`);
  }
  function marker(x,y,r,t){
   if(!stage)return;
-  if(!measured){
    for(let j=0;j<36;j++){
     const a=j*TAU/36+time*.09;
     const [px,py]=point(a,r*(.56+.19*(1+sin(2*a+time*1.3))),x,y);
     circle(px,py,1.7*t,'white',blue,1);
    }
    note('rna',`<div class="vxPin"><b>GPNMB RNA</b><div><span>${labSigned(m.p)}</span></div></div>`);
-  }else{
-   const up=m.obs!=='未见明显升高';
-   circle(x,y,r*1.125,up?'#385dd809':'#656a7309',up?blue:'#656b74',2.3*t);
-   if(up)circle(x,y,r*(1.15+.035*sin(time*2)),'','#4365d946',1.1);
-   note('protein',`<div class="vxPin protein"><b>表面蛋白</b><div><span>${m.obs}</span></div></div>`);
-  }
  }
  function measure(){
   const cx=width*.5,cy=height*(effect||ko||gem ? .495:.519);
   const maxRad=min(width,height);
-  const radius=effect?maxRad*(original ? .246:.373):gem?maxRad*.377:max(23,(maxRad-66)/2.5);
+  const radius=effect?maxRad*.409:gem?maxRad*.377:max(23,(maxRad-66)/2.5);
   return {cx,cy,radius};
  }
  function paint(){
@@ -3557,11 +3753,12 @@ function drawSpecimen(canvas,m,stage,impact){
   offsetY+=( (aim?aim.y:0)-offsetY)*.15;
   if(ko)lineages(t);
   else{
-   const radius=(effect&&stage===1?(min(width,height)*.373*(1-t)+r*t):r);
+   const radius=r;
    if(dose)circle(cx,cy,radius*1.075,'#f6f8ff22',dose.ok?'#284de3':'#97a4c788',dose.ok?1.5:.95);
-   projection(cx,cy,radius);
+   if(effect)paintSurface(ctx,cx,cy,radius,{time,dose,offsetX,offsetY,paused,blue:'#5369b1',shade:.68});
+   else projection(cx,cy,radius);
    echoes(cx,cy,radius,t);
-   if(effect)genes(cx,cy,radius,t);
+   if(effect)restingGenes(cx,cy,radius);
    else if(gem)marker(cx,cy,radius,t);
    else growth(cx,cy,radius,t);
   }
@@ -3598,38 +3795,25 @@ function drawSpecimen(canvas,m,stage,impact){
  const sizeObs=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
  if(sizeObs)sizeObs.observe(canvas);else window.addEventListener('resize',resize);
  document.addEventListener('visibilitychange',onVisibility);
- function hitGene(e){
-  if(!effect||!stage||!geometry)return null;
-  const bounds=canvas.getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top;
-  const {cx,cy,radius:r}=geometry;
-  const d=Math.hypot(x-cx,y-cy);
-  if(d<r*.76||d>r*2.04)return null;
-  // The whole angular sector belongs to one gene, including both tips.
-  // Nearest-tip selection can give a short neighbour a long ray's base.
-  return geneAtAngle(Math.atan2(y-cy,x-cx));
- }
  canvas.onpointermove=e=>{
   if(e.pointerType!=='mouse'||!width)return;
   const r=canvas.getBoundingClientRect();
   if(!paused)aim={x:(e.clientX-r.left)*2/width-1,y:(e.clientY-r.top)*2/height-1};
-  const next=hitGene(e);
-  if(next!==hover){hover=next;canvas.style.cursor=hover===null?'default':'pointer';if(paused)paint()}
  };
- canvas.onpointerleave=()=>{aim=null;hover=null;if(paused)paint()};
+ canvas.onpointerleave=()=>{aim=null;if(paused)paint()};
  resize();
  if(!width)requestAnimationFrame(resize);
  return {
   stopMotion(off){paused=off;if(paused){aim=null;offsetX=offsetY=0;age=2;paint()}schedule()},
   replay(){age=0;impact=null;paint();schedule()},
-  control(on){stage=on?0:original;measured=stage===2;fixed=null;age=2;hover=null;annotation.innerHTML="";paint()},
-  inspect(id){key=id;hover=null;paint()},
+  control(on){stage=on?0:original;fixed=null;age=2;annotation.innerHTML="";paint()},
+  inspect(id){key=id;paint()},
   drag(pt){
    if(!geometry)return false;
    dose=pt;
    if(dose)dose.ok=Math.hypot(pt.x-geometry.cx,pt.y-geometry.cy)<=geometry.radius*1.16;
    paint();return Boolean(dose?.ok);
   },
-  hitGene,
   destroy(){
    destroyed=true;cancelAnimationFrame(frame);
    observer?.disconnect();sizeObs?.disconnect();
@@ -3657,7 +3841,7 @@ const viewIcon=key=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24">'+({
 function visualConfig(m,n){
  const ko=m.kind==='why',effect=m.kind==='effect',combo=m.kind==='compare',gem=m.kind==='gem';
  const action=ko?'关闭 '+m.label:combo?'同时加入两种物质':effect?'加入干扰素 β':'加入所选物质';
- const legend=ko?'发育方向示意，不能追踪单个细胞。':effect?'外圈每一点代表一个基因。向外表示升高，向内表示降低。':gem?'RNA 预测与表面蛋白实测是两种指标。':'外圈表示生长读数。100 与对照相当，0 表示无净增长。';
+ const legend=ko?'发育方向示意，不能追踪单个细胞。':effect?'每个点代表一个基因，点越大，干预前的表达读数越高。':gem?'RNA 预测与表面蛋白实测是两种指标。':'外圈表示生长读数。100 与对照相当，0 表示无净增长。';
  const tip=ko?'点击开关，查看预测方向':'拖到细胞上，或点按加入';
  const label=n===0?(ko?'基因正常':'处理前'):n===1?(ko?'预测方向':'模型预测'):'实测对照';
  return {ko,effect,combo,gem,action,legend,tip,label};
@@ -3674,36 +3858,27 @@ function pairChooser(m){
  return `<fieldset class="vxPairs rxInput"><legend>选择搭配 <small>单位 nM</small></legend>${m.pair.map((x,i)=>`<div class="vxDose"><span>${x}</span>${m.doses[i].map((v,j)=>`<button data-axis="${i}" data-dose-id="${j}" aria-pressed="${(i?m.key%3:Math.floor(m.key/3))===j}"><b>${i?j+1:'ABC'[j]}</b>${v}</button>`).join('')}</div>`).join('')}</fieldset>`;
 }
 const axisLabel=(m,key)=>m.kind==='effect'?m.genes[key]:m.kind==='compare'?labSlot(key)+' · '+m.doses[0][Math.floor(key/3)]+' ＋ '+m.doses[1][key%3]+' nM':labDrug(m.rows.find(x=>x.j===key).label);
-function dataLens(m,n,key){
- const {ko,effect,combo,gem}=visualConfig(m,n),final=n===2;
- if(!n)return '';
- if(ko){
-  const j=m.lh?0:2,datum=m.data[j];
-  return `<div class="vxAnswer"><span class="vxLabel">${m.label} 失去作用 · CellOracle</span>
+// Standalone prediction still used for drug, combination, and lineage exercises.
+function dataLens(m,key){
+ const {ko,combo,gem}=visualConfig(m,1);
+ if(ko)return `<div class="vxAnswer"><span class="vxLabel">${m.label} 失去作用 · CellOracle</span>
    <h3>${m.lh?'细胞能顺利成熟吗？':'另一条分支会增多吗？'}</h3>
    <p class="vxExpected"><b>论文预测</b>　${m.fate}。</p>
-   ${final?`<div class="vxScores">${briefValue('对照组',datum.label+'占比',labNum(datum.base,3)+'%','prior')}${briefValue('失去作用后',datum.label+'占比',labNum(datum.v,3)+'%','actual')}</div>
-    <p>${datum.label}占比增加 ${labNum(datum.v-datum.base,3)} 个百分点。成熟脊索占比${m.data[1].v<m.data[1].base?'下降':'升高'}。</p>`:
-    `<p>模型只给出方向。揭晓后，比较正常和失去作用时各类细胞的占比。</p>`}
+   <p>模型只给出方向。揭晓后，比较正常和失去作用时各类细胞的占比。</p>
    </div>`;
- }
  if(gem)return `<div class="vxAnswer"><span class="vxLabel">CellGemma · 综合第 ${m.rank} 名</span><h3>${m.label}</h3>
-  <div class="vxScores">${briefValue('预测 · RNA','GPNMB 对数变化',labSigned(m.p))}${final?briefValue('实测 · 表面蛋白','',m.obs,'actual words'):briefValue('实测 · 表面蛋白','','待揭晓','prior words')}</div>
-  <p>${final?'预测的是基因表达。实验另外检查了细胞表面有没有更多标记。':'如果 RNA 读数升高，细胞表面的同名蛋白也一定会增加吗？'}</p></div>`;
- const r=displayMetric(m,n,key),fmt=v=>effect?labSigned(v):labNum(v);
- const noun=effect?'基因':combo?'搭配':'物质',label=effect?'基因读数变化':combo?'联合生长读数':'生长读数';
+  <div class="vxScores">${briefValue('预测 · RNA','GPNMB 对数变化',labSigned(m.p))}${briefValue('实测 · 表面蛋白','','待揭晓','prior words')}</div>
+  <p>如果 RNA 读数升高，细胞表面的同名蛋白也一定会增加吗？</p></div>`;
+ const r=displayMetric(m,1,key);
+ const noun=combo?'搭配':'物质';
+ const label=combo?'联合生长读数 · '+m.label:'生长读数 · '+labDose(r.dose)+' nM';
  const opts=labOrder(m.rows,'j').map(o=>`<option value="${o.j}" ${o.j===key?'selected':''}>${axisLabel(m,o.j)}</option>`).join('');
- const diff=final?r.v-r.p:0;
- const strong=labOrder(m.rows,'p',effect)[0];
- const best=final&&labOrder(m.rows,'v',effect)[0];
- const topLabel=o=>effect?o.label:combo?labSlot(o.j):labDrug(o.label);
- const takeaway=final?(best.j===strong.j?`<b>${topLabel(best)}</b> 在预测和实测中都排第一。`:`实测${effect?'升幅最大':'读数最低'}的是 <b>${topLabel(best)}</b>，预测排第 ${labOrder(m.rows,'p',effect).indexOf(best)+1}。`):
-  `模型把 <b>${topLabel(strong)}</b> 排在第一。${effect?'实测升幅最大的也是它吗？':'实测生长最慢的也是它吗？'}`;
+ const lead=labOrder(m.rows,'p')[0];
  return `<div class="vxAnswer">
    <label class="vxChoose rxInput">查看${noun}<select id="vxInspect" aria-label="选择查看的${noun}">${opts}</select></label>
-   <div class="vxLabel">${label}${effect?' · 相对刺激前的对数差':combo?' · '+m.label:' · '+labDose(r.dose)+' nM'}</div>
-   <div class="vxScores">${briefValue('模型预测','第 '+r.rank+' / '+m.rows.length+' 名',fmt(r.p))}${final?briefValue('实验实测','第 '+r.actualRank+' / '+m.rows.length+' 名',fmt(r.v),'actual'):briefValue('实验实测','','待揭晓','prior words')}</div>
-   <p>${final?'实测'+(Math.abs(diff)<.005?'与预测接近':'比预测'+(diff<0?'低约 ':'高约 ')+labNum(Math.abs(diff),effect?2:1))+'。':''}${takeaway}</p>
+   <div class="vxLabel">${label}</div>
+   <div class="vxScores">${briefValue('模型预测','第 '+r.rank+' / '+m.rows.length+' 名',labNum(r.p))}${briefValue('实验实测','','待揭晓','prior words')}</div>
+   <p>模型把 <b>${combo?labSlot(lead.j):labDrug(lead.label)}</b> 排在第一。实测生长最慢的也是它吗？</p>
    </div>`;
 }
 function inspectShortcuts(m,n,key){
@@ -3734,13 +3909,15 @@ function signalControls(m,n,key){
    ${ko?'<i class="geneSwitch"></i>':'<i class="reagent'+(combo?' mixed':'')+'"></i>'}
    <b>${ko?'关闭 '+m.label:m.label}</b>${ko?'':sym('up')}</button>`;
  if(ko)return `<button class="vxDrag vxToggle" id="vxRestore" aria-label="切换正常组和失去作用组" aria-pressed="false"><i class="geneSwitch disabled"></i><b>${m.label} 已关闭 · 看正常组</b></button>`;
- if(gem)return `<div class="vxLegend">${n===1?'预测 GPNMB 基因表达':'表面蛋白实验结果'}</div>`;
+ if(gem)return '<div class="vxLegend">预测 GPNMB 基因表达</div>';
  return inspectShortcuts(m,n,key);
 }
+const usesComparison=(m,n)=>n===2||(n===1&&m.kind==='effect');
 function createViewer(r,s){
- const m=r.scene,n=s.stage,key=m.key,finish=n===2;
+ if(usesComparison(r.scene,s.stage))return comparisonBoard(r.scene,s);
+ const m=r.scene,n=s.stage,key=m.key;
  const {ko,effect,combo,action,legend,tip,label}=visualConfig(m,n);
- const readout=ko?n===2?'占全部细胞的比例':'分支方向来自论文预测':m.kind==='gem'?'原研究记录':'生长读数';
+ const readout=ko?'分支方向来自论文预测':effect?'基因表达读数':m.kind==='gem'?'原研究记录':'生长读数';
  return `<div class="vxBoard" id="rxPanel" role="region" aria-label="细胞互动模拟" data-phase="${n}" data-kind="${m.kind}" tabindex="-1">
    <div class="vxScope" id="vxScope">
     <div class="vxHead"><span class="vxState"><i></i>${m.line}<em>${label}</em></span><div class="vxTools">
@@ -3754,26 +3931,22 @@ function createViewer(r,s){
      <div id="vxGhost" aria-hidden="true" hidden></div>
     </div>
     <div class="vxFoot" id="vxFoot">${signalControls(m,n,key)}</div>
-    <div class="vxTip">${!n?tip:n===1&&effect?'点选外圈，查看对应基因':n===2&&!ko&&m.kind!=='gem'?'<span class="vxBlue">预测</span><span class="vxActual">实测</span>':readout}</div>
+    <div class="vxTip">${n?readout:tip}</div>
    </div>
    <div class="vxPanel">
     <div class="rxProgress" aria-label="实验进度"><span class="phaseLine" aria-hidden="true"></span>${['设置','预测','实测'].map((txt,j)=>`<button data-stage="${j}" ${n===j?'aria-current="step"':''} ${j>n+1?'disabled':''} ${j<n?'class="past"':''}><i>${j<n?sym('done'):j+1}</i> ${txt}</button>`).join('')}</div>
     <div class="vxInputs">
-     <div class="rxCap"><h2>${n?finish?'核对实验结果':'观察预测':'实验条件'}</h2>
+     <div class="rxCap"><h2>${n?'观察预测':'实验条件'}</h2>
       <button id="rxReset">${sym('reset')} 重置</button></div>
-     ${n?`<div id="vxData" aria-live="polite">${dataLens(m,n,key)}</div>`:`<div class="rxOptions">${r.controls}${combo?pairChooser(m):''}</div>`}
+     ${n?`<div id="vxData" aria-live="polite">${dataLens(m,key)}</div>`:`<div class="rxOptions">${r.controls}${combo?pairChooser(m):''}</div>`}
     </div>
     <div class="rxActions" role="group" aria-label="实验操作">${n?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
-    ${finish?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 换个条件</button>`:`<button id="rxNext" class="btn">${n?viewIcon('eye'):viewIcon(ko?'dna':'drop')} ${n?'揭晓实测':action} ${sym('right')}</button>`}</div>
+    <button id="rxNext" class="btn">${n?viewIcon('eye'):viewIcon(ko?'dna':'drop')} ${n?'揭晓实测':action} ${sym('right')}</button></div>
    </div>
   </div>
-  <div class="vxCaption"><span>${legend}</span><a href="#rxEvidence" id="vxDetails">${n===2?'查看详细对照':n?'查看预测依据':'查看输入数据'} ${sym('chevron')}</a></div>`;
+  <div class="vxCaption"><span>${legend}</span>${!n&&effect?`<button type="button" id="vxDirect">直接看三组对比 ${sym('right')}</button>`:''}<a href="#rxEvidence" id="vxDetails">${n?'查看预测依据':'查看输入数据'} ${sym('chevron')}</a></div>`;
 }
-function connectViewer(r,s,advance,change,impact){
- const m=r.scene,n=s.stage,{effect,ko,combo}=visualConfig(m,n);
- let key=m.key;
- const board=$('rxPanel'),canvas=$('vxCanvas'),foot=$('vxFoot');
- const graphics=drawSpecimen(canvas,m,n,impact);
+function bindMotion(graphics){
  const still=()=>document.body.hasAttribute('data-frozen');
  const pause=$('vxPause'),replay=$('vxReplay');
  function sync(){
@@ -3787,6 +3960,22 @@ function connectViewer(r,s,advance,change,impact){
  sync();
  const watch=new MutationObserver(sync);watch.observe(document.body,{attributes:true,attributeFilter:['data-frozen']});
  pause.onclick=()=>{$('motionToggle').click();sync()};
+ $('vxDetails').onclick=e=>{
+  e.preventDefault();
+  const a=$('rxEvidence');
+  a.focus({preventScroll:true});a.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});
+ };
+ if(replay)replay.onclick=()=>graphics.replay();
+ return ()=>watch.disconnect();
+}
+function connectViewer(r,s,advance,change,impact){
+ if(usesComparison(r.scene,s.stage))return bindComparison(r.scene,s,change,impact);
+ const m=r.scene,n=s.stage,{effect,ko,combo}=visualConfig(m,n);
+ let key=m.key;
+ const board=$('rxPanel'),canvas=$('vxCanvas'),foot=$('vxFoot');
+ const graphics=drawSpecimen(canvas,m,n,impact);
+ const motion=bindMotion(graphics);
+ const replay=$('vxReplay'),still=()=>document.body.hasAttribute('data-frozen');
  const tip=board.querySelector('.vxTip'),caption=tip.innerHTML,tag=board.querySelector('.vxState em'),message=tag.textContent;
  const toggle=$('vxPeek')||$('vxRestore');
  let peek=false;
@@ -3795,22 +3984,17 @@ function connectViewer(r,s,advance,change,impact){
   peek=on;
   board.classList.toggle('viewControl',on);
   toggle.setAttribute('aria-pressed',String(on));
-  tag.textContent=on?(ko?'基因正常':effect?'刺激前':'对照组'):message;
+  tag.textContent=on?(ko?'基因正常':'对照组'):message;
   if(ko){
    toggle.querySelector('.geneSwitch').classList.toggle('disabled',!on);
    toggle.querySelector('b').textContent=m.label+(on?' 正常 · 返回结果':' 已关闭 · 看正常组');
   }else toggle.textContent=on?'返回结果':'看对照';
-  if(on)tip.textContent=ko?'各类细胞在正常胚胎中的占比':effect?'刺激前的基因读数，变化量为 0':'未处理对照的生长读数为 100';
+  if(on)tip.textContent=ko?'各类细胞在正常胚胎中的占比':'未处理对照的生长读数为 100';
   else tip.innerHTML=caption;
   graphics.control(on);
  }
  if(toggle)toggle.onclick=()=>showControl(!peek);
  if(replay)replay.onclick=()=>{showControl(false);graphics.replay()};
- $('vxDetails').onclick=e=>{
-  e.preventDefault();
-  const a=$('rxEvidence');
-  a.focus({preventScroll:true});a.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});
- };
  function choose(id,source){
   if(!m.rows||!m.rows.some(o=>o.j===id))return;
   showControl(false);if(key===id)return;
@@ -3819,11 +4003,10 @@ function connectViewer(r,s,advance,change,impact){
    change(id,source==='select'?'#vxInspect':'[data-view-key="'+key+'"]');
    return;
   }
-  if(effect)s.gene=key;
-  else s.drug=key;
+  s.drug=key;
   m.key=key;
   const answer=$('vxData');
-  answer.innerHTML=dataLens(m,n,key);
+  answer.innerHTML=dataLens(m,key);
   if(source==='select')$('vxInspect').focus({preventScroll:true});
   foot.querySelectorAll('[data-view-key]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.viewKey===id)));
   graphics.inspect(key);
@@ -3835,16 +4018,6 @@ function connectViewer(r,s,advance,change,impact){
   const b=e.target.closest('[data-view-key]');
   if(b)choose(Number(b.dataset.viewKey),'quick');
  });
- if(effect&&n){
-  canvas.setAttribute('tabindex','0');
-  canvas.setAttribute('aria-label',canvas.getAttribute('aria-label')+' 可点选基因或按左右键切换。');
-  canvas.onkeydown=e=>{
-   if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
-   e.preventDefault();
-   choose(geneAtSlot(geneSlot(key)+(e.key==='ArrowLeft'?-1:1)),'key');
-  };
-  canvas.onclick=e=>{const id=graphics.hitGene(e);if(id!==null)choose(id,'pointer')};
- }
  if(!n){
   const pill=$('vxDose');
   pill.onclick=()=>advance(1);
@@ -3895,7 +4068,578 @@ function connectViewer(r,s,advance,change,impact){
    pill.ondragstart=()=>false;
   }
  }
- disposeScene=()=>{watch.disconnect();graphics.destroy()};
+ disposeScene=()=>{motion();graphics.destroy()};
+}
+
+/* Only revealed rows enter this view. Thresholds describe the display,
+   not a hypothesis test. A sign disagreement can involve tiny changes. */
+const comparisonCuts=[.25,.5,1,2];
+const comparisonKinds=[
+ ['all','全部',''],['up','上调','▲'],['down','下调','▼'],['small','小变化','·'],
+ ['miss','漏判','○'],['flip','反向','×']
+];
+function geneComparison(rows,cut,revealed=true){
+ const axis=revealed?'v':'p';
+ const ordered=[...rows].sort((a,b)=>Math.abs(b[axis])-Math.abs(a[axis])||a.j-b.j);
+ const groups={all:ordered,up:[],down:[],small:[],miss:[],flip:[]};
+ const marks=new Map();
+ for(const r of ordered){
+  const p=Math.abs(r.p)>=cut,v=revealed&&Math.abs(r.v)>=cut;
+  const miss=v&&!p,flip=revealed&&r.p*r.v<0;
+  const type=(revealed?v:p)?(r[axis]>0?'up':'down'):'small';
+  groups[type].push(r);
+  if(miss)groups.miss.push(r);
+  if(flip)groups.flip.push(r);
+  marks.set(r.j,{type,miss,flip,p,v});
+ }
+ return {cut,groups,marks,revealed};
+}
+// Append the very same display classifications to all 50 exported rows.
+function geneTable(result,cut){
+ const {rows}=result.scene,info=geneComparison(rows,cut);
+ const all=new Map(rows.map(row=>[row.label,row]));
+ const text={up:'上调',down:'下调',small:'小变化'};
+ return result.csv.map((values,j)=>{
+  if(!j)return [...values,'预测表达读数','实测表达读数','变化门槛（绝对值）','预测分类','实测分类','漏判（实测达门槛而预测未达）','反向（变化异号）'];
+  const row=all.get(values[1]),mark=info.marks.get(row.j);
+  const expected=row.start+row.p;
+  return [...values,expected<0?'超出范围':expected,row.start+row.v,cut,
+   mark.p?(row.p>0?'上调':'下调'):'小变化',text[mark.type],mark.miss?'是':'否',mark.flip?'是':'否'];
+ });
+}
+function cpNumber(n){
+ if(n===0)return '0.00';
+ return labNum(n,Math.abs(n)<.005?Math.min(6,Math.ceil(-Math.log10(Math.abs(n)))):2);
+}
+function cpDifference(d){
+ if(!d)return '无变化';
+ return (d>0?'↑ ':'↓ ')+cpNumber(Math.abs(d));
+}
+function cpGeneNote(r,state){
+ const {p,v,flip,miss}=state.marks.get(r.j);
+ if(!state.revealed){
+  if(r.start+r.p<0)return '预测降幅超过起始读数，无法换算成有效的表达值。揭晓实测后看看模型偏了多少。';
+  return '预计'+(r.p>0?'上升 ':r.p<0?'下降 ':'变化 ')+cpNumber(Math.abs(r.p))+'。'+(p?'真实实验也有这么大的变化吗？':'幅度未达门槛。模型会漏掉它吗？');
+ }
+ const out=[];
+ const describe=n=>(n>0?'上升 ':n<0?'下降 ':'变化 ')+cpNumber(Math.abs(n));
+ if(miss)out.push('模型预测'+describe(r.p)+'，实测'+describe(r.v)+'。预测幅度小于门槛 '+state.cut.toFixed(2)+'，漏判了这次变化。');
+ if(flip)out.push((miss?'方向也相反。':'模型预测'+describe(r.p)+'，实测'+describe(r.v)+'，方向相反。')+(!v&&!p?'两边都未达门槛，解读要谨慎。':''));
+ if(!flip&&!miss){
+  if(p&&!v)out.push('预测变化达到门槛，实测没有达到。');
+  else if(!v)out.push('预测和实测变化都小于门槛。');
+  else{
+   const diff=Math.abs(r.v)-Math.abs(r.p);
+   const what=r.v>0?'升幅':'降幅';
+   out.push('预测'+describe(r.p)+'，实测'+describe(r.v)+'。'+(Math.abs(diff)<.005?'方向和幅度都很接近。':'方向正确，模型'+(diff>0?'低估':'高估')+'了'+what+'。'));
+  }
+ }
+ if(r.start+r.p<0)out.push('预测降幅超过起始读数，无法换算成有效的表达值。');
+ return out.join('');
+}
+function cpSummary(m,key,state){
+ const {ko,effect,combo,gem}=visualConfig(m,2);
+ const field=(main,sub,style='')=>[main,sub,style];
+ if(ko){
+  const j=m.lh?0:2,d=m.data[j];
+  return {name:m.label+' 失去作用',items:[
+   field(labNum(d.base,3)+'%',d.label+'占比'),
+   field(m.lh?'发育受阻':'分支增强',m.lh?'早期脊索':'脊索前板','text'),
+   field(labNum(d.v,3)+'%',d.label+'占比')],
+   note:`<b>${d.label}</b>占比增加 ${labNum(d.v-d.base,3)} 个百分点。CellOracle 只给出发育方向，没有预测具体占比。`};
+ }
+ if(gem){
+  return {name:m.label,items:[
+   field('未提供','基线数值','text'),
+   field(labSigned(m.p),'GPNMB RNA 对数变化'),
+   field(m.obs,'表面蛋白','text')],
+   note:`<b>${m.label}</b> 在候选中综合排名第 ${m.rank}。模型预测的是 RNA，实验检查的是表面蛋白，两者不能直接比较数值。`};
+ }
+ const row=displayMetric(m,effect&&!state.revealed?1:2,key);
+ if(effect){
+  const level=[row.start,row.start+row.p];
+  if(state.revealed)level.push(row.start+row.v);
+  const items=level.map((n,i)=>{
+   const d=!i?0:i===1?row.p:row.v;
+   const detail=i?cpDifference(d):'起始读数';
+   return field(n<0?'超出范围':cpNumber(n),detail,(n<0?'text ':'')+(i&&d?(d>0?'plus':'minus'):''));
+  });
+  return {name:row.label,items,note:`<b>${row.label}</b>　${cpGeneNote(row,state)}`};
+ }
+ const label=combo?labSlot(key)+' · '+m.label:labDrug(row.label);
+ const gap=row.v-row.p;
+ const rank=labOrder(m.rows,'v')[0];
+ const first=combo?labSlot(rank.j):labDrug(rank.label);
+ return {name:label,items:[field('100','未处理对照'),
+  field(labNum(row.p),'第 '+row.rank+' / '+m.rows.length+' 名'),
+  field(labNum(row.v),'第 '+row.actualRank+' / '+m.rows.length+' 名')],
+  note:`<b>${combo?labSlot(key):label+' · '+labDose(row.dose)+' nM'}</b>　实测${Math.abs(gap)<.05?'与预测很接近':'比预测'+(gap<0?'低 ':'高 ')+labNum(Math.abs(gap))}。实测生长读数最低的是 ${first}。`};
+}
+function cpFilters(revealed,cut){
+ return `<div class="cpFilters">
+  <div class="cpFilterGroups" role="group" aria-label="筛选基因">
+   <span class="cpBasis">${revealed?'按实测':'按预测'}</span>
+   ${comparisonKinds.slice(0,revealed?6:4).map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('')}
+  </div>
+  <label class="cpLimit">变化门槛 <select id="cpCut" aria-label="选择变化绝对值门槛">${comparisonCuts.map(t=>`<option value="${t}" ${t===cut?'selected':''}>≥ ${t.toFixed(2)}</option>`).join('')}</select></label>
+ </div>`;
+}
+function cpSelect(m){
+ if(!m.rows)return '';
+ const gene=m.kind==='effect';
+ const rows=gene?[...m.rows].sort((a,b)=>a.label.localeCompare(b.label)):labOrder(m.rows,'j');
+ const name=gene?'基因':m.kind==='compare'?'搭配':'物质';
+ return `<label class="cpSelect"><span>${name}</span><select id="vxInspect" aria-label="选择查看的${name}">${rows.map(x=>`<option value="${x.j}" ${x.j===m.key?'selected':''}>${axisLabel(m,x.j)}</option>`).join('')}</select></label>`;
+}
+function comparisonBoard(m,s){
+ const {effect,ko,combo,gem}=visualConfig(m,2);
+ const revealed=s.stage===2;
+ const names=[effect?'干预前':ko?'正常组':gem?'处理前':'未处理对照','模型预测','实验实测'];
+ const legend=effect?'点选基因可同步定位。干预后 ▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
+  ko?'三行依次展示不同的细胞群。占比以全部细胞为分母。':
+  gem?'示意仅区分 RNA 和表面蛋白。原表没有列出对照组的绝对读数。':
+  '外圈显示生长读数。100 表示与对照相当，0 表示没有净增长。';
+ const label=effect?m.label+' · 参考 '+s.k+' 类细胞':ko?'关闭 '+m.label:combo||gem?m.label:'单药干预';
+ return `<div id="rxPanel" class="cpBoard" data-phase="${s.stage}" data-kind="${m.kind}" role="region" aria-label="三组同步对照" tabindex="-1">
+  <div class="cpBar">
+   <div class="vxState"><i></i>${m.line}<em>${label}</em></div>
+   <div class="vxTools">
+    <button id="rxReset" title="重置实验" aria-label="重置实验">${sym('reset')}<span>重置</span></button>
+    <button id="vxReplay" aria-label="重播三组对比" title="重播三组对比">${viewIcon('replay')}<span>重播</span></button>
+    <button id="vxPause" aria-label="暂停动效" title="暂停动效">${sym('pause')}</button>
+   </div>
+  </div>
+  <div class="cpStage" id="vxScope">
+   ${names.map((name,i)=>!revealed&&i===2?`<section class="cpColumn cpHidden" aria-labelledby="cpHeading2"><h2 id="cpHeading2">实验实测</h2><div class="cpImage"><button id="cpUnmask" aria-label="揭晓干预后的实验结果">${sym('lock')}<span>点击揭晓</span></button></div><div class="cpReadout"><span>结果已隐藏</span></div></section>`:`<section class="cpColumn" aria-labelledby="cpHeading${i}">
+    <h2 id="cpHeading${i}">${name}</h2>
+    <div class="cpImage"><canvas id="${['cpStart','vxCanvas','cpMeasured'][i]}" data-channel="${i}" role="img" ${effect?'tabindex="0"':''} aria-label="${name}"></canvas></div>
+    <div class="cpReadout" id="cpScore${i}"></div>
+   </section>`).join('')}
+  </div>
+  ${effect?cpFilters(revealed,s.cut??1):''}
+  <div class="cpInfo">
+   ${m.rows?`<div class="cpPick">${cpSelect(m)}${effect?'<div id="cpNames" role="group" aria-label="点选基因联动三组"></div>':inspectShortcuts(m,2,m.key)}</div>`:''}
+   <div class="cpDecision">
+    <p id="cpText" aria-live="polite" aria-atomic="true"></p>
+    <div class="rxActions"><button class="rxBack" id="rxBack">${sym('left')} 上一步</button>${revealed?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 换个条件</button>`:`<button class="btn" id="rxNext">${viewIcon('eye')} 揭晓实测 ${sym('right')}</button>`}</div>
+   </div>
+  </div>
+ </div>
+ <div class="vxCaption cpCaption"><div>${legend}${effect?' <span>箭头旁是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
+ ${effect&&revealed?`<details class="cpHow"><summary>如何判断上调、下调和漏判？</summary>
+ <p>这 50 个基因来自同一组公开数据。模型参考其他免疫细胞的反应来预测目标细胞，实验列展示 8 位供者的平均结果。点位只用于对齐基因，动画不反映实际位置或反应速度。</p>
+ <p>实测变化的绝对值达到所选门槛时，正数算上调，负数算下调，其余归为小变化。大数字是表达读数，预测值由起始读数加上预测变化得到。门槛按未取整的变化量判断，显示值有四舍五入。</p>
+ <p>实测达到门槛、预测未达到，记作漏判。原始变化一正一负，记作反向，即使两者都很小。这两项是额外标记，不能和前三类相加。门槛只用于看图，不能替代统计检验。RNA 的升降也不能直接说明蛋白被激活或抑制。</p>
+ </details>`:''}`;
+}
+function cpGeneKeys(m,group,info,expanded){
+ const list=info.groups[group],all=group==='all';
+ const picks=all?[info.groups.up[0],info.groups.down[0],...info.groups.miss.slice(0,2),info.groups.flip[0],...list]:list;
+ const chosen=[...new Set(picks.filter(Boolean))].slice(0,5);
+ const shown=expanded?list:chosen;
+ const buttons=shown.map(r=>{
+  const {type,miss,flip}=info.marks.get(r.j);
+  const mark=flip?'×':type==='up'?'▲':type==='down'?'▼':'·';
+  const title=(type==='up'?'上调':type==='down'?'下调':'小变化')+(miss?'，漏判':'')+(flip?'，反向':'');
+  return `<button data-view-key="${r.j}" aria-label="${r.label}，${title}" data-effect="${type}" ${miss?'data-missed':''} aria-pressed="${m.key===r.j}"><i aria-hidden="true">${mark}</i>${r.label}</button>`;
+ });
+ if(list.length>chosen.length)buttons.push(`<button id="cpExpand" aria-expanded="${expanded}">${expanded?'收起名单':'展开名单'} ${sym('chevron')}</button>`);
+ return buttons.join('');
+}
+function bindComparison(m,s,change,arrival){
+ const {effect,combo}=visualConfig(m,2),board=$('rxPanel');
+ let key=m.key,focus=key,group='all',expanded=false;
+ const revealed=s.stage===2;
+ let info=effect?geneComparison(m.rows,s.cut??1,revealed):null;
+ if(!revealed)$('cpUnmask').onclick=()=>$('rxNext').click();
+ const plot=comparisonPlot(board,m,preview,choose,step,effect&&arrival?.reveal);
+ const motion=bindMotion(plot);
+ function filterControls(){
+  board.querySelectorAll('[data-gene-filter]').forEach(b=>{
+   const id=b.dataset.geneFilter,count=info.groups[id].length;
+   b.querySelector('span').textContent=count;
+   b.setAttribute('aria-pressed',String(id===group));
+   b.disabled=!count;
+  });
+  $('cpNames').innerHTML=cpGeneKeys(m,group,info,expanded);
+ }
+ function show(id,animate=false){
+  focus=id;
+  const {name,items,note}=cpSummary(m,id,info);
+  for(const [i,[value,sub,style]] of items.entries()){
+   const cell=$('cpScore'+i);
+   cell.innerHTML=`<b>${value}</b><span>${sub}</span>`;
+   cell.className='cpReadout '+style;
+   if(animate&&!document.body.hasAttribute('data-frozen'))cell.animate?.([{opacity:.52,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+   const canvas=cell.previousElementSibling.firstElementChild;
+   const heading=$('cpHeading'+i).textContent;
+   canvas.setAttribute('aria-label',heading+'，'+name+'，'+value+'，'+sub.replace('↑','升高').replace('↓','降低')+(effect?'。点选基因或按左右键切换。':''));
+  }
+  board.querySelectorAll('[data-view-key]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.viewKey===id)));
+  if($('vxInspect'))$('vxInspect').value=id;
+  $('cpText').innerHTML=note;
+  if(effect){
+   const d=info.marks.get(id);
+   board.dataset.match=d.miss?'miss':d.flip?'flip':d.type;
+  }
+  plot.inspect(id,info,group,animate);
+ }
+ function preview(id){
+  const j=id??key;
+  if(j!==focus)show(j);
+ }
+ function choose(id,source='canvas'){
+  if(!m.rows?.some(o=>o.j===id))return;
+  if(combo&&key!==id)return change(id,source==='select'?'#vxInspect':'[data-view-key="'+id+'"]');
+  if(effect&&!info.groups[group].some(r=>r.j===id)){
+   group='all';expanded=false;filterControls();
+  }
+  const animate=key!==id;
+  key=m.key=id;
+  if(effect)s.gene=id;
+  else if(!combo)s.drug=id;
+  show(id,animate);
+  if(source==='quick'&&board.querySelector('.cpStage').getBoundingClientRect().top<document.querySelector('.bar').offsetHeight){
+   board.scrollIntoView({block:'start',behavior:document.body.hasAttribute('data-frozen')?'instant':'smooth'});
+  }
+ }
+ function step(delta){
+  const items=info.groups[group];
+  const j=items.findIndex(x=>x.j===key);
+  choose(items[(j+delta+items.length)%items.length].j);
+ }
+ function applyFilter(id,retain=false){
+  group=info.groups[id].length?id:'all';
+  const items=info.groups[group];
+  const next=(retain||group==='all')&&items.some(r=>r.j===key)?key:items[0].j;
+  expanded=false;
+  filterControls();
+  choose(next);
+ }
+ if(effect){
+  filterControls();
+  $('cpCut').onchange=e=>{
+   s.cut=Number(e.target.value);
+   info=geneComparison(m.rows,s.cut,revealed);
+   applyFilter(group,true);
+  };
+ }
+ board.addEventListener('click',e=>{
+  const filter=e.target.closest('[data-gene-filter]');
+  if(filter){applyFilter(filter.dataset.geneFilter);return}
+  const el=e.target.closest('[data-view-key]');
+  if(el){choose(+el.dataset.viewKey,'quick');return}
+  if(e.target.closest('#cpExpand')){
+   expanded=!expanded;filterControls();
+   $('cpExpand').focus({preventScroll:true});
+   if(!expanded)$('cpExpand').scrollIntoView({block:'nearest'});
+  }
+ });
+ if($('vxInspect'))$('vxInspect').onchange=e=>choose(+e.target.value,'select');
+ show(key);
+ disposeScene=()=>{motion();plot.destroy()};
+}
+
+/* The sites are stable graphical addresses, never measured intracellular
+   coordinates. Each panel uses the same projection, scale and clock. */
+const restingSize=start=>2.25+2.65*Math.sqrt(start/8.1);
+function geneSite(j){
+ const a=j*2.399963229728653-.56,r=.905*Math.sqrt((j+.58)/50);
+ return [Math.cos(a)*r,Math.sin(a)*r];
+}
+function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
+ const {effect,ko,gem}=visualConfig(m,2);
+ const {PI,sin,cos,min,max,abs,sqrt}=Math,turn=2*PI;
+ const blue='#2347d5',rust='#a24528',ink='#1a2130',quiet='#707a90';
+ const ease=n=>{n=min(1,max(0,n));return n*n*(3-2*n)};
+ const cells=Array.from(board.querySelectorAll('[data-channel]'),el=>({el,ctx:el.getContext('2d'),hits:[],labels:[]}));
+ const rows=new Map((m.rows||[]).map(row=>[row.j,row]));
+ const offscreen=document.createElement('canvas'),texture=offscreen.getContext('2d');
+ let focus=m.key,group='all',info,mask,previous,fade=1,labels=[],marquee=1;
+ let width=0,height=0,cx=0,cy=0,r=0,ratio=1,textureAge=-1;
+ let paused=false,visible=true,ended=false,raf=0,clock=0,age=0,prev=0;
+ let ctx;
+ function dot(x,y,r,fill,stroke='',border=1){
+  ctx.beginPath();ctx.arc(x,y,r,0,turn);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=border;ctx.stroke()}
+ }
+ function path(vertices,color,weight=1){
+  ctx.beginPath();
+  vertices.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.stroke();
+ }
+ function word(name,x,y,size,fill,heavy=550,align='center'){
+  ctx.font=heavy+' '+size+'px "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif';
+  ctx.textBaseline='middle';ctx.textAlign=align;ctx.fillStyle=fill;ctx.fillText(name,x,y);
+ }
+ function arrow(x,y,sz,dir,color,outline){
+  ctx.beginPath();ctx.moveTo(x,y-dir*sz*1.14);
+  ctx.lineTo(x+.97*sz,y+dir*sz*.78);
+  ctx.lineTo(x-.97*sz,y+dir*sz*.78);
+  ctx.closePath();
+  ctx.strokeStyle='#fff';ctx.lineWidth=outline;ctx.stroke();
+  ctx.fillStyle=color;ctx.fill();
+ }
+ function point(x,y,a,d){return [x+d*cos(a),y+d*sin(a)]}
+ // One reusable texture prevents three slow, independently rotating camera views.
+ function membrane(){
+  if(!texture||!r)return;
+  const tick=Math.floor(clock*18);
+  if(textureAge===tick)return;
+  textureAge=tick;
+  texture.clearRect(0,0,width,height);
+  const small=r<60;
+  paintSurface(texture,cx,cy,r,{sub:small,time:clock,shade:effect?(small?.59:.68):.98,blue:effect?'#5369b1':blue});
+ }
+ function geneLabels(cell){
+  const unit=width>=362?13:11.5;
+  const layer=labels.slice(0,width>=316&&height>=188?6:3).map(j=>cell.hits[j]).filter(Boolean);
+  if(width<246){
+   word(rows.get(focus).label,cx,height-9.5,min(13,width*.117),ink,640);
+   return;
+  }
+  for(const sign of [-1,1]){
+   const subset=layer.filter(t=>sign===(t.x>=cx?1:-1)).sort((a,b)=>a.y-b.y);
+   const space=min(25,(height-24)/max(1,subset.length-1));
+   let prevY=12-space;
+   for(const [j,p] of subset.entries()){
+    const active=p.j===focus,selected=rows.get(p.j);
+    const size=active?unit+1:unit;
+    const y=max(prevY+space,min(height-12-space*(subset.length-j-1),p.y));
+    prevY=y;
+    const c=active?ink:'#485164';
+    const tag=selected.label;
+    const x=cx+sign*(r+min(17,width*.042));
+    const joint=x-sign*7,dir=Math.atan2(y-p.y,joint-p.x);
+    const start=point(p.x,p.y,dir,p.outer+1.3);
+    const trail=[start,[joint-sign*7,y],[joint,y]];
+    path(trail,'#ffffffe0',active?3.15:2.4);
+    path(trail,active?'#232d45bd':'#606a80a6',active?1.15:.84);
+    const maxLen=width/2-abs(x-cx)-4;
+    const textSize=min(size,maxLen/(tag.length*.7));
+    word(tag,x,y,textSize,c,active?700:560,sign===1?'left':'right');
+    const half=ctx.measureText(tag).width/2;
+    cell.labels.push({x:x+sign*half,y,half:half+6,j:p.j});
+   }
+  }
+ }
+ function drawGenes(cell,i,t){
+  const small=r<66,scale=min(1.16,max(.38,r/100)),border=small?.8:1.5;
+  const saved=[];
+  cell.hits.length=cell.labels.length=0;
+  for(let j=0;j<50;j++){
+   const row=rows.get(j),match=info.marks.get(j),selected=j===focus,highlight=mask.has(j);
+   const [gx,gy]=geneSite(j);
+   const v=i===1?row.p:i===2?row.v:0;
+   const reached=i===1?match.p:i===2?match.v:false;
+   const direction=Math.sign(v);
+   const progress=i?ease(t*1.29-(gx+1)*.128):0;
+   const x=cx+gx*r,y=cy+gy*r;
+   const from=restingSize(row.start)*scale;
+   const to=(reached?3.85+2.45*sqrt(abs(v)/specimenRange.expression):2.65)*scale;
+   const dotSize=from+(to-from)*progress;
+   const flagged=match.miss&&i===2&&progress>.4;
+   const opposite=match.flip&&i===2&&progress>.4;
+   const isUp=direction===1;
+   const color=progress>.28&&reached?(isUp?blue:rust):i&&progress>.28?'#8b93a4':'#5b6885';
+   const offset=-direction*scale*(reached?4.6:1.6)*sin(PI*progress);
+   const outer=dotSize+(flagged?2.6*scale:0)+(selected?3.3*scale:0);
+   const hit={x,y,j,outer};cell.hits.push(hit);
+   function draw(){
+    const dy=y+offset;
+    const end=highlight?1:.12;
+    const begin=previous?.has(j)?1:.12;
+    const intensity=selected?1:begin+(end-begin)*ease(fade);
+    ctx.globalAlpha=intensity;
+    if(selected||flagged)dot(x,dy,outer+1.05*scale,'#ffffffde');
+    if(flagged)dot(x,dy,dotSize+2.4*scale,'',ink,max(.95,scale*1.22));
+
+    if(reached&&progress>.34)arrow(x,dy,dotSize,direction,color,border);
+    else dot(x,dy,dotSize,color,'#fff',border*.88);
+    if(opposite){
+     const a=3.55*scale;
+     path([[x-a,dy-a],[x+a,dy+a]],ink,max(.8,1.23*scale));
+     path([[x-a,dy+a],[x+a,dy-a]],ink,max(.8,1.23*scale));
+    }
+    if(selected){
+     // A four-corner reticle is distinct from the ring for missed changes.
+     const d=outer+(1-ease(marquee))*6*scale;
+     for(const a of [-1,1])for(const b of [-1,1]){
+      const corners=[[x+a*d*.51,dy+b*d],[x+a*d,dy+b*d],[x+a*d,dy+b*d*.51]];
+      path(corners,'#fff',max(2.1,scale*3.3));
+      path(corners,ink,max(1.1,scale*1.6));
+     }
+    }
+    ctx.globalAlpha=1;
+   }
+   if(selected)saved.push(draw);else draw();
+  }
+  saved.forEach(fn=>fn());
+  geneLabels(cell);
+ }
+ function drawGrowth(i,p){
+  const base=r*1.19,top=specimenRange.growth,angle=v=>-PI/2+(v/top)*PI*.77;
+  const row=rows.get(focus);
+  const value=100+((i===1?row.p:i?row.v:100)-100)*p;
+  const c=i===0?quiet:i===1?blue:ink,compact=width<226;
+  ctx.beginPath();ctx.arc(cx,cy,base,angle(-top),angle(top));ctx.strokeStyle='#d4d9e2';ctx.lineWidth=2.8;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,base,angle(0),angle(value),value<0);ctx.strokeStyle=c;ctx.lineWidth=3.1;ctx.stroke();
+  for(let v=-top;v<=top;v+=compact?50:10){
+   const a=angle(v);
+   path([point(cx,cy,a,base+4),point(cx,cy,a,base+(v%50===0?8:5.7))],v%50===0?'#616d80':'#bdc1cb');
+   if(!compact&&v%100===0)word(v,...point(cx,cy,a,base+(v?20:15)),11,'#556176');
+  }
+  dot(...point(cx,cy,angle(value),base),compact?3.2:4.6,'white',c,1.8);
+ }
+ function drawGem(i,t){
+  if(!i)return;
+  const surface=i===2,up=m.obs!=='未见明显升高';
+  if(surface){
+   dot(cx,cy,1.09*r,'',up?blue:'#8892a6',(up?3:1.25)*max(.1,t));
+   if(up)dot(cx,cy,1.145*r,'','#4867cc66',1);
+  }else{
+   ctx.globalAlpha=t;
+   dot(cx+.068*r,cy-.047*r,.448*r,'',blue,1.7);ctx.globalAlpha=1;
+  }
+ }
+ function drawFates(i,t){
+  const compact=width<236;
+  const index=m.lh?0:2;
+  const rad=min(width*(compact?.086:.087),height*.103);
+  m.data.forEach(({label,base,v},j)=>{
+   const x=compact?width*.16:width*.22,y=height*(.175+.318*j);
+   const color=j===index?blue:'#566075';
+   const prediction=fateLabels(m);
+   const sub=i===1?prediction[j]:labNum(i?v:base,3)+'%';
+   const size=compact?min(width*.103,12):min(width*.058,14);
+   paintSurface(ctx,x,y,rad,{sub:true,time:clock,blue:color,shade:j===index?1:.67});
+   if(i&&((i===1&&prediction[j]!=='未定')||i===2)){
+    ctx.globalAlpha=t;
+    const strong=i===2?(v>base):(j===index&&!m.lh);
+    if(i===2||prediction[j].startsWith('可能')){
+     const d=strong?1:-1,px=x+rad*.91,py=y+rad*.8;
+     dot(px,py,rad*.54,'#fff');
+     arrow(px,py,max(2.6,rad*.31),d,strong?blue:rust,.8);
+    }
+    ctx.globalAlpha=1;
+   }
+   const bx=compact?width*.64:width*.59;
+   word(label,bx,y-size*.65,size,'#536071',520);
+   word(sub,bx,y+size*.69,size*1.09,color,660);
+  });
+ }
+ function paint(){
+  if(ended||!r||!width||!height||(effect&&!info))return;
+  if(!ko)membrane();
+  for(const [i,cell] of cells.entries()){
+   ctx=cell.ctx;if(!ctx)continue;
+   ctx.clearRect(0,0,width,height);
+   ctx.lineCap='round';ctx.lineJoin='round';
+   const progress=paused||!i||(i===1&&keepPrediction)?1:ease((age-(i===1?.055:.37))/.85);
+   if(!ko&&texture)ctx.drawImage(offscreen,0,0,width,height);
+   if(effect)drawGenes(cell,i,progress);
+   else if(ko)drawFates(i,progress);
+   else if(gem)drawGem(i,progress);
+   else drawGrowth(i,progress);
+  }
+ }
+ function resize(){
+  if(ended)return;
+  const b=cells[0].el.getBoundingClientRect();
+  width=b.width;height=b.height;
+  if(!width||!height)return;
+  ratio=min(2,window.devicePixelRatio||1);
+  cx=width/2;cy=height/2;
+  if(effect){
+   if(width<246)cy-=9;
+   r=width<246?min(width*.42,(height-25)*.448):min(height*.423,width/2-(width>=362?83:69));
+  }else if(gem)r=min(width*.36,height*.38);
+  else r=(min(width,height)/2-(width<226?12:25))/1.19;
+  r=max(2,r);
+  for(const {el,ctx} of [...cells,{el:offscreen,ctx:texture}]){
+   el.width=Math.round(width*ratio);el.height=Math.round(height*ratio);
+   ctx?.setTransform(el.width/width,0,0,el.height/height,0,0);
+  }
+  textureAge=-1;paint();
+ }
+ function frame(ts){
+  if(ended||paused||!visible||document.hidden){raf=0;return}
+  const elapsed=(ts-prev)/1000;
+  if(elapsed>=((age<1.38||marquee<1||fade<1)?.014:.049)){
+   const dt=min(.085,elapsed);clock+=dt;age+=dt;marquee=min(1,marquee+dt*2.9);
+   fade=min(1,fade+dt*3.9);prev=ts;paint();
+  }
+  raf=requestAnimationFrame(frame);
+ }
+ function start(){
+  cancelAnimationFrame(raf);raf=0;
+  if(!ended&&visible&&!document.hidden&&!paused){prev=performance.now();raf=requestAnimationFrame(frame)}
+ }
+ function hit(cell,e){
+  const box=cell.el.getBoundingClientRect();
+  const x=(e.clientX-box.left)*width/box.width,y=(e.clientY-box.top)*height/box.height;
+  const match=cell.labels.find(a=>abs(a.x-x)<=a.half&&abs(a.y-y)<10);
+  if(match)return match.j;
+  let dist=max(8,r*.135),id=null;
+  for(const o of cell.hits){
+   if(!mask.has(o.j))continue;
+   const d=Math.hypot(o.x-x,o.y-y);
+   if(d<dist){id=o.j;dist=d}
+  }
+  return id;
+ }
+ if(effect)for(const cell of cells){
+  const el=cell.el;
+  el.onpointermove=e=>{
+   if(e.pointerType!=='mouse')return;
+   const id=hit(cell,e);
+   el.style.cursor=id===null?'default':'pointer';
+   preview(id);
+  };
+  el.onpointerleave=()=>preview(null);
+  el.onclick=e=>{const j=hit(cell,e);if(j!==null)choose(j)};
+  el.onkeydown=e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();step(e.key==='ArrowRight'?1:-1);
+   }
+  };
+ }
+ const size=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
+ if(size)size.observe(cells[0].el);else window.addEventListener('resize',resize);
+ const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(items=>{
+  visible=items[0].isIntersecting;start();
+ }):null;
+ observer?.observe(board.querySelector('.cpStage'));
+ document.addEventListener('visibilitychange',start);
+ resize();
+ return {
+  inspect(id,state,filter,animate){
+   focus=id;
+   if(effect){
+    const changed=info!==state||filter!==group;
+    info=state;group=filter;
+    const items=info.groups[group];
+    if(changed){
+     previous=mask;fade=!paused&&previous?0:1;
+     mask=new Set(items.map(r=>r.j));
+    }
+    const byType=group==='all'?[info.groups.up[0],info.groups.down[0],info.groups.miss[0],info.groups.miss[1]]:[];
+    const candidates=byType.concat(items).filter(Boolean);
+    labels=[...new Set([focus,...candidates.map(r=>r.j)])].slice(0,group==='all'?3:6);
+   }
+   if(animate&&!paused)marquee=0;
+   paint();
+  },
+  stopMotion(off){paused=off;if(paused){age=2;marquee=1;fade=1}paint();start()},
+  replay(){keepPrediction=false;age=0;marquee=0;paint();start()},
+  destroy(){
+   ended=true;cancelAnimationFrame(raf);
+   observer?.disconnect();size?.disconnect();
+   if(!size)window.removeEventListener('resize',resize);
+   document.removeEventListener('visibilitychange',start);
+  }
+ };
 }
 
 const $=id=>document.getElementById(id);
@@ -3918,7 +4662,8 @@ function hop(key){
  else location.hash=key;
 }
 function go(){
- const hash=location.hash.slice(1)||'home';
+ const demo=location.hash==='#simulate/effect/results';
+ const hash=demo?'simulate/effect':location.hash.slice(1)||'home';
  if(hash==='content'){$('content').focus();return}
  if(['use/estimate','simulate/estimate'].includes(hash))return location.replace('#'+hash.replace('estimate','effect'));
  if(hash==='talk')return location.replace('#seminar');
@@ -3941,6 +4686,11 @@ function go(){
  }else if(talking){
   view='talk';title='虚拟细胞组会讲解 · '+slide+' / 6';showTalk(slide)
  }else if(work>=0){
+  if(demo){
+   // A shared link opens the public example with the answer explicitly revealed.
+   const j=atlasData.immune.genes.indexOf('IL1B');
+   labState[work]={...labDefaults[work],stage:2,gene:Math.max(0,j)};
+  }
   view='simulate';title='动手模拟 · '+uses[work].name;openLab(work)
  }else if(simulation){
   view='insulin';title='胰岛素通路模拟';

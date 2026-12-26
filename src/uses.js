@@ -77,7 +77,8 @@ function updateChapters(view,hash){
  const brand=document.querySelector('.brand');
  brand.href=lab?'#uses/lab':enabled?'#uses':'#home';
  brand.setAttribute('aria-label',enabled?'Mlab 返回四种科研用途':'Mlab 虚拟细胞首页');
- if(!enabled){$('discuss').href='#seminar';return}
+ jump.parentElement.hidden=!enabled;
+ if(!enabled)return;
  const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
  const u=uses[i];
  if(!nav.childElementCount){
@@ -91,7 +92,6 @@ function updateChapters(view,hash){
  nav.style.setProperty('--index',i);
  jump.href=lab?useURL(u):primaryLab(u);
  jump.innerHTML=(lab?sym('book')+'研究案例':sym('flask')+'动手模拟');
- $('discuss').href=talkURL(i+2);
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];

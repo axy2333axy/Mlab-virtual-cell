@@ -1,9 +1,6 @@
 /* A depth-projected point model for the teaching interface. No images,
    inferred morphology, or hidden measurements go into the geometry. */
 const specimenRange={growth:200,expression:8};
-const geneSlot=j=>(19*j)%50;
-const geneAtSlot=i=>((i*29)%50+50)%50; // Inverse of the display order.
-const geneAtAngle=angle=>geneAtSlot(Math.round((angle+Math.PI/2)*50/(Math.PI*2)));
 let cellSurface;
 function specimenLayers(){
  if(cellSurface)return cellSurface;
@@ -29,17 +26,64 @@ function specimenLayers(){
  }
  return cellSurface={shell:clouds(110,51,false),core:clouds(58,29,true),bud:clouds(44,23,false),kernel:clouds(24,15,true)};
 }
+// All three panels use identical surface geometry and camera angles.
+function paintSurface(ctx,x,y,r,options={}){
+ const {sub=false,nuc=true,shade=1,offsetX=0,offsetY=0,time=0,age=2,
+  ko=false,paused=false,stage=0,dose,impact,blue='#2145de'}=options;
+ const {sin,cos,sqrt,abs,min,max}=Math,A=specimenLayers(),clip=v=>min(1,max(0,v));
+ const a=-.56+.08*offsetX,ts=sin(a),tc=cos(a);
+ const active=stage===1&&!ko&&!paused&&age<1.6&&!sub;
+ const wave=active?clip((age-.14)/1.11)*2.6:0;
+ const ux=impact?.x??0,uy=impact?.y??1;
+ ctx.fillStyle=ko&&sub&&!stage?'#334787':blue;
+ function project(pts,inner,scale,az,el){
+  const co=cos(az),so=sin(az),cp=cos(el),sp=sin(el);
+  const side=(inner ? .068:0)*r,depth=inner?1:.79;
+  const stroke=inner?max(.78,min(1.65,r*.0089)):sub?max(.65,min(1,r*.024)):max(.79,min(1.57,r*.0085));
+  for(let i=0;i<pts.length;i+=4){
+   const X=pts[i]*co+pts[i+2]*so,Z=pts[i+2]*co-pts[i]*so;
+   const Y=pts[i+1]*cp+Z*sp,D=Z*cp-pts[i+1]*sp;
+   const p=scale*(1+.074*D);
+   let px=(tc*X-ts*Y)*p+side,py=(ts*X+tc*Y)*p-side*.7;
+   let alpha=(inner ? .99:pts[i+3]*depth)*(.94+D*.46);
+   let b=stroke*(1+.23*D);
+   if(active){
+    const dx=px/r-ux,dy=py/r-uy,spread=sqrt(dx*dx+dy*dy)-wave;
+    if(abs(spread)<.38){
+     const weight=1-abs(spread)/.38;
+     b*=1+.57*weight;
+     alpha+=.34*weight;
+    }
+   }
+   // Refract the same 3-D points through the small lens being dragged.
+   if(dose&&!sub&&!paused){
+    const dx=x+px-dose.x,dy=y+py-dose.y,dsq=(dx*dx+dy*dy)/1156;
+    if(dsq<1){
+     const bend=.69*(1-dsq)**2;
+     px+=dx*bend;py+=dy*bend;
+     b*=1+bend*.6;
+    }
+   }
+   ctx.globalAlpha=clip(shade*alpha);
+   ctx.fillRect(x+px-b*.5,y+py-b*.5,b,b);
+  }
+ }
+ project(sub?A.bud:A.shell,false,r,.48+time*.115+.28*offsetX,.13+.2*offsetY);
+ if(nuc&&(!ko||sub))project(sub?A.kernel:A.core,true,r*.38,.92-time*.17+offsetX*.46,.42+.23*offsetY);
+ ctx.globalAlpha=1;
+}
+const fateLabels=m=>m.lh?['分化受阻','可能减少','未定']:['未定','发育受阻','可能增加'];
 function drawSpecimen(canvas,m,stage,impact){
  const ctx=canvas.getContext('2d');
- if(!ctx)return {destroy(){},stopMotion(){},inspect(){},drag(){return false},hitGene(){return null},replay(){},control(){}};
+ if(!ctx)return {destroy(){},stopMotion(){},inspect(){},drag(){return false},replay(){},control(){}};
  const {ko,effect,gem,combo}=visualConfig(m,stage);
  const {sin,cos,sqrt,abs,PI,round,min,max}=Math,TAU=PI*2;
- const A=specimenLayers(),annotation=$('vxAnnotation'),original=stage;
- const blue='#2145de',actualInk='#171b25',ink='#15181e',light='#656a74';
+ const annotation=$('vxAnnotation'),original=stage;
+ const blue='#2145de',ink='#15181e',light='#656a74';
  const clip=v=>min(1,max(0,v)),ease=t=>{const k=clip(t);return k*k*(3-2*k)};
  let width=0,height=0,frame=0,limiter=0,visible=true,paused=false,destroyed=false;
- let time=0,age=0,aim=null,dose=null,key=m.key,measured=stage===2;
- let geometry,hover=null;
+ let time=0,age=0,aim=null,dose=null,key=m.key;
+ let geometry;
  let noteBox=null;
  let offsetX=0,offsetY=0,fixed='';
  const rowsById=m.rows?new Map(m.rows.map(r=>[r.j,r])):null;
@@ -60,46 +104,7 @@ function drawSpecimen(canvas,m,stage,impact){
  function pulseColor(a){return 'rgba(35,66,216,'+clip(a)+')'}
  function point(a,r,x=0,y=0){return [x+cos(a)*r,y+sin(a)*r]}
  function projection(x,y,r,sub=false,nuc=true,shade=1){
-  const a=-.56+.08*offsetX,ts=sin(a),tc=cos(a);
-  const active=stage===1&&!ko&&!paused&&age<1.6&&!sub;
-  const wave=active?clip((age-.14)/1.11)*2.6:0;
-  const ux=impact?.x??0,uy=impact?.y??1;
-  ctx.fillStyle=ko&&sub&&!stage?'#334787':blue;
-  function project(pts,inner,scale,az,el){
-   const co=cos(az),so=sin(az),cp=cos(el),sp=sin(el);
-   const side=(inner ? .068:0)*r,depth=inner?1:.79;
-   const stroke=inner?max(.78,min(1.65,r*.0089)):sub?max(.65,min(1,r*.024)):max(.79,min(1.57,r*.0085));
-   for(let i=0;i<pts.length;i+=4){
-    const X=pts[i]*co+pts[i+2]*so,Z=pts[i+2]*co-pts[i]*so;
-    const Y=pts[i+1]*cp+Z*sp,D=Z*cp-pts[i+1]*sp;
-    const p=scale*(1+.074*D);
-    let px=(tc*X-ts*Y)*p+side,py=(ts*X+tc*Y)*p-side*.7;
-    let alpha=(inner ? .99:pts[i+3]*depth)*(.94+D*.46);
-    let b=stroke*(1+.23*D);
-    if(active){
-     const dx=px/r-ux,dy=py/r-uy,spread=sqrt(dx*dx+dy*dy)-wave;
-     if(abs(spread)<.38){
-      const weight=1-abs(spread)/.38;
-      b*=1+.57*weight;
-      alpha+=.34*weight;
-     }
-    }
-    // Refract the same 3-D points through the small lens being dragged.
-    if(dose&&!sub&&!paused){
-     const dx=x+px-dose.x,dy=y+py-dose.y,dsq=(dx*dx+dy*dy)/1156;
-     if(dsq<1){
-      const bend=.69*(1-dsq)**2;
-      px+=dx*bend;py+=dy*bend;
-      b*=1+bend*.6;
-     }
-    }
-    ctx.globalAlpha=clip(shade*alpha);
-    ctx.fillRect(x+px-b*.5,y+py-b*.5,b,b);
-   }
-  }
-  project(sub?A.bud:A.shell,false,r,.48+time*.115+.28*offsetX,.13+.2*offsetY);
-  if(nuc&&(!ko||sub))project(sub?A.kernel:A.core,true,r*.38,.92-time*.17+offsetX*.46,.42+.23*offsetY);
-  ctx.globalAlpha=1;
+  paintSurface(ctx,x,y,r,{sub,nuc,shade,offsetX,offsetY,time,age,ko,paused,stage,dose,impact,blue});
  }
  // Dock the readout in the free margin, keeping the model visible.
  function note(keyName,content,anchor){
@@ -145,7 +150,7 @@ function drawSpecimen(canvas,m,stage,impact){
   const rootX=width*(tiny ? .17:.205),rootY=height*.46;
   const r=min(width*.134,height*.249);
   const early=[width*.51,height*.213],late=[width*.84,height*.213],plate=[width*.704,height*(tiny ? .64:.663)];
-  const shift=stage===0?0:stage===1?t:1;
+  const shift=stage?t:0;
   const nodes=[early,late,plate];
   const ready=stage===1?t:1;
   function stream(a,b,degree,id){
@@ -189,39 +194,16 @@ function drawSpecimen(canvas,m,stage,impact){
   txt(rootX,rootY+r+16,m.label+(stage?' 已关闭':' 正常'),ink,tiny?12:14,630);
   const fs=tiny?11.7:width<565?12.3:14;
   const nr=r*.43;
-  // The prediction is qualitative. Only the revealed endpoint uses
-  // percentages. Each node has its own control and the same denominator.
   nodes.forEach(([x,y],i)=>{
-   const d=m.data[i],direction=m.lh?['分化受阻','成熟受阻','分化受阻'][i]:['分支减弱','成熟受阻','分支增强'][i];
+   const d=m.data[i],direction=fateLabels(m)[i];
    const boosted=m.lh?i===0:i===2;
    if(stage===1&&boosted)circle(x,y,nr+5,'',pulseColor(.15+.25*ready),1);
-   if(measured){
-    // Only the sign, not a fraction of a circle, encodes the change.
-    ctx.save();ctx.globalAlpha=t;
-    const sign=d.v>d.base?-1:1;
-    const px=x+nr+8,py=y;
-    line(px,py-sign*4,px,py+sign*4,ink,1.15);
-    line(px,py+sign*4,px-3.1,py+sign*.5,ink,1.15);
-    line(px,py+sign*4,px+3.1,py+sign*.5,ink,1.15);
-    ctx.restore();
-   }
    projection(x,y,nr,true,true,stage===1&&!boosted?1-.41*t:1);
    const ty=y+nr+15;
    txt(x,ty,d.label,ink,fs,640);
-   if(stage===1){
-    txt(x,ty+fs+4,direction,boosted?blue:light,fs-1,540);
-   }else{
-    const fw=fs-.25,base=labNum(d.base,3)+'%';
-    if(!stage)txt(x,ty+fs+4,base,light,fw,560);
-    else if(tiny||width<550){
-     txt(x,ty+fs+3,base,light,fw-1,510);
-     txt(x,ty+fs*2+6,'→ '+labNum(d.v,3)+'%',actualInk,fw,650);
-    }else{
-     txt(x,ty+fs+5,base+' → '+labNum(d.v,3)+'%',actualInk,fw-.5,645);
-    }
-   }
+   if(stage)txt(x,ty+fs+4,direction,boosted?blue:light,fs-1,540);
+   else txt(x,ty+fs+4,labNum(d.base,3)+'%',light,fs-.25,560);
   });
-  if(measured)txt(rootX,rootY+r+35,'对照 → 实测',light,tiny?10.5:12,510);
  }
  function echoes(x,y,r){
   if(!stage||age>1.45||ko||paused)return;
@@ -240,50 +222,15 @@ function drawSpecimen(canvas,m,stage,impact){
    ctx.globalAlpha=1;
   }
  }
- function genes(x,y,r,t){
-  const baseline=1.18*r,split=measured?min(2.7,r*.027):0;
-  const p=stage===1?t:1;
-  const scale=r*.736/specimenRange.expression,sr=width<425?1.37:1.92;
-  const chosen=hover??key;
-  let selected,active;
-  circle(x,y,baseline,'','#60658055',.8);
-  for(let j=0;j<50;j++){
-   const a=geneSlot(j)*TAU/50-.5*PI;
-   const rt=stage?rowsById.get(j):null;
-   const ring=(d,off,c,g,large=false)=>{
-    const local=baseline+scale*d*g;
-    const [x0,y0]=point(a,baseline,x-sin(a)*off,y+cos(a)*off);
-    const [x1,y1]=point(a,local,x-sin(a)*off,y+cos(a)*off);
-    ctx.save();ctx.globalAlpha=large?1:g*.66+.27;
-    line(x0,y0,x1,y1,c,large?2.5:measured?1.33:1.95);
-    circle(x1,y1,large?sr+1.65:sr,c,large?'white':'',1);
-    ctx.restore();
-    if(large)selected=[x1,y1,c];
-   };
-   if(!stage){
-    const [b,c]=point(a,baseline,x,y);
-    circle(b,c,sr*(.93+.17*sin(time*1.2+j)),'#636979a6');
-   }else{
-    ring(rt.p,-split,blue,p,j===chosen);
-    if(measured)ring(rt.v,split,actualInk,t,j===chosen);
-    if(j===chosen)active=rt;
-   }
-  }
-  if(!stage){
-   if(original)note('b'+key,'<div class="vxPin idle"><b>'+m.genes[key]+' · 刺激前</b><div><span>'+labNum(m.start[key],2)+'</span></div></div>');
-   return;
-  }
-  if(selected){
-   const [px,py,c]=selected;
-   circle(px,py,6.5,'',c,.95);
-
-  }
-  if(active){
-   note('g'+chosen,`<div class="vxPin"><b>${active.label}</b><div><span>${labSigned(active.p)}</span>${measured?`<span>${labSigned(active.v)}</span>`:''}</div></div>`,selected);
+ function restingGenes(x,y,r){
+  const scale=min(1.36,max(.48,r/100));
+  for(let j=0;j<m.genes.length;j++){
+   const [a,b]=geneSite(j);
+   circle(x+a*r,y+b*r,restingSize(m.start[j])*scale,'#5b6885','#fff',1.28*scale);
   }
  }
  function growth(x,y,r,t){
-  const base=r*1.19,gap=measured?(height<260?6:8):0;
+  const base=r*1.19;
   const bound=specimenRange.growth;
   const angle=v=>-PI/2+(v/bound)*PI*.77;
   const current=rowsById?.get(key);
@@ -300,35 +247,27 @@ function drawSpecimen(canvas,m,stage,impact){
    ctx.restore();
   }
   for(let v=-bound;v<=bound;v+=10){
-   const a=angle(v),major=v%50===0,dist=base+gap+6;
+   const a=angle(v),major=v%50===0,dist=base+6;
    line(...point(a,dist,x,y),...point(a,dist+(major?7:3),x,y),major?'#575e69a1':'#8f98a966',major?1.35:.9);
    if(v%100===0)txt(...point(a,dist+(v?(width<400?23:26):16),x,y),String(v),light,width<400?10.5:12,550);
   }
   scaleArc(base,expected,stage?blue:'#717781',1);
-  if(measured)scaleArc(base+gap,current.p+t*(current.v-current.p),actualInk,.3+.7*t);
   const name=stage?combo?labSlot(key)+' · 生长':width<570?'生长读数':labDrug(current.label):'对照生长读数';
-  note('r'+key,`<div class="vxPin ${!stage?'idle':''}"><b>${name}</b><div><span>${labNum(pval,stage?1:0)}</span>${measured?`<span>${labNum(current.v)}</span>`:''}</div></div>`);
+  note('r'+key,`<div class="vxPin ${!stage?'idle':''}"><b>${name}</b><div><span>${labNum(pval,stage?1:0)}</span></div></div>`);
  }
  function marker(x,y,r,t){
   if(!stage)return;
-  if(!measured){
    for(let j=0;j<36;j++){
     const a=j*TAU/36+time*.09;
     const [px,py]=point(a,r*(.56+.19*(1+sin(2*a+time*1.3))),x,y);
     circle(px,py,1.7*t,'white',blue,1);
    }
    note('rna',`<div class="vxPin"><b>GPNMB RNA</b><div><span>${labSigned(m.p)}</span></div></div>`);
-  }else{
-   const up=m.obs!=='未见明显升高';
-   circle(x,y,r*1.125,up?'#385dd809':'#656a7309',up?blue:'#656b74',2.3*t);
-   if(up)circle(x,y,r*(1.15+.035*sin(time*2)),'','#4365d946',1.1);
-   note('protein',`<div class="vxPin protein"><b>表面蛋白</b><div><span>${m.obs}</span></div></div>`);
-  }
  }
  function measure(){
   const cx=width*.5,cy=height*(effect||ko||gem ? .495:.519);
   const maxRad=min(width,height);
-  const radius=effect?maxRad*(original ? .246:.373):gem?maxRad*.377:max(23,(maxRad-66)/2.5);
+  const radius=effect?maxRad*.409:gem?maxRad*.377:max(23,(maxRad-66)/2.5);
   return {cx,cy,radius};
  }
  function paint(){
@@ -341,11 +280,12 @@ function drawSpecimen(canvas,m,stage,impact){
   offsetY+=( (aim?aim.y:0)-offsetY)*.15;
   if(ko)lineages(t);
   else{
-   const radius=(effect&&stage===1?(min(width,height)*.373*(1-t)+r*t):r);
+   const radius=r;
    if(dose)circle(cx,cy,radius*1.075,'#f6f8ff22',dose.ok?'#284de3':'#97a4c788',dose.ok?1.5:.95);
-   projection(cx,cy,radius);
+   if(effect)paintSurface(ctx,cx,cy,radius,{time,dose,offsetX,offsetY,paused,blue:'#5369b1',shade:.68});
+   else projection(cx,cy,radius);
    echoes(cx,cy,radius,t);
-   if(effect)genes(cx,cy,radius,t);
+   if(effect)restingGenes(cx,cy,radius);
    else if(gem)marker(cx,cy,radius,t);
    else growth(cx,cy,radius,t);
   }
@@ -382,38 +322,25 @@ function drawSpecimen(canvas,m,stage,impact){
  const sizeObs=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
  if(sizeObs)sizeObs.observe(canvas);else window.addEventListener('resize',resize);
  document.addEventListener('visibilitychange',onVisibility);
- function hitGene(e){
-  if(!effect||!stage||!geometry)return null;
-  const bounds=canvas.getBoundingClientRect(),x=e.clientX-bounds.left,y=e.clientY-bounds.top;
-  const {cx,cy,radius:r}=geometry;
-  const d=Math.hypot(x-cx,y-cy);
-  if(d<r*.76||d>r*2.04)return null;
-  // The whole angular sector belongs to one gene, including both tips.
-  // Nearest-tip selection can give a short neighbour a long ray's base.
-  return geneAtAngle(Math.atan2(y-cy,x-cx));
- }
  canvas.onpointermove=e=>{
   if(e.pointerType!=='mouse'||!width)return;
   const r=canvas.getBoundingClientRect();
   if(!paused)aim={x:(e.clientX-r.left)*2/width-1,y:(e.clientY-r.top)*2/height-1};
-  const next=hitGene(e);
-  if(next!==hover){hover=next;canvas.style.cursor=hover===null?'default':'pointer';if(paused)paint()}
  };
- canvas.onpointerleave=()=>{aim=null;hover=null;if(paused)paint()};
+ canvas.onpointerleave=()=>{aim=null;if(paused)paint()};
  resize();
  if(!width)requestAnimationFrame(resize);
  return {
   stopMotion(off){paused=off;if(paused){aim=null;offsetX=offsetY=0;age=2;paint()}schedule()},
   replay(){age=0;impact=null;paint();schedule()},
-  control(on){stage=on?0:original;measured=stage===2;fixed=null;age=2;hover=null;annotation.innerHTML="";paint()},
-  inspect(id){key=id;hover=null;paint()},
+  control(on){stage=on?0:original;fixed=null;age=2;annotation.innerHTML="";paint()},
+  inspect(id){key=id;paint()},
   drag(pt){
    if(!geometry)return false;
    dose=pt;
    if(dose)dose.ok=Math.hypot(pt.x-geometry.cx,pt.y-geometry.cy)<=geometry.radius*1.16;
    paint();return Boolean(dose?.ok);
   },
-  hitGene,
   destroy(){
    destroyed=true;cancelAnimationFrame(frame);
    observer?.disconnect();sizeObs?.disconnect();

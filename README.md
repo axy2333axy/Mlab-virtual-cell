@@ -1,16 +1,23 @@
 # Mlab 虚拟细胞研究指南
 
-[进入课程](https://axy2333axy.github.io/Mlab-virtual-cell/)　[动手模拟](https://axy2333axy.github.io/Mlab-virtual-cell/#uses/lab)　[组会讲解](https://axy2333axy.github.io/Mlab-virtual-cell/#seminar)　[六页讲义](https://axy2333axy.github.io/Mlab-virtual-cell/four-uses.pdf)
+[进入课程](https://axy2333axy.github.io/Mlab-virtual-cell/)　[动手模拟](https://axy2333axy.github.io/Mlab-virtual-cell/#uses/lab)　[直接看三组对照](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/effect/results)
 
 首页可切换「研究案例」和「动手模拟」。把鼠标移到任一问题上，或直接点击粒子，就能切换示意。粒子只用于展示问题，实验结果以模拟页的数据为准。选中粒子区域后，方向键可旋转粒子，空格可暂停，回车可切换。组会演示支持左右键和触屏滑动翻页，按 Esc 返回首页。
 
 ## 在细胞上操作
 
-- [加入干扰素 β](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/effect) 时，可以拖动试剂到细胞上，也可以点按或用键盘操作。外圈每一处代表一个基因，向外表示升高，向内表示降低。点选外圈、按左右键或从下拉列表选择基因。蓝色对应预测，深灰对应实测。
-- [关闭基因](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/why) 时，先选择基因和实验，点开关，再揭晓实测。模型只给发育方向，百分比来自论文中各组的细胞占比。用图下的开关可在正常组与失去作用组之间切换。
+- [加入干扰素 β](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/effect) 后，左侧显示干预前，中央显示模型预测。点击右侧「揭晓实测」后，三幅图按同一位置对齐。悬停预览，点按锁定。也可以用左右键、下拉框或基因名单。蓝色上三角代表上调，棕色下三角代表下调，实测图中的圆圈标出漏判，叉号标出反向。
+- [直接看 IL1B 的三组读数](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/effect/results) 会立即显示 CD14⁺ 单核细胞的公开实测结果，模型参考 3 类细胞。用其他条件练习时，可先预测再揭晓，也可点「直接看三组对比」。
+- [关闭基因](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/why) 时，先选择基因和实验，点开关，再揭晓实测。模型只给发育方向，百分比来自论文中各组的细胞占比。揭晓前可用图下的开关切换正常组和预测，揭晓后可逐行对照三个细胞群。
 - [单药筛选](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/screen) 和[两种物质搭配](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/compare) 使用相同的生长读数刻度。负值表示低于起点，生长读数不能解释为存活率。
 
 可以暂停动效，系统开启减少动态效果时默认静止显示。点阵图用于解释方向、排名和数值。图形位置、细胞形态及动画时间都没有对应的实测含义。
+
+### 读懂基因变化
+
+图中的大数字是干预前、模型预测与实验测得的平均对数读数。后两列的小箭头标出相对起点的变化。若模型预测的下降超过起始值，页面标注「超出范围」并保留原始预测差值。
+
+筛选标准可调。默认按实测变化的绝对值是否达到 1.00，将 50 个基因分成上调、下调和小变化。实测达到门槛且预测未达到时标记为漏判。预测和实测变化异号时标记为反向，包括很小的变化。这两种标记可和前面的分类重叠。门槛只用于展示，不代表统计显著性或蛋白功能。改变门槛不会重新训练模型。导出的 CSV 包含当前门槛、原始变化量和分类。
 
 ## 四个研究问题
 
@@ -70,6 +77,6 @@ node build.mjs
 node check.mjs
 ```
 
-主课 index.html 和兼容旧书签的 roadmap.html 共用 src/roadmap.html、src/course.js、src/roadmap.css。首页版式与粒子交互在 src/studio.css 和 src/studio.js。模拟面板的交互在 src/viewer.js，绘制在 src/specimen.js，样式在 src/glass.css。图表和动画共用 src/lab-ui.js 各阶段返回的数据。四种用途和组会讲解共用 src/uses-data.js、src/uses.js 和 src/uses.css。只有 roadmap.html 载入旧课的 src/archive.html、src/roadmap.js 和 src/roadmap-data.js。guide.html、methods.html、review.html 和旧讲义保留原址，供已收藏的链接访问。
+主课 index.html 和兼容旧书签的 roadmap.html 共用 src/roadmap.html、src/course.js、src/roadmap.css。首页版式与粒子交互在 src/studio.css 和 src/studio.js。模拟面板的交互在 src/viewer.js，绘制在 src/specimen.js，样式在 src/glass.css。三组联动视图的读数、分类和交互在 src/comparison.js，绘制和样式分别在 src/comparison-plot.js、src/comparison.css。图表和动画共用 src/lab-ui.js 各阶段返回的数据。四种用途和组会讲解共用 src/uses-data.js、src/uses.js 和 src/uses.css。只有 roadmap.html 载入旧课的 src/archive.html、src/roadmap.js 和 src/roadmap-data.js。guide.html、methods.html、review.html 和旧讲义保留原址，供已收藏的链接访问。
 
 更新讲义时，从首页或组会模式打印 four-uses.pdf（六页），选择 A4 纵向，开启背景图形并关闭页眉页脚。GitHub Pages 的发布源为 main 分支根目录。

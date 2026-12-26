@@ -52,7 +52,12 @@ for(const u of purposes){
 }
 for(const id of ['useGrid','caseView','talk','uState','usePrint'])assert(root.includes('id="'+id+'"'));
 assert(!/kgnChoices|kgnAnswer|KGN 练习|id="example"/.test(root),'Home exercise has been retired');
-assert(root.includes('href="#seminar"')&&root.includes('href="#simulate"'));
+for(const built of [root,archive]){
+ const header=built.match(/<header class="bar"[^>]*>[\s\S]*?<\/header>/)?.[0];
+ assert(header&&header.includes('id="swapStudy"'),'Main navigation');
+ assert(!/id="discuss"|组会演示|下载讲义|four-uses\.pdf|#seminar/.test(header),'Removed header links');
+ assert(built.includes('#simulate/effect/results')&&built.includes('href="#simulate"'));
+}
 for(const old of ['#path','#talk','#practice','#library','#gear','#models','roadmap.pdf','brief.pdf','guide.html','methods.html','quick.html']){
  assert(!root.includes('href="'+old+'"'),'retired entry '+old);
 }
@@ -66,8 +71,9 @@ const sandbox={uses:purposes,sym:key=>key};
 const {d,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError}=vm.runInNewContext(
  (await read('src/atlas.js'))+(await read('src/lab-models.js'))+
  ';({d:atlasData,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError})',sandbox);
-const {leads,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneSlot,geneAtSlot,geneAtAngle}=vm.runInNewContext(
- (await read('src/lab-ui.js'))+(await read('src/viewer.js'))+(await read('src/specimen.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneSlot,geneAtSlot,geneAtAngle})',sandbox);
+const {leads,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneComparison,geneSite,cpSummary,comparisonCuts,geneTable}=vm.runInNewContext(
+ (await read('src/lab-ui.js'))+(await read('src/viewer.js'))+(await read('src/specimen.js'))+
+ (await read('src/comparison.js'))+(await read('src/comparison-plot.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneComparison,geneSite,cpSummary,comparisonCuts,geneTable})',sandbox);
 for(const id of ['particleField','motionToggle','chapters','useGrid'])assert(root.includes('id="'+id+'"'));
 function verifyRankings(rows,n,genes){
  const snapshot=JSON.stringify(rows);
@@ -146,12 +152,70 @@ for(const c of d.combo){
 console.log('120 轮单药留出、18 轮免疫细胞迁移、3 组发育实验、300 张组合矩阵与答案隔离检查通过。');
 // Check every selectable endpoint, including the entries outside the top
 // lists. The visual renderer never needs the target's held-out answers.
-for(let j=0;j<50;j++){
- const position=geneSlot(j);
- assert.equal(geneAtSlot(position),j);
- const a=position*2*Math.PI/50-Math.PI/2;
- for(const x of [-.04,0,.04])assert.equal(geneAtAngle(a+x),j);
+const positions=Array.from({length:50},(_,i)=>geneSite(i));
+for(const [j,[x,y]] of positions.entries()){
+ assert(Math.hypot(x,y)<=.91);
+ for(const [a,b] of positions.slice(j+1))assert(Math.hypot(x-a,y-b)>.17,'Gene positions overlap');
 }
+
+// Use an accessor that throws on a premature read. A hidden answer must
+// not even affect the gene order, counts, labels or choices before reveal.
+let linked=0,invalid=0;
+for(const line of d.immune.names.keys())for(const k of [1,3,5]){
+ const proposal=rxImmune({line,k,stage:1}).scene;
+ const effectResult=rxImmune({line,k,stage:2});
+ const truth=effectResult.scene;
+ for(const row of proposal.rows)Object.defineProperty(row,'v',{get(){throw Error('used a hidden measurement')}});
+ for(const cut of comparisonCuts){
+  const before=geneComparison(proposal.rows,cut,false);
+  const after=geneComparison(truth.rows,cut);
+  const exported=geneTable(effectResult,cut);
+  assert.equal(exported.length,51);
+  for(const row of exported.slice(1)){
+   const gene=truth.rows.find(x=>x.label===row[1]);
+   assert.equal(row.length,exported[0].length);
+   assert.equal(row.at(-5),cut);
+   assert.equal(row.at(-3),gene.v>=cut?'上调':gene.v<=-cut?'下调':'小变化');
+   assert.equal(row.at(-2)==='是',after.groups.miss.includes(gene));
+   assert.equal(row.at(-1)==='是',after.groups.flip.includes(gene));
+  }
+  assert(!before.groups.miss.length&&!before.groups.flip.length);
+  for(const [view,field] of [[before,'p'],[after,'v']]){
+   const {up,down,small}=view.groups;
+   assert.equal(new Set([...up,...down,...small]).size,50);
+   assert(up.every(x=>x[field]>=cut)&&down.every(x=>x[field]<=-cut)&&small.every(x=>Math.abs(x[field])<cut));
+  }
+  for(const r of truth.rows){
+   const seen=after.marks.get(r.j);
+   assert.equal(seen.miss,Math.abs(r.p)<cut&&Math.abs(r.v)>=cut);
+   assert.equal(seen.flip,r.v*r.p<0);
+   assert.equal(after.groups.miss.includes(r),seen.miss);
+   assert.equal(after.groups.flip.includes(r),seen.flip);
+   const prediction=cpSummary(proposal,r.j,before);
+   const done=cpSummary(truth,r.j,after);
+   assert.equal(prediction.name,done.name);
+   assert.equal(prediction.items.length,2);
+   assert.equal(done.items.length,3);
+   assert.deepEqual(prediction.items,done.items.slice(0,2));
+   const levels=[r.start,r.start+r.p,r.start+r.v];
+   for(const [i,x] of levels.entries()){
+    if(x<0){assert.equal(i,1);assert.equal(done.items[i][0],'超出范围');invalid++;continue}
+    assert(Math.abs(Number(done.items[i][0])-x)<.00500001);
+   }
+   linked++;
+  }
+  if(line===4&&k===3&&cut===1){
+   assert.deepEqual(['all','up','down','small','miss','flip'].map(id=>after.groups[id].length),[50,33,4,13,5,1]);
+   assert.deepEqual([...after.groups.miss].map(x=>x.label).sort(),['ACTB','CCL3','CCL4','GAPDH','IL1B']);
+   assert.equal(after.groups.flip[0].label,'LYZ');
+   const il=after.groups.miss[0];
+   assert.equal(il.label,'IL1B');assert.equal(il.p.toFixed(2),'-0.88');assert.equal(il.v.toFixed(2),'-2.67');
+   assert.equal(before.groups.up.length,31);assert.equal(before.groups.down.length,1);
+  }
+ }
+}
+assert(invalid>0&&linked===3600);
+console.log('三组联动核对通过，包括 3600 组逐基因读数与分类、预测范围保护、揭晓前隔离。');
 let totalReadouts=0;
 function testViewer(fn,input,observed,desc){
  const before=fn({...input,stage:0});
@@ -166,14 +230,22 @@ function testViewer(fn,input,observed,desc){
    assert(!('obs' in test.scene));
    for(const row of test.scene.rows||test.scene.data||[])assert(!('v' in row));
   }
-  const output=createViewer(test,{stage});
+  const output=createViewer(test,{...input,stage});
   assert(!/NaN|Infinity|undefined/.test(output));
   assert.match(output,/id="vxCanvas"/);
   assert.equal(output.includes('id="vxDose"'),!stage);
   assert.equal(output.includes('id="vxReplay"'),!!stage);
   assert.equal(output.includes('id="vxRetry"'),stage===2);
   assert.equal(output.includes('id="vxInspect"'),Boolean(test.scene.rows));
-  assert.equal(output.includes('id="vxPeek"'),!!stage&&!!test.scene.rows);
+  const genes=test.scene.kind==='effect',revealed=stage===2;
+  assert.equal(output.includes('id="vxPeek"'),stage===1&&!genes&&!!test.scene.rows);
+  assert.equal(output.includes('id="cpMeasured"'),revealed);
+  assert.equal(output.includes('id="cpStart"'),revealed||(stage===1&&genes));
+  assert.equal(output.includes('id="cpUnmask"'),stage===1&&genes);
+  assert.equal(output.includes('id="vxDirect"'),!stage&&genes);
+  assert.equal(output.includes('data-gene-filter="miss"'),revealed&&genes);
+  assert.equal(output.includes('id="rxNext"'),!revealed);
+  if(revealed)assert.equal((output.match(/data-channel="/g)||[]).length,3);
  }
  if(scene.kind==='why'){
   for(const [j,row] of scene.data.entries()){

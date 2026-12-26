@@ -37,7 +37,7 @@ const labDefaults=[
 const labState=labDefaults.map(x=>({...x,stage:0}));
 const labTitle=[
  ['加一种物质，细胞生长会变慢吗？','从 25 种候选中选一种。模型同时给出全部候选的排名。','浏览器计算'],
- ['加入干扰素 β，哪些基因会变？','先看模型预测哪个基因升幅最大，再和 50 项实测结果对照。','浏览器计算'],
+ ['加入干扰素 β，哪些基因会变？','对照干预前、模型预测和真实实验，找出模型漏掉的变化。','浏览器计算'],
  ['关掉一个基因，细胞会走向哪里？','先看斑马鱼胚胎的两条发育路径，再用实验数据核对预测方向。','论文复盘'],
  ['两种物质一起加，会发生什么？','比较九组搭配，找出生长读数最低的一组。','论文复盘']
 ];
@@ -244,11 +244,12 @@ function rxCompare(s){
  given:`${name} 两种单独处理的结果，以及其他组合、浓度和细胞系的反应。`,hidden:`${c.x} ＋ ${c.y} 这一整对的联合反应。`,
  note:growthInfo,method:`取 comboFM 论文图 2 “新药物组合”任务的 5 阶模型，第 ${c.fold} 折。作者在训练时留出整对药物。公开表中两种书写顺序共用同一个实测值，核实后对两个预测取平均。这里展示 5 对组合，覆盖 60 种细胞系，原始浓度从 mol/L 换算到 nM。网页读取原有预测，重新计算名次和差距，不在网页运行原模型。实验读数只对应所选细胞和浓度。`,refs:[labRef.drug,[uses[3].url,'comboFM 论文'],labRef.growth,labRef.cc],try:'试着换一对物质。在 A549/ATCC 中对比第一对和第三对，简单参照有时会赢。'};
 }
-function labCSVFile(i,r){
+function labCSVFile(i,r,s){
+ const data=r.scene.kind==='effect'?geneTable(r,s.cut??1):r.csv;
  const clean=x=>'"'+String(typeof x==='number'?Number(x.toFixed(7)):x).replaceAll('"','""')+'"';
  const lines=[
   ['Mlab',uses[i].name,location.hash==='#simulate/cellgemma'?'CellGemma 复盘':labTitle[i][2]],['数据出处',...r.refs.map(pair=>pair[0])],
-  ['模型输入',r.given],['核对对象',r.hidden],['读数说明',r.note],['方法与限制',r.method],[],...r.csv
+  ['模型输入',r.given],['核对对象',r.hidden],['读数说明',r.note],['方法与限制',r.method],[],...data
  ].map(a=>a.map(clean).join(','));
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
@@ -262,9 +263,10 @@ function openLab(i,arrival){
  const info=gem?['哪一种物质能让表面标记增多？','重看 CellGemma 筛选记录，核对五个候选的表面蛋白实验。','CellGemma 复盘']:labTitle[i];
  const r=gem?rxGoogle(s):[rxScreen,rxImmune,rxFish,rxCompare][i](s);
  const last=s.stage===2;
+ const caption=i===1&&s.stage?'用其他 '+s.k+' 类免疫细胞预测反应，再与 8 位供者的实验均值对照。图中展示的是 RNA 表达变化。':info[1];
  el.className='wrap simRoom '+useType(u);
  const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
- el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${info[1]}</p></div>${i===0?modeSwitch:''}</header>
+ el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${caption}</p></div>${i===0?modeSwitch:''}</header>
  ${createViewer(r,s)}
  <div class="rxShell" id="rxEvidence" tabindex="-1" aria-label="公开数据与详细结果">
  <section class="rxPanel" data-phase="${s.stage}" aria-label="实验数据">
@@ -284,17 +286,18 @@ function openLab(i,arrival){
  function rerender(focus,scroll=false,impact){
   const oldStage=Number($('rxPanel').dataset.phase);
   s.showNotes=el.querySelector('.rxBoundary').open;
-  openLab(i,impact);
+  openLab(i,oldStage===1&&s.stage===2?{reveal:true}:impact);
   const next=el.querySelector(focus);
   next?.focus({preventScroll:true});
   if(oldStage===s.stage)el.querySelector('.rxResult').classList.add('refresh');
   else if(!document.body.hasAttribute('data-frozen')){
    const line=el.querySelector('.phaseLine');
-   line.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
+   line?.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
   }
   if(scroll){
    const panel=$('rxPanel'),rect=panel.getBoundingClientRect();
-   if(rect.bottom>innerHeight-10||rect.top<document.querySelector('.bar').offsetHeight+4)panel.scrollIntoView({block:'start'});
+   if(rect.bottom+scrollY<=innerHeight-6)window.scrollTo(0,0);
+   else if(rect.bottom>innerHeight-10||rect.top<document.querySelector('.bar').offsetHeight+4)panel.scrollIntoView({block:'start'});
   }
  }
  function change(j,focus){
@@ -302,6 +305,7 @@ function openLab(i,arrival){
  }
  el.querySelectorAll('select[data-field]').forEach(x=>x.onchange=()=>{
   const j=Number(x.value);
+  if(i===1){s.cut=1;s.gene=0}
   s[x.dataset.field]=gem?labGemData.findIndex(row=>row[1]===x.selectedOptions[0].textContent):x.dataset.field==='drug'?2*j+s.part:j;
   s.stage=0;
   rerender('#'+x.id)
@@ -310,6 +314,7 @@ function openLab(i,arrival){
   const value=Number(x.dataset.num);
   if(s[x.dataset.pick]===value)return;
   s[x.dataset.pick]=value;
+  if(i===1){s.cut=1;s.gene=0}
   if(x.dataset.pick==='part')s.drug=s.part?3:2;
   s.stage=0;rerender('[data-num="'+value+'"]')
  });
@@ -319,15 +324,20 @@ function openLab(i,arrival){
   const j=axis?Math.floor(s.choice/3)*3+k:k*3+s.choice%3;
   if(j!==s.choice)change(j,'[data-axis="'+axis+'"][data-dose-id="'+k+'"]');
  });
- const advance=(n,impact)=>{
-  if(n===s.stage||n<0||n>s.stage+1||n>2)return;
+ const advance=(n,impact,direct=false)=>{
+  if(n===s.stage||n<0||(n>s.stage+1&&!direct)||n>2)return;
+  if(n!==2&&location.hash==='#simulate/effect/results')history.replaceState(null,'','#simulate/effect');
   s.stage=n;rerender('#rxPanel',true,impact);
  };
  el.querySelectorAll('[data-stage]').forEach(x=>x.onclick=()=>advance(Number(x.dataset.stage)));
- $('rxReset').onclick=()=>{Object.assign(s,gem?{choice:1}:labDefaults[i],{stage:0,gene:0});rerender('#rxReset',true)};
+ if($('vxDirect'))$('vxDirect').onclick=()=>advance(2,null,true);
+ $('rxReset').onclick=()=>{
+  if(location.hash==='#simulate/effect/results')history.replaceState(null,'','#simulate/effect');
+  Object.assign(s,gem?{choice:1}:labDefaults[i],{stage:0,gene:0,cut:1});rerender('#rxReset',true)
+ };
  if(s.stage)$('rxBack').onclick=()=>advance(s.stage-1);
  if(last){
-  $('rxCsv').onclick=()=>labCSVFile(i,r);
+  $('rxCsv').onclick=()=>labCSVFile(i,r,s);
   $('vxRetry').onclick=()=>advance(0);
  }else $('rxNext').onclick=()=>advance(s.stage+1);
  connectViewer(r,s,advance,change,arrival);

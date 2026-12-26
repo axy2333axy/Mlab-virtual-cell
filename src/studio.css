@@ -29,14 +29,10 @@
  .brand b{font:670 1.52rem/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.057em}
  .brand span{font-size:.94rem;letter-spacing:.035em;font-weight:500;padding-left:15px;margin-left:7px;color:#56585f;border-color:#d9dbde}
  .barend{gap:27px}
- .barend a,.barend .handout{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;font-size:.91rem;color:#27292f;font-weight:520;transition:color .2s}
+ .barend a{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;font-size:.91rem;color:#27292f;font-weight:520;transition:color .2s}
  .barend .ic{width:17px;height:17px;stroke-width:1.7;transition:transform .36s var(--spring)}
- .barend #discuss .ic{width:15px;height:15px}
  .barend a:hover{color:var(--blue)}
- .barend .handout:hover .ic{transform:translateY(2px)}
- .barend #discuss:hover .ic{transform:scale(1.12)}
  .bar:has(.uNav:not([hidden])){box-shadow:0 1px #12141e14}
- .navline:has(.uNav:not([hidden])) .handout{display:none}
  .navline:has(.uNav:not([hidden])) .barend{gap:23px}
  .navline:has(.uNav:not([hidden])) .brand span{display:none}
  .crossLink{font-weight:560;color:var(--blue)}
@@ -196,9 +192,8 @@
  .brand span{display:none}
  .brand>svg{width:32px}
  .brand b{font-size:1.32rem}
- .barend a,.barend .handout{font-size:.825rem;gap:5px}
+ .barend a{font-size:.825rem;gap:5px}
  .barend .ic{width:16px;height:16px}
- .barend #discuss .ic{width:13px}
  .scene{display:flex;flex-direction:column;min-height:0;padding:18px 0 23px}
  .sceneIntro h1{font-size:clamp(1.95rem,7.5vw,2.85rem);white-space:normal}
  .sceneIntro p{font-size:clamp(.86rem,2.5vw,1rem);margin-top:8px;letter-spacing:0}
@@ -251,7 +246,7 @@
  .barend{gap:13px}
  .navline:has(.uNav:not([hidden])) .barend{gap:10px}
  .uNav a{font-size:.765rem}
- .barend a,.barend .handout{font-size:.765rem}
+ .barend a{font-size:.765rem}
  .barend .ic{width:14px}
  .sceneIntro h1{font-size:8.7vw}
  .sceneIntro p{font-size:3.59vw}

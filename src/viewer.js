@@ -16,7 +16,7 @@ const viewIcon=key=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24">'+({
 function visualConfig(m,n){
  const ko=m.kind==='why',effect=m.kind==='effect',combo=m.kind==='compare',gem=m.kind==='gem';
  const action=ko?'关闭 '+m.label:combo?'同时加入两种物质':effect?'加入干扰素 β':'加入所选物质';
- const legend=ko?'发育方向示意，不能追踪单个细胞。':effect?'外圈每一点代表一个基因。向外表示升高，向内表示降低。':gem?'RNA 预测与表面蛋白实测是两种指标。':'外圈表示生长读数。100 与对照相当，0 表示无净增长。';
+ const legend=ko?'发育方向示意，不能追踪单个细胞。':effect?'每个点代表一个基因，点越大，干预前的表达读数越高。':gem?'RNA 预测与表面蛋白实测是两种指标。':'外圈表示生长读数。100 与对照相当，0 表示无净增长。';
  const tip=ko?'点击开关，查看预测方向':'拖到细胞上，或点按加入';
  const label=n===0?(ko?'基因正常':'处理前'):n===1?(ko?'预测方向':'模型预测'):'实测对照';
  return {ko,effect,combo,gem,action,legend,tip,label};
@@ -33,36 +33,27 @@ function pairChooser(m){
  return `<fieldset class="vxPairs rxInput"><legend>选择搭配 <small>单位 nM</small></legend>${m.pair.map((x,i)=>`<div class="vxDose"><span>${x}</span>${m.doses[i].map((v,j)=>`<button data-axis="${i}" data-dose-id="${j}" aria-pressed="${(i?m.key%3:Math.floor(m.key/3))===j}"><b>${i?j+1:'ABC'[j]}</b>${v}</button>`).join('')}</div>`).join('')}</fieldset>`;
 }
 const axisLabel=(m,key)=>m.kind==='effect'?m.genes[key]:m.kind==='compare'?labSlot(key)+' · '+m.doses[0][Math.floor(key/3)]+' ＋ '+m.doses[1][key%3]+' nM':labDrug(m.rows.find(x=>x.j===key).label);
-function dataLens(m,n,key){
- const {ko,effect,combo,gem}=visualConfig(m,n),final=n===2;
- if(!n)return '';
- if(ko){
-  const j=m.lh?0:2,datum=m.data[j];
-  return `<div class="vxAnswer"><span class="vxLabel">${m.label} 失去作用 · CellOracle</span>
+// Standalone prediction still used for drug, combination, and lineage exercises.
+function dataLens(m,key){
+ const {ko,combo,gem}=visualConfig(m,1);
+ if(ko)return `<div class="vxAnswer"><span class="vxLabel">${m.label} 失去作用 · CellOracle</span>
    <h3>${m.lh?'细胞能顺利成熟吗？':'另一条分支会增多吗？'}</h3>
    <p class="vxExpected"><b>论文预测</b>　${m.fate}。</p>
-   ${final?`<div class="vxScores">${briefValue('对照组',datum.label+'占比',labNum(datum.base,3)+'%','prior')}${briefValue('失去作用后',datum.label+'占比',labNum(datum.v,3)+'%','actual')}</div>
-    <p>${datum.label}占比增加 ${labNum(datum.v-datum.base,3)} 个百分点。成熟脊索占比${m.data[1].v<m.data[1].base?'下降':'升高'}。</p>`:
-    `<p>模型只给出方向。揭晓后，比较正常和失去作用时各类细胞的占比。</p>`}
+   <p>模型只给出方向。揭晓后，比较正常和失去作用时各类细胞的占比。</p>
    </div>`;
- }
  if(gem)return `<div class="vxAnswer"><span class="vxLabel">CellGemma · 综合第 ${m.rank} 名</span><h3>${m.label}</h3>
-  <div class="vxScores">${briefValue('预测 · RNA','GPNMB 对数变化',labSigned(m.p))}${final?briefValue('实测 · 表面蛋白','',m.obs,'actual words'):briefValue('实测 · 表面蛋白','','待揭晓','prior words')}</div>
-  <p>${final?'预测的是基因表达。实验另外检查了细胞表面有没有更多标记。':'如果 RNA 读数升高，细胞表面的同名蛋白也一定会增加吗？'}</p></div>`;
- const r=displayMetric(m,n,key),fmt=v=>effect?labSigned(v):labNum(v);
- const noun=effect?'基因':combo?'搭配':'物质',label=effect?'基因读数变化':combo?'联合生长读数':'生长读数';
+  <div class="vxScores">${briefValue('预测 · RNA','GPNMB 对数变化',labSigned(m.p))}${briefValue('实测 · 表面蛋白','','待揭晓','prior words')}</div>
+  <p>如果 RNA 读数升高，细胞表面的同名蛋白也一定会增加吗？</p></div>`;
+ const r=displayMetric(m,1,key);
+ const noun=combo?'搭配':'物质';
+ const label=combo?'联合生长读数 · '+m.label:'生长读数 · '+labDose(r.dose)+' nM';
  const opts=labOrder(m.rows,'j').map(o=>`<option value="${o.j}" ${o.j===key?'selected':''}>${axisLabel(m,o.j)}</option>`).join('');
- const diff=final?r.v-r.p:0;
- const strong=labOrder(m.rows,'p',effect)[0];
- const best=final&&labOrder(m.rows,'v',effect)[0];
- const topLabel=o=>effect?o.label:combo?labSlot(o.j):labDrug(o.label);
- const takeaway=final?(best.j===strong.j?`<b>${topLabel(best)}</b> 在预测和实测中都排第一。`:`实测${effect?'升幅最大':'读数最低'}的是 <b>${topLabel(best)}</b>，预测排第 ${labOrder(m.rows,'p',effect).indexOf(best)+1}。`):
-  `模型把 <b>${topLabel(strong)}</b> 排在第一。${effect?'实测升幅最大的也是它吗？':'实测生长最慢的也是它吗？'}`;
+ const lead=labOrder(m.rows,'p')[0];
  return `<div class="vxAnswer">
    <label class="vxChoose rxInput">查看${noun}<select id="vxInspect" aria-label="选择查看的${noun}">${opts}</select></label>
-   <div class="vxLabel">${label}${effect?' · 相对刺激前的对数差':combo?' · '+m.label:' · '+labDose(r.dose)+' nM'}</div>
-   <div class="vxScores">${briefValue('模型预测','第 '+r.rank+' / '+m.rows.length+' 名',fmt(r.p))}${final?briefValue('实验实测','第 '+r.actualRank+' / '+m.rows.length+' 名',fmt(r.v),'actual'):briefValue('实验实测','','待揭晓','prior words')}</div>
-   <p>${final?'实测'+(Math.abs(diff)<.005?'与预测接近':'比预测'+(diff<0?'低约 ':'高约 ')+labNum(Math.abs(diff),effect?2:1))+'。':''}${takeaway}</p>
+   <div class="vxLabel">${label}</div>
+   <div class="vxScores">${briefValue('模型预测','第 '+r.rank+' / '+m.rows.length+' 名',labNum(r.p))}${briefValue('实验实测','','待揭晓','prior words')}</div>
+   <p>模型把 <b>${combo?labSlot(lead.j):labDrug(lead.label)}</b> 排在第一。实测生长最慢的也是它吗？</p>
    </div>`;
 }
 function inspectShortcuts(m,n,key){
@@ -93,13 +84,15 @@ function signalControls(m,n,key){
    ${ko?'<i class="geneSwitch"></i>':'<i class="reagent'+(combo?' mixed':'')+'"></i>'}
    <b>${ko?'关闭 '+m.label:m.label}</b>${ko?'':sym('up')}</button>`;
  if(ko)return `<button class="vxDrag vxToggle" id="vxRestore" aria-label="切换正常组和失去作用组" aria-pressed="false"><i class="geneSwitch disabled"></i><b>${m.label} 已关闭 · 看正常组</b></button>`;
- if(gem)return `<div class="vxLegend">${n===1?'预测 GPNMB 基因表达':'表面蛋白实验结果'}</div>`;
+ if(gem)return '<div class="vxLegend">预测 GPNMB 基因表达</div>';
  return inspectShortcuts(m,n,key);
 }
+const usesComparison=(m,n)=>n===2||(n===1&&m.kind==='effect');
 function createViewer(r,s){
- const m=r.scene,n=s.stage,key=m.key,finish=n===2;
+ if(usesComparison(r.scene,s.stage))return comparisonBoard(r.scene,s);
+ const m=r.scene,n=s.stage,key=m.key;
  const {ko,effect,combo,action,legend,tip,label}=visualConfig(m,n);
- const readout=ko?n===2?'占全部细胞的比例':'分支方向来自论文预测':m.kind==='gem'?'原研究记录':'生长读数';
+ const readout=ko?'分支方向来自论文预测':effect?'基因表达读数':m.kind==='gem'?'原研究记录':'生长读数';
  return `<div class="vxBoard" id="rxPanel" role="region" aria-label="细胞互动模拟" data-phase="${n}" data-kind="${m.kind}" tabindex="-1">
    <div class="vxScope" id="vxScope">
     <div class="vxHead"><span class="vxState"><i></i>${m.line}<em>${label}</em></span><div class="vxTools">
@@ -113,26 +106,22 @@ function createViewer(r,s){
      <div id="vxGhost" aria-hidden="true" hidden></div>
     </div>
     <div class="vxFoot" id="vxFoot">${signalControls(m,n,key)}</div>
-    <div class="vxTip">${!n?tip:n===1&&effect?'点选外圈，查看对应基因':n===2&&!ko&&m.kind!=='gem'?'<span class="vxBlue">预测</span><span class="vxActual">实测</span>':readout}</div>
+    <div class="vxTip">${n?readout:tip}</div>
    </div>
    <div class="vxPanel">
     <div class="rxProgress" aria-label="实验进度"><span class="phaseLine" aria-hidden="true"></span>${['设置','预测','实测'].map((txt,j)=>`<button data-stage="${j}" ${n===j?'aria-current="step"':''} ${j>n+1?'disabled':''} ${j<n?'class="past"':''}><i>${j<n?sym('done'):j+1}</i> ${txt}</button>`).join('')}</div>
     <div class="vxInputs">
-     <div class="rxCap"><h2>${n?finish?'核对实验结果':'观察预测':'实验条件'}</h2>
+     <div class="rxCap"><h2>${n?'观察预测':'实验条件'}</h2>
       <button id="rxReset">${sym('reset')} 重置</button></div>
-     ${n?`<div id="vxData" aria-live="polite">${dataLens(m,n,key)}</div>`:`<div class="rxOptions">${r.controls}${combo?pairChooser(m):''}</div>`}
+     ${n?`<div id="vxData" aria-live="polite">${dataLens(m,key)}</div>`:`<div class="rxOptions">${r.controls}${combo?pairChooser(m):''}</div>`}
     </div>
     <div class="rxActions" role="group" aria-label="实验操作">${n?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
-    ${finish?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 换个条件</button>`:`<button id="rxNext" class="btn">${n?viewIcon('eye'):viewIcon(ko?'dna':'drop')} ${n?'揭晓实测':action} ${sym('right')}</button>`}</div>
+    <button id="rxNext" class="btn">${n?viewIcon('eye'):viewIcon(ko?'dna':'drop')} ${n?'揭晓实测':action} ${sym('right')}</button></div>
    </div>
   </div>
-  <div class="vxCaption"><span>${legend}</span><a href="#rxEvidence" id="vxDetails">${n===2?'查看详细对照':n?'查看预测依据':'查看输入数据'} ${sym('chevron')}</a></div>`;
+  <div class="vxCaption"><span>${legend}</span>${!n&&effect?`<button type="button" id="vxDirect">直接看三组对比 ${sym('right')}</button>`:''}<a href="#rxEvidence" id="vxDetails">${n?'查看预测依据':'查看输入数据'} ${sym('chevron')}</a></div>`;
 }
-function connectViewer(r,s,advance,change,impact){
- const m=r.scene,n=s.stage,{effect,ko,combo}=visualConfig(m,n);
- let key=m.key;
- const board=$('rxPanel'),canvas=$('vxCanvas'),foot=$('vxFoot');
- const graphics=drawSpecimen(canvas,m,n,impact);
+function bindMotion(graphics){
  const still=()=>document.body.hasAttribute('data-frozen');
  const pause=$('vxPause'),replay=$('vxReplay');
  function sync(){
@@ -146,6 +135,22 @@ function connectViewer(r,s,advance,change,impact){
  sync();
  const watch=new MutationObserver(sync);watch.observe(document.body,{attributes:true,attributeFilter:['data-frozen']});
  pause.onclick=()=>{$('motionToggle').click();sync()};
+ $('vxDetails').onclick=e=>{
+  e.preventDefault();
+  const a=$('rxEvidence');
+  a.focus({preventScroll:true});a.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});
+ };
+ if(replay)replay.onclick=()=>graphics.replay();
+ return ()=>watch.disconnect();
+}
+function connectViewer(r,s,advance,change,impact){
+ if(usesComparison(r.scene,s.stage))return bindComparison(r.scene,s,change,impact);
+ const m=r.scene,n=s.stage,{effect,ko,combo}=visualConfig(m,n);
+ let key=m.key;
+ const board=$('rxPanel'),canvas=$('vxCanvas'),foot=$('vxFoot');
+ const graphics=drawSpecimen(canvas,m,n,impact);
+ const motion=bindMotion(graphics);
+ const replay=$('vxReplay'),still=()=>document.body.hasAttribute('data-frozen');
  const tip=board.querySelector('.vxTip'),caption=tip.innerHTML,tag=board.querySelector('.vxState em'),message=tag.textContent;
  const toggle=$('vxPeek')||$('vxRestore');
  let peek=false;
@@ -154,22 +159,17 @@ function connectViewer(r,s,advance,change,impact){
   peek=on;
   board.classList.toggle('viewControl',on);
   toggle.setAttribute('aria-pressed',String(on));
-  tag.textContent=on?(ko?'基因正常':effect?'刺激前':'对照组'):message;
+  tag.textContent=on?(ko?'基因正常':'对照组'):message;
   if(ko){
    toggle.querySelector('.geneSwitch').classList.toggle('disabled',!on);
    toggle.querySelector('b').textContent=m.label+(on?' 正常 · 返回结果':' 已关闭 · 看正常组');
   }else toggle.textContent=on?'返回结果':'看对照';
-  if(on)tip.textContent=ko?'各类细胞在正常胚胎中的占比':effect?'刺激前的基因读数，变化量为 0':'未处理对照的生长读数为 100';
+  if(on)tip.textContent=ko?'各类细胞在正常胚胎中的占比':'未处理对照的生长读数为 100';
   else tip.innerHTML=caption;
   graphics.control(on);
  }
  if(toggle)toggle.onclick=()=>showControl(!peek);
  if(replay)replay.onclick=()=>{showControl(false);graphics.replay()};
- $('vxDetails').onclick=e=>{
-  e.preventDefault();
-  const a=$('rxEvidence');
-  a.focus({preventScroll:true});a.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});
- };
  function choose(id,source){
   if(!m.rows||!m.rows.some(o=>o.j===id))return;
   showControl(false);if(key===id)return;
@@ -178,11 +178,10 @@ function connectViewer(r,s,advance,change,impact){
    change(id,source==='select'?'#vxInspect':'[data-view-key="'+key+'"]');
    return;
   }
-  if(effect)s.gene=key;
-  else s.drug=key;
+  s.drug=key;
   m.key=key;
   const answer=$('vxData');
-  answer.innerHTML=dataLens(m,n,key);
+  answer.innerHTML=dataLens(m,key);
   if(source==='select')$('vxInspect').focus({preventScroll:true});
   foot.querySelectorAll('[data-view-key]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.viewKey===id)));
   graphics.inspect(key);
@@ -194,16 +193,6 @@ function connectViewer(r,s,advance,change,impact){
   const b=e.target.closest('[data-view-key]');
   if(b)choose(Number(b.dataset.viewKey),'quick');
  });
- if(effect&&n){
-  canvas.setAttribute('tabindex','0');
-  canvas.setAttribute('aria-label',canvas.getAttribute('aria-label')+' 可点选基因或按左右键切换。');
-  canvas.onkeydown=e=>{
-   if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
-   e.preventDefault();
-   choose(geneAtSlot(geneSlot(key)+(e.key==='ArrowLeft'?-1:1)),'key');
-  };
-  canvas.onclick=e=>{const id=graphics.hitGene(e);if(id!==null)choose(id,'pointer')};
- }
  if(!n){
   const pill=$('vxDose');
   pill.onclick=()=>advance(1);
@@ -254,5 +243,5 @@ function connectViewer(r,s,advance,change,impact){
    pill.ondragstart=()=>false;
   }
  }
- disposeScene=()=>{watch.disconnect();graphics.destroy()};
+ disposeScene=()=>{motion();graphics.destroy()};
 }

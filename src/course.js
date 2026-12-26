@@ -18,7 +18,8 @@ function hop(key){
  else location.hash=key;
 }
 function go(){
- const hash=location.hash.slice(1)||'home';
+ const demo=location.hash==='#simulate/effect/results';
+ const hash=demo?'simulate/effect':location.hash.slice(1)||'home';
  if(hash==='content'){$('content').focus();return}
  if(['use/estimate','simulate/estimate'].includes(hash))return location.replace('#'+hash.replace('estimate','effect'));
  if(hash==='talk')return location.replace('#seminar');
@@ -41,6 +42,11 @@ function go(){
  }else if(talking){
   view='talk';title='虚拟细胞组会讲解 · '+slide+' / 6';showTalk(slide)
  }else if(work>=0){
+  if(demo){
+   // A shared link opens the public example with the answer explicitly revealed.
+   const j=atlasData.immune.genes.indexOf('IL1B');
+   labState[work]={...labDefaults[work],stage:2,gene:Math.max(0,j)};
+  }
   view='simulate';title='动手模拟 · '+uses[work].name;openLab(work)
  }else if(simulation){
   view='insulin';title='胰岛素通路模拟';
