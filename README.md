@@ -1,6 +1,8 @@
 # Mlab 虚拟细胞研究指南
 
-[进入课程](https://axy2333axy.github.io/Mlab-virtual-cell/)　[组会讲解](https://axy2333axy.github.io/Mlab-virtual-cell/#seminar)　[六页讲义](https://axy2333axy.github.io/Mlab-virtual-cell/four-uses.pdf)
+[进入课程](https://axy2333axy.github.io/Mlab-virtual-cell/)　[动手模拟](https://axy2333axy.github.io/Mlab-virtual-cell/#uses/lab)　[组会讲解](https://axy2333axy.github.io/Mlab-virtual-cell/#seminar)　[六页讲义](https://axy2333axy.github.io/Mlab-virtual-cell/four-uses.pdf)
+
+首页可切换「研究案例」和「动手模拟」。把鼠标移到任一问题上，或直接点击粒子，就能切换示意。粒子只用于展示问题，实验结果以模拟页的数据为准。选中粒子区域后，方向键可旋转粒子，空格可暂停，回车可切换。组会演示支持左右键和触屏滑动翻页，按 Esc 返回首页。
 
 ## 四个研究问题
 
@@ -12,6 +14,8 @@
 | 发现未知效应 | [预测 50 个基因的变化](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/effect) | 按未处理时的相似程度，从别的免疫细胞推测一种细胞受干扰素 β 刺激后的反应。 |
 | 寻找新机制 | [切换 noto 和 lhx1a](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/why) | 重看 CellOracle 的发育方向预测，核对三组突变或失去功能后的细胞占比。 |
 | 预演新实验 | [比较九种浓度搭配](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/compare) | 查阅 comboFM 原研究的整对留出预测，现场计算实测名次、差距和单用参照。 |
+
+单药筛选和基因反应练习都可以先预测、再揭晓。揭晓后，切换「预测前 3」与「实测前 3」或对应的前 5 名，查看哪些候选被模型漏掉。两种排序的坐标范围相同。
 
 两项现场运算只拟合教学模型。网页没有调用 CellGemma、scGen、CellOracle 或 comboFM 的权重。实验材料来自已发表论文和公开技术报告。选例包含成功和失败的情况。网页提供的验证分数只描述这份教学数据和切分方式。
 
@@ -49,7 +53,7 @@ python tools/prepare_atlas.py /path/to/public-data
 
 ## 本地使用与维护
 
-离线使用时将 index.html、four-uses.pdf 和 art 文件夹放在一起，打开 index.html。查看文献原文需要联网。
+离线学习只需打开 index.html。需要下载讲义时，把 four-uses.pdf 放在同一目录。旧版路线图中的配图依赖 art 文件夹。查看文献原文需要联网。
 
 技术与文献页的源码在 src/overview.html、src/overview.css 和 src/overview.js。方法课内容在 src/lessons.js，运算在 src/model.js。改动后用 Node.js 在仓库根目录运行以下命令，不需要安装第三方包。
 
@@ -58,6 +62,6 @@ node build.mjs
 node check.mjs
 ```
 
-主课 index.html 和兼容旧书签的 roadmap.html 共用 src/roadmap.html、src/course.js、src/roadmap.css。四种用途和组会讲解共用 src/uses-data.js、src/uses.js 和 src/uses.css。只有 roadmap.html 载入旧课的 src/archive.html、src/roadmap.js 和 src/roadmap-data.js。guide.html、methods.html、review.html 和旧讲义保留原址，供已收藏的链接访问。
+主课 index.html 和兼容旧书签的 roadmap.html 共用 src/roadmap.html、src/course.js、src/roadmap.css。首页版式与粒子交互在 src/studio.css 和 src/studio.js。四种用途和组会讲解共用 src/uses-data.js、src/uses.js 和 src/uses.css。只有 roadmap.html 载入旧课的 src/archive.html、src/roadmap.js 和 src/roadmap-data.js。guide.html、methods.html、review.html 和旧讲义保留原址，供已收藏的链接访问。
 
 更新讲义时，从首页或组会模式打印 four-uses.pdf（六页），选择 A4 纵向，开启背景图形并关闭页眉页脚。GitHub Pages 的发布源为 main 分支根目录。

@@ -61,11 +61,29 @@ for(const name of ['four-uses','brief','roadmap']){
  assert.equal(buf.toString('ascii',0,5),'%PDF-');
 }
 console.log('四种用途、原文、交互题和讲义检查通过。');
-const sandbox={};
+const sandbox={uses:purposes};
 const {d,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError}=vm.runInNewContext(
  (await read('src/atlas.js'))+(await read('src/lab-models.js'))+
  ';({d:atlasData,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError})',sandbox);
-const leads=vm.runInNewContext((await read('src/lab-ui.js')).split('const labDefaults')[0]+';labGemData',{});
+const {leads,rankedReadout,rxScreen,rxImmune}=vm.runInNewContext(
+ (await read('src/lab-ui.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune})',sandbox);
+for(const id of ['particleField','motionToggle','chapters','useGrid'])assert(root.includes('id="'+id+'"'));
+function verifyRankings(rows,n,genes){
+ const snapshot=JSON.stringify(rows);
+ const html=rankedReadout(rows,n,genes);
+ assert(!/NaN|undefined|Infinity/.test(html));
+ assert(html.includes('id="trueRanks" hidden'));
+ const sorted=key=>Array.from(rows).sort((a,b)=>(genes?-1:1)*(a[key]-b[key])||a.j-b.j).slice(0,n);
+ const p=sorted('p'),v=sorted('v');
+ const displayed=[...html.matchAll(/data-record="(\d+)"/g)].map(m=>Number(m[1]));
+ assert.deepEqual(displayed,[...p,...v].map(r=>r.j));
+ const numbers=[...p,...v].flatMap(r=>[r.p,r.v]);
+ const range=Math.max(0,...numbers)-Math.min(0,...numbers)||1;
+ const lengths=[...html.matchAll(/;width:([\d.e+-]+)%;background:/g)].map(m=>Number(m[1]));
+ assert.equal(lengths.length,4*n);
+ lengths.forEach((size,j)=>approx(size,Math.abs(numbers[j])/range*100));
+ assert.equal(snapshot,JSON.stringify(rows),'Switching lists must not change the sample or score');
+}
 assert.deepEqual(Array.from(leads,r=>r[0]),[1,2,3,7,8]);
 assert.equal(leads.filter(r=>r[4]==='未见明显升高').length,2);
 assert(root.includes('#simulate/cellgemma'));
@@ -84,6 +102,7 @@ for(const part of [0,1]){
   assert.equal(JSON.stringify(labScreen(masked,i,part)),JSON.stringify(p));
   assert(p.every(v=>Number.isFinite(v.p)&&Number.isFinite(v.base)));
   const r=labAnswers(p,ds.growth[i]),best=labOrder(r,'v')[0];
+  verifyRankings(r,3,false);
   first+=Number(best.j===r[0].j);base+=Number(best.j===labOrder(r,'base')[0].j);wins+=Number(labError(r)<labError(r,'base'));
   if(name==='HT29'&&!part){
    assert.equal(r[0].label,'Arsenic trioxide');approx(r[0].p,68.3125337804);approx(r[0].v,41.436);
@@ -99,10 +118,18 @@ for(const [i] of d.immune.names.entries())for(const k of [1,3,5]){
  const guess=labImmune(masked,i,k);
  assert.equal(guess.length,50);assert(guess.every(r=>Number.isFinite(r.p)));
  const values=labAnswers(guess,d.immune.delta[i]);
+ verifyRankings(values,5,true);
  if(i===4&&k===3){
   assert.equal(guess[0].label,'ISG15');assert.equal(labOrder(values,'v',true)[0].label,'CXCL10');assert.equal(labHits(values,5,false),3);
  }
 }
+for(const stage of [0,1,2]){
+ for(const result of [rxScreen({line:2,part:1,stage}),rxImmune({line:4,k:3,stage})]){
+  assert.equal(result.panel.includes('id="trueRanks"'),stage===2,'Ranking by measured values requires reveal');
+  if(stage<2)assert.equal(result.csv.length,0);
+ }
+}
+console.log('138 组预测与实测排名、共同坐标范围和揭晓时机核对通过。');
 assert(d.fish.every(trial=>trial.flat().every(v=>0<v&&v<1)));
 assert(d.fish.slice(0,2).every(row=>row[2][1]>row[2][0]&&row[1][1]<row[1][0]));
 assert(d.fish[2][0][1]>d.fish[2][0][0]&&d.fish[2][1][1]<d.fish[2][1][0]);

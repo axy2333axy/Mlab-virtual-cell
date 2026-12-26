@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f9ff">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fafaf9">
 <title>虚拟细胞能做什么？四种科研用途 · Mlab</title>
 <meta name="description" content="用公开细胞数据筛选新干预物、寻找意外效应、探索调控机制、预演新实验。先看预测，再揭晓实测。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%232658ee'/%3E%3Ccircle cx='15' cy='19' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='10' r='4' fill='%2364e6d5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23191a20%22%2F%3E%3Cg%20fill%3D%22white%22%20transform%3D%22rotate(-35%2020%2020)%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2215.5%22%20ry%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%222.4%202.6%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%227.1%22%20ry%3D%224.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>/*CSS*/</style>
 </head>
-<body id="top">
+<body id="top" class="printUses" data-view="home">
 <svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="u-right" viewBox="0 0 24 24"><path d="M4.5 12H19m-6.5-6.5L19 12l-6.5 6.5"/></symbol>
 <symbol id="u-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -32,40 +32,61 @@
 <symbol id="u-reset" viewBox="0 0 24 24"><path d="M4.5 11a7.7 7.7 0 1 1 2.3 6.5M4.5 5v6h6"/></symbol>
 <symbol id="u-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
 <symbol id="u-flask" viewBox="0 0 24 24"><path d="M10 2v14a4 4 0 1 1-8 0V2M1 2h10M2 9h8m6 0v8a3 3 0 0 0 6 0V9m-7 0h8m-7 4h6"/></symbol>
+<symbol id="u-start" viewBox="0 0 24 24"><path d="M6 4.7c0-1.25 1.14-1.91 2.28-1.23l12.05 7.22a1.51 1.51 0 0 1 0 2.62L8.28 20.53C7.14 21.21 6 20.55 6 19.3Z"/></symbol>
+<symbol id="u-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="u-pause" viewBox="0 0 24 24"><path d="M8 5.5v13m8-13v13" stroke-width="3.2"/></symbol>
+<symbol id="u-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
 </defs></svg>
 <a class="skip" href="#content">跳到正文</a>
-<header class="bar"><div class="wrap navline">
- <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#66f1db"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
- <div class="barend"><a class="handout" href="four-uses.pdf" download="Mlab-虚拟细胞四种科研用途.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>组会讲义</span></a></div>
-</div></header>
+<header class="bar">
+ <div class="wrap navline">
+  <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页">
+   <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" fill="currentColor">
+    <g transform="rotate(-35 20 20)"><circle cx="38.0" cy="20.0" r="1.60"/><circle cx="36.9" cy="24.4" r="1.80"/><circle cx="33.8" cy="28.4" r="1.95"/><circle cx="29.0" cy="31.3" r="2.04"/><circle cx="23.1" cy="32.8" r="2.05"/><circle cx="16.9" cy="32.8" r="1.99"/><circle cx="11.0" cy="31.3" r="1.85"/><circle cx="6.2" cy="28.4" r="1.66"/><circle cx="3.1" cy="24.4" r="1.43"/><circle cx="2.0" cy="20.0" r="1.20"/><circle cx="3.1" cy="15.6" r="1.00"/><circle cx="6.2" cy="11.6" r="0.85"/><circle cx="11.0" cy="8.7" r="0.76"/><circle cx="16.9" cy="7.2" r="0.75"/><circle cx="23.1" cy="7.2" r="0.81"/><circle cx="29.0" cy="8.7" r="0.95"/><circle cx="33.8" cy="11.6" r="1.14"/><circle cx="36.9" cy="15.6" r="1.37"/></g>
+    <ellipse cx="20" cy="20" rx="9" ry="6.3" transform="rotate(-35 20 20)" fill="currentColor"/>
+   </svg><b>Mlab</b><span>虚拟细胞</span>
+  </a>
+  <nav class="uNav" id="chapters" aria-label="切换科研用途" hidden></nav>
+  <nav class="barend" aria-label="快捷入口">
+   <a id="swapStudy" class="crossLink" href="#simulate" hidden></a>
+   <a href="#seminar" id="discuss"><svg class="ic" aria-hidden="true"><use href="#u-start"/></svg>组会演示</a>
+   <a href="four-uses.pdf" class="handout" download="Mlab-虚拟细胞四种科研用途.pdf" aria-label="下载组会讲义 PDF"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg>下载讲义</a>
+  </nav>
+ </div>
+</header>
 <main id="content" tabindex="-1">
  <div id="home" data-view>
-  <section class="hero">
-   <div class="wrap hgroup">
-    <div class="cosmos" aria-hidden="true"><img src="art/membrane.webp" width="2200" height="1000" alt="" fetchpriority="high">
-     <svg viewBox="0 0 1100 500" class="orbits">
-      <ellipse cx="580" cy="247" rx="305" ry="128" transform="rotate(-23 580 247)" stroke-dasharray="2 6" opacity=".58"/>
-      <ellipse cx="580" cy="247" rx="364" ry="171" transform="rotate(-24 580 247)" opacity=".3"/>
-      <circle cx="580" cy="247" r="221" stroke-dasharray="1 8" opacity=".55"/>
-      <g fill="#79ebfa"><circle cx="307" cy="278" r="4"/><circle cx="855" cy="221" r="3"/><circle cx="738" cy="401" r="3"/></g>
-      <path d="M292 133h16m-8-8v16m556 209h16m-8-8v16M449 44h10m-5-5v10" opacity=".8"/>
-     </svg>
-    </div>
-    <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
-     <h1>虚拟细胞<span>能做什么？</span></h1>
-     <p>先藏起实验答案，让模型预测。再用公开数据看它发现了什么、漏掉了什么。</p>
-     <div class="heroActions"><a href="#seminar" id="discuss" class="solid"><svg class="ic" aria-hidden="true"><use href="#u-book"/></svg>开始组会讲解</a><a id="heroLab" class="outline" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a></div>
-    </div>
+  <section class="wrap scene" id="uses" aria-labelledby="homeTitle">
+   <div class="sceneIntro">
+    <h1 id="homeTitle">虚拟细胞能做什么<span>？</span></h1>
+    <p>用公开数据做一次预测，再和真实实验结果对照。</p>
    </div>
+   <div class="directory">
+    <nav class="modes" aria-label="选择学习方式">
+     <a href="#uses" data-path="case" aria-controls="useGrid" aria-current="true">研究案例</a>
+     <a href="#uses/lab" data-path="lab" aria-controls="useGrid">动手模拟</a>
+     <i aria-hidden="true"></i>
+    </nav>
+    <div id="useGrid" aria-label="四种科研用途"></div>
+   </div>
+   <figure class="kinetic" aria-label="科研用途的动态示意">
+    <canvas id="particleField" width="680" height="610" role="img" tabindex="0" aria-label="粒子示意，拖动或按方向键旋转，点击或按回车切换，按空格暂停"></canvas>
+    <figcaption>
+     <button type="button" id="motionToggle" aria-label="暂停动效" title="暂停动效"><svg class="ic" aria-hidden="true"><use href="#u-pause"/></svg></button>
+     <button type="button" id="cycleScene" title="切换示意" aria-label="细胞示意，点击切换示意"><span id="sceneNote">细胞示意　·　拖动旋转</span><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
+    </figcaption>
+   </figure>
   </section>
-  <section class="wrap useHome" id="uses">
-   <div class="cap"><div><h2>你想让模型帮你发现什么？</h2><p>选一个问题看真实研究。每种用途都有一份可以动手核对的公开数据。</p></div></div>
-   <div id="useGrid"></div>
-   <section class="kgnTry" aria-labelledby="kgnTryTitle">
-    <div class="kgnTitle"><div class="kicker">KGN　/　假设练习</div><h2 id="kgnTryTitle">研究 KGN，该从哪一步开始？</h2><p>假设用人卵巢颗粒细胞瘤来源的 KGN 细胞做研究。选一选，你手里已经有什么？</p></div>
+  <section class="wrap lower" aria-label="练习和常见问题">
+   <div class="moreLinks">
+    <button type="button" aria-controls="example" aria-expanded="false"><span>KGN 练习</span><svg class="ic" aria-hidden="true"><use href="#u-plus"/></svg></button>
+    <button type="button" aria-controls="uState" aria-expanded="false"><span>能力边界与常见问题</span><svg class="ic" aria-hidden="true"><use href="#u-plus"/></svg></button>
+   </div>
+   <section id="example" class="kgnTry" aria-labelledby="kgnTryTitle" hidden>
+    <div class="kgnTitle"><h2 id="kgnTryTitle">研究 KGN，从哪一步开始？</h2><p>以人卵巢颗粒细胞瘤来源的 KGN 细胞为例。选择手里已有的资料，看看下一步能做什么。</p></div>
     <div class="kgnBody"><div id="kgnChoices" role="group" aria-label="选择手里已有的资料"></div><div id="kgnAnswer" aria-live="polite"></div></div>
    </section>
-   <div class="uState" id="uState"></div>
+   <section class="uState" id="uState" hidden></section>
   </section>
  </div>
  <section class="wrap" id="caseView" data-view hidden></section>
@@ -73,7 +94,7 @@
  <!--LAB-->
 <!--ARCHIVE-->
 </main>
-<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span></footer>
+<footer class="wrap end"><span>© 2026 Mlab</span><a href="#home">返回首页 <svg class="ic" aria-hidden="true"><use href="#u-up"/></svg></a></footer>
 <!--ARCHIVE-UI-->
 <div id="usePrint" aria-hidden="true"></div>
 <noscript>请启用浏览器脚本，或直接阅读 <a href="four-uses.pdf">四种用途讲义</a>。</noscript>

@@ -1,7 +1,6 @@
 const useURL=u=>'#use/'+u.id;
 const labURL=u=>'#simulate/'+u.id;
 const primaryLab=u=>u.id==='screen'?'#simulate/cellgemma':labURL(u);
-const useImage=u=>`<img src="${art(u.art)}" alt="">`;
 const useType=u=>'t'+u.art;
 const talkURL=n=>n===1?'#seminar':'#seminar/'+n;
 const useSite='https://axy2333axy.github.io/Mlab-virtual-cell/';
@@ -38,15 +37,38 @@ function setKGN(i){
  $('kgnChoices').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  $('kgnAnswer').innerHTML=`<h3>${situations[i][1]}</h3><p>${situations[i][2]}</p><a class="uLink" href="${useURL(u)}">第 ${i+1} 种用途 · ${u.name} ${sym('right')}</a>`;
 }
+const labPrompts=['从 25 种候选里选出 3 种','预测 50 个基因的变化','观察基因失去作用后的变化','从 9 组搭配中挑选一组'];
+const casePrompts=['上千种物质，先试哪几种？','还会有哪些意外变化？','哪个基因可能改变细胞的去向？','两种物质怎么搭配效果更强？'];
+function setStudyPath(mode){
+ const lab=mode==='lab',grid=$('useGrid');
+ grid.dataset.path=mode;
+ document.querySelectorAll('.modes [data-path]').forEach(b=>{
+  if(mode===b.dataset.path)b.setAttribute('aria-current','true');
+  else b.removeAttribute('aria-current');
+ });
+ grid.querySelectorAll('a').forEach((a,i)=>{
+  const u=uses[i];
+  a.href=lab?labURL(u):useURL(u);
+  a.setAttribute('aria-label',(lab?'动手模拟':'研究案例')+'，'+u.name+'，'+(lab?labPrompts[i]:casePrompts[i]));
+ });
+}
 function useHome(){
- $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="uCard ${useType(u)}">
- <div class="uArt"><span>${no(i+1)}</span>${useImage(u)}</div>
- <h3>${u.name}</h3><p>${u.question}</p>
- <div class="uFoot"><span>${u.level}</span><i>${sym('right')}</i></div></a>`).join('');
+ $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="studyRow" data-idx="${i}">
+  <span class="serial">${no(i+1)}</span>
+  <h2>${u.name}</h2>
+  <span class="taskLabel" aria-hidden="true"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></span>
+  <span class="arrow">${sym('right')}</span></a>`).join('');
+ document.querySelectorAll('.modes a').forEach(b=>b.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();e.stopPropagation();
+  setStudyPath(b.dataset.path);
+  history.replaceState(null,'',b.hash);
+ }));
+ setStudyPath('case');
  $('kgnChoices').innerHTML=situations.map(([choice])=>`<button type="button">${choice}</button>`).join('');
  $('kgnChoices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setKGN(i));
  setKGN(0);
- $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>按具体任务判断，以下是教学归纳，更新于 2026 年 12 月。</p></div></div>
+ $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>不同任务的可靠程度不同。以下为 2026 年 12 月的教学归纳。</p></div></div>
  <div class="uBorders">${limits.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
  <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
 }
@@ -62,27 +84,54 @@ function caseSteps(u){
 function caseData(u){
  return `<dl class="uData">${[['至少要有',u.data],['公开资料',u.public],['如何核对',u.verify]].map(([h,s])=>`<div><dt>${h}</dt><dd>${s}</dd></div>`).join('')}</dl>`;
 }
-function useNav(i){
- return `<nav class="uNav" aria-label="四种科研用途">${uses.map((u,j)=>`<a href="${useURL(u)}" ${j===i?'aria-current="page"':''} class="${useType(u)}"><b>${no(j+1)}</b><span>${u.name}</span></a>`).join('')}</nav>`;
+function updateChapters(view,hash){
+ const nav=$('chapters'),jump=$('swapStudy'),lab=view==='simulate';
+ const enabled=lab||view==='caseView';
+ nav.hidden=jump.hidden=!enabled;
+ const brand=document.querySelector('.brand');
+ brand.href=lab?'#uses/lab':enabled?'#uses':'#home';
+ brand.setAttribute('aria-label',enabled?'Mlab 返回四种科研用途':'Mlab 虚拟细胞首页');
+ if(!enabled){$('discuss').href='#seminar';return}
+ const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
+ const u=uses[i];
+ if(!nav.childElementCount){
+  nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><b>${no(j+1)}</b><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
+ }
+ nav.querySelectorAll('a').forEach((link,j)=>{
+  link.href=lab?(hash==='simulate/cellgemma'&&j===0?primaryLab(uses[j]):labURL(uses[j])):useURL(uses[j]);
+  if(j===i)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ nav.style.setProperty('--index',i);
+ jump.href=lab?useURL(u):primaryLab(u);
+ jump.innerHTML=(lab?sym('book')+'研究案例':sym('flask')+'动手模拟');
+ $('discuss').href=talkURL(i+2);
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
  el.className='wrap '+useType(u);
- el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${talkURL(i+2)}">${sym('book')} 组会讲解</a><a class="tryLab" href="${primaryLab(u)}">${sym('flask')} 动手模拟</a></div></div>${useNav(i)}
- <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div>${useImage(u)}</header>
+ el.innerHTML=`
+ <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div></header>
  <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
  <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
  <div class="uTake">${u.lesson}</div><div class="uCite">原文　${ref(u.url,u.source)}</div></article>
- <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
- <section class="uKgn"><div class="uLabel">换成 KGN　/　教学假设</div><h2>${u.kgn}</h2><p>${u.transfer}</p><p><b>还缺什么？</b> ${u.missing}</p>
- ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
+ <div class="caseNotes">
+  <details><summary>实验步骤与所需数据</summary>
+   <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
+  </details>
+  <details><summary>换成 KGN，能做什么？</summary>
+   <section class="uKgn"><div class="uLabel">教学假设</div><h2>${u.kgn}</h2><p>${u.transfer}</p><p><b>还缺什么？</b> ${u.missing}</p>
+   ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
+  </details>
+ </div>
  <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
- <section class="uSay"><p>${u.say}</p></section>
- <div class="uBottom"><a class="uLink" href="${primaryLab(u)}">${sym('flask')} 试一试 · ${u.short}</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <section class="uSay" hidden>${sym("idea")}<p>${u.say}</p></section>
+ <div class="uBottom"><a class="uLink" href="#uses">${sym('left')} 返回四种用途</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
   $('uFeedback').innerHTML=`<b>${j===u.correct?'选对了。':'再想一下。'}</b>${u.reason}`;
+  el.querySelector('.uSay').hidden=false;
  });
 }
 function talkRows(linked=true){
@@ -92,10 +141,11 @@ function talkRows(linked=true){
 function showTalk(page){
  const i=page-2,u=uses[i],prev=page>1?talkURL(page-1):'#uses',next=page<6?talkURL(page+1):'#uses';
  const el=$('talk');
+ el.style.setProperty('--arrival',Number(el.dataset.page||1)>page?'-16px':'16px');
  el.className='wrap '+(u?useType(u):'t1');
  let body='';
  if(page===1){
-  body=`<div class="uLabel">组会讲解　/　四种科研用途</div><h1>虚拟细胞能帮我们做什么？</h1><p class="talkLead">${teachLine}</p>
+  body=`<div class="uLabel">组会演示　/　四种科研用途</div><h1>虚拟细胞能帮我们做什么？</h1><p class="talkLead">${teachLine}</p>
   <div class="talkRows">${talkRows()}</div><p class="talkFoot">点开一种用途，先看论文，再用“现场模拟”核对没给模型看的数据。</p>`;
  }else if(u){
   body=`<div class="uLabel">${no(i+1)}　${u.name}　/　${u.system}</div><h1>${u.example}</h1>
@@ -110,12 +160,13 @@ function showTalk(page){
   <div><b>还需要测什么</b><p>要说 KGN 分泌量确实改变，仍需处理组与对照组的雌二醇实测。要说经过 B 和 C，还需分别检验这两环。</p></div></div>
   <div class="talkFoot">模型能把几段已有线索连起来，提出一个尚未有人直接测过、又能用实验检验的新预测。</div>`;
  }
- el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 退出讲解</a><span>组会讲解　${page} / 6<small>按 ← → 键翻页</small></span><a href="four-uses.pdf" download>${sym('pdf')} 下载讲义</a></div>
+ el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 退出演示</a><span>组会演示　${page} / 6<small>按 ← → 键翻页</small></span><a href="four-uses.pdf" download>${sym('pdf')} 下载讲义</a></div>
  <section class="talkPaper">${body}</section>
- <nav class="talkNav" aria-label="组会翻页"><a class="subtle" href="${prev}">${sym('left')}${page===1?'返回首页':'上一页'}</a>
+ <nav class="talkNav" aria-label="组会翻页"><a class="subtle" href="${prev}">${sym('left')}${page===1?'四种用途':'上一页'}</a>
  <div>${['总览',...uses.map(x=>x.short),'总结'].map((t,n)=>`<a href="${talkURL(n+1)}" aria-label="第 ${n+1} 页 ${t}" ${n+1===page?'aria-current="page"':''}>${t}</a>`).join('')}</div>
- <a class="btn" href="${next}">${page===6?'返回首页':'下一页'}${sym('right')}</a></nav>`;
+ <a class="btn" href="${next}">${page===6?'四种用途':'下一页'}${sym('right')}</a></nav>`;
  el.dataset.page=page;
+ el.style.setProperty('--page',page);
 }
 function printUses(){
  const paper=(n,title,body,link='#seminar',cls='t1')=>`<section class="uSheet ${cls}">
@@ -145,6 +196,23 @@ function printUses(){
 function initUses(){
  useHome();
  $('usePrint').innerHTML=printUses();
+ let drag=null;
+ const talk=$('talk');
+ talk.addEventListener('touchstart',e=>{
+  drag=null;
+  if(e.touches.length!==1||e.target.closest('a,button'))return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  if(x>26&&x<innerWidth-26)drag={x,y};
+ },{passive:true});
+ talk.addEventListener('touchend',e=>{
+  if(!drag||!e.changedTouches.length)return;
+  const {clientX:x,clientY:y}=e.changedTouches[0];
+  const dx=x-drag.x,dy=y-drag.y;
+  drag=null;
+  if(Math.abs(dx)<55||Math.abs(dx)<2*Math.abs(dy))return;
+  const next=Number(talk.dataset.page)+(dx<0?1:-1);
+  if(next>=1&&next<=6)hop(talkURL(next));
+ },{passive:true});
  document.addEventListener('keydown',e=>{
   if(view!=='talk'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
   const n=Number($('talk').dataset.page);

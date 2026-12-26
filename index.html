@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f9ff">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fafaf9">
 <title>虚拟细胞能做什么？四种科研用途 · Mlab</title>
 <meta name="description" content="用公开细胞数据筛选新干预物、寻找意外效应、探索调控机制、预演新实验。先看预测，再揭晓实测。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%232658ee'/%3E%3Ccircle cx='15' cy='19' r='9' fill='%23e0f7ff'/%3E%3Ccircle cx='26' cy='10' r='4' fill='%2364e6d5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23191a20%22%2F%3E%3Cg%20fill%3D%22white%22%20transform%3D%22rotate(-35%2020%2020)%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2215.5%22%20ry%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%222.4%202.6%22%2F%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%227.1%22%20ry%3D%224.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>:root{--ink:#12233d;--text:#41546e;--muted:#62748e;--blue:#2356d9;--dark:#103da1;--line:#e0e7ef;--paper:#f5f8fc;--shadow:0 6px 23px #20376309;--accent:var(--blue);--pale:#f1f5ff;--soft:#50627f;--mint:#067f77}
 *{box-sizing:border-box}
 [tabindex="-1"]:focus{outline:none}
@@ -31,7 +31,7 @@ main:focus{outline:0}
 .wrap{width:min(1200px,90%);margin-inline:auto}
 .bar{background:white;position:relative;border-bottom:1px solid #e7edf6;z-index:10}
 body[data-view=home] .bar{border:0}
-.navline,.brand,.barend,.handout,.heroActions,.cap,.autokeep,.pickHelp,.meta,.onward a,.end,.crumb,.subtle,.btn,.solid,.outline,.dlgTop,.dlgActions,.resources,.count,.courseTitle,.controls,.step,.navtools,.navtools button,.picklabel,.categories,.categories a,.vaultTop{display:flex;align-items:center}
+.navline,.brand,.barend,.handout,.cap,.autokeep,.pickHelp,.meta,.onward a,.end,.crumb,.subtle,.btn,.dlgTop,.dlgActions,.resources,.count,.courseTitle,.controls,.step,.navtools,.navtools button,.picklabel,.categories,.categories a,.vaultTop{display:flex;align-items:center}
 .navline,.cap,.meta,.end,.dlgTop,.dlgActions,.count,.navtools,.controls,.picklabel,.vaultTop{justify-content:space-between}
 .navline{height:66px;gap:30px}
 .brand{gap:9px;white-space:nowrap;color:var(--ink)}
@@ -39,28 +39,15 @@ body[data-view=home] .bar{border:0}
 .brand>svg{width:42px}
 .brand span{font-size:1.04rem;font-weight:650;line-height:1.15;border-left:1px solid #d7e0eb;padding-left:16px;margin-left:6px;letter-spacing:.03em}
 .barend{gap:16px}
-.handout,.outline,.solid,.subtle,.btn,.pickHelp{justify-content:center;gap:9px;font-size:.94rem;font-weight:600;white-space:nowrap}
+.handout,.subtle,.btn,.pickHelp{justify-content:center;gap:9px;font-size:.94rem;font-weight:600;white-space:nowrap}
 .handout{border:1px solid #d5deed;padding:8px 16px;border-radius:10px;line-height:1.5;color:#243958;background:#fff}
 .handout:hover{background:#f1f6ff;border-color:#adc5ed}
-.hero{background:#07162f;position:relative;overflow:hidden;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 47% 100%,#14346c66,transparent 72%),linear-gradient(85deg,#091834,#091b3d 52%,#07162f);z-index:-2}
-.hgroup{display:flex;align-items:center;min-height:clamp(324px,24vw,371px);position:relative}
-.cosmos{height:109%;width:auto;aspect-ratio:2.2;position:absolute;z-index:-1;left:75%;transform:translateX(-52%);pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 21%,#000 79%,transparent)}
-.cosmos img,.orbits{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
-.orbits{stroke:#8ad7ff;fill:none;stroke-width:1.4;transform-origin:53% 50%}
-.copy{padding:36px 0;color:#fff;max-width:54%}
+
 .kicker{display:flex;align-items:center;gap:13px;font:650 .77rem/1.55 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#82e4f2}
 .kicker:before{content:"";width:30px;height:2px;background:currentColor;border-radius:2px}
-.copy h1{font-size:clamp(2.45rem,4vw,3.54rem);letter-spacing:.01em;line-height:1.27;margin:13px 0;font-weight:750}
-.copy h1 span{color:#9bdeff;background:linear-gradient(108deg,#c0dcff 5%,#7fe7f7);background-clip:text;-webkit-text-fill-color:transparent}
-.copy p{color:#c2d5ee;font-size:clamp(1rem,1.25vw,1.115rem);max-width:29em;line-height:1.85}
-.heroActions{gap:16px;margin-top:25px;flex-wrap:wrap}
-.solid,.outline,.btn,.subtle{min-height:46px;border-radius:10px;padding:10px 20px;transition:background .16s,box-shadow .16s,transform .16s}
-.solid{background:#fbfdff;color:#102b5b;box-shadow:0 3px 20px #09295d30}
-.solid:hover{background:#e5f5ff;transform:translateY(-2px)}
-.solid .ic{color:#2156cd;font-size:1.12rem}
-.outline{background:#cce9ff0a;color:#e6f5ff;border:1px solid #c2d8ff5c}
-.outline:hover{background:#ffffff1c}
+
+.btn,.subtle{min-height:46px;border-radius:10px;padding:10px 20px;transition:background .16s,box-shadow .16s,transform .16s}
+
 .path{padding-block:38px 42px;scroll-margin-top:12px}
 .cap{gap:12px;align-items:center;margin-bottom:23px}
 .cap p{color:var(--muted);margin-top:5px;font-size:.97rem}
@@ -235,15 +222,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
  #content > [data-view]:not([hidden]),.stepBody,.summary,dialog[open]{animation:show .24s ease-out both}
  @keyframes show{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
- .orbits{animation:arc 25s ease-in-out infinite alternate}
- @keyframes arc{0%{transform:rotate(-7deg)}100%{transform:rotate(9deg)}}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
 @media screen and (max-width:1120px){
- .wrap{width:92%}.hero .wrap{width:90%}.topics{gap:12px}.txt{padding:7px 15px 16px}.txt h3{font-size:1.15rem}.txt p{font-size:.905rem}
+ .wrap{width:92%}.topics{gap:12px}.txt{padding:7px 15px 16px}.txt h3{font-size:1.15rem}.txt p{font-size:.905rem}
  .idMark{font-size:.7rem;left:11px;top:8px}
- .copy p{max-width:25em}
- .cosmos{left:76%;height:100%}
  .workspace{grid-template-columns:236px minmax(0,1fr);gap:16px}
  #courseNav{padding:17px 12px 14px}.step{font-size:.9rem;padding-inline:10px;gap:9px}
  #steps:before{left:23px}.step>.ic{font-size:.78rem}
@@ -256,10 +239,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media screen and (max-width:930px){
  .navline{height:66px;gap:14px}.brand>svg{width:35px}.brand b{font-size:1.32rem}.brand span{font-size:.92rem;padding-left:10px;margin-left:2px}
  .handout{font-size:.86rem}.handout{padding:7px 12px}
- .hgroup{min-height:300px}.copy{padding:32px 0;max-width:55%}.copy h1{font-size:2.35rem}
- .kicker{font-size:.71rem}.copy p{max-width:21em;font-size:.98rem}
- .solid,.outline{min-height:43px;padding:9px 15px;font-size:.88rem;gap:7px}
- .heroActions{gap:11px;margin-top:20px}
+ .kicker{font-size:.71rem}
  .path{padding-block:30px}.cap{margin-bottom:18px}.cap h2{font-size:1.48rem}
  .topics{gap:10px}
  .topics a{border-radius:16px}
@@ -279,15 +259,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .quizPanel,.shelf,.extra{padding:23px 24px}th,td{font-size:.91rem;padding:12px}
 }
 @media screen and (max-width:760px){
- .wrap,.hero .wrap{width:min(91%,615px)}.navline{height:62px}
+ .wrap{width:min(91%,615px)}.navline{height:62px}
  .bar{z-index:15}.brand{gap:8px}.brand span{display:none}
  .handout{font-size:.82rem;gap:6px;padding:7px 10px}
- .hgroup{min-height:271px}.cosmos{left:83%;height:79%;top:7%;mask-image:linear-gradient(90deg,transparent 22%,#000 48%,#000 80%,transparent);opacity:.88}
- .copy{max-width:100%;padding-block:34px}.copy h1{font-size:clamp(1.56rem,5.44vw,2.15rem);letter-spacing:0;margin:10px 0 12px}
- .copy p{font-size:.92rem;line-height:1.72;max-width:61%}.copy h1,.copy p{text-shadow:0 2px 9px #0d2343a3}
- .copy h1 span{text-shadow:none}.kicker{font-size:.65rem;letter-spacing:.14em;gap:8px}
+ .kicker{font-size:.65rem;letter-spacing:.14em;gap:8px}
  .kicker:before{width:19px}
- .heroActions{gap:12px;margin-top:22px}.solid,.outline{font-size:.86rem;padding:9px 14px;min-height:42px}
  .path{padding-block:26px}.cap{margin-bottom:15px;align-items:flex-start}
  .cap h2{font-size:1.34rem}.cap p{font-size:.87rem;margin-top:3px}.autokeep{display:none}
  #state{min-height:30px}.pickHelp{font-size:.82rem;gap:5px}
@@ -352,17 +328,12 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .chooser img{width:52px}.dlgTop h2{font-size:1.17rem}.dlgActions button,.dlgActions a{font-size:.9rem;padding:9px 13px}
 }
 @media screen and (max-width:490px){
- .cosmos{left:87%;height:64%;top:10%;opacity:.78;mask-image:linear-gradient(90deg,transparent 18%,#000 44%,#000 78%,transparent)}
- .hgroup{min-height:0}.copy{padding-block:28px}.copy h1{font-size:clamp(1.41rem,5.95vw,1.82rem)}.copy p{max-width:60%;font-size:.875rem}
- .heroActions{margin-top:19px;gap:10px}.solid,.outline{padding:9px 12px;font-size:.815rem;gap:6px}
  .topics a{grid-template-columns:97px minmax(0,1fr)}
  .topics figure img{width:113%}
  .txt{padding-right:40px;padding-left:14px}.txt p{font-size:.845rem}
  #state{align-self:flex-start}
 }
 @media screen and (max-width:375px){
- .heroActions{gap:7px}.solid,.outline{gap:5px;font-size:.765rem;padding:8px 9px}
- .copy h1{font-size:1.34rem}.copy p{font-size:.84rem}.cosmos{left:88%;height:59%;top:13%}
  .topics a{grid-template-columns:81px minmax(0,1fr)}
  .txt{padding:12px 33px 12px 11px}.txt p{font-size:.805rem}.meta i{right:8px;width:23px;height:23px}
  .cap{gap:6px}.cap p{font-size:.795rem}.cap h2{font-size:1.18rem}.pickHelp{font-size:.76rem}
@@ -402,8 +373,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #choices button{font-size:.82rem}
  #demoData b{font-size:.94rem}
  #answer{padding:12px}
- .cosmos{mask-image:radial-gradient(ellipse 41% 51% at 52% 50%,#000 60%,transparent 100%)}
- .hero .copy{width:100%}
 }
 @media screen and (max-width:375px){
  .tryIt img{width:36px}
@@ -443,9 +412,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .pathActions,.pathActions #state,.benchHead,.clockLine,.sceneKey,.traceKey,.benchReset,.benchReset button,.mechanism,.timeline,.labModes a,.clockLine>span,.sceneKey span,.traceKey span{display:flex;align-items:center;gap:10px}
 .pathActions{flex-wrap:wrap;flex:none;justify-content:flex-end;gap:21px}
 .pathActions #plan{white-space:nowrap;color:var(--blue);display:flex;align-items:center;gap:6px;font-size:.91rem;font-weight:600}
-#heroLab{background:#c0f9f1;color:#093450}
-#heroLab:hover{background:white}
-#heroLab .ic{color:#05776a}
 .cellLab{padding:34px 0 54px}
 .cellLab .kicker{color:#1a63b3;letter-spacing:.115em}
 .benchHead{justify-content:space-between;margin-bottom:24px}
@@ -616,49 +582,19 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 
 /* Research questions and seminar */
 #usePrint{display:none}
-#discuss{background:#b9f6ee;color:#103450}
-#discuss .ic{color:#08786d}
-#discuss:hover{background:white}
-#heroLab{background:#cce9ff0a;color:#f3f8ff}
-#heroLab:hover{background:#ffffff1c}
-#heroLab .ic{color:#aaddff}
-.useHome{padding-block:34px 42px;scroll-margin-top:14px}
-.uLink,.uBar a,.uLabel,.uFoot,.uStoryHead,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
+.uLink,.uBar a,.uLabel,.uStoryHead,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
 .uLink{font-size:.94rem;font-weight:600;width:fit-content}
-#useGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.uCard{border:1px solid #dce5f0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 92% -12%,var(--pale),transparent 68%),#fff;box-shadow:var(--shadow);border-radius:20px;padding:20px 23px;position:relative;overflow:hidden;isolation:isolate;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
-.uArt{height:64px;display:flex;align-items:flex-start}
-.uArt span,.uNav b,.uBriefRow span{font:680 .9rem/1.4 system-ui,sans-serif;color:var(--strong);letter-spacing:.05em}
-.uArt span{background:var(--pale);padding:5px 11px;border-radius:9px}
-.uArt img{width:45%;object-fit:contain;height:95px;position:absolute;right:3%;top:0;transition:transform .32s}
-.uCard h3{font-size:clamp(1.22rem,1.65vw,1.46rem);letter-spacing:0;margin-bottom:7px}
-.uCard p{color:#50637d;font-size:.945rem;line-height:1.6;flex:1}
-.uFoot{margin-top:18px;justify-content:space-between;color:var(--strong);font-size:.84rem;font-weight:650}
-.uFoot i{display:grid;place-items:center;width:32px;height:32px;background:var(--pale);border-radius:50%;transition:background .25s,color .25s;font-size:1rem}
-@media(hover:hover){
- .uCard:is(:hover,:focus-visible){transform:translateY(-4px);border-color:color-mix(in srgb,var(--strong) 36%,white);box-shadow:0 15px 30px #24467511;color:var(--ink)}
- .uCard:is(:hover,:focus-visible) img{transform:rotate(-5deg) scale(1.07)}
- .uCard:is(:hover,:focus-visible) i{background:var(--strong);color:white}
-}
-.kgnTry{margin:32px 0 40px;display:grid;grid-template-columns:36% 1fr;gap:5%;background:linear-gradient(105deg,#0c234a,#142e5c);border-radius:22px;padding:32px 36px;color:white;align-items:center}
+.uBriefRow span{font:680 .9rem/1.4 system-ui,sans-serif;color:var(--strong);letter-spacing:.05em}
+.kgnTry{display:grid;grid-template-columns:36% 1fr;gap:5%;align-items:center}
 .kgnTry h2{font-size:1.5rem;margin:10px 0}
-.kgnTry p{color:#c5d6ed;line-height:1.75;font-size:.965rem}
-.kgnTry .kicker{letter-spacing:.07em}
+.kgnTry p{line-height:1.75;font-size:.965rem}
 #kgnChoices{display:flex;flex-wrap:wrap;gap:9px}
-#kgnChoices button{border-radius:9px;font-size:.9rem;padding:8px 14px;background:#ffffff0a;border:1px solid #ffffff3b}
-#kgnChoices button:hover{background:#ffffff20}
-#kgnChoices button[aria-pressed=true]{background:#adefe6;color:#0e384d;font-weight:680}
+#kgnChoices button{font-size:.9rem;padding:8px 14px}
 #kgnAnswer h3{font-size:1.15rem;margin:17px 0 4px}
-#kgnAnswer a{color:#8de6ed;margin-top:10px}
+#kgnAnswer a{margin-top:10px}
 .uBorders{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:27px}
 .uBorders h3{display:flex;align-items:center;gap:9px;font-size:1.08rem}
-.uBorders h3:before{content:"";height:10px;width:10px;border-radius:50%;background:#139588}
-.uBorders>div:nth-child(2) h3:before{background:#466ce2}
-.uBorders>div:nth-child(3) h3:before{background:#c48023}
-.uBorders>div:nth-child(4) h3:before{background:#cb5873}
 .uBorders p{margin-top:7px;font-size:.95rem}
-.uQAs{background:white;padding:3px 24px;border-radius:16px;border:1px solid var(--line)}
-.uQAs details:first-child{border:none}
 .uQAs p{max-width:65em}
 .pathActions{gap:16px}
 #state{order:3}
@@ -668,32 +604,37 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 #caseView,#talk{padding-bottom:40px}
 .uBar{justify-content:space-between;height:68px;font-size:.928rem}
 .uBar a{font-weight:580}
-.uBar a:first-child{color:#476184}
-.uNav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:white;border-radius:15px;padding:5px;border:1px solid var(--line)}
-.uNav a{color:#485d7c;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:10px;gap:11px;font-weight:620}
-.uNav a[aria-current],.uNav a:hover{background:var(--pale);color:var(--strong)}
-.uNav a[aria-current]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--strong) 26%,transparent)}
-.uNav b{font-size:.84rem}
+.uBar a:first-child{color:var(--text)}
+.uNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:100%;width:clamp(525px,52vw,716px);position:relative}
+.uNav a{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:.93rem;font-weight:540;white-space:nowrap;transition:color .23s}
+.uNav b{font:460 .78rem/1.2 "SFMono-Regular",Consolas,monospace;letter-spacing:.035em;color:inherit}
+.uNav a[aria-current],.uNav a:hover{color:var(--ink)}
+.uNav a[aria-current] b{color:var(--blue)}
+.uNav i{position:absolute;bottom:0;left:0;width:25%;height:2px;transform:translateX(calc(100% * var(--index,0)));transition:transform .41s var(--ease)}
+.uNav i:before{position:absolute;inset:0 13%;content:"";background:var(--ink)}
+.navShort{display:none}
+.uHeadline>div,.rxHeader>div{min-width:0}
+.uHeadline,.rxHeader{position:relative;isolation:isolate}
 .uHeadline{display:flex;justify-content:space-between;gap:28px;align-items:center;margin:32px 0 25px}
 .uLabel{color:var(--strong);font-size:.9rem;font-weight:670;letter-spacing:.045em;gap:11px}
 .uHeadline h1,.talkPaper h1{font-size:clamp(1.8rem,2.7vw,2.4rem);margin:6px 0 10px}
 .uHeadline p{font-size:1.065rem;max-width:48em;line-height:1.77}
 .uHeadline img{height:141px;width:18%;object-fit:contain;margin-right:2%}
-.uStory,.uPair section,.uKgn,.uCheck,.talkPaper{padding:clamp(22px,2.5vw,35px);border:1px solid var(--line);background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+.uStory,.uPair section,.uKgn,.uCheck,.talkPaper{padding:clamp(22px,2.5vw,35px);border:1px solid var(--line);background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
 #caseView h2{font-size:1.39rem;line-height:1.45;letter-spacing:0}
 .uStoryHead,.uBar,.uBottom,.talkNav,.talkSource{justify-content:space-between}
 .uStoryHead>span{color:var(--strong);font-size:.95rem;background:var(--pale);padding:5px 13px;border-radius:8px;font-weight:630}
 .uStory h2,.uKgn h2,.uCheck h2{margin-top:6px}
 .uTriplet{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0}
-.uTriplet section{padding:0 clamp(16px,2.1vw,31px);border-left:1px solid #e4eaf2}
+.uTriplet section{padding:0 clamp(16px,2.1vw,31px);border-left:1px solid var(--line)}
 .uTriplet section:first-child{border:none;padding-left:0}
 .uTriplet section:last-child{padding-right:0}
-.uTriplet h3{font-size:1.01rem;display:flex;gap:9px;align-items:center;color:#4c617e;margin-bottom:10px}
-.uTriplet section:nth-child(2) h3{color:#2c57cb}
-.uTriplet section:nth-child(3) h3{color:#03796e}
+.uTriplet h3{font-size:1.01rem;display:flex;gap:9px;align-items:center;color:var(--text);margin-bottom:10px}
+.uTriplet section:nth-child(2) h3{color:var(--blue)}
+.uTriplet section:nth-child(3) h3{color:var(--mint)}
 .uTriplet p,.uKgn p,.uSteps p,.uData dd{line-height:1.82}
-.uTake,.talkFoot{color:#1d446f;background:#eff5ff;padding:13px 18px;border-radius:11px;font-weight:550}
-.uCite{font-size:.87rem;margin-top:13px;color:#667b98}
+.uTake,.talkFoot{color:var(--ink);background:var(--pale);padding:13px 18px;border-radius:11px;font-weight:550}
+.uCite{font-size:.87rem;margin-top:13px;color:var(--muted)}
 .uPair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
 .uSteps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:15px}
 .uSteps li{display:flex;gap:15px}
@@ -702,19 +643,19 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .uData{margin-top:20px;display:grid;gap:15px}
 .uData>div{display:grid;grid-template-columns:4.3em auto;gap:15px}
 .uData dt{color:var(--strong);font-weight:620}
-.uKgn{background:linear-gradient(107deg,var(--pale),white);border:none}
+.uKgn{background:linear-gradient(107deg,var(--pale),var(--surface));border-color:rgb(var(--tone)/.15)}
 .uKgn p{margin-top:10px}
 .uKgn aside{margin-top:14px;border-left:3px solid var(--strong);padding-left:16px}
 .uKgn aside p{margin-top:4px}
 .uCheck{margin:20px 0}
 #uChoices{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-#uChoices button{border-radius:10px;border:1px solid #d1ddec;padding:10px 18px;font-size:1rem}
+#uChoices button{border-radius:10px;border:1px solid var(--line);padding:10px 18px;font-size:1rem}
 #uChoices button:hover{border-color:var(--strong)}
-#uChoices button.uYes{color:#006753;background:#ecfcf7;border-color:#56bf9b}
-#uChoices button.uNo{color:#93451f;background:#fff4ed;border-color:#ecae77}
+#uChoices button.uYes{color:#005845;background:#edfaf5;border-color:#71b9a4}
+#uChoices button.uNo{color:#8f431c;background:#fff5ed;border-color:#d68f68}
 #uFeedback:not(:empty){margin-top:12px}
-.uSay{background:#102851;border-radius:16px;padding:21px 28px}
-.uSay p{color:#f4f8fe;font-size:1.08rem;margin:0}
+.uSay{background:var(--pale);border:1px solid rgb(var(--tone)/.23);border-radius:16px;padding:21px 28px;display:flex;gap:14px;align-items:center}
+.uSay .ic{color:var(--strong);font-size:1.28rem}.uSay p{color:var(--ink);font-size:1.08rem;margin:0}
 .uBottom{margin-top:25px;gap:15px}
 .uBottom .btn{margin-left:auto}
 .talkPaper{border-radius:22px;box-shadow:0 15px 40px #2139740b;padding:clamp(25px,3.25vw,52px);position:relative;overflow:hidden}
@@ -722,25 +663,25 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .talkLead{font-size:clamp(1.08rem,1.45vw,1.28rem);line-height:1.7}
 .talkRows,.talkPoints{margin:21px 0}
 .uBriefRow{display:grid;grid-template-columns:2em 7.2em 1fr 1.14fr 22px;gap:14px;align-items:center;padding:14px 6px;border-top:1px solid var(--line);font-size:clamp(1rem,1.3vw,1.145rem);color:var(--ink)}
-.uBriefRow:hover{background:linear-gradient(90deg,#fff,var(--pale))}
+.uBriefRow:hover{background:linear-gradient(90deg,transparent,var(--pale));color:var(--ink)}
 .uBriefRow b,.uBriefRow .ic{color:var(--strong)}
 .uBriefRow p{font-size:.95em}
 .talkFoot{background:var(--pale);font-size:1.07rem}
 .talkPoints>div{display:grid;grid-template-columns:7em 1fr;column-gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:clamp(1.04rem,1.45vw,1.25rem);line-height:1.7}
 .talkPoints>div:last-child{padding-bottom:0}
-.talkPoints b{color:#4b6583}
-.talkPoints>div:nth-child(2) b{color:#2959ce}
-.talkPoints>div:last-child b{color:#007966}
-.talkPoints p{color:#263e5c}
+.talkPoints b{color:var(--text)}
+.talkPoints>div:nth-child(2) b{color:var(--blue)}
+.talkPoints>div:last-child b{color:var(--mint)}
+.talkPoints p{color:var(--text)}
 .talkSource{margin-top:19px;font-size:.9rem}
 .talkNav{margin-top:22px}
-.talkNav>div a{font-size:.9rem;font-weight:600;color:#526985;padding:6px 13px;border-radius:8px}
-.talkNav>div a[aria-current]{background:#204fae;color:white}
-.talkNav>div a:hover{background:#e7eefc;color:#143099}
-.uChain{margin:20px 0;align-items:center;justify-content:center;padding:19px 8px;border-radius:12px;background:#f2f7ff;color:#3870c6;gap:3%}
-.uChain b{color:#1c437c;font-size:1.13rem}
+.talkNav>div a{font-size:.9rem;font-weight:600;color:var(--text);padding:6px 13px;border-radius:8px}
+.talkNav>div a[aria-current]{background:var(--ink);color:white}
+.talkNav>div a:hover{background:var(--pale);color:var(--strong)}
+.uChain{margin:20px 0;align-items:center;justify-content:center;padding:19px 8px;border-radius:12px;background:var(--pale);color:var(--strong);gap:3%}
+.uChain b{color:var(--ink);font-size:1.13rem}
 @media screen and (max-width:1120px){
- #useGrid{gap:12px}.uCard{padding:17px}.uArt{height:60px}.uArt img{height:85px}
+ #useGrid{gap:12px}.uCard{padding:17px}.uArt{height:60px}
  .uBorders{gap:20px}.kgnTry{grid-template-columns:33% 1fr;gap:4%;padding:26px}
  .kgnTry h2{font-size:1.28rem}
  #kgnChoices button{font-size:.84rem;padding:8px 10px}
@@ -751,12 +692,10 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media screen and (max-width:960px){
  .navline{gap:14px}
  .handout{font-size:.865rem}
- #useGrid,.uBorders{grid-template-columns:repeat(2,1fr)}
- .uArt{height:45px}.uArt img{height:98px;width:30%;top:-2%;right:2%}
+ .uBorders{grid-template-columns:repeat(2,1fr)}
+ .uArt{height:45px}
  .uFoot{margin-top:10px}
- .uCard p{margin-top:3px}
  .kgnTry{grid-template-columns:1fr;gap:18px}
- .uNav a{font-size:.94rem;gap:7px}
  .uTriplet p,.uKgn p,.uSteps p,.uData dd{font-size:.93rem}
  .uData>div{gap:3px;display:block}
  .uPair section{padding:19px}
@@ -770,16 +709,12 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .uBorders{gap:15px}
  .uBorders h3{font-size:.99rem}
  .uBorders p{font-size:.87rem;margin-top:5px}
- .uQAs{padding:2px 16px}
  .uCard{padding:13px 14px;border-radius:15px}
- .uArt{height:55px}.uArt span{font-size:.75rem;padding:4px 8px}
- .uArt img{height:75px;width:51%;right:0;top:0}
- .uCard h3{font-size:1.06rem;line-height:1.5;margin-bottom:3px}
- .uCard p{font-size:.87rem}.uFoot{font-size:.75rem;gap:3px}
- .uFoot i{width:24px;height:24px;font-size:.82rem}
+ .uArt{height:55px}
+ .uFoot{font-size:.75rem;gap:3px}
  .kgnTry{margin:21px 0 26px;padding:21px;border-radius:17px;gap:14px}
  .kgnTry h2{font-size:1.19rem;margin:7px 0}
- .kgnTry p{font-size:.895rem}.kgnTry .kicker{font-size:.73rem}
+ .kgnTry p{font-size:.895rem}
  #kgnChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #kgnChoices button{text-align:center;padding:8px 4px;font-size:.83rem}
  #kgnAnswer h3{font-size:1.05rem}.uLink{font-size:.865rem}
@@ -788,16 +723,17 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #path .pathActions #state:only-child,#path .pathActions #state:not(:has(.pickHelp)){display:none}
  #path .pathActions #state{min-height:0;align-self:center}
  .uBar{height:55px;font-size:.83rem}
- .uNav{gap:5px;grid-template-columns:repeat(2,1fr);padding:4px;border-radius:12px}
- .uNav a{font-size:.84rem;padding:8px 4px;gap:6px}
- .uNav b{font-size:.73rem}
+ .uBottom{display:flex;justify-content:space-between}
+ .uBottom .uLink{font-size:.85rem}
+ .uBottom .btn{font-size:.86rem;padding:9px 14px}
+ .uSay .ic{display:none}
  .uHeadline{margin:20px 0 18px}.uHeadline img{display:none}
  .uLabel{font-size:.78rem;gap:8px}
  .uHeadline h1,.talkPaper h1{font-size:1.45rem;line-height:1.44;margin:6px 0}
  .uHeadline p,.talkLead,.talkFoot,.uSay p{font-size:.96rem}
  .uStory,.uPair section,.uCheck,.uKgn,.uSay,.talkPaper{padding:18px;border-radius:15px}
  #caseView h2{font-size:1.15rem}
- .uStoryHead,.uBottom,.talkSource{display:block}
+ .uStoryHead,.talkSource{display:block}
  .uStoryHead>span{font-size:.8rem;margin-top:8px;display:inline-block;padding:3px 10px}
  .uTriplet,.uPair{display:grid;grid-template-columns:1fr;margin:14px 0;gap:14px}
  .uTriplet section{padding:13px 0 0;border:0;border-top:1px solid var(--line)}
@@ -811,34 +747,38 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .uCheck{margin:14px 0}
  #uChoices{gap:9px;flex-direction:column}
  #uChoices button,#uFeedback{font-size:.9rem}
- .uBottom>.btn,.talkSource .uLink{margin-top:15px}
+ .talkSource .uLink{margin-top:15px}
  .talkPaper{padding:24px 18px 17px}
  .uBriefRow{grid-template-columns:1.6em 1fr 1em;gap:3px 6px;padding:10px 0}
  .uBriefRow div,.uBriefRow p{grid-column:2/4;font-size:.89rem}
- .uBriefRow .ic{grid-column:3;grid-row:1}
+ .uBriefRow .ic{grid-column:3;grid-row:1;width:1em;height:1em}
  .talkPoints,.talkRows{margin:15px 0}
  .talkPoints>div{display:block;padding:12px 0;font-size:.95rem}
  .talkPoints p{margin-top:4px}
  .uChain{gap:1.5%;padding:14px 2px;margin:14px 0}
  .uChain b{font-size:.8rem}.uChain .ic{width:13px}
- .talkNav{background:#f5f8fc;padding:12px 0;margin-top:8px}
+ .talkNav{background:var(--surface);padding:12px 0;margin-top:8px}
  .talkNav>div a{width:15px;padding:0 2px;height:40px;display:flex;align-items:center;justify-content:center;font-size:0}
  .talkNav>div a[aria-current],.talkNav>div a:hover{background:none}
- .talkNav>div a:after{content:"";width:9px;height:9px;background:#acbbd6;border-radius:100%}
- .talkNav>div a[aria-current]:after{background:#2156cd}
+ .talkNav>div a:after{content:"";width:9px;height:9px;background:#565777;border-radius:100%}
+ .talkNav>div a[aria-current]:after{background:var(--strong)}
  .talkNav .subtle,.talkNav .btn{font-size:.8rem;padding:8px;min-height:40px;gap:4px}
  #talk{padding-bottom:8px}
 }
+@media screen and (max-width:510px){
+ .uBottom{display:grid;grid-template-columns:1fr}
+ .uBottom .btn{width:100%;margin:0}
+}
 @media screen and (max-width:400px){
- #useGrid{gap:9px}.uCard{padding:11px}.uCard h3{font-size:.98rem}.uCard p{font-size:.82rem}.uFoot{font-size:.71rem}.uArt{height:48px}.uArt img{height:65px}
+ #useGrid{gap:9px}.uCard{padding:11px}.uFoot{font-size:.71rem}.uArt{height:48px}
  .talkNav>div a{width:11px;padding:0 1px}
  .uBar{font-size:.77rem}.uBar a{gap:3px}.uChain b{font-size:.73rem}
  .kgnTry{padding:17px}
 }
 @media screen{
  body[data-view=talk]>.bar,body[data-view=talk]>.end{display:none}
- body[data-view=talk]{background:linear-gradient(135deg,#eaf2ff,#f3f6fc 52%,#e4ecfc);min-height:100vh}
- #talk .uBar span{color:#51698a;font-size:.92rem}
+
+ #talk .uBar span{color:var(--text);font-size:.92rem}
  #talk .uBar small{margin-left:20px;font-size:.85rem}
  .uData>div{padding-block:8px}
  .uHeadline p{max-width:51em}
@@ -864,7 +804,47 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .talkPaper{min-height:clamp(450px,calc(100vh - 195px),680px)}
  .talkPaper .talkPoints{margin-block:clamp(17px,2.55vh,26px)}
 }
-.talkPoints>div:last-child strong,.uTriplet section:last-child strong,.pdfEvidence p:last-child strong{color:#04766b}
+.talkPoints>div:last-child strong,.uTriplet section:last-child strong{color:var(--mint)}
+.pdfEvidence p:last-child strong{color:#04766b}
+@media screen{
+ .printUses .btn{color:white;background:var(--ink);border-radius:30px;box-shadow:none;transition:filter .25s,transform .3s var(--spring)}
+ .printUses .btn:hover{filter:brightness(1.09);transform:translateY(-1px)}
+ .printUses .btn:active{transform:scale(.96)}
+ .printUses .subtle{background:var(--surface);border-color:var(--line);color:var(--text)}
+ .printUses .subtle:hover{background:var(--well);color:var(--ink)}
+ .printUses .uBriefRow{transition:padding .24s var(--ease),background .24s}
+ .printUses .uBriefRow:hover{padding-inline-start:13px}
+ .printUses .uTriplet strong,.printUses .talkPoints strong{font-weight:700}
+ .uStory,.talkPaper{background:var(--surface)}
+ .uTriplet h3{font-size:1.055rem}
+ #uChoices button{background:var(--well);transition:background .25s,border-color .25s}
+
+ .talkPaper:before{height:2px;background:var(--blue);width:calc(var(--page,1) / 6 * 100%);transition:width .4s var(--ease)}
+ .talkPaper{box-shadow:none}
+ .uHeadline .caseStart,.talkSource .tryLab{background:var(--ink);color:#fff;padding:11px 20px;border-radius:27px;transition:background .25s,transform .35s var(--spring)}
+ .uHeadline .caseStart:hover,.talkSource .tryLab:hover{box-shadow:none;background:var(--blue);transform:translateY(-1px)}
+ .uHeadline .caseStart .ic:last-child{transition:transform .35s var(--spring)}
+ .uHeadline .caseStart:hover .ic:last-child{transform:translateX(4px)}
+ .uHeadline h1,.talkPaper h1,.rxHeader h1{font-weight:630;letter-spacing:-.025em}
+ .uLabel{color:var(--muted);font-weight:510}
+ .uLabel i{color:#a3a7b0}
+ .uStoryHead>span{font-weight:520;border-radius:20px;color:#464952;background:var(--well)}
+ .uTriplet h3{color:var(--ink)}
+ .uSay,.uKgn,.uCheck,.uPair section,.uStory{border-radius:16px}
+ .uKgn,.uSay{border:1px solid var(--line);background:var(--surface)}
+ .uCheck{border-color:var(--line)}
+ .uSay .ic{color:var(--ink)}
+ #uChoices button{border-radius:24px}
+ .talkNav .subtle{border-radius:24px}
+ .talkFoot,.uTake{background:#f3f5fb}
+ .uHeadline p{color:#45484f}
+ .uNav a:active{transform:scale(.967)}
+ @media(max-width:760px){
+  .uHeadline .caseStart,.talkSource .tryLab{font-size:.84rem;padding:10px 15px}
+  .talkNav>div a[aria-current]:after{background:var(--ink)}
+ }
+ .talkNav>div a{transition:color .2s,background .25s}
+}
 @media print{
  body.printUses #print{display:none!important}
  body.printUses #usePrint{display:block}
@@ -902,105 +882,139 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 }
 
 /* Discoveries, four independent activities. */
-.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxBar a,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
+#simulate{--prediction:#294edd;--observation:#067861;--previous:#52617b}
+.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
 .demoLinks{gap:18px}.demoLinks .tryLab,.caseStart{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
 .caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
-.rxHeader{margin:26px 0 23px;justify-content:space-between}
+.rxHeader{margin:24px 0;justify-content:space-between}
 .rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
-.rxHeader img{width:120px;height:98px;object-fit:contain}
-.rxHeader p{font-size:1.02rem;max-width:54em}
+
+.rxHeader>div{max-width:100%}
+.rxHeader p{font-size:1.015rem;max-width:56em}
 .rxShell{display:grid;grid-template-columns:minmax(295px,32fr) minmax(0,68fr);gap:22px;align-items:start}
-.rxPanel,.rxSide,.rxSource{border:1px solid #dbe4f0;background:white;border-radius:20px;box-shadow:var(--shadow);min-width:0}
-.rxPanel{scroll-margin-top:15px;padding:0 clamp(20px,2.4vw,35px) 20px;overflow-wrap:anywhere}
-.rxSide{background:linear-gradient(155deg,#fff 70%,var(--pale) 155%);padding:23px 25px}
+.rxPanel,.rxSide,.rxSource{border:1px solid var(--line);background:var(--surface);border-radius:16px;box-shadow:none;min-width:0}
+.rxPanel{scroll-margin-top:calc(var(--barH) + 12px);padding:0 clamp(20px,2.25vw,35px);overflow-wrap:anywhere}
+.rxSide{background:var(--surface);padding:20px 23px}
 .rxCap{justify-content:space-between;margin-bottom:16px}
-.rxCap button,.rxBack{color:#445f80;font-size:.92rem;font-weight:560}
+.rxCap button,.rxBack{color:var(--text);font-size:.92rem;font-weight:560}
 .rxCap button:hover,.rxBack:hover,.rxBack .ic{color:var(--blue)}
 .rxSide h2,.rxSource h3{font-size:1.16rem}
-.rxInput{display:block;border:0;margin:0 0 15px;padding:0;min-inline-size:0;font-size:.91rem;font-weight:640;color:#364f71}
+.rxInput{display:block;border:0;margin:0 0 15px;padding:0;min-inline-size:0;font-size:.91rem;font-weight:640;color:var(--text)}
 .rxInput legend{padding:0}
-.rxInput select,.rxInput>div{display:flex;margin-top:6px;width:100%;padding:3px;border-radius:10px;background:#eef3fa}
-.rxInput select{border:1px solid #d3deed;padding:10px;font:inherit;max-width:100%;color:var(--ink);background-color:white;text-overflow:ellipsis;cursor:pointer}
-.rxInput select:focus-visible{outline:3px solid #add4ff;outline-offset:2px}
+.rxInput select,.rxInput>div{display:flex;margin-top:6px;width:100%;padding:3px;border-radius:10px;background:var(--well);box-shadow:none}
+.rxInput select{border:1px solid #d5d7de;padding:10px;font:inherit;max-width:100%;color:var(--ink);background-color:#fff;text-overflow:ellipsis;cursor:pointer}
+.rxInput select:focus-visible{outline:3px solid #8ea3f2;outline-offset:2px}
 .rxInput button{font-size:.9rem;text-align:center;flex:1;padding:8px 2px;border-radius:8px;font-weight:530}
-.rxInput button[aria-pressed=true]{color:var(--strong);background:white;box-shadow:0 1px 4px #26477524;font-weight:680}
-.rxKnown{padding:15px 0;border-top:1px solid var(--line);font-size:.936rem;overflow-wrap:anywhere}
-.rxKnown p{line-height:1.66;margin-top:5px}.rxKnown b{color:#107365;gap:7px}.rxKnown.blind b{color:#9a541e}
-.rxTip{font-size:.858rem;line-height:1.7;padding:13px 15px;background:#f1f5fb;border-radius:11px;color:#526681}
-.rxProgress{gap:4%;height:66px;border-bottom:1px solid var(--line);justify-content:space-around}
-.rxProgress button{color:#62768d;font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
-.rxProgress button[disabled]{cursor:default;color:#697d97;font-weight:500}
-.rxProgress button[aria-current]{color:var(--strong)}
-.rxProgress button[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:var(--strong)}
-.rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#edf2fa}
-.rxProgress [aria-current] i{background:var(--strong);color:white}
-.rxStory{margin:22px 0 14px}.rxStory h3{font-size:clamp(1.15rem,1.6vw,1.42rem);margin-bottom:6px}
+.rxInput button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #0b132018;font-weight:680}
+.rxBoundary{margin-top:12px}
+#simulate .rxBoundary summary{font-weight:600;color:var(--text);font-size:.9rem;padding-block:13px 0}
+#simulate .rxBoundary[open] summary{padding-bottom:10px}
+.rxBoundary .rxKnown:first-of-type{border-top:none;padding-top:0}
+.rxKnown{padding:13px 0;border-top:1px solid var(--line);font-size:.936rem;overflow-wrap:anywhere}
+.rxKnown p{line-height:1.66;margin-top:5px}.rxKnown b{color:var(--mint);gap:7px}.rxKnown.blind b{color:#87551d}
+.rxTip{font-size:.858rem;line-height:1.7;padding:13px 15px;background:#f4f5f7;border:1px solid transparent;border-radius:11px;color:var(--text)}
+.rxProgress{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:60px;border-bottom:1px solid var(--line)}
+.rxProgress button{justify-content:center}
+.rxProgress .phaseLine{position:absolute;bottom:-1px;left:0;width:33.3333%;height:2px;background:var(--ink);border-radius:2px;transform:translateX(calc(100% * var(--phase,0)));transition:transform .47s var(--ease)}
+.rxPanel[data-phase="1"]{--phase:1}
+.rxPanel[data-phase="2"]{--phase:2}
+.rxProgress button{color:var(--text);font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
+.rxProgress button[disabled]{cursor:default;color:#717782;font-weight:500}
+.rxProgress button[aria-current]{color:var(--ink)}
+
+.rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#eff0f3}
+.rxProgress [aria-current] i{background:var(--ink);color:white}
+.rxProgress button.past i{color:var(--strong);background:var(--pale)}
+.rxProgress button.past i .ic{width:14px}
+.rxProgress button:not(:disabled) i{transition:transform .3s var(--spring)}
+.rxProgress button:not(:disabled):hover i{transform:scale(1.085)}
+.rxStory{margin:20px 0 15px}.rxStory h3{font-size:clamp(1.15rem,1.6vw,1.42rem);margin-bottom:6px}
 .rxStory p,.rxFocus{font-size:.96rem;line-height:1.68}
-.rxChart{padding:14px 20px 11px;background:#f7f9fd;border:1px solid #e7edf6;border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
-.rxLegend{flex-wrap:wrap;gap:6px 14px;color:#546986;font-size:.827rem;margin-bottom:8px;line-height:1.5}
+.rxChart{padding:14px 20px 11px;background:#fafafb;border:1px solid var(--line);border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
+.rxLegend{flex-wrap:wrap;gap:6px 14px;color:var(--text);font-size:.827rem;margin-bottom:8px;line-height:1.5}
 .rxLegend span{font-weight:630;display:inline-flex;align-items:center;gap:5px}
 .rxChart .rxLegend span:before{content:'';height:9px;width:9px;background:var(--dot);border-radius:3px}
-.rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid #e0e9f5;padding:9px 0}
+.rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid var(--line);padding:9px 0}
 .rxName{font-size:.94rem;font-weight:650;line-height:1.38}
-.rxName small,.rxMatrix strong small{display:block;color:#586d87;font-weight:470;font-size:.79rem;margin-top:3px}
+.rxName small,.rxMatrix strong small{display:block;color:var(--muted);font-weight:470;font-size:.79rem;margin-top:3px}
 .rxBars>div{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:8px;text-align:right;font:610 .906rem/1.42 system-ui}
-.rxTrack{background:#e6edf7;border-radius:6px;position:relative;height:9px}
-.rxTrack i{position:absolute;top:0;bottom:0;border-radius:5px;animation:rxGrow .26s ease-out;transform-origin:left}
-.rxTrack:before{content:'';height:15px;width:1px;background:#a9b8cc;position:absolute;left:var(--zero);top:-3px}
+.rxTrack{background:#e9ebf3;border-radius:6px;position:relative;height:9px}
+.rxTrack i{position:absolute;top:0;bottom:0;border-radius:5px;animation:rxGrow .55s var(--ease) backwards;transform-origin:left}
+.rxTrack:before{content:'';height:15px;width:1px;background:#adb0c2;position:absolute;left:var(--zero);top:-3px}
 @keyframes rxGrow{from{transform:scaleX(.1)}}
 .rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
-.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:#364e6b}
-.rxActions{justify-content:flex-end;padding-top:12px;gap:20px}
-.rxActions .btn{background:#1a4ec8;min-height:44px;color:white}.rxActions .btn:hover{background:#103d9b}
+.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
+.rxActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.rxSide .rxActions .btn{flex:1}
+.rxSide .rxActions .rxBack{gap:4px;display:flex;align-items:center;font-size:.87rem}
+.rxSide .rxActions .btn:only-child{width:100%}
+.rxPanel{padding-bottom:21px}
+.rxSide{position:sticky;top:calc(var(--barH) + 16px)}
+.rxSide:has(.rxBoundary[open]){position:static}
+.rxActions .btn{min-height:45px;font-size:.94rem;padding:9px 18px}
+.rxActions .btn .ic{transition:transform .3s var(--spring)}
+.rxActions #rxNext:hover .ic{transform:translateX(3px)}
+.rxPanel .rxResult{animation:reveal .32s var(--ease)}
+.rxScroll{scrollbar-color:#acafba #f7f8fa}
 .rxActions .rxBack{margin-right:auto;white-space:nowrap}
-.rxDetail{border:none}.rxDetail summary{color:var(--blue);font-size:.91rem;padding:7px 0;width:fit-content}
+.rxDetail{border:none}#simulate .rxDetail summary{color:var(--blue);font-size:.91rem;padding:7px 0;width:fit-content}
 .rxDetail p{font-size:.91rem;overflow-wrap:anywhere}
 .rxScroll{max-height:345px;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:9px}
 .rxScroll table{min-width:100%;font-size:.87rem;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid #e3eaf5}
-.rxScroll th{position:sticky;top:0;background:#e9f1ff;color:#385576}.rxScroll :is(td,th):first-child{text-align:left}
-.rxScroll tbody tr:nth-child(even){background:#f6f9fe}
+.rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.rxScroll th{position:sticky;top:0;background:#f0f1f5;color:var(--ink)}.rxScroll :is(td,th):first-child{text-align:left}
+.rxScroll tbody tr:nth-child(even){background:#f7f8fa}
 .rxFate,.rxBranches>div,.rxSeed{display:flex;align-items:center;justify-content:center}
-.rxFate{gap:12px;padding:18px 14px;background:linear-gradient(113deg,#151e48,#332969);color:#fff;border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
-.rxFork{line-height:1.8;color:#b3b1e6;font-size:1.43rem}
+.rxFate{gap:12px;padding:18px 14px;background:var(--well);color:var(--ink);border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
+.rxFork{line-height:1.8;color:#9dadd9;font-size:1.43rem}
 .rxSeed{flex-direction:column;gap:6px}
-.rxSeed i{display:block;border-radius:56% 44% 54% 46%;width:40px;height:38px;background:radial-gradient(circle at 61% 46%,#5534a0 18%,#aa95f1 24%,#7666d6 50%,#a9b8ff 77%);border:1px solid #ccdaff;box-shadow:0 0 16px #979dfa45}
+.rxSeed i{display:grid;place-items:center;width:36px;height:36px;border:2px dotted #3256c3;border-radius:50%}
+.rxSeed i:before{content:"";display:block;width:40%;height:40%;border-radius:50%;background:#294ddd}
 .rxBranches,.rxBadge{display:grid;gap:10px}.rxBranches>div{justify-content:flex-start;gap:7px}
-.rxBranches span,.rxBadge b{background:#ffffff16;border:1px solid #ffffff30;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
-.rxBadge b{background:none;color:#9cf0e3;border-color:transparent;padding-inline:4px}
+.rxBranches span,.rxBadge b{background:white;border:1px solid #d7dff4;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
+.rxBadge b{background:none;color:var(--mint);border-color:transparent;padding-inline:4px}
 .rxMatrix{display:grid;grid-template-columns:15% repeat(3,1fr);font-variant-numeric:tabular-nums;gap:7px;text-align:center;margin:0 auto 10px;align-items:stretch}
-.rxCorner{align-self:center;color:#6a7c96;font-size:.79rem}
-.rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:#284978}
+.rxCorner{align-self:center;color:var(--muted);font-size:.79rem}
+.rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:var(--text)}
 .rxMatrix strong small{font-size:.78rem}
-.rxSquare{padding:7px 1px;border:1px solid #d3dded;border-radius:10px;min-height:60px;background:rgba(41,101,214,var(--shade));text-align:center;color:#16418c;line-height:1.36}
+.rxSquare{padding:7px 1px;border:1px solid #d6dcf2;border-radius:10px;min-height:60px;background:rgba(56,92,212,var(--shade));text-align:center;color:var(--prediction);transition:background .3s,transform .3s var(--spring),border-color .3s;line-height:1.36}
 .rxSquare:hover{border-color:var(--blue)}
-.rxSquare[aria-pressed=true]{outline:2px solid #2852bf;outline-offset:-2px}
-.rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#415677}
-.rxSquare b,.rxSquare em{display:block;font:700 1.06rem/1.35 system-ui}
-.rxSquare em,.rxLegend em{color:#00685c;font-style:normal;font-weight:700}.rxLegend b{color:#214fba}
+.rxSquare[aria-pressed=true]{outline:2px solid var(--strong);outline-offset:-2px}
+.rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#42517b}
+.rxSquare b,.rxSquare em{display:block;font:640 1.06rem/1.35 system-ui}
+.rxSquare em,.rxLegend em{color:var(--observation);font-style:normal;font-weight:700}.rxLegend b{color:var(--prediction)}
 .rxMore{gap:20px;background:var(--pale);padding:14px 24px;border-radius:14px;margin-top:18px}
 .rxMore b{white-space:nowrap}
 .rxSource{padding:20px 25px;font-size:.92rem;margin:20px 0 22px}
-.rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:#57708c;font-size:.84rem}.rxSource p{line-height:1.85}
+.rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:var(--muted);font-size:.84rem}.rxSource p{line-height:1.85}
 .rxEnd{justify-content:space-between;font-weight:580;flex-wrap:wrap;gap:12px;margin-bottom:38px}
-.rxEnd a:nth-child(2):not(:last-child){color:#607492;font-size:.9rem}
+.rxEnd a:nth-child(2):not(:last-child){color:var(--text);font-size:.9rem}
 @media(max-width:1000px){
- .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}.rxHeader img{width:94px}
- .rxProgress{gap:6px}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
+ .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}
+ .rxProgress{gap:0}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
  .rxBranches span,.rxBadge b{padding-inline:5px}
 }
 @media(max-width:840px){
- .rxShell{grid-template-columns:100%}.rxSide{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:16px}
- .rxCap,.rxTip{grid-column:1/-1}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
- .rxHeader img{display:none}.rxShell{gap:14px}.rxMore{display:block}
+ .rxShell{grid-template-columns:minmax(0,1fr)}
+ .rxSide,.rxSide:has(.rxBoundary[open]){display:contents}
+ .rxOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px;border:1px solid var(--line);background:white;border-radius:16px}
+ .rxSide .rxActions{position:sticky;top:var(--barH);padding:9px 0;background:var(--paper);z-index:3;grid-row:3}
+ .rxSide .rxBoundary{grid-row:2;border-top:0;padding:0 3px}
+ .rxPanel{grid-row:4;scroll-margin-top:calc(var(--barH) + 70px)}
+ .rxSide .rxActions .btn{margin-left:auto;flex:none;padding-inline:24px}
+
+ .rxSide .rxActions .rxBack{padding:8px}
+
+ .rxHeader>div{max-width:100%}.rxCap,.rxTip,.rxBoundary{grid-column:1/-1}.rxCap,.rxBoundary{margin:0}#simulate .rxBoundary summary{padding-top:11px;padding-bottom:4px}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
+ .rxShell{gap:0}.rxMore{display:block}
 }
 @media(max-width:700px){
  .demoLinks{gap:12px;flex-wrap:wrap}.demoLinks .tryLab{padding:6px 8px}
  .talkSource .demoLinks{margin-top:12px}
  .uBar .demoLinks a{font-size:.8rem;gap:4px}.caseStart{font-size:.91rem}
- .rxHeader{margin:19px 0 15px}.rxHeader h1{font-size:1.39rem}
+ .rxHeader{margin:15px 0 16px}.rxHeader h1{font-size:1.39rem}
  .rxHeader p,.rxStory p,.rxFocus,.rxMore p{font-size:.89rem}
- .rxPanel,.rxSide,.rxSource{border-radius:15px;padding-inline:14px}
+ .rxPanel,.rxSide,.rxSource,.rxOptions{border-radius:15px;padding-inline:14px}
  .rxCap h2{font-size:1rem}.rxInput,.rxCap button,.rxKnown{font-size:.84rem}
  .rxInput select{height:41px;font-size:.86rem;padding:7px}.rxInput button{font-size:.79rem}
  .rxSide:has([data-pick=k]) .rxInput,.rxSide:has(#rx-run) .rxInput,.rxSide:has(#rx-pair) .rxInput{grid-column:1/-1}
@@ -1015,9 +1029,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .rxSeed i{width:28px;height:28px}.rxFork{font-size:1rem}.rxBranches>div{gap:2px}
  .rxBranches span,.rxBadge b{padding:6px 3px}.rxBadge b{padding-inline:0}
  .rxMatrix{gap:4px;grid-template-columns:16% repeat(3,1fr)}
- .rxMatrix strong small,.rxSquare span{font-size:.66rem}.rxSquare b,.rxSquare em{font-size:.92rem}
+ .rxMatrix strong small,.rxSquare span{font-size:.715rem}.rxSquare b,.rxSquare em{font-size:.92rem}
  .rxSource{font-size:.845rem;margin-block:14px}.rxSource small{font-size:.79rem}.rxEnd{justify-content:space-between}
- .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
+ #simulate .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
 }
 @media(max-width:390px){
  .uBar .demoLinks .ic{display:none}.rxFate{font-size:.675rem}.rxBranches span{padding:6px 1px}
@@ -1025,29 +1039,468 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.rxTrack i{animation:none}}
-.rxSwitch{display:flex;align-items:center;gap:6px;width:fit-content;margin:20px 0 -6px;padding:4px;border:1px solid #dae4f4;border-radius:12px;background:#eef3fa}
-.rxSwitch a{padding:7px 18px;font-size:.93rem;color:#405979;font-weight:600;border-radius:8px}
-.rxSwitch a[aria-current]{background:white;color:#1f51c1;box-shadow:0 1px 5px #233e681c}
+.rxSwitch{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px;isolation:isolate;position:relative;width:fit-content;margin:0;padding:3px;border:1px solid var(--line);border-radius:24px;background:var(--well)}
+.rxSwitch a{padding:6px 15px;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:590;border-radius:20px;transition:color .25s;white-space:nowrap;text-align:center}
+.rxSwitch a[aria-current]{color:var(--ink)}
+.rxSwitch a:hover{color:var(--blue)}
 .rxContext,.rxDelta{margin:16px 0}
-.rxContext{background:radial-gradient(ellipse at 50% 140%,#214e8b,#0d224b);display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;color:white;padding:24px 6px;gap:10px}
+.rxContext{background:var(--well);display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;color:var(--ink);padding:21px 6px;gap:10px}
 .rxContext div{display:grid;justify-items:center;align-content:center}
-.rxContext i{width:65px;height:63px;background:radial-gradient(ellipse at 52% 54%,#ad90d9 2%,#57599d 28%,#3b99c8 32%,#32609c 61%,#69c3fe 73%);border:1px solid #82cfe5;border-radius:53% 50% 41% 60%;box-shadow:inset 0 0 8px #81d9f7,0 0 18px #7de2f03a;margin-bottom:12px}
-.rxContext div:nth-child(2) i{transform:rotate(47deg);filter:hue-rotate(28deg)}
-.rxContext div:nth-child(3) i{transform:rotate(-80deg);filter:hue-rotate(-25deg)}
-.rxContext span{font-size:.81rem;color:#c0d6ee}
-.rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e9edf2;align-items:center;font-size:.955rem}
-.rxDelta small{display:block;color:#61768d}.rxDelta strong{font-size:.895rem;color:#007768}
-.rxDelta strong.miss{color:#9a4b14}.rxDelta .myPick{background:#edf4ff;border-radius:10px;box-shadow:inset 3px 0 #2860d2}
+
+.rxContext span{font-size:.81rem;color:var(--muted)}
+.rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;font-size:.955rem}
+.rxDelta small{display:block;color:var(--muted)}.rxDelta strong{font-size:.895rem;color:var(--mint)}
+.rxDelta strong.miss{color:#9e501d}.rxDelta .myPick{background:var(--pale);border-radius:10px;box-shadow:inset 3px 0 var(--strong)}
 .rxProgress button:enabled:hover{color:var(--strong)}
 @media(max-width:700px){
-.rxSwitch{width:100%;margin:13px 0 0}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
+.rxSwitch{width:100%;margin:2px 0 4px}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
 .rxDelta>div{font-size:.82rem;padding:9px 7px}.rxDelta strong{font-size:.81rem;text-align:right}.rxDelta small{font-size:.76rem}
-.rxContext b{font-size:.9rem}.rxContext i{width:45px;height:45px}
+.rxContext b{font-size:.9rem}
 .rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
+}
+
+@media screen {
+ .rxChart .rxRow:hover{background:#f2f5fa}
+ .rxSide select{box-shadow:none}
+ .rxInput select:hover,.rxSquare:hover{border-color:var(--strong)}
+
+ .rxSource .rxDetail{margin:5px 0}
+ .rxSquare[aria-pressed=true] span{color:var(--ink)}
+ .rxBoundary[open] summary{margin-bottom:0}
+ .rxInput, .rxBoundary{min-width:0}
+ .rxCap button{padding:3px}
+ .rxResult :is(td,th){color:var(--text)}
+ .rxBars>div:nth-child(2) i{animation-delay:.18s}
+ .rxTrack i[data-negative]{transform-origin:right}
+ .rxPanel[data-phase="2"] .rxTrack i{animation-name:none}
+ .rxPanel[data-phase="2"] .rxBars>div:last-child i{animation-name:rxGrow}
+ .rxActions .btn:hover{background:var(--blue)}
+ #rxPanel .rxProgress{isolation:isolate}
+ .rxResult details{margin-bottom:6px}
+ .rxFocus{margin-top:14px}
+ .rxSide .rxInput button:hover{color:var(--blue)}
+ .rxSide .rxInput button{transition:background .2s,transform .32s var(--ease)}
+ .rxSide .rxInput button:active{transform:scale(.95)}
+ .rxLegend span,.rxName,.rxBars{font-variant-numeric:tabular-nums}
+ .rxKnown b{color:var(--text)}
+ .rxKnown.blind b{color:var(--ink)}
+ .rxCap button{color:#656972}
+ .rxFate{background:var(--well);color:var(--text)}
+ .rxHint{background:#f4f6fa}
+ .rxHint>b{color:var(--ink)}
+ .rxBoundary[open] .rxTip{animation:none}
+ .rxProgress i .ic{vertical-align:middle}
+ .rxSide .rxTip{color:var(--text)}
+ .rxLegend{min-height:18px}
+ .rxScroll :is(td,th){word-break:normal}
+
+ #simulate .rxScroll table{display:table;width:100%}
+ #simulate .rxScroll tr{display:table-row}
+ #simulate .rxScroll th,#simulate .rxScroll td{display:table-cell}
+ #simulate .rxScroll thead{display:table-header-group}
+ #simulate .rxScroll tbody{display:table-row-group}
+ .rxSource a{display:inline-block}
+}
+@media screen and (max-width:840px){
+ .rxTip{margin-top:9px}
+ .rxBoundary .rxKnown{padding-bottom:10px}
+}
+@media screen and (max-width:700px){
+ .rxBoundary .rxKnown{font-size:.86rem}
+ .rxSide .rxActions .btn{font-size:.86rem;min-height:42px}
+
+ #simulate .rxBoundary summary{font-size:.835rem}
+}
+@media screen and (max-width:365px){
+ .rxHeader h1{font-size:1.25rem}
+ .rxSide .rxActions .btn,.rxSide .rxActions .rxBack{font-size:.78rem;padding-inline:7px;gap:5px}
+ .rxProgress button{font-size:.755rem}
+}
+
+.rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;background:#eeeff1;border-radius:27px;padding:3px;gap:4px;margin-top:4px}
+.rankSwitch button{font-size:.865rem;font-weight:560;color:var(--text);text-align:center;padding:7px 16px;border-radius:23px;transition:color .2s}
+.rankSwitch button[aria-pressed=true]{color:var(--ink)}
+.rankSwitch i{position:absolute;inset:3px auto 3px 3px;border-radius:22px;width:calc(50% - 5px);background:white;box-shadow:0 1px 4px #1c212a17;z-index:-1;transition:transform .39s var(--spring)}
+.rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 4px))}
+#rxPanel .rankings .rxChart{margin-top:10px}
+#rxPanel .rankings #trueRanks .rxBars>div:last-child i{animation-name:none}
+.rxPanel .rxStory:only-child{margin-bottom:0}
+@media screen and (min-width:841px) and (max-width:1070px){
+ .rxSide .rxActions .btn{font-size:.855rem;padding:9px 12px}
+}
+@media screen and (max-width:700px){
+ .rankSwitch button{font-size:.81rem;padding:6px 14px}
+ .rxInput select{min-width:0}
+ .rxSide .rxActions .btn{padding-inline:18px}
+ .rxOptions{padding:14px}
+ .rxSide .rxActions .rxBack{padding:7px 0}
+ .rxPanel{padding-bottom:13px}
+ .rxSide .rxActions{padding-block:8px 12px}
+ .rxSide .rxBoundary .rxKnown{padding-top:6px}
+}
+.rxPanel .rxResult.refresh,.rxPanel .rxResult.refresh .rxTrack i{animation:none}
+.rxPanel .rxResult.refresh .rxSquare[aria-pressed=true]{animation:selectWell .32s var(--spring)}
+@keyframes selectWell{from{transform:scale(.955)}}
+.rxHeader .rxSwitch:before{content:"";z-index:-1;position:absolute;inset:3px auto 3px 3px;width:calc(50% - 6px);background:white;border-radius:24px;box-shadow:0 1px 3px #14172010}
+.rxHeader .rxSwitch:has(a:last-child[aria-current]):before{transform:translateX(calc(100% + 6px))}
+.rxHeader .rxSwitch:before{transition:transform .37s var(--spring)}
+.rxActions .rxBack:focus-visible,.rxActions .btn:focus-visible{outline-offset:2px}
+.rxProgress:has(.past) .past i{background:#edf1fc}
+.rxSide .rxActions .btn{font-weight:580}
+.rxSide .rxActions .rxBack{font-weight:480}
+.rxSide .rxActions .btn:active{transform:scale(.965)}
+.rxInput select{line-height:1.45}
+.rxScroll td{min-width:4em}
+.rxScroll :is(td,th){display:table-cell}
+.rxDelta .myPick{box-shadow:inset 2px 0 var(--ink)}
+@media(max-width:840px){
+ .rxPanel .rxResult :is(button,summary,select){scroll-margin-top:calc(var(--barH) + 76px)}
+ .rxShell .rxSide .rxActions{box-shadow:0 -1px 0 var(--paper);background:var(--paper)}
+}
+
+/* A small set of surfaces and one interaction color. Keep the PDFs and
+   bookmarked historical chapters independent of the current course. */
+@media screen{
+ :root{--ease:cubic-bezier(.2,.77,.27,1);--spring:cubic-bezier(.22,.88,.26,1.23);--barH:80px}
+ body.printUses{
+  --paper:#fafaf9;--surface:#fff;--well:#f2f3f5;--ink:#17181b;--text:#4a4e55;--muted:#6b7078;
+  --line:#e0e1e3;--strong:#214adc;--blue:#204bdd;--dark:#1635b3;--mint:#007460;
+  --pale:#eef2fd;--shadow:none;--tone:35 73 211;--soft:#636872;
+  font-family:"Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100svh;
+ }
+ .printUses :is(.t1,.t0,.t2,.t3){--strong:var(--blue);--pale:#eef2fd}
+ .printUses ::selection{background:#d2dfff;color:#11131d}
+ .printUses strong{color:var(--blue)}
+ .printUses :is(a,button,summary,canvas):focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+ .printUses :is(button,a,summary,select,canvas){scroll-margin-top:calc(var(--barH) + 14px);scroll-margin-bottom:20px}
+ .printUses .wrap,.navline.wrap{width:min(87%,1272px)}
+ .printUses .end{padding:25px 0 30px;gap:10px;color:var(--muted)}
+ .end a{display:flex;align-items:center;gap:7px;color:var(--text)}
+ .end .ic{width:14px;height:14px}
+ body[data-view=home]:not(.expandedHome) .end{display:none}
+ /* Header */
+ .bar,body[data-view=home]>.bar{position:sticky;top:0;z-index:20;background:#fafaf9ed;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:0;box-shadow:0 1px transparent;transition:box-shadow .25s}
+ .bar.scrolled,body[data-view=home]>.bar.scrolled{box-shadow:0 1px #12141e14}
+ .navline{height:var(--barH);gap:22px}
+ .brand,.brand:hover{color:#131518;gap:9px}
+ .brand>svg{width:37px;height:auto;margin-left:-2px;transition:transform .56s var(--spring)}
+ .brand:hover>svg{transform:rotate(-35deg)}
+ .brand b{font:670 1.52rem/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.057em}
+ .brand span{font-size:.94rem;letter-spacing:.035em;font-weight:500;padding-left:15px;margin-left:7px;color:#56585f;border-color:#d9dbde}
+ .barend{gap:27px}
+ .barend a,.barend .handout{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;font-size:.91rem;color:#27292f;font-weight:520;transition:color .2s}
+ .barend .ic{width:17px;height:17px;stroke-width:1.7;transition:transform .36s var(--spring)}
+ .barend #discuss .ic{width:15px;height:15px}
+ .barend a:hover{color:var(--blue)}
+ .barend .handout:hover .ic{transform:translateY(2px)}
+ .barend #discuss:hover .ic{transform:scale(1.12)}
+ .bar:has(.uNav:not([hidden])){box-shadow:0 1px #12141e14}
+ .navline:has(.uNav:not([hidden])) .handout{display:none}
+ .navline:has(.uNav:not([hidden])) .barend{gap:23px}
+ .navline:has(.uNav:not([hidden])) .brand span{display:none}
+ .crossLink{font-weight:560;color:var(--blue)}
+ .barend .crossLink .ic{width:18px;height:18px}
+ #caseView .uHeadline,#simulate .rxHeader{margin:clamp(27px,4.8vh,57px) 0 clamp(23px,3.4vh,36px)}
+ #caseView .uHeadline h1,#simulate .rxHeader h1{font-size:clamp(1.75rem,2.67vw,2.48rem);margin:7px 0 10px;letter-spacing:-.012em;line-height:1.39}
+ #caseView .uHeadline p,#simulate .rxHeader p{font-size:clamp(.965rem,1.16vw,1.07rem);max-width:55em}
+ #simulate .rxHeader{display:flex;align-items:center;gap:30px}
+ #simulate .rxSwitch{flex-shrink:0}
+ #simulate .rxSwitch a{font-size:.85rem;padding:8px 15px}
+ #simulate .rxHeader:has(.rxSwitch) p{max-width:48em}
+ .printUses .rxResult b,.printUses .rxResult h3,.printUses .rxCap h2{font-weight:620}
+ .printUses .rxInput select{border-radius:10px}
+ /* Directory */
+ .scene{display:grid;position:relative;grid-template-columns:minmax(0,49fr) minmax(0,51fr);grid-template-rows:auto auto;align-content:center;column-gap:2%;min-height:clamp(620px,calc(100svh - var(--barH) - 97px),815px);padding:42px 0 56px;scroll-margin-top:var(--barH)}
+ .sceneIntro{grid-area:1/1/2/2;position:relative;z-index:1}
+ .sceneIntro h1{font-size:clamp(2.65rem,4.42vw,4.38rem);font-weight:630;letter-spacing:-.02em;line-height:1.27;white-space:nowrap;color:#111216;margin-left:-.04em}
+ .sceneIntro h1 span{font-weight:540;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif}
+ .sceneIntro p{font-size:clamp(1rem,1.22vw,1.13rem);color:#5d6169;margin-top:14px;line-height:1.7;letter-spacing:.012em;pointer-events:auto}
+ .directory{grid-area:2/1/3/2;position:relative;z-index:1;margin-top:clamp(35px,5vh,64px)}
+ .modes{display:inline-flex;gap:5px;align-items:center;position:relative;isolation:isolate;padding:4px;border-radius:28px;background:#ecedee}
+ .modes i{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 6.5px);border-radius:24px;background:#1b1d21;transition:transform .44s var(--spring);z-index:-1}
+ .modes:has([data-path=lab][aria-current]) i{transform:translateX(calc(100% + 5px))}
+ .modes a{padding:8px 21px;font-size:.91rem;white-space:nowrap;font-weight:550;color:#545861;border-radius:24px;transition:color .29s,transform .32s var(--spring);line-height:1.55}
+ .modes a:hover{color:#111}
+ .modes a[aria-current]{color:white}
+ .modes a:active{transform:scale(.94)}
+ #useGrid{margin-top:18px}
+ .studyRow{position:relative;border-bottom:1px solid var(--line);min-height:clamp(72px,8.6vh,89px);display:grid;align-items:center;grid-template-columns:40px minmax(126px,29%) 1fr 31px;gap:4px;color:var(--ink);transition:color .28s;padding:14px 0}
+ .studyRow:last-child{border-color:transparent}
+ .studyRow:before{content:"";height:1px;position:absolute;inset:auto 0 -1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .46s var(--ease)}
+ .serial{font:400 .84rem/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.025em;color:#787b85}
+ .studyRow h2{font-size:clamp(1.15rem,1.46vw,1.36rem);line-height:1.45;font-weight:610;letter-spacing:.005em;white-space:nowrap;transition:transform .37s var(--ease)}
+ .taskLabel{display:grid;position:relative;align-items:center;min-width:0;color:#646870;font-size:clamp(.875rem,1.01vw,.96rem);line-height:1.55;transition:color .25s}
+ .taskLabel span{grid-area:1/1;transition:opacity .28s,transform .39s var(--ease);transition-delay:calc(var(--seq,0)*35ms)}
+ .studyRow:nth-child(2){--seq:1}.studyRow:nth-child(3){--seq:2}.studyRow:nth-child(4){--seq:3}
+ #useGrid[data-path=case] .taskLabel span:last-child{opacity:0;transform:translateY(9px)}
+ #useGrid[data-path=lab] .taskLabel span:first-child{opacity:0;transform:translateY(-9px)}
+ .arrow{justify-self:end;display:grid;place-items:center;color:#25282e;transition:color .3s,transform .42s var(--spring)}
+ .arrow .ic{width:22px;height:22px;stroke-width:1.5}
+ .studyRow:active .arrow{transform:scale(.89)}
+ .studyRow:is(:hover,:focus-visible),.studyRow:is(:hover,:focus-visible) :is(.serial,.arrow){color:var(--blue)}
+ .studyRow:is(:hover,:focus-visible) .taskLabel{color:#303444}
+ .studyRow:is(:hover,:focus-visible):before{transform-origin:left;transform:scaleX(1)}
+ @media(hover:hover){
+  .studyRow:hover h2{transform:translateX(4px)}
+  .studyRow:hover .arrow{transform:translateX(3px) rotate(-39deg)}
+ }
+ .kinetic{grid-area:1/2/3/3;position:relative;margin:-7% -6% -4% -2%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;isolation:isolate}
+ #particleField{display:block;width:100%;max-width:100%;height:100%;position:absolute;inset:-3% 0 0;cursor:grab;touch-action:pan-y;border-radius:47%;user-select:none;-webkit-user-select:none}
+ #particleField:active{cursor:grabbing}
+ .printUses #particleField:focus-visible{outline:1px dashed #5067ac;outline-offset:-24px}
+ #cycleScene{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:33px;color:#5f626b;border-radius:15px;padding:0 4px}
+ #cycleScene:hover{color:var(--blue)}
+ #cycleScene .ic{height:13px;width:13px;transition:transform .4s var(--spring)}
+ #cycleScene:hover .ic{transform:translateX(3px)}
+ .kinetic figcaption{position:absolute;bottom:1.6%;display:flex;align-items:center;gap:7px;color:#71747e;font-size:.79rem;font-weight:450;letter-spacing:.045em;white-space:nowrap}
+ #motionToggle{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#545963;border:1px solid #dadcdf;transition:background .28s,transform .36s var(--spring)}
+ #motionToggle .ic{width:13px;height:13px}
+ #motionToggle:hover{transform:scale(1.08);color:#252731;background:white}
+ #motionToggle:active{transform:scale(.92)}
+ .lower{border-top:1px solid var(--line);scroll-margin-top:calc(var(--barH) + 6px)}
+ .moreLinks{display:flex;align-items:center;gap:55px;min-height:92px}
+ .moreLinks button{display:inline-flex;justify-content:space-between;align-items:center;padding:11px 0;gap:11px;font-weight:540;font-size:.94rem;color:#484b54}
+ .moreLinks .ic{width:17px;height:17px;transition:transform .35s var(--spring)}
+ .moreLinks button:is(:hover,[aria-expanded=true]){color:var(--blue)}
+ .moreLinks button[aria-expanded=true] .ic{transform:rotate(45deg)}
+ .lower .kgnTry,.lower .uState{padding:32px 0 48px;margin:0;color:var(--ink);border-top:1px solid var(--line);border-radius:0;background:none;animation:reveal .35s var(--ease) both}
+ .kgnTitle h2,.uState .cap h2{margin:0 0 12px;font-weight:620}
+ .kgnTry p,#kgnAnswer p{color:var(--text)}
+ #kgnChoices button{border:1px solid var(--line);border-radius:30px;background:var(--surface);color:var(--text);transition:background .24s,color .25s}
+ #kgnChoices button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white;font-weight:540}
+ #kgnChoices button:hover{border-color:#959ca7}
+ #kgnAnswer a{color:var(--blue)}
+ .uBorders>div h3:before{display:none}
+ .uBorders h3{font-size:1.04rem;font-weight:600}
+ .uBorders{gap:40px;margin:32px 0}
+ .uQAs{background:none;border:0;padding:0}
+ .uQAs details,.uQAs details:first-child{border-top:1px solid var(--line)}
+ .printUses summary{color:var(--ink);font-weight:570}
+ .printUses summary:after{content:"+";font:350 1.3rem/1 system-ui,sans-serif;color:#60646e;transition:transform .35s var(--spring)}
+ .printUses details[open] summary:after{content:"+";transform:rotate(45deg);color:var(--blue)}
+ .printUses details[open] summary{color:var(--blue)}
+ .printUses details[open]>:not(summary),#kgnAnswer>*,.uTriplet,.talkPaper,.rxResult{animation:reveal .38s var(--ease) both}
+ @keyframes reveal{from{opacity:0;transform:translateY(6px)}}
+ .printUses[data-frozen] *,.printUses[data-frozen] *:before,.printUses[data-frozen] *:after{transition:none!important;animation:none!important}
+ .printUses[data-frozen] :is(.studyRow h2,.arrow,.brand svg,.ic,.btn,#motionToggle){transform:none!important}
+}
+@media screen and (min-width:1500px){
+ .scene{min-height:clamp(730px,calc(100svh - var(--barH) - 105px),940px)}
+ .kinetic{margin:-12% -6% -8% 0}
+ .kinetic figcaption{bottom:3%}
+}
+@media screen and (max-width:1200px){
+ .printUses .wrap,.navline.wrap{width:91%}
+ .scene{grid-template-columns:minmax(0,53fr) minmax(0,47fr);column-gap:1.5%}
+ .studyRow{grid-template-columns:31px minmax(120px,28%) 1fr 26px}
+ .sceneIntro h1{font-size:4.8vw}
+ .studyRow h2{font-size:1.16rem}
+ .kinetic{margin:-3% -5% 0 0}
+ .kinetic figcaption{bottom:4%}
+}
+@media screen and (min-width:761px) and (max-height:790px){
+ :root{--barH:69px}
+ .scene{padding:30px 0 40px;min-height:max(520px,calc(100svh - 154px))}
+ .sceneIntro h1{font-size:clamp(40px,4.15vw,58px)}
+ .directory{margin-top:34px}
+ #useGrid{margin-top:12px}
+ .studyRow{min-height:clamp(63px,9.25vh,75px)}
+ .moreLinks{min-height:78px}
+}
+@media screen and (max-width:1050px){
+ .uNav{width:51vw}
+ .uNav a{font-size:.89rem}
+ .navline:has(.uNav:not([hidden])){gap:12px}
+ .navline:has(.uNav:not([hidden])) .barend{gap:18px}
+ .navline:has(.uNav:not([hidden])) .barend a{font-size:.86rem}
+ .uNav b{display:none}
+}
+@media screen and (max-width:960px){
+ #simulate .rxHeader{gap:14px}
+ #simulate .rxSwitch a{font-size:.78rem;padding:7px 10px}
+ .navline:has(.uNav:not([hidden])) .barend a{font-size:.8rem}
+ .navline:has(.uNav:not([hidden])) .barend a .ic{display:none}
+ .uNav a{font-size:.84rem}
+
+ :root{--barH:70px}
+ .brand>svg{width:34px}
+ .brand b{font-size:1.37rem}
+ .brand span{font-size:.88rem}
+ .sceneIntro h1{font-size:4.85vw}
+ .sceneIntro p{font-size:.9rem}
+ .scene{column-gap:2%;min-height:clamp(580px,calc(100svh - var(--barH) - 100px),735px)}
+ .studyRow{grid-template-columns:26px 111px 1fr 20px;gap:2px;min-height:76px}
+ .studyRow h2{font-size:1.06rem}
+ .serial{font-size:.75rem}
+ .taskLabel{font-size:.82rem}
+ .arrow .ic{width:19px}
+ .modes a{padding:7px 19px}
+ .kinetic figcaption{bottom:8%}
+ .uBorders{gap:22px}
+}
+@media screen and (max-width:760px){
+ :root{--barH:64px}
+ .printUses .wrap,.navline.wrap{width:min(90%,640px)}
+ .barend{gap:20px}
+ .navline:has(.uNav:not([hidden])){height:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:55px 42px;gap:0}
+ .navline:has(.uNav:not([hidden])) .barend a .ic{display:block}
+ .uNav{grid-area:2/1/3/3;width:100%}
+ .uNav a{font-size:.85rem;justify-content:center}
+ .uNav i:before{inset:0 8%}
+ .printUses:is([data-view=caseView],[data-view=simulate]){--barH:97px}
+ .navline .barend a{gap:6px}
+ #caseView .uHeadline,#simulate .rxHeader{margin:22px 0 19px}
+ #caseView .uHeadline h1,#simulate .rxHeader h1{font-size:1.42rem;margin:5px 0 7px}
+ #caseView .uHeadline p,#simulate .rxHeader p{font-size:.91rem}
+ #simulate .rxHeader{display:block}
+ #simulate .rxSwitch{margin:12px 0 0}
+ #simulate .rxSwitch a{font-size:.806rem;padding:6px 8px}
+ #simulate .rxHeader:has(.rxSwitch) .uLabel{display:none}
+ .brand{gap:7px}
+ .brand span{display:none}
+ .brand>svg{width:32px}
+ .brand b{font-size:1.32rem}
+ .barend a,.barend .handout{font-size:.825rem;gap:5px}
+ .barend .ic{width:16px;height:16px}
+ .barend #discuss .ic{width:13px}
+ .scene{display:flex;flex-direction:column;min-height:0;padding:18px 0 23px}
+ .sceneIntro h1{font-size:clamp(1.95rem,7.5vw,2.85rem);white-space:normal}
+ .sceneIntro p{font-size:clamp(.86rem,2.5vw,1rem);margin-top:8px;letter-spacing:0}
+ .kinetic{order:2;width:100%;margin:0;height:clamp(216px,30svh,310px)}
+ #particleField{border-radius:20%;inset:0;height:calc(100% - 30px)}
+ .kinetic figcaption{bottom:0;gap:3px;font-size:.735rem}
+ #motionToggle{width:30px;height:30px}
+ .directory{margin-top:13px}
+ .directory{order:3}
+ .studyRow{grid-template-columns:33px minmax(122px,30%) 1fr 25px;gap:4px;min-height:70px}
+ .studyRow h2{font-size:1.16rem}
+ .taskLabel{font-size:.895rem}
+ #useGrid{margin-top:10px}
+ .modes{padding:3px}
+ .modes i{top:3px;bottom:3px;left:3px;width:calc(50% - 5.5px)}
+ .modes a{padding:7px 17px;font-size:.85rem}
+ .moreLinks{min-height:72px;gap:27px}
+ .moreLinks button{font-size:.87rem;gap:7px}
+ .moreLinks .ic{width:16px}
+ .lower .kgnTry,.lower .uState{padding:23px 0 30px}
+ .uBorders{gap:20px;margin:23px 0}
+ .uState .cap p{font-size:.84rem}
+ .uQAs p{font-size:.875rem}
+ .printUses .end{font-size:.74rem}
+}
+@media screen and (max-width:535px){
+ :root{--barH:60px}
+ .uNav a span:not(.navShort){display:none}
+ .uNav a .navShort{display:inline}
+ .uNav a{font-size:.82rem}
+ .brand b{font-size:1.24rem}
+ .brand>svg{width:30px}
+ .scene{padding:18px 0 10px}
+ .sceneIntro h1{font-size:clamp(1.85rem,8.55vw,2.6rem)}
+ .sceneIntro p{font-size:clamp(.795rem,3.44vw,.92rem)}
+ .kinetic{height:clamp(190px,28.5svh,259px)}
+ .studyRow{grid-template-columns:29px 1fr 30px;grid-template-rows:auto auto;gap:2px;padding:12px 0;min-height:73px}
+ .serial{grid-row:1;grid-column:1;align-self:center}
+ .studyRow h2{grid-column:2;grid-row:1;font-size:1.07rem}
+ .arrow{grid-row:1/-1;grid-column:3}
+ .taskLabel{grid-row:2;grid-column:2;font-size:.825rem}
+ .arrow .ic{width:21px}
+ .moreLinks{justify-content:space-between;gap:7px}
+ .moreLinks button{font-size:.845rem}
+ .moreLinks button .ic{width:15px}
+ #kgnChoices button{font-size:.82rem;padding:9px 4px}
+ .uBorders{gap:15px}
+ .uBorders h3{font-size:.945rem}
+}
+@media screen and (max-width:374px){
+ .barend{gap:13px}
+ .navline:has(.uNav:not([hidden])) .barend{gap:10px}
+ .uNav a{font-size:.765rem}
+ .barend a,.barend .handout{font-size:.765rem}
+ .barend .ic{width:14px}
+ .sceneIntro h1{font-size:8.7vw}
+ .sceneIntro p{font-size:3.59vw}
+ .moreLinks button{font-size:.78rem;gap:5px}
+}
+@media(forced-colors:active){
+ .modes a[aria-current],#kgnChoices button[aria-pressed=true],.rxProgress button[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+}
+
+@media screen{
+ .caseNotes{margin-block:23px}
+ .caseNotes details{border-bottom:1px solid var(--line);border-top:none}
+ .caseNotes summary{gap:13px;font-size:1.04rem;padding:19px 3px}
+ .caseNotes .uPair{margin:2px 0 21px}
+ .caseNotes .uPair section,.caseNotes .uKgn{margin:0;padding:18px 22px 21px;background:#f2f3f5;border:none}
+ .caseNotes .uKgn{margin-bottom:21px}
+ .caseNotes .uSteps i{background:#fff;color:var(--ink)}
+ .caseNotes .uData>div{border-color:#d9dade}
+ #caseView .caseNotes h2{font-size:1.105rem}
+ .caseNotes .uKgn .uLabel{color:var(--muted)}
+ .printUses .uSay:not([hidden]),#uFeedback:not(:empty){animation:reveal .34s var(--ease) both}
+ .uSay{margin-top:-8px;border:0;background:none}
+ .printUses .uCheck{padding-block:22px}
+ .printUses .uCheck .uLabel{display:none}
+ .printUses .uCheck h2{margin-top:0}
+ .uCheck #uChoices button{font-size:.95rem;line-height:1.6}
+ .caseNotes .uPair p,.caseNotes .uKgn p{margin-bottom:0}
+ .printUses .talkPaper{animation:slideLesson .37s var(--ease);touch-action:pan-y pinch-zoom}
+ @keyframes slideLesson{from{opacity:.4;transform:translateX(var(--arrival,0))}}
+ .talkPaper .talkSource .tryLab{background:var(--ink);color:white;border-radius:24px;padding:10px 17px}
+ .talkSource .tryLab:hover{box-shadow:none;background:var(--blue)}
+ .talkPaper .talkSource .tryLab:active{transform:scale(.975)}
+ .talkPaper .talkSource .uLink{font-size:.91rem}
+ .printUses .talkNav .btn,.printUses .talkNav .subtle{border-radius:24px}
+ .printUses .talkNav .btn:active{transform:scale(.95)}
+ .uCheck #uChoices button:active,.rxSquare:active{scale:.97}
+ .uCheck #uChoices button,.rxSquare{transition:scale .27s var(--spring),background .24s,border-color .22s}
+ .printUses .liveNumbers strong{color:inherit}
+ .cellLab .kicker,.benchExplain .kicker{color:var(--muted)}
+ .cellLab .kicker:before{display:none}
+ .cellLab .kicker{font-weight:530}
+ .cellLab .benchTools,.cellLab .labWorkspace,.cellLab .benchExplain{border-radius:16px;border-color:var(--line)}
+ .cellLab .labModes a{color:var(--text);border-color:var(--line)}
+ .cellLab .labModes [aria-current]{background:var(--well);color:var(--ink);border-color:#c9cbd1;box-shadow:none}
+ .cellLab .labModes b{color:var(--muted)}
+ .cellLab .labPills button{color:var(--text);background:var(--well);border-color:transparent}
+ .cellLab .labPills button[aria-pressed=true],#labPlay{background:var(--ink);color:white;border-color:transparent}
+ .cellLab :is(.labPills,.labModes) :is(button,a):hover{border-color:var(--ink)}
+ .cellLab .labPills button:active,#labPlay:active{transform:scale(.96)}
+ #labPlay:hover{background:var(--blue)}
+ .cellLab .labNote,#labInsight{background:var(--well);color:var(--text)}
+ .cellLab .liveBench{background:radial-gradient(ellipse at 55% 35%,#212a45,transparent 78%),#0e1424}
+ .cellLab #labClock{accent-color:var(--ink)}
+ .printUses .benchFoot .benchExplain strong{color:var(--blue)}
+ .printUses:not([data-view=home]) .end a{display:none}
+ @supports selector(::details-content){
+  .printUses details::details-content{block-size:0;overflow:clip;transition:block-size .34s var(--ease),content-visibility .34s allow-discrete;interpolate-size:allow-keywords}
+  .printUses details[open]::details-content{block-size:auto}
+  .printUses[data-frozen] details::details-content{transition:none}
+ }
+}
+@media screen and (max-width:760px){
+ .caseNotes{margin:14px 0}
+ .caseNotes summary{font-size:.94rem;padding:15px 0}
+ .caseNotes .uPair section,.caseNotes .uKgn{padding:16px}
+ #caseView .caseNotes h2{font-size:1rem}
+ .caseNotes .uPair{margin-bottom:15px}
+ .printUses .uCheck{padding:16px}
+ .uCheck #uChoices button{font-size:.865rem}
+ .uBottom{margin-top:16px}
+ .talkPaper .talkSource .tryLab{font-size:.84rem}
+ .talkPaper .talkSource .uLink{margin:0;font-size:.845rem}
+}
+@media screen and (min-width:761px) and (max-height:725px){
+ .talkPaper{padding:18px 26px}
+ .talkPaper .talkPoints{margin:14px 0}
+ .talkPaper .talkLead,.talkPaper .talkFoot,.talkPaper .talkPoints>div{font-size:1.02rem}
+ .talkPaper .talkPoints>div{padding-block:11px}
+ .talkNav{margin-top:12px}
 }
 </style>
 </head>
-<body id="top">
+<body id="top" class="printUses" data-view="home">
 <svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="u-right" viewBox="0 0 24 24"><path d="M4.5 12H19m-6.5-6.5L19 12l-6.5 6.5"/></symbol>
 <symbol id="u-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -1071,40 +1524,61 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 <symbol id="u-reset" viewBox="0 0 24 24"><path d="M4.5 11a7.7 7.7 0 1 1 2.3 6.5M4.5 5v6h6"/></symbol>
 <symbol id="u-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
 <symbol id="u-flask" viewBox="0 0 24 24"><path d="M10 2v14a4 4 0 1 1-8 0V2M1 2h10M2 9h8m6 0v8a3 3 0 0 0 6 0V9m-7 0h8m-7 4h6"/></symbol>
+<symbol id="u-start" viewBox="0 0 24 24"><path d="M6 4.7c0-1.25 1.14-1.91 2.28-1.23l12.05 7.22a1.51 1.51 0 0 1 0 2.62L8.28 20.53C7.14 21.21 6 20.55 6 19.3Z"/></symbol>
+<symbol id="u-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="u-pause" viewBox="0 0 24 24"><path d="M8 5.5v13m8-13v13" stroke-width="3.2"/></symbol>
+<symbol id="u-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
 </defs></svg>
 <a class="skip" href="#content">跳到正文</a>
-<header class="bar"><div class="wrap navline">
- <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页"><svg viewBox="0 0 50 50" width="40" aria-hidden="true"><defs><linearGradient id="logo" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6598fb"/><stop offset="1" stop-color="#3d37bc"/></linearGradient></defs><path d="M25 3C9 3 3 16 3 25S11 47 23 47s24-9 24-23S36 3 25 3Z" fill="url(#logo)"/><path d="M12 14C19 6 29 6 36 11M10 31Q22 48 38 33" fill="none" stroke="#a7d9ff" stroke-linecap="round" stroke-width="2"/><circle cx="21" cy="24" r="10" fill="#edf4ff"/><circle cx="21" cy="24" r="5" fill="#7797f4"/><circle cx="35" cy="17" r="4" fill="#66f1db"/></svg><b>Mlab</b><span>虚拟细胞</span></a>
- <div class="barend"><a class="handout" href="four-uses.pdf" download="Mlab-虚拟细胞四种科研用途.pdf"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg><span>组会讲义</span></a></div>
-</div></header>
+<header class="bar">
+ <div class="wrap navline">
+  <a href="#home" class="brand" aria-label="Mlab 虚拟细胞首页">
+   <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" fill="currentColor">
+    <g transform="rotate(-35 20 20)"><circle cx="38.0" cy="20.0" r="1.60"/><circle cx="36.9" cy="24.4" r="1.80"/><circle cx="33.8" cy="28.4" r="1.95"/><circle cx="29.0" cy="31.3" r="2.04"/><circle cx="23.1" cy="32.8" r="2.05"/><circle cx="16.9" cy="32.8" r="1.99"/><circle cx="11.0" cy="31.3" r="1.85"/><circle cx="6.2" cy="28.4" r="1.66"/><circle cx="3.1" cy="24.4" r="1.43"/><circle cx="2.0" cy="20.0" r="1.20"/><circle cx="3.1" cy="15.6" r="1.00"/><circle cx="6.2" cy="11.6" r="0.85"/><circle cx="11.0" cy="8.7" r="0.76"/><circle cx="16.9" cy="7.2" r="0.75"/><circle cx="23.1" cy="7.2" r="0.81"/><circle cx="29.0" cy="8.7" r="0.95"/><circle cx="33.8" cy="11.6" r="1.14"/><circle cx="36.9" cy="15.6" r="1.37"/></g>
+    <ellipse cx="20" cy="20" rx="9" ry="6.3" transform="rotate(-35 20 20)" fill="currentColor"/>
+   </svg><b>Mlab</b><span>虚拟细胞</span>
+  </a>
+  <nav class="uNav" id="chapters" aria-label="切换科研用途" hidden></nav>
+  <nav class="barend" aria-label="快捷入口">
+   <a id="swapStudy" class="crossLink" href="#simulate" hidden></a>
+   <a href="#seminar" id="discuss"><svg class="ic" aria-hidden="true"><use href="#u-start"/></svg>组会演示</a>
+   <a href="four-uses.pdf" class="handout" download="Mlab-虚拟细胞四种科研用途.pdf" aria-label="下载组会讲义 PDF"><svg class="ic" aria-hidden="true"><use href="#u-pdf"/></svg>下载讲义</a>
+  </nav>
+ </div>
+</header>
 <main id="content" tabindex="-1">
  <div id="home" data-view>
-  <section class="hero">
-   <div class="wrap hgroup">
-    <div class="cosmos" aria-hidden="true"><img src="art/membrane.webp" width="2200" height="1000" alt="" fetchpriority="high">
-     <svg viewBox="0 0 1100 500" class="orbits">
-      <ellipse cx="580" cy="247" rx="305" ry="128" transform="rotate(-23 580 247)" stroke-dasharray="2 6" opacity=".58"/>
-      <ellipse cx="580" cy="247" rx="364" ry="171" transform="rotate(-24 580 247)" opacity=".3"/>
-      <circle cx="580" cy="247" r="221" stroke-dasharray="1 8" opacity=".55"/>
-      <g fill="#79ebfa"><circle cx="307" cy="278" r="4"/><circle cx="855" cy="221" r="3"/><circle cx="738" cy="401" r="3"/></g>
-      <path d="M292 133h16m-8-8v16m556 209h16m-8-8v16M449 44h10m-5-5v10" opacity=".8"/>
-     </svg>
-    </div>
-    <div class="copy"><div class="kicker" lang="en">Nutrition Virtual Cell</div>
-     <h1>虚拟细胞<span>能做什么？</span></h1>
-     <p>先藏起实验答案，让模型预测。再用公开数据看它发现了什么、漏掉了什么。</p>
-     <div class="heroActions"><a href="#seminar" id="discuss" class="solid"><svg class="ic" aria-hidden="true"><use href="#u-book"/></svg>开始组会讲解</a><a id="heroLab" class="outline" href="#simulate"><svg class="ic" aria-hidden="true"><use href="#u-flask"/></svg>动手模拟细胞</a></div>
-    </div>
+  <section class="wrap scene" id="uses" aria-labelledby="homeTitle">
+   <div class="sceneIntro">
+    <h1 id="homeTitle">虚拟细胞能做什么<span>？</span></h1>
+    <p>用公开数据做一次预测，再和真实实验结果对照。</p>
    </div>
+   <div class="directory">
+    <nav class="modes" aria-label="选择学习方式">
+     <a href="#uses" data-path="case" aria-controls="useGrid" aria-current="true">研究案例</a>
+     <a href="#uses/lab" data-path="lab" aria-controls="useGrid">动手模拟</a>
+     <i aria-hidden="true"></i>
+    </nav>
+    <div id="useGrid" aria-label="四种科研用途"></div>
+   </div>
+   <figure class="kinetic" aria-label="科研用途的动态示意">
+    <canvas id="particleField" width="680" height="610" role="img" tabindex="0" aria-label="粒子示意，拖动或按方向键旋转，点击或按回车切换，按空格暂停"></canvas>
+    <figcaption>
+     <button type="button" id="motionToggle" aria-label="暂停动效" title="暂停动效"><svg class="ic" aria-hidden="true"><use href="#u-pause"/></svg></button>
+     <button type="button" id="cycleScene" title="切换示意" aria-label="细胞示意，点击切换示意"><span id="sceneNote">细胞示意　·　拖动旋转</span><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
+    </figcaption>
+   </figure>
   </section>
-  <section class="wrap useHome" id="uses">
-   <div class="cap"><div><h2>你想让模型帮你发现什么？</h2><p>选一个问题看真实研究。每种用途都有一份可以动手核对的公开数据。</p></div></div>
-   <div id="useGrid"></div>
-   <section class="kgnTry" aria-labelledby="kgnTryTitle">
-    <div class="kgnTitle"><div class="kicker">KGN　/　假设练习</div><h2 id="kgnTryTitle">研究 KGN，该从哪一步开始？</h2><p>假设用人卵巢颗粒细胞瘤来源的 KGN 细胞做研究。选一选，你手里已经有什么？</p></div>
+  <section class="wrap lower" aria-label="练习和常见问题">
+   <div class="moreLinks">
+    <button type="button" aria-controls="example" aria-expanded="false"><span>KGN 练习</span><svg class="ic" aria-hidden="true"><use href="#u-plus"/></svg></button>
+    <button type="button" aria-controls="uState" aria-expanded="false"><span>能力边界与常见问题</span><svg class="ic" aria-hidden="true"><use href="#u-plus"/></svg></button>
+   </div>
+   <section id="example" class="kgnTry" aria-labelledby="kgnTryTitle" hidden>
+    <div class="kgnTitle"><h2 id="kgnTryTitle">研究 KGN，从哪一步开始？</h2><p>以人卵巢颗粒细胞瘤来源的 KGN 细胞为例。选择手里已有的资料，看看下一步能做什么。</p></div>
     <div class="kgnBody"><div id="kgnChoices" role="group" aria-label="选择手里已有的资料"></div><div id="kgnAnswer" aria-live="polite"></div></div>
    </section>
-   <div class="uState" id="uState"></div>
+   <section class="uState" id="uState" hidden></section>
   </section>
  </div>
  <section class="wrap" id="caseView" data-view hidden></section>
@@ -1184,7 +1658,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 
 
 </main>
-<footer class="wrap end"><span>© 2026 Mlab　·　虚拟细胞研究指南</span></footer>
+<footer class="wrap end"><span>© 2026 Mlab</span><a href="#home">返回首页 <svg class="ic" aria-hidden="true"><use href="#u-up"/></svg></a></footer>
 
 <div id="usePrint" aria-hidden="true"></div>
 <noscript>请启用浏览器脚本，或直接阅读 <a href="four-uses.pdf">四种用途讲义</a>。</noscript>
@@ -1500,7 +1974,6 @@ const uses=[
 const useURL=u=>'#use/'+u.id;
 const labURL=u=>'#simulate/'+u.id;
 const primaryLab=u=>u.id==='screen'?'#simulate/cellgemma':labURL(u);
-const useImage=u=>`<img src="${art(u.art)}" alt="">`;
 const useType=u=>'t'+u.art;
 const talkURL=n=>n===1?'#seminar':'#seminar/'+n;
 const useSite='https://axy2333axy.github.io/Mlab-virtual-cell/';
@@ -1537,15 +2010,38 @@ function setKGN(i){
  $('kgnChoices').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  $('kgnAnswer').innerHTML=`<h3>${situations[i][1]}</h3><p>${situations[i][2]}</p><a class="uLink" href="${useURL(u)}">第 ${i+1} 种用途 · ${u.name} ${sym('right')}</a>`;
 }
+const labPrompts=['从 25 种候选里选出 3 种','预测 50 个基因的变化','观察基因失去作用后的变化','从 9 组搭配中挑选一组'];
+const casePrompts=['上千种物质，先试哪几种？','还会有哪些意外变化？','哪个基因可能改变细胞的去向？','两种物质怎么搭配效果更强？'];
+function setStudyPath(mode){
+ const lab=mode==='lab',grid=$('useGrid');
+ grid.dataset.path=mode;
+ document.querySelectorAll('.modes [data-path]').forEach(b=>{
+  if(mode===b.dataset.path)b.setAttribute('aria-current','true');
+  else b.removeAttribute('aria-current');
+ });
+ grid.querySelectorAll('a').forEach((a,i)=>{
+  const u=uses[i];
+  a.href=lab?labURL(u):useURL(u);
+  a.setAttribute('aria-label',(lab?'动手模拟':'研究案例')+'，'+u.name+'，'+(lab?labPrompts[i]:casePrompts[i]));
+ });
+}
 function useHome(){
- $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="uCard ${useType(u)}">
- <div class="uArt"><span>${no(i+1)}</span>${useImage(u)}</div>
- <h3>${u.name}</h3><p>${u.question}</p>
- <div class="uFoot"><span>${u.level}</span><i>${sym('right')}</i></div></a>`).join('');
+ $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="studyRow" data-idx="${i}">
+  <span class="serial">${no(i+1)}</span>
+  <h2>${u.name}</h2>
+  <span class="taskLabel" aria-hidden="true"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></span>
+  <span class="arrow">${sym('right')}</span></a>`).join('');
+ document.querySelectorAll('.modes a').forEach(b=>b.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();e.stopPropagation();
+  setStudyPath(b.dataset.path);
+  history.replaceState(null,'',b.hash);
+ }));
+ setStudyPath('case');
  $('kgnChoices').innerHTML=situations.map(([choice])=>`<button type="button">${choice}</button>`).join('');
  $('kgnChoices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setKGN(i));
  setKGN(0);
- $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>按具体任务判断，以下是教学归纳，更新于 2026 年 12 月。</p></div></div>
+ $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>不同任务的可靠程度不同。以下为 2026 年 12 月的教学归纳。</p></div></div>
  <div class="uBorders">${limits.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
  <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
 }
@@ -1561,27 +2057,54 @@ function caseSteps(u){
 function caseData(u){
  return `<dl class="uData">${[['至少要有',u.data],['公开资料',u.public],['如何核对',u.verify]].map(([h,s])=>`<div><dt>${h}</dt><dd>${s}</dd></div>`).join('')}</dl>`;
 }
-function useNav(i){
- return `<nav class="uNav" aria-label="四种科研用途">${uses.map((u,j)=>`<a href="${useURL(u)}" ${j===i?'aria-current="page"':''} class="${useType(u)}"><b>${no(j+1)}</b><span>${u.name}</span></a>`).join('')}</nav>`;
+function updateChapters(view,hash){
+ const nav=$('chapters'),jump=$('swapStudy'),lab=view==='simulate';
+ const enabled=lab||view==='caseView';
+ nav.hidden=jump.hidden=!enabled;
+ const brand=document.querySelector('.brand');
+ brand.href=lab?'#uses/lab':enabled?'#uses':'#home';
+ brand.setAttribute('aria-label',enabled?'Mlab 返回四种科研用途':'Mlab 虚拟细胞首页');
+ if(!enabled){$('discuss').href='#seminar';return}
+ const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
+ const u=uses[i];
+ if(!nav.childElementCount){
+  nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><b>${no(j+1)}</b><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
+ }
+ nav.querySelectorAll('a').forEach((link,j)=>{
+  link.href=lab?(hash==='simulate/cellgemma'&&j===0?primaryLab(uses[j]):labURL(uses[j])):useURL(uses[j]);
+  if(j===i)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ nav.style.setProperty('--index',i);
+ jump.href=lab?useURL(u):primaryLab(u);
+ jump.innerHTML=(lab?sym('book')+'研究案例':sym('flask')+'动手模拟');
+ $('discuss').href=talkURL(i+2);
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
  el.className='wrap '+useType(u);
- el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${talkURL(i+2)}">${sym('book')} 组会讲解</a><a class="tryLab" href="${primaryLab(u)}">${sym('flask')} 动手模拟</a></div></div>${useNav(i)}
- <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div>${useImage(u)}</header>
+ el.innerHTML=`
+ <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div></header>
  <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
  <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
  <div class="uTake">${u.lesson}</div><div class="uCite">原文　${ref(u.url,u.source)}</div></article>
- <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
- <section class="uKgn"><div class="uLabel">换成 KGN　/　教学假设</div><h2>${u.kgn}</h2><p>${u.transfer}</p><p><b>还缺什么？</b> ${u.missing}</p>
- ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
+ <div class="caseNotes">
+  <details><summary>实验步骤与所需数据</summary>
+   <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
+  </details>
+  <details><summary>换成 KGN，能做什么？</summary>
+   <section class="uKgn"><div class="uLabel">教学假设</div><h2>${u.kgn}</h2><p>${u.transfer}</p><p><b>还缺什么？</b> ${u.missing}</p>
+   ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
+  </details>
+ </div>
  <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
- <section class="uSay"><p>${u.say}</p></section>
- <div class="uBottom"><a class="uLink" href="${primaryLab(u)}">${sym('flask')} 试一试 · ${u.short}</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <section class="uSay" hidden>${sym("idea")}<p>${u.say}</p></section>
+ <div class="uBottom"><a class="uLink" href="#uses">${sym('left')} 返回四种用途</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
   $('uFeedback').innerHTML=`<b>${j===u.correct?'选对了。':'再想一下。'}</b>${u.reason}`;
+  el.querySelector('.uSay').hidden=false;
  });
 }
 function talkRows(linked=true){
@@ -1591,10 +2114,11 @@ function talkRows(linked=true){
 function showTalk(page){
  const i=page-2,u=uses[i],prev=page>1?talkURL(page-1):'#uses',next=page<6?talkURL(page+1):'#uses';
  const el=$('talk');
+ el.style.setProperty('--arrival',Number(el.dataset.page||1)>page?'-16px':'16px');
  el.className='wrap '+(u?useType(u):'t1');
  let body='';
  if(page===1){
-  body=`<div class="uLabel">组会讲解　/　四种科研用途</div><h1>虚拟细胞能帮我们做什么？</h1><p class="talkLead">${teachLine}</p>
+  body=`<div class="uLabel">组会演示　/　四种科研用途</div><h1>虚拟细胞能帮我们做什么？</h1><p class="talkLead">${teachLine}</p>
   <div class="talkRows">${talkRows()}</div><p class="talkFoot">点开一种用途，先看论文，再用“现场模拟”核对没给模型看的数据。</p>`;
  }else if(u){
   body=`<div class="uLabel">${no(i+1)}　${u.name}　/　${u.system}</div><h1>${u.example}</h1>
@@ -1609,12 +2133,13 @@ function showTalk(page){
   <div><b>还需要测什么</b><p>要说 KGN 分泌量确实改变，仍需处理组与对照组的雌二醇实测。要说经过 B 和 C，还需分别检验这两环。</p></div></div>
   <div class="talkFoot">模型能把几段已有线索连起来，提出一个尚未有人直接测过、又能用实验检验的新预测。</div>`;
  }
- el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 退出讲解</a><span>组会讲解　${page} / 6<small>按 ← → 键翻页</small></span><a href="four-uses.pdf" download>${sym('pdf')} 下载讲义</a></div>
+ el.innerHTML=`<div class="uBar"><a href="#uses">${sym('left')} 退出演示</a><span>组会演示　${page} / 6<small>按 ← → 键翻页</small></span><a href="four-uses.pdf" download>${sym('pdf')} 下载讲义</a></div>
  <section class="talkPaper">${body}</section>
- <nav class="talkNav" aria-label="组会翻页"><a class="subtle" href="${prev}">${sym('left')}${page===1?'返回首页':'上一页'}</a>
+ <nav class="talkNav" aria-label="组会翻页"><a class="subtle" href="${prev}">${sym('left')}${page===1?'四种用途':'上一页'}</a>
  <div>${['总览',...uses.map(x=>x.short),'总结'].map((t,n)=>`<a href="${talkURL(n+1)}" aria-label="第 ${n+1} 页 ${t}" ${n+1===page?'aria-current="page"':''}>${t}</a>`).join('')}</div>
- <a class="btn" href="${next}">${page===6?'返回首页':'下一页'}${sym('right')}</a></nav>`;
+ <a class="btn" href="${next}">${page===6?'四种用途':'下一页'}${sym('right')}</a></nav>`;
  el.dataset.page=page;
+ el.style.setProperty('--page',page);
 }
 function printUses(){
  const paper=(n,title,body,link='#seminar',cls='t1')=>`<section class="uSheet ${cls}">
@@ -1644,6 +2169,23 @@ function printUses(){
 function initUses(){
  useHome();
  $('usePrint').innerHTML=printUses();
+ let drag=null;
+ const talk=$('talk');
+ talk.addEventListener('touchstart',e=>{
+  drag=null;
+  if(e.touches.length!==1||e.target.closest('a,button'))return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  if(x>26&&x<innerWidth-26)drag={x,y};
+ },{passive:true});
+ talk.addEventListener('touchend',e=>{
+  if(!drag||!e.changedTouches.length)return;
+  const {clientX:x,clientY:y}=e.changedTouches[0];
+  const dx=x-drag.x,dy=y-drag.y;
+  drag=null;
+  if(Math.abs(dx)<55||Math.abs(dx)<2*Math.abs(dy))return;
+  const next=Number(talk.dataset.page)+(dx<0?1:-1);
+  if(next>=1&&next<=6)hop(talkURL(next));
+ },{passive:true});
  document.addEventListener('keydown',e=>{
   if(view!=='talk'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
   const n=Number($('talk').dataset.page);
@@ -1729,11 +2271,11 @@ const cgReport='https://storage.googleapis.com/deepmind-media/gemma/cellgemma-re
 const gemState={stage:0,choice:1};
 function rxGoogle(s){
  const answer=s.stage===2,g=labGemData,best=g[0],chosen=g[s.choice];
- const options=g.map(x=>x[1]).sort(),scale=`<div class="rxContext">${['B-CPAP','IHH-4','TPC-1'].map((c,i)=>`<div><i></i><b>${c}</b><span>细胞系 0${i+1}</span></div>`).join('')}</div>`;
+ const options=g.map(x=>x[1]).sort(),scale=`<div class="rxContext">${['B-CPAP','IHH-4','TPC-1'].map((c,i)=>`<div><span>细胞系 0${i+1}</span><b>${c}</b></div>`).join('')}</div>`;
  let csv=[],panel=labStory('能把细胞表面的标记变多吗？','有些肿瘤细胞的 GPNMB 标记很少，免疫细胞难以认出它们。研究者想找到能让这个标记增多的物质。看看你会先试哪一种。')+scale+
-  labHint('从约 1.5 万种物质到 5 个实验对象','先按基因和药物两条线索综合排序，再从前十名中挑出五个不同类别的候选。这里隐藏了它们的排名和实验结果。上图为三种细胞系的示意图。这里重温已公开的研究。');
+  labHint('从约 1.5 万种物质到 5 个实验对象','先按基因和药物两条线索综合排序，再从前十名中挑出五个不同类别的候选。这里隐藏了它们的排名和实验结果。');
  if(s.stage===1)panel=labStory('只看基因读数，和看综合排名会选出不同的候选',`只挑预测升幅最大的一项会选 TGX-221。结合基因和药物两轮筛选，第一名变成了 ${best[1]}。你选的 ${chosen[1]} 综合排第 ${chosen[0]}。`)+
-  rxAxes(g.map(x=>({label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','#305ac5']],v=>labSigned(v),'按综合排名排列')+
+  rxAxes(g.map(x=>({label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','var(--prediction)']],v=>labSigned(v),'按综合排名排列')+
   labHint('实验要查另一件事','图中是模型估计的 RNA 对数变化。真正关心的是细胞表面的蛋白标记有没有增加。两者未必同步。');
  if(answer){
   panel=labStory('5 个送检候选中，3 个出现了预期的变化',`你选择的 <b>${chosen[1]}</b> ${chosen[4]}。只挑预测基因升幅最大的 TGX-221，在这里会选空。综合第一名在三种细胞系里都有反应。`)+
@@ -1754,10 +2296,10 @@ const labDefaults=[
 ];
 const labState=labDefaults.map(x=>({...x,stage:0}));
 const labTitle=[
- ['从 25 种候选里，先选哪三种？','在 60 种肿瘤细胞系中，给一种细胞留出半张药物反应表，试着找回生长读数最低的候选。','现场拟合','拟合小模型，筛候选'],
- ['只看刺激前，能预见哪些变化？','把一类免疫细胞受到干扰素 β 刺激后的结果全部藏起来。让其他细胞帮你预测 50 个基因的变化。','现场推算','预测 50 个基因'],
+ ['从 25 种候选里，先选哪三种？','选一种细胞系，藏起一半药物反应记录。看看模型能否找出生长读数最低的 3 种药物。','浏览器计算','预测前 3 名'],
+ ['只看刺激前，能预见哪些变化？','把一类免疫细胞受到干扰素 β 刺激后的结果全部藏起来。让其他细胞帮你预测 50 个基因的变化。','浏览器计算','预测 50 个基因'],
  ['关掉一个基因，细胞会走向哪里？','在斑马鱼胚胎中，逐一比较关键基因失去作用后的发育变化。先猜一猜，再看论文模型和实验各说了什么。','论文复盘','查看 CellOracle 预测'],
- ['没试过的搭配，九组里先试哪一组？','一个药物组合，两个方向各有三档浓度。选一格，再看作者当年把这个组合藏起来时，模型选了哪格。','论文复盘','查看 comboFM 预测']
+ ['九组搭配，先试哪一组？','两种药物各有三档浓度。先在下方九宫格选一组，再看模型会选哪组。','论文复盘','查看 comboFM 预测']
 ];
 const labRef={
  drug:['https://zenodo.org/records/4135059','Julkunen 等 · NCI-ALMANAC 数据与逐项预测'],
@@ -1784,13 +2326,58 @@ const labStory=(a,b)=>`<div class="rxStory"><h3>${a}</h3><p>${b}</p></div>`;
 const labScore=(rows,unit)=>{const m=labError(rows),b=labError(rows,'base');
  return `平均差距为 <b>${labNum(m,2)}</b>${unit}，简单参照为 <b>${labNum(b,2)}</b>${unit}。这一次${Math.abs(m-b)<.005?'两者接近':m<b?'模型误差更小':'简单参照误差更小'}。`};
 const growthInfo='生长读数越低，抑制越强。100 表示与对照生长相当，0 表示没有净增长，负值表示低于起点。这里的读数不能当作存活率。';
-function rxAxes(rows,keys,fmt,extra=''){
- const ns=rows.flatMap(r=>keys.map(([key])=>r[key])),lo=Math.min(0,...ns),hi=Math.max(0,...ns),range=hi-lo||1;
+function rxAxes(rows,keys,fmt,extra='',extent=rows){
+ const ns=extent.flatMap(r=>keys.map(([key])=>r[key])),lo=Math.min(0,...ns),hi=Math.max(0,...ns),range=hi-lo||1;
  const x=n=>Math.max(0,Math.min(100,(n-lo)/range*100));
  return `<div class="rxChart"><div class="rxLegend">${keys.map(([,name,color])=>`<span style="--dot:${color}">${name}</span>`).join('')}${extra}</div>
- ${rows.map(r=>`<div class="rxRow"><div class="rxName">${r.label}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
+ ${rows.map(r=>`<div class="rxRow" data-record="${r.j??''}"><div class="rxName">${r.label}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i ${r[k]<0?'data-negative':''} style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
 }
-const rxP=['p','模型预测','#305ac5'],rxV=['v','实验实测','#007969'],rxO=['base','对照占比','#647597'];
+const rxP=['p','模型预测','var(--prediction)'],rxV=['v','实验实测','var(--observation)'],rxO=['base','对照占比','var(--previous)'];
+
+// Both rankings are built only after the answer is revealed. The bars
+// share an axis across the two lists and scores always use the full data.
+function rankedReadout(rows,n,genes){
+ const actual=labOrder(rows,'v',genes),entries=rows.slice(0,n).concat(actual.slice(0,n));
+ const format=genes?v=>labSigned(v):v=>labNum(v);
+ const chart=(source,key)=>{
+  const other=key==='p'?actual:rows;
+  const label=key==='p'?'实测':'预测';
+  const mapped=source.slice(0,n).map((r,j)=>{
+   const rank=other.findIndex(x=>x.j===r.j)+1;
+   const name=genes?r.label:labDrug(r.label);
+   return {...r,label:(j+1)+'　'+name,sub:(genes?'':labDose(r.dose)+' nM · ')+label+'第 '+rank+' 名'};
+  });
+  return rxAxes(mapped,[rxP,rxV],format,genes?'升幅越大越靠前':'生长读数越低越靠前',entries);
+ };
+ return `<div class="rankings"><div class="rankSwitch" role="group" aria-label="切换排名依据">
+  <button aria-pressed="true" aria-controls="predRanks">预测前 ${n}</button>
+  <button aria-pressed="false" aria-controls="trueRanks">实测前 ${n}</button>
+  <i aria-hidden="true"></i></div>
+  <div id="predRanks">${chart(rows,'p')}</div>
+  <div id="trueRanks" hidden>${chart(actual,'v')}</div></div>`;
+}
+function initRankings(el){
+ const section=el.querySelector('.rankings');
+ if(!section)return;
+ const controls=section.querySelectorAll('button');
+ controls.forEach(b=>b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  const rects=new Map();
+  for(const row of section.querySelectorAll('.rxRow')){
+   if(row.offsetWidth)rects.set(row.dataset.record,row.getBoundingClientRect().top);
+  }
+  controls.forEach(a=>{
+   a.setAttribute('aria-pressed',String(a===b));
+   $(a.getAttribute('aria-controls')).hidden=a!==b;
+  });
+  if(document.body.hasAttribute('data-frozen'))return;
+  const next=$(b.getAttribute('aria-controls'));
+  next.querySelectorAll('.rxRow').forEach(row=>{
+   const before=rects.get(row.dataset.record),delta=before-row.getBoundingClientRect().top;
+   row.animate?.([before==null?{opacity:0,transform:'translateY(12px)'}:{transform:'translateY('+delta+'px)'},{opacity:1,transform:'none'}],{duration:385,easing:'cubic-bezier(.2,.79,.27,1)'});
+  });
+ });
+}
 const rxLine=(s)=>labSelect('line','选择目标细胞系',atlasData.screen.lines,s.line);
 const rxSources=(linked)=>linked.map(pair=>ref(...pair)).join('　');
 const rxShared='公开研究的历史数据。课堂选择只改变这一轮对照，不会提交到服务器。';
@@ -1813,8 +2400,8 @@ function rxScreen(s){
  let csv=[];
  if(!s.stage){
   const order=labOrder(training,'v');
-  panel=labStory(name+' 已有的 25 种反应','先看这张细胞的反应记录。这里展示已测组中生长读数最低的四种，接下来要预测另外 25 种。')+
-   rxAxes(order.slice(0,4).map(r=>({...r,sub:labDose(r.dose)+' nM'})),[['v','已知实测','#6176a1']],v=>labNum(v))+
+  panel=labStory(name+' 已有的 25 种反应','下图显示已测组中生长读数最低的 4 种。接下来预测另外 25 种。')+
+   rxAxes(order.slice(0,4).map(r=>({...r,sub:labDose(r.dose)+' nM'})),[['v','已知实测','var(--previous)']],v=>labNum(v))+
    labDetails('查看 25 种已测数据和 25 个候选名称',labTable(data,order.map(r=>[r.sub,labDose(r.dose),labNum(r.v,2)]))+'<p>待筛选的候选</p><p>'+split.hidden.map(j=>d.agents[j]).join('、')+'</p>');
  }else{
   const guess=labScreen(d,s.line,s.part),r=answer?labAnswers(guess,d.growth[s.line]):guess;
@@ -1822,7 +2409,7 @@ function rxScreen(s){
   panel=answer?labStory(`预测前三，${hit} 个进入实测前三`,
     `优先选的是 <b>${labDrug(best.label)}</b>。${real.j===best.j?'实测它也排第一。':'实测第一是 <b>'+labDrug(real.label)+'</b>，在预测中排第 '+(r.indexOf(real)+1)+'。'} 按其他细胞的平均值会选 ${labDrug(easy.label)}。`):
     labStory(`优先核对${labDrug(best.label)}`,`下图是模型认为生长最慢的三种处理。只按其他 59 种细胞的平均读数，首选${labDrug(easy.label)}。${easy.j!==best.j?'两种选法不同，实测支持谁？':'这次两种选法相同。看看数值能差多少。'}`);
-  panel+=rxAxes(r.slice(0,3).map(v=>({...v,sub:labDose(v.dose)+' nM',label:labDrug(v.label)})),answer?[rxP,rxV]:[rxP],v=>labNum(v),'越低越靠前');
+  panel+=answer?rankedReadout(r,3,false):rxAxes(r.slice(0,3).map(v=>({...v,sub:labDose(v.dose)+' nM',label:labDrug(v.label)})),[rxP],v=>labNum(v),'越低越靠前');
   if(answer){
    const bench=rxBenchmarks(s.part);
    const actualTop=labOrder(r,'v').slice(0,3).map(q=>labDrug(q.label)).join('、');
@@ -1830,7 +2417,7 @@ function rxScreen(s){
    panel+=labHint('不能只看猜中的一个',`25 个候选对实测的${labScore(r,' 点')} 将 60 种细胞轮流留出，模型在其中 ${bench.win} 种误差更小。按首选是否命中，模型为 ${bench.first}/60，平均值为 ${bench.avg}/60。`);
    csv=[['细胞系','用途','药物','原始实验浓度 nM','模型估计','其他细胞平均','实测生长读数'],...training.map(r=>[name,'输入',r.sub,labDose(r.dose),'','',r.v]),...r.map(v=>[name,'留出',v.label,labDose(v.dose),v.p,v.base,v.v])];
   }
-  panel+=labDetails('按预测顺序查看全部 25 种候选',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])])));
+  panel+=labDetails('查看全部 25 种候选（按预测排序）',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])])));
  }
  return {panel,csv,controls:rxLine(s)+labChoice('part','藏起哪一批候选？',['A 组','B 组'],s.part),
  given:'另外 59 种细胞的反应表，以及目标细胞对 25 种已测物质的反应。',hidden:name+' 对剩余 25 种的实测生长读数。',
@@ -1845,21 +2432,20 @@ function rxImmune(s){
  if(!s.stage){
   const refs=other.map(r=>({label:cellCN[r.i],v:d.delta[r.i][0]}));
   panel=labStory('先看参考细胞怎样回应信号',`按刺激前 150 个基因的读数，最接近${name}的是${cellCN[other[0].i]}。下面是各参考细胞中 ISG15 这一个基因的变化，待会儿模型会同时预测 50 个。`)+
-     rxAxes(refs,[['v','参考细胞实测变化','#6276a2']],v=>labSigned(v))+
+     rxAxes(refs,[['v','参考细胞实测变化','var(--previous)']],v=>labSigned(v))+
      labDetails('查看 50 个基因的输入',labTable(['基因',name+' 刺激前',...other.map(r=>cellCN[r.i]+' 变化')],d.genes.map((g,j)=>[g,labNum(d.start[t][j],3),...other.map(r=>labSigned(d.delta[r.i][j]))])));
  }else{
   const pred=labImmune(d,t,s.k),r=answer?labAnswers(pred,d.delta[t]):pred;
   const first=answer&&labOrder(r,'v',true)[0],err=answer&&[...r].sort((x,y)=>Math.abs(y.p-y.v)-Math.abs(x.p-x.v))[0];
-  const extra=answer&&!r.slice(0,5).includes(first)?[first]:[];
   panel=answer?labStory(`实测升幅第一是 ${first.label}`,`预测前五有 <b>${labHits(r,5,false)} 个</b>进了实测前五。${first.label} 在预测里排第 ${r.indexOf(first)+1}。${first===r[0]?'方向和首位都对，还要看幅度。':'如果只测模型的第一名，就会漏掉它。'}`):
     labStory(`模型把 ${r[0].label} 排在第一`,`它根据${names}的反应，推测${name}受刺激后的变化。这是预测升幅最大的五个基因，实测排第一的也会是它吗？`);
-  panel+=rxAxes([...r.slice(0,5),...extra],answer?[rxP,rxV]:[rxP],v=>labSigned(v),extra.length?'末行补入实测第一':'按预测升幅');
+  panel+=answer?rankedReadout(r,5,true):rxAxes(r.slice(0,5),[rxP],v=>labSigned(v),'按预测升幅');
   if(answer){
    const refError=labMean(r.map(q=>Math.abs(q.v-labMean(d.delta.filter((_,i)=>i!==t).map(v=>v[q.j])))));
    panel+=labHint('哪一个最意外？',`偏差最大的是 <b>${err.label}</b>，预测 ${labSigned(err.p)}，实测 ${labSigned(err.v)}。50 项的平均误差为 <b>${labNum(labError(r),2)}</b>，直接平均其余 5 类细胞的变化为 ${labNum(refError,2)}，全部猜不变为 ${labNum(labError(r,'base'),2)}。这次${labError(r)<refError?'按相似程度参考更准。':'直接平均至少一样准。'}`);
    csv=[['目标','基因','刺激前','预测变化','实测变化',...other.map(e=>cellCN[e.i]+' 参考变化')],...r.map(v=>[name,v.label,v.start,v.p,v.v,...other.map(e=>d.delta[e.i][v.j])])];
   }
-  panel+=labDetails('检查全部 50 个基因',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])])));
+  panel+=labDetails('查看全部 50 个基因（按预测排序）',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])])));
  }
  return {panel,csv,controls:labSelect('line','选择要预测的细胞',cellCN,t)+labChoice('k','参考几类相似的细胞？',['最近 1 类','最近 3 类','全部 5 类'],s.k,[1,3,5]),
  given:`8 位供者，6 类细胞。${name}刺激前的读数，以及参考细胞前后的变化。`,hidden:name+' 刺激后的基因读数，刺激为干扰素 β。',
@@ -1884,7 +2470,7 @@ function rxFish(s){
  if(answer){
   const a=data[lh?0:2],change=(a.v/a.base-1)*100;
   panel=labStory(lh?'早期积累，成熟细胞减少':'另一条分支的占比确实升高',`${a.label}从 ${labNum(a.base,3)}% 变为 ${labNum(a.v,3)}%，增加 ${labNum(a.v-a.base,3)} 个百分点，相对增加约 <b>${labNum(change,1)}%</b>。${s.guess===2?'你选择了保留判断。':s.guess===(lh?1:0)?'你关注的变化在实测中出现了。':'你选择的解释和这次数据不吻合。'}`)+
-   rxAxes(data,[rxO,['v','失去作用后','#007969']],v=>labNum(v,3)+'%')+
+   rxAxes(data,[rxO,['v','失去作用后','var(--observation)']],v=>labNum(v,3)+'%')+
    labHint('模型多告诉了我们什么？',lh?'研究者从 232 个基因中筛出了 lhx1a。实测支持它可能参与成熟过程，仍需分清它是直接调控，还是通过其他环节起作用。':'它指出了一个原先没料到的变化，脊索前板这一支可能增多。占比的分母是全部细胞，单凭占比还无法证明细胞从一支转到了另一支。');
   csv=[['实验','细胞群','对照占比 %','失去功能后占比 %','相差百分点','论文方向（整组）','我的预判'],...data.map(v=>[fishRuns[s.run],v.label,v.base,v.v,v.v-v.base,fate,guess[s.guess]])];
  }
@@ -1931,34 +2517,45 @@ function labCSVFile(i,r){
 }
 function openLab(i){
  const gem=location.hash==='#simulate/cellgemma';
- const u=uses[i],s=gem?gemState:labState[i],el=$('simulate'),info=gem?['Google 挑出的候选，哪些通过了实验？','从已送检的五个候选里挑一个。看 CellGemma 当时怎么排，再揭晓细胞实验。','CellGemma 复盘','查看 Google 的排名']:labTitle[i];
+ const u=uses[i],s=gem?gemState:labState[i],el=$('simulate'),info=gem?['Google 的候选哪些通过了实验？','从 5 个候选中挑一个，查看 CellGemma 报告中的排名和实验结果。本页只复盘公开记录。','CellGemma 复盘','查看 Google 的排名']:labTitle[i];
  const r=gem?rxGoogle(s):[rxScreen,rxImmune,rxFish,rxCompare][i](s);
- const previous=talkURL(i+2),forecast=!gem&&i<2?'生成预测':'查看预测',last=s.stage===2;
+ const forecast=!gem&&i<2?'生成预测':'查看预测',last=s.stage===2;
  el.className='wrap simRoom '+useType(u);
- el.innerHTML=`<div class="uBar rxBar"><a href="#uses">${sym('left')} 四种用途</a><div class="demoLinks"><a href="${useURL(u)}">${sym('book')} 案例与做法</a><a href="${previous}">组会第 ${i+2} 页 ${sym('right')}</a></div></div>
- <nav class="uNav" aria-label="切换模拟">${uses.map((item,j)=>`<a href="${labURL(item)}" ${i===j?'aria-current="page"':''} class="${useType(item)}"><b>${no(j+1)}</b>${item.name}</a>`).join('')}</nav>
- ${i===0?`<div class="rxSwitch"><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a><a href="#simulate/screen" ${!gem?'aria-current=page':''}>用公开数据现算</a></div>`:''}
- <header class="rxHeader"><div><span class="uLabel">动手模拟　/　${info[2]}　·　公开数据</span><h1>${info[0]}</h1><p>${info[1]}</p></div>${useImage(u)}</header>
+ const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>用公开数据现算</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
+ const label=`<span class="uLabel">${gem?'研究复盘':info[2]} · 公开数据</span>`;
+ el.innerHTML=`
+ <header class="rxHeader"><div>${label}<h1>${info[0]}</h1><p>${info[1]}</p></div>${i===0?modeSwitch:''}</header>
  <div class="rxShell">
- <aside class="rxSide"><div class="rxCap"><h2>实验条件</h2><button id="rxReset">${sym('reset')} 重置</button></div>${r.controls}
- <div class="rxKnown"><b>${sym('data')} 给模型看</b><p>${r.given}</p></div>
+ <aside class="rxSide"><div class="rxOptions"><div class="rxCap"><h2>实验条件</h2><button id="rxReset">${sym('reset')} 重置</button></div>${r.controls}</div>
+ <div class="rxActions" role="group" aria-label="实验操作">${s.stage?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
+ ${last?`<button class="btn" id="rxCsv">导出 CSV ${sym('pdf')}</button>`:`<button id="rxNext" class="btn">${s.stage?'揭晓实测':info[3]} ${sym('right')}</button>`}</div>
+ <details class="rxBoundary" ${(s.showNotes??matchMedia('(min-width:841px)').matches)?'open':''}>
+ <summary>哪些数据参与了预测？</summary><div class="rxKnown"><b>${sym('data')} 给模型看</b><p>${r.given}</p></div>
  <div class="rxKnown blind"><b>${sym(last?'done':'lock')} ${last?'已揭晓':'先藏起来'}</b><p>${r.hidden}</p></div>
- <p class="rxTip">${r.note}</p></aside>
- <section class="rxPanel" id="rxPanel" tabindex="-1" aria-label="实验过程">
- <div class="rxProgress">${['看输入',forecast,'核对实测'].map((txt,n)=>`<button data-stage="${n}" ${s.stage===n?'aria-current="step"':''} ${n>s.stage+1?'disabled':''}><i>${n+1}</i> ${txt}</button>`).join('')}</div>
- <div class="rxResult" aria-live="polite">${r.panel}</div>
- <div class="rxActions">${s.stage?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
- ${last?`<button class="btn" id="rxCsv">导出核对表 CSV ${sym('right')}</button>`:`<button id="rxNext" class="btn">${s.stage?'揭晓真实实验结果':info[3]} ${sym('right')}</button>`}</div>
+ <p class="rxTip">${r.note}</p></details></aside>
+ <section class="rxPanel" id="rxPanel" tabindex="-1" aria-label="实验过程" data-phase="${s.stage}">
+ <div class="rxProgress"><span class="phaseLine" aria-hidden="true"></span>${['看输入',forecast,'核对实测'].map((txt,n)=>`<button data-stage="${n}" ${s.stage===n?'aria-current="step"':''} ${n>s.stage+1?'disabled':''} ${n<s.stage?'class="past"':''}><i>${n<s.stage?sym('done'):n+1}</i> ${txt}</button>`).join('')}</div>
+ <div class="rxResult" aria-live="polite" aria-atomic="false">${r.panel}</div>
  </section></div>
  ${last?`<div class="rxMore"><b>再试一次</b><p>${r.try}</p></div>`:''}
  <div class="rxSource"><h3>数据来源与计算方式</h3><p>${rxSources(r.refs)}</p>${labDetails('这些结果是怎么算出来的？','<p>'+r.method+'</p>')}<small>${rxShared} 与人 KGN 没有直接对应关系。${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
- <div class="rxEnd"><a href="${previous}">${sym('book')} 返回组会</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
+ <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
+ initRankings(el);
  function rerender(focus,scroll=false){
+  const oldStage=Number($('rxPanel').dataset.phase);
+  s.showNotes=el.querySelector('.rxBoundary').open;
   openLab(i);const next=el.querySelector(focus);
   next?.focus({preventScroll:true});
+  if(oldStage===s.stage){
+   el.querySelector('.rxResult').classList.add('refresh');
+  }else if(!document.body.hasAttribute('data-frozen')){
+   const line=el.querySelector('.phaseLine');
+   line.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
+  }
   if(scroll){
    const panel=$('rxPanel'),rect=panel.getBoundingClientRect();
-   if(rect.top<0||rect.top>innerHeight*.38)panel.scrollIntoView({block:'start'});
+   const narrow=matchMedia('(max-width:840px)').matches;
+   if(narrow||rect.top<document.querySelector('.bar').offsetHeight)panel.scrollIntoView({block:'start'});
   }
  }
  el.querySelectorAll('select').forEach(x=>x.onchange=()=>{s[x.dataset.field]=gem?labGemData.findIndex(row=>row[1]===x.selectedOptions[0].textContent):Number(x.value);s.stage=0;rerender('#'+x.id)});
@@ -1966,12 +2563,311 @@ function openLab(i){
   s[x.dataset.pick]=Number(x.dataset.num);s.stage=0;rerender('[data-num="'+x.dataset.num+'"]')
  });
  el.querySelectorAll('[data-square]').forEach(x=>x.onclick=()=>{s.choice=Number(x.dataset.square);rerender('[data-square="'+x.dataset.square+'"]')});
- const advance=n=>{s.stage=n;rerender('#rxPanel',true)};
+ const advance=n=>{
+  if(n===s.stage)return;
+  s.stage=n;
+  rerender('#rxPanel',true);
+ };
  el.querySelectorAll('[data-stage]').forEach(x=>x.onclick=()=>advance(Number(x.dataset.stage)));
  $('rxReset').onclick=()=>{Object.assign(s,gem?{choice:1}:labDefaults[i],{stage:0});rerender('#rxReset')};
  if(s.stage)$('rxBack').onclick=()=>advance(s.stage-1);
  if(last)$('rxCsv').onclick=()=>labCSVFile(i,r);
  else $('rxNext').onclick=()=>advance(s.stage+1);
+}
+
+/* The homepage is a directory. Its motion only illustrates each question,
+   independently of the datasets and calculations in the lab. */
+function setupStudio(){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const pause=$('motionToggle'),area=$('particleField'),note=$('sceneNote');
+ const header=document.querySelector('.bar');
+ let top=false,visible=true,frozen=reduce.matches;
+ const motion=particleScene(area);
+ const labels=['细胞示意　·　拖动旋转','初筛示意　·　从 25 种里选 3 种','反应示意　·　50 个基因','分支示意　·　两条发育路径','实验示意　·　9 组搭配'];
+ const buttons=[...document.querySelectorAll('.moreLinks button')];
+ buttons.forEach(b=>b.onclick=()=>{
+  const show=b.getAttribute('aria-expanded')!=='true';
+  for(const trigger of buttons){
+   const open=trigger===b&&show;
+   trigger.setAttribute('aria-expanded',String(open));
+   $(trigger.getAttribute('aria-controls')).hidden=!open;
+  }
+  document.body.classList.toggle('expandedHome',show);
+  if(show)requestAnimationFrame(()=>{
+   const target=$(b.getAttribute('aria-controls'));
+   if(target.getBoundingClientRect().bottom>innerHeight-15){
+    b.closest('.lower').scrollIntoView({behavior:frozen?'instant':'smooth',block:'start'});
+   }
+  });
+ });
+ function sync(){
+  document.body.toggleAttribute('data-frozen',frozen);
+  pause.setAttribute('aria-label',frozen?'开启动效':'暂停动效');
+  pause.title=pause.getAttribute('aria-label');
+  pause.querySelector('use').setAttribute('href',frozen?'#u-start':'#u-pause');
+  motion.activity(top&&visible&&!document.hidden,frozen);
+ }
+ if(!motion.ready)area.parentElement.hidden=true;
+ pause.onclick=()=>{frozen=!frozen;sync()};
+ reduce.addEventListener('change',()=>{frozen=reduce.matches;sync()});
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>8),{passive:true});
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()});
+  io.observe(area);
+ }
+ let cue=0,shown=0;
+ const select=(value,immediate=false)=>{
+  clearTimeout(cue);
+  const update=()=>{
+   shown=value;
+   motion.shape(value);
+   note.textContent=labels[value];
+   $('cycleScene').setAttribute('aria-label',labels[value]+'，点击切换示意');
+  };
+  if(immediate||frozen)update();else cue=setTimeout(update,value?94:160);
+ };
+ const cycle=()=>select((shown+1)%labels.length,true);
+ $('cycleScene').onclick=cycle;
+ let touch=null;
+ area.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)touch=[e.clientX,e.clientY]});
+ area.addEventListener('pointermove',e=>{
+  if(touch&&e.isPrimary&&Math.hypot(e.clientX-touch[0],e.clientY-touch[1])>=7)touch=null;
+ });
+ area.addEventListener('pointerup',e=>{
+  if(touch&&e.isPrimary&&Math.hypot(e.clientX-touch[0],e.clientY-touch[1])<7)cycle();
+  touch=null;
+ });
+ area.addEventListener('pointercancel',()=>{touch=null});
+ area.addEventListener('lostpointercapture',()=>{touch=null});
+ for(const link of $('useGrid').querySelectorAll('a')){
+  const n=Number(link.dataset.idx)+1;
+  link.onpointerenter=e=>{if(e.pointerType==='mouse'&&!frozen)select(n)};
+  link.onfocus=()=>{if(link.matches(':focus-visible'))select(n,true)};
+ }
+ $('useGrid').onpointerleave=()=>select(0);
+ $('useGrid').addEventListener('focusout',()=>select(0));
+ area.addEventListener('keydown',e=>{
+  if(e.key===' '){e.preventDefault();pause.click()}
+  if(e.key==='Enter'){e.preventDefault();cycle()}
+ });
+ return {route(view,hash){
+  top=view==='home';
+  if(!top)select(0,true);
+  if(top)setStudyPath(hash==='uses/lab'?'lab':'case');
+  sync();
+ }};
+}
+
+/* Five point distributions share one camera. Coordinates are precomputed;
+   only the visible, active scene requests frames. */
+function particleScene(canvas){
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return {ready:false,activity(){},shape(){}};
+ const TAU=Math.PI*2,PI=Math.PI;
+ const N=10400,params=5,total=N*params;
+ let seed=4517;
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const sin=Math.sin,cos=Math.cos,sqrt=Math.sqrt;
+ const sheets=[],lerp=(a,b,t)=>a+(b-a)*t;
+ function build(kind){
+  const data=new Float32Array(total);
+  for(let i=0,j=0;i<N;i++,j+=params){
+   let x,y,z,a,r,part;
+   // Dotted cell envelope, denser nucleus, and suspended specks.
+   if(kind===0){
+    const layer=i<7980?0:i<9840?1:2;
+    const id=layer===0?i:i-7980;
+    const columns=layer===0?140:62;
+    const t=(Math.floor(id/columns)+.5)/(layer===0?57:30);
+    const u=(id%columns+.36*cos(t*14))/columns*TAU;
+    const v=t*PI+.092*cos(3*u+t*5)*sin(t*PI)+.19*sin(u*2-t*8)*sin(t*PI);
+    const ax=cos(u)*sin(v),ay=cos(v),az=sin(u)*sin(v);
+    let rr=.988+.073*sin(3.7*ax+1.7*az-.38)*cos(3*ay+2.3*az)+.033*cos(ay*6+az*2.7)*sin(3.5*ax+az);
+    if(layer===1)rr*=.395;
+    if(layer===2)rr=rnd()<.82 ? .43+rnd()*.63:1+rnd()*.18;
+    x=rr*ax*1.045+(layer===1 ? .11:0);
+    y=rr*ay*.95+(layer===1?-.07:0);
+    z=rr*az;
+    a=layer===1 ? .95:layer===2 ? .3+rnd()*.36:.64+.24*cos(u*2+v*4);
+    r=layer===1 ? .84:layer===2 ? .3+rnd()*.96:.72;
+   }else if(kind===1){
+    // 25 groups. The three highlighted groups are illustrative only.
+    part=i%25;
+    const col=part%5,row=Math.floor(part/5);
+    const t=i*.7728+part*7.14,v=Math.acos(1-2*rnd());
+    const picked=part===3||part===11||part===19;
+    const size=picked ? .168:.153;
+    x=(col-2)*.373+cos(t)*sin(v)*size;
+    y=(row-2)*.373+cos(v)*size;
+    z=sin(t)*sin(v)*size+(picked ? .22:0);
+    a=picked ? .98:.24;r=picked?1.08:.7;
+   }else if(kind===2){
+    // One folded line per gene. This is not an expression plot.
+    part=i%50;
+    const u=(Math.floor(i/50)/207-.5)*2,t=(part/49-.5)*2;
+    x=u*1.06;
+    y=.18*sin(5.1*u+2*t)+.2*cos(3.4*u-2*t)-.18*u+.34*t;
+    z=.53*t+.27*sin(u*2.1+t)*cos(5*u);
+    a=.48+.25*cos(5*t+u*3);r=.7+.13*sin(t*4+2);
+   }else if(kind===3){
+    const band=Math.floor(i/200),side=band%2?1:-1,t=(i%200)/199;
+    const v=band*PI/26+3.3*t-.31*cos(t*TAU+side);
+    const radius=.174+.057*cos(t*TAU*1.9);
+    x=t*1.91-.956;
+    y=side*.55*(.5+.5*Math.tanh((t-.55)*6))+cos(v)*radius+.079*sin(t*TAU);
+    z=sin(v)*radius+.13*cos(t*TAU);
+    a=side===1 ? .3:.77;r=.76;
+   }else{
+    const tank=i%9,idx=Math.floor(i/9),t=idx*2.399963,v=sqrt(idx/1156),u=cos(t)*v,l=sin(t)*v;
+    x=(tank%3-1)*.63+.268*u;
+    y=(Math.floor(tank/3)-1)*.63+.268*l;
+    z=.16*(1-v*v)+.02*sin(v*24);
+    a=(.3+.65*(.5+.5*sin(tank*5+2)))*(.74+.26*cos(v*26));r=.72;
+   }
+   data[j]=x;data[j+1]=y;data[j+2]=z;data[j+3]=a;data[j+4]=r;
+  }
+  return data;
+ }
+ sheets[0]=build(0);
+ let target=0,now=0,mixing=1,previous=0,phase=.46,angle=-.57,zoom=1,originAngle=angle,originZoom=1;
+ const start=new Float32Array(total),live=sheets[0].slice();
+ let active=false,paused=false,frame=0,width=0,height=0,scale=1,drag=null,rotation=0,velocity=0,tilt=.1;
+ let aim=null,press=null;
+ let yaw=phase,pitch=tilt,startYaw=yaw,startPitch=pitch;
+ let diagramYaw=0,diagramPitch=0;
+ function rotate(dx,dy){
+  if(target===0){rotation+=dx;tilt+=dy}
+  else{diagramYaw+=dx;diagramPitch+=dy}
+ }
+ const yawGoal=()=>target===0?phase+rotation:diagramYaw+.065*sin(now*.8);
+ const pitchGoal=()=>target===0?tilt:diagramPitch+.05*cos(now*.59);
+ // Preserve the current view when an in-flight transition changes direction.
+ // Never unwind all the turns accumulated while the browser was left open.
+ const align=(current,goal)=>goal+Math.atan2(sin(current-goal),cos(current-goal));
+ const angles=[-.57,0,-.12,-.09,0],zooms=[1,.96,.98,1.01,.98];
+ function shape(type){
+  if(type===target)return;
+  if(!sheets[type])sheets[type]=build(type);
+  target=type;start.set(live);mixing=0;
+  diagramYaw=diagramPitch=0;
+  startYaw=align(yaw,yawGoal());startPitch=align(pitch,pitchGoal());
+  velocity=0;
+  originAngle=angle;originZoom=zoom;
+  if(paused||!active){mixing=1;live.set(sheets[type]);angle=angles[type];zoom=zooms[type];paint()}
+ }
+ function resize(){
+  if(!active)return;
+  width=canvas.clientWidth;height=canvas.clientHeight;
+  if(!width||!height)return;
+  scale=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  ctx.setTransform(scale,0,0,scale,0,0);paint();
+ }
+ function paint(){
+  if(!width||!height)return;
+  const max=Math.min(width,height);
+  const R=max*(width<500&&height<320 ? .409:.381)*zoom;
+  ctx.clearRect(0,0,width,height);ctx.fillStyle='#1e42ef';
+  const cx=width*.5,cy=height*.493;
+  const s=sin(angle),c=cos(angle);
+  const progress=mixing<1?1-(1-mixing)**3:1;
+  yaw=lerp(startYaw,yawGoal(),progress);pitch=lerp(startPitch,pitchGoal(),progress);
+  const st=sin(yaw),ct=cos(yaw),sp=sin(pitch),cp=cos(pitch);
+  const small=max<360,step=small?2:1;
+  for(let i=0;i<N;i+=step){
+   // Alternate even/odd samples so all groups remain present on phones.
+   const j=(small&&i%4?i+1:i)*params;
+   let x=live[j],y=live[j+1],z=live[j+2];
+   const X=x*ct+z*st,Z=z*ct-x*st;
+   const Y=y*cp+Z*sp,D=Z*cp-y*sp;
+   const k=R*(1+D*.094);
+   let px=cx+(c*X-s*Y)*k,py=cy+(s*X+c*Y)*k;
+   if(aim){
+    const dx=px-aim.x,dy=py-aim.y;
+    const impact=1-(dx*dx+dy*dy)/(.082*R*R);
+    if(impact>0){px+=dx*.42*impact*impact;py+=dy*.42*impact*impact}
+   }
+   if(press){
+    const dx=px-press.x,dy=py-press.y,dist=sqrt(dx*dx+dy*dy);
+    const t=(now-press.t),radius=dist/R;
+    const d=(radius-t*2.75)*9;
+    if(Math.abs(d)<3){
+     const wave=(1-t)*Math.exp(-d*d*.67)*.12/(.28+radius);
+     px+=dx*wave;py+=dy*wave;
+    }
+   }
+   const strength=(1+.5*D)*(small?1.4:1);
+   const b=live[j+4]*(small?1.21:1.2+.0037*R)*(1+.23*D);
+   ctx.globalAlpha=Math.max(.05,Math.min(1,live[j+3]*strength));
+   ctx.fillRect(px-b*.5,py-b*.5,b,b);
+  }
+ }
+ function draw(t){
+  const dt=Math.min(.08,(t-previous)*.001);
+  if(dt>=(mixing<1||drag||press ? .014:.032)){
+   now+=dt;previous=t;
+   if(!drag){
+    phase+=dt*.108;rotate(velocity*dt,0);velocity*=Math.exp(-dt*3.4);
+   }
+   if(press&&now-press.t>1)press=null;
+   if(mixing<1){
+    mixing=Math.min(1,mixing+dt*1.62);
+    const response=1-(1-mixing)**3;
+    angle=lerp(originAngle,angles[target],response);zoom=lerp(originZoom,zooms[target],response);
+    const dest=sheets[target];
+    for(let i=0,j=0;i<N;i++,j+=params){
+     const m=Math.max(0,Math.min(1,(mixing-(i%29)*.006)*1.21));
+     const ease=m*m*(3-2*m);
+     for(let d=0;d<params;d++)live[j+d]=lerp(start[j+d],dest[j+d],ease);
+    }
+   }
+   paint();
+  }
+  frame=requestAnimationFrame(draw);
+ }
+ function activity(show,frozen){
+  active=show;paused=frozen;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;
+  if(paused||!active){
+   press=null;aim=null;velocity=0;drag=null;
+   if(mixing<1){mixing=1;live.set(sheets[target]);angle=angles[target];zoom=zooms[target]}
+  }
+  if(!active)return;
+  resize();
+  if(!paused){previous=performance.now();frame=requestAnimationFrame(draw)}
+ }
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
+ else window.addEventListener('resize',resize);
+ function locate(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+ }
+ canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  drag={x:e.clientX,y:e.clientY,time:e.timeStamp};aim=null;velocity=0;
+  if(!paused)press={...locate(e),t:now};
+  canvas.setPointerCapture(e.pointerId);
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(!e.isPrimary)return;
+  if(drag){
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(12,e.timeStamp-drag.time);
+   rotate(dx*.01,-dy*.008);
+   velocity=Math.max(-3,Math.min(3,dx*9/dt));
+   drag={x:e.clientX,y:e.clientY,time:e.timeStamp};
+   if(paused)paint();
+  }else if(!paused&&e.pointerType==='mouse')aim=locate(e);
+ });
+ canvas.addEventListener('pointerleave',()=>{aim=null});
+ canvas.addEventListener('lostpointercapture',()=>{drag=null});
+ canvas.addEventListener('keydown',e=>{
+  const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
+  const dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+  if(dx||dy){e.preventDefault();rotate(.22*dx,-.22*dy);paint()}
+ });
+ return {ready:true,activity,shape};
 }
 
 const $=id=>document.getElementById(id);
@@ -2026,9 +2922,11 @@ function go(){
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
  document.body.classList.toggle('printUses',!archived);
+ updateChapters(view,hash);
+ studio.route(view,hash);
  if(simulation)cellLab.open(simulation[1]);else cellLab.stop();
  document.title=title+' · Mlab';
- const target=hash==='uses'?$('uses'):null;
+ const target=hash==='uses'||hash==='uses/lab'?$('uses'):null;
  const current=target||$(view);
  current.tabIndex=-1;
  current.focus({preventScroll:true});
@@ -2037,6 +2935,7 @@ function go(){
  });
 }
 initUses();
+const studio=setupStudio();
 for(const a of document.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener noreferrer';}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',go);

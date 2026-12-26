@@ -1,9 +1,6 @@
 .pathActions,.pathActions #state,.benchHead,.clockLine,.sceneKey,.traceKey,.benchReset,.benchReset button,.mechanism,.timeline,.labModes a,.clockLine>span,.sceneKey span,.traceKey span{display:flex;align-items:center;gap:10px}
 .pathActions{flex-wrap:wrap;flex:none;justify-content:flex-end;gap:21px}
 .pathActions #plan{white-space:nowrap;color:var(--blue);display:flex;align-items:center;gap:6px;font-size:.91rem;font-weight:600}
-#heroLab{background:#c0f9f1;color:#093450}
-#heroLab:hover{background:white}
-#heroLab .ic{color:#05776a}
 .cellLab{padding:34px 0 54px}
 .cellLab .kicker{color:#1a63b3;letter-spacing:.115em}
 .benchHead{justify-content:space-between;margin-bottom:24px}

@@ -50,9 +50,11 @@ function go(){
  document.querySelectorAll('#content > [data-view]').forEach(el=>el.hidden=el.id!==view);
  document.body.dataset.view=view;
  document.body.classList.toggle('printUses',!archived);
+ updateChapters(view,hash);
+ studio.route(view,hash);
  if(simulation)cellLab.open(simulation[1]);else cellLab.stop();
  document.title=title+' · Mlab';
- const target=hash==='uses'?$('uses'):null;
+ const target=hash==='uses'||hash==='uses/lab'?$('uses'):null;
  const current=target||$(view);
  current.tabIndex=-1;
  current.focus({preventScroll:true});
@@ -61,6 +63,7 @@ function go(){
  });
 }
 initUses();
+const studio=setupStudio();
 for(const a of document.querySelectorAll('a[href^="https://"]')){a.target='_blank';a.rel='noopener noreferrer';}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',go);

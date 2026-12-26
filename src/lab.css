@@ -1,103 +1,137 @@
 /* Discoveries, four independent activities. */
-.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxBar a,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
+#simulate{--prediction:#294edd;--observation:#067861;--previous:#52617b}
+.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
 .demoLinks{gap:18px}.demoLinks .tryLab,.caseStart{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
 .caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
-.rxHeader{margin:26px 0 23px;justify-content:space-between}
+.rxHeader{margin:24px 0;justify-content:space-between}
 .rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
-.rxHeader img{width:120px;height:98px;object-fit:contain}
-.rxHeader p{font-size:1.02rem;max-width:54em}
+
+.rxHeader>div{max-width:100%}
+.rxHeader p{font-size:1.015rem;max-width:56em}
 .rxShell{display:grid;grid-template-columns:minmax(295px,32fr) minmax(0,68fr);gap:22px;align-items:start}
-.rxPanel,.rxSide,.rxSource{border:1px solid #dbe4f0;background:white;border-radius:20px;box-shadow:var(--shadow);min-width:0}
-.rxPanel{scroll-margin-top:15px;padding:0 clamp(20px,2.4vw,35px) 20px;overflow-wrap:anywhere}
-.rxSide{background:linear-gradient(155deg,#fff 70%,var(--pale) 155%);padding:23px 25px}
+.rxPanel,.rxSide,.rxSource{border:1px solid var(--line);background:var(--surface);border-radius:16px;box-shadow:none;min-width:0}
+.rxPanel{scroll-margin-top:calc(var(--barH) + 12px);padding:0 clamp(20px,2.25vw,35px);overflow-wrap:anywhere}
+.rxSide{background:var(--surface);padding:20px 23px}
 .rxCap{justify-content:space-between;margin-bottom:16px}
-.rxCap button,.rxBack{color:#445f80;font-size:.92rem;font-weight:560}
+.rxCap button,.rxBack{color:var(--text);font-size:.92rem;font-weight:560}
 .rxCap button:hover,.rxBack:hover,.rxBack .ic{color:var(--blue)}
 .rxSide h2,.rxSource h3{font-size:1.16rem}
-.rxInput{display:block;border:0;margin:0 0 15px;padding:0;min-inline-size:0;font-size:.91rem;font-weight:640;color:#364f71}
+.rxInput{display:block;border:0;margin:0 0 15px;padding:0;min-inline-size:0;font-size:.91rem;font-weight:640;color:var(--text)}
 .rxInput legend{padding:0}
-.rxInput select,.rxInput>div{display:flex;margin-top:6px;width:100%;padding:3px;border-radius:10px;background:#eef3fa}
-.rxInput select{border:1px solid #d3deed;padding:10px;font:inherit;max-width:100%;color:var(--ink);background-color:white;text-overflow:ellipsis;cursor:pointer}
-.rxInput select:focus-visible{outline:3px solid #add4ff;outline-offset:2px}
+.rxInput select,.rxInput>div{display:flex;margin-top:6px;width:100%;padding:3px;border-radius:10px;background:var(--well);box-shadow:none}
+.rxInput select{border:1px solid #d5d7de;padding:10px;font:inherit;max-width:100%;color:var(--ink);background-color:#fff;text-overflow:ellipsis;cursor:pointer}
+.rxInput select:focus-visible{outline:3px solid #8ea3f2;outline-offset:2px}
 .rxInput button{font-size:.9rem;text-align:center;flex:1;padding:8px 2px;border-radius:8px;font-weight:530}
-.rxInput button[aria-pressed=true]{color:var(--strong);background:white;box-shadow:0 1px 4px #26477524;font-weight:680}
-.rxKnown{padding:15px 0;border-top:1px solid var(--line);font-size:.936rem;overflow-wrap:anywhere}
-.rxKnown p{line-height:1.66;margin-top:5px}.rxKnown b{color:#107365;gap:7px}.rxKnown.blind b{color:#9a541e}
-.rxTip{font-size:.858rem;line-height:1.7;padding:13px 15px;background:#f1f5fb;border-radius:11px;color:#526681}
-.rxProgress{gap:4%;height:66px;border-bottom:1px solid var(--line);justify-content:space-around}
-.rxProgress button{color:#62768d;font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
-.rxProgress button[disabled]{cursor:default;color:#697d97;font-weight:500}
-.rxProgress button[aria-current]{color:var(--strong)}
-.rxProgress button[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px;background:var(--strong)}
-.rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#edf2fa}
-.rxProgress [aria-current] i{background:var(--strong);color:white}
-.rxStory{margin:22px 0 14px}.rxStory h3{font-size:clamp(1.15rem,1.6vw,1.42rem);margin-bottom:6px}
+.rxInput button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #0b132018;font-weight:680}
+.rxBoundary{margin-top:12px}
+#simulate .rxBoundary summary{font-weight:600;color:var(--text);font-size:.9rem;padding-block:13px 0}
+#simulate .rxBoundary[open] summary{padding-bottom:10px}
+.rxBoundary .rxKnown:first-of-type{border-top:none;padding-top:0}
+.rxKnown{padding:13px 0;border-top:1px solid var(--line);font-size:.936rem;overflow-wrap:anywhere}
+.rxKnown p{line-height:1.66;margin-top:5px}.rxKnown b{color:var(--mint);gap:7px}.rxKnown.blind b{color:#87551d}
+.rxTip{font-size:.858rem;line-height:1.7;padding:13px 15px;background:#f4f5f7;border:1px solid transparent;border-radius:11px;color:var(--text)}
+.rxProgress{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:60px;border-bottom:1px solid var(--line)}
+.rxProgress button{justify-content:center}
+.rxProgress .phaseLine{position:absolute;bottom:-1px;left:0;width:33.3333%;height:2px;background:var(--ink);border-radius:2px;transform:translateX(calc(100% * var(--phase,0)));transition:transform .47s var(--ease)}
+.rxPanel[data-phase="1"]{--phase:1}
+.rxPanel[data-phase="2"]{--phase:2}
+.rxProgress button{color:var(--text);font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
+.rxProgress button[disabled]{cursor:default;color:#717782;font-weight:500}
+.rxProgress button[aria-current]{color:var(--ink)}
+
+.rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#eff0f3}
+.rxProgress [aria-current] i{background:var(--ink);color:white}
+.rxProgress button.past i{color:var(--strong);background:var(--pale)}
+.rxProgress button.past i .ic{width:14px}
+.rxProgress button:not(:disabled) i{transition:transform .3s var(--spring)}
+.rxProgress button:not(:disabled):hover i{transform:scale(1.085)}
+.rxStory{margin:20px 0 15px}.rxStory h3{font-size:clamp(1.15rem,1.6vw,1.42rem);margin-bottom:6px}
 .rxStory p,.rxFocus{font-size:.96rem;line-height:1.68}
-.rxChart{padding:14px 20px 11px;background:#f7f9fd;border:1px solid #e7edf6;border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
-.rxLegend{flex-wrap:wrap;gap:6px 14px;color:#546986;font-size:.827rem;margin-bottom:8px;line-height:1.5}
+.rxChart{padding:14px 20px 11px;background:#fafafb;border:1px solid var(--line);border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
+.rxLegend{flex-wrap:wrap;gap:6px 14px;color:var(--text);font-size:.827rem;margin-bottom:8px;line-height:1.5}
 .rxLegend span{font-weight:630;display:inline-flex;align-items:center;gap:5px}
 .rxChart .rxLegend span:before{content:'';height:9px;width:9px;background:var(--dot);border-radius:3px}
-.rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid #e0e9f5;padding:9px 0}
+.rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid var(--line);padding:9px 0}
 .rxName{font-size:.94rem;font-weight:650;line-height:1.38}
-.rxName small,.rxMatrix strong small{display:block;color:#586d87;font-weight:470;font-size:.79rem;margin-top:3px}
+.rxName small,.rxMatrix strong small{display:block;color:var(--muted);font-weight:470;font-size:.79rem;margin-top:3px}
 .rxBars>div{display:grid;grid-template-columns:1fr 64px;align-items:center;gap:8px;text-align:right;font:610 .906rem/1.42 system-ui}
-.rxTrack{background:#e6edf7;border-radius:6px;position:relative;height:9px}
-.rxTrack i{position:absolute;top:0;bottom:0;border-radius:5px;animation:rxGrow .26s ease-out;transform-origin:left}
-.rxTrack:before{content:'';height:15px;width:1px;background:#a9b8cc;position:absolute;left:var(--zero);top:-3px}
+.rxTrack{background:#e9ebf3;border-radius:6px;position:relative;height:9px}
+.rxTrack i{position:absolute;top:0;bottom:0;border-radius:5px;animation:rxGrow .55s var(--ease) backwards;transform-origin:left}
+.rxTrack:before{content:'';height:15px;width:1px;background:#adb0c2;position:absolute;left:var(--zero);top:-3px}
 @keyframes rxGrow{from{transform:scaleX(.1)}}
 .rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
-.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:#364e6b}
-.rxActions{justify-content:flex-end;padding-top:12px;gap:20px}
-.rxActions .btn{background:#1a4ec8;min-height:44px;color:white}.rxActions .btn:hover{background:#103d9b}
+.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
+.rxActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.rxSide .rxActions .btn{flex:1}
+.rxSide .rxActions .rxBack{gap:4px;display:flex;align-items:center;font-size:.87rem}
+.rxSide .rxActions .btn:only-child{width:100%}
+.rxPanel{padding-bottom:21px}
+.rxSide{position:sticky;top:calc(var(--barH) + 16px)}
+.rxSide:has(.rxBoundary[open]){position:static}
+.rxActions .btn{min-height:45px;font-size:.94rem;padding:9px 18px}
+.rxActions .btn .ic{transition:transform .3s var(--spring)}
+.rxActions #rxNext:hover .ic{transform:translateX(3px)}
+.rxPanel .rxResult{animation:reveal .32s var(--ease)}
+.rxScroll{scrollbar-color:#acafba #f7f8fa}
 .rxActions .rxBack{margin-right:auto;white-space:nowrap}
-.rxDetail{border:none}.rxDetail summary{color:var(--blue);font-size:.91rem;padding:7px 0;width:fit-content}
+.rxDetail{border:none}#simulate .rxDetail summary{color:var(--blue);font-size:.91rem;padding:7px 0;width:fit-content}
 .rxDetail p{font-size:.91rem;overflow-wrap:anywhere}
 .rxScroll{max-height:345px;overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:9px}
 .rxScroll table{min-width:100%;font-size:.87rem;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid #e3eaf5}
-.rxScroll th{position:sticky;top:0;background:#e9f1ff;color:#385576}.rxScroll :is(td,th):first-child{text-align:left}
-.rxScroll tbody tr:nth-child(even){background:#f6f9fe}
+.rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.rxScroll th{position:sticky;top:0;background:#f0f1f5;color:var(--ink)}.rxScroll :is(td,th):first-child{text-align:left}
+.rxScroll tbody tr:nth-child(even){background:#f7f8fa}
 .rxFate,.rxBranches>div,.rxSeed{display:flex;align-items:center;justify-content:center}
-.rxFate{gap:12px;padding:18px 14px;background:linear-gradient(113deg,#151e48,#332969);color:#fff;border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
-.rxFork{line-height:1.8;color:#b3b1e6;font-size:1.43rem}
+.rxFate{gap:12px;padding:18px 14px;background:var(--well);color:var(--ink);border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
+.rxFork{line-height:1.8;color:#9dadd9;font-size:1.43rem}
 .rxSeed{flex-direction:column;gap:6px}
-.rxSeed i{display:block;border-radius:56% 44% 54% 46%;width:40px;height:38px;background:radial-gradient(circle at 61% 46%,#5534a0 18%,#aa95f1 24%,#7666d6 50%,#a9b8ff 77%);border:1px solid #ccdaff;box-shadow:0 0 16px #979dfa45}
+.rxSeed i{display:grid;place-items:center;width:36px;height:36px;border:2px dotted #3256c3;border-radius:50%}
+.rxSeed i:before{content:"";display:block;width:40%;height:40%;border-radius:50%;background:#294ddd}
 .rxBranches,.rxBadge{display:grid;gap:10px}.rxBranches>div{justify-content:flex-start;gap:7px}
-.rxBranches span,.rxBadge b{background:#ffffff16;border:1px solid #ffffff30;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
-.rxBadge b{background:none;color:#9cf0e3;border-color:transparent;padding-inline:4px}
+.rxBranches span,.rxBadge b{background:white;border:1px solid #d7dff4;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
+.rxBadge b{background:none;color:var(--mint);border-color:transparent;padding-inline:4px}
 .rxMatrix{display:grid;grid-template-columns:15% repeat(3,1fr);font-variant-numeric:tabular-nums;gap:7px;text-align:center;margin:0 auto 10px;align-items:stretch}
-.rxCorner{align-self:center;color:#6a7c96;font-size:.79rem}
-.rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:#284978}
+.rxCorner{align-self:center;color:var(--muted);font-size:.79rem}
+.rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:var(--text)}
 .rxMatrix strong small{font-size:.78rem}
-.rxSquare{padding:7px 1px;border:1px solid #d3dded;border-radius:10px;min-height:60px;background:rgba(41,101,214,var(--shade));text-align:center;color:#16418c;line-height:1.36}
+.rxSquare{padding:7px 1px;border:1px solid #d6dcf2;border-radius:10px;min-height:60px;background:rgba(56,92,212,var(--shade));text-align:center;color:var(--prediction);transition:background .3s,transform .3s var(--spring),border-color .3s;line-height:1.36}
 .rxSquare:hover{border-color:var(--blue)}
-.rxSquare[aria-pressed=true]{outline:2px solid #2852bf;outline-offset:-2px}
-.rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#415677}
-.rxSquare b,.rxSquare em{display:block;font:700 1.06rem/1.35 system-ui}
-.rxSquare em,.rxLegend em{color:#00685c;font-style:normal;font-weight:700}.rxLegend b{color:#214fba}
+.rxSquare[aria-pressed=true]{outline:2px solid var(--strong);outline-offset:-2px}
+.rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#42517b}
+.rxSquare b,.rxSquare em{display:block;font:640 1.06rem/1.35 system-ui}
+.rxSquare em,.rxLegend em{color:var(--observation);font-style:normal;font-weight:700}.rxLegend b{color:var(--prediction)}
 .rxMore{gap:20px;background:var(--pale);padding:14px 24px;border-radius:14px;margin-top:18px}
 .rxMore b{white-space:nowrap}
 .rxSource{padding:20px 25px;font-size:.92rem;margin:20px 0 22px}
-.rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:#57708c;font-size:.84rem}.rxSource p{line-height:1.85}
+.rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:var(--muted);font-size:.84rem}.rxSource p{line-height:1.85}
 .rxEnd{justify-content:space-between;font-weight:580;flex-wrap:wrap;gap:12px;margin-bottom:38px}
-.rxEnd a:nth-child(2):not(:last-child){color:#607492;font-size:.9rem}
+.rxEnd a:nth-child(2):not(:last-child){color:var(--text);font-size:.9rem}
 @media(max-width:1000px){
- .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}.rxHeader img{width:94px}
- .rxProgress{gap:6px}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
+ .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}
+ .rxProgress{gap:0}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
  .rxBranches span,.rxBadge b{padding-inline:5px}
 }
 @media(max-width:840px){
- .rxShell{grid-template-columns:100%}.rxSide{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:16px}
- .rxCap,.rxTip{grid-column:1/-1}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
- .rxHeader img{display:none}.rxShell{gap:14px}.rxMore{display:block}
+ .rxShell{grid-template-columns:minmax(0,1fr)}
+ .rxSide,.rxSide:has(.rxBoundary[open]){display:contents}
+ .rxOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px;border:1px solid var(--line);background:white;border-radius:16px}
+ .rxSide .rxActions{position:sticky;top:var(--barH);padding:9px 0;background:var(--paper);z-index:3;grid-row:3}
+ .rxSide .rxBoundary{grid-row:2;border-top:0;padding:0 3px}
+ .rxPanel{grid-row:4;scroll-margin-top:calc(var(--barH) + 70px)}
+ .rxSide .rxActions .btn{margin-left:auto;flex:none;padding-inline:24px}
+
+ .rxSide .rxActions .rxBack{padding:8px}
+
+ .rxHeader>div{max-width:100%}.rxCap,.rxTip,.rxBoundary{grid-column:1/-1}.rxCap,.rxBoundary{margin:0}#simulate .rxBoundary summary{padding-top:11px;padding-bottom:4px}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
+ .rxShell{gap:0}.rxMore{display:block}
 }
 @media(max-width:700px){
  .demoLinks{gap:12px;flex-wrap:wrap}.demoLinks .tryLab{padding:6px 8px}
  .talkSource .demoLinks{margin-top:12px}
  .uBar .demoLinks a{font-size:.8rem;gap:4px}.caseStart{font-size:.91rem}
- .rxHeader{margin:19px 0 15px}.rxHeader h1{font-size:1.39rem}
+ .rxHeader{margin:15px 0 16px}.rxHeader h1{font-size:1.39rem}
  .rxHeader p,.rxStory p,.rxFocus,.rxMore p{font-size:.89rem}
- .rxPanel,.rxSide,.rxSource{border-radius:15px;padding-inline:14px}
+ .rxPanel,.rxSide,.rxSource,.rxOptions{border-radius:15px;padding-inline:14px}
  .rxCap h2{font-size:1rem}.rxInput,.rxCap button,.rxKnown{font-size:.84rem}
  .rxInput select{height:41px;font-size:.86rem;padding:7px}.rxInput button{font-size:.79rem}
  .rxSide:has([data-pick=k]) .rxInput,.rxSide:has(#rx-run) .rxInput,.rxSide:has(#rx-pair) .rxInput{grid-column:1/-1}
@@ -112,9 +146,9 @@
  .rxSeed i{width:28px;height:28px}.rxFork{font-size:1rem}.rxBranches>div{gap:2px}
  .rxBranches span,.rxBadge b{padding:6px 3px}.rxBadge b{padding-inline:0}
  .rxMatrix{gap:4px;grid-template-columns:16% repeat(3,1fr)}
- .rxMatrix strong small,.rxSquare span{font-size:.66rem}.rxSquare b,.rxSquare em{font-size:.92rem}
+ .rxMatrix strong small,.rxSquare span{font-size:.715rem}.rxSquare b,.rxSquare em{font-size:.92rem}
  .rxSource{font-size:.845rem;margin-block:14px}.rxSource small{font-size:.79rem}.rxEnd{justify-content:space-between}
- .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
+ #simulate .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
 }
 @media(max-width:390px){
  .uBar .demoLinks .ic{display:none}.rxFate{font-size:.675rem}.rxBranches span{padding:6px 1px}
@@ -122,23 +156,121 @@
  .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.rxTrack i{animation:none}}
-.rxSwitch{display:flex;align-items:center;gap:6px;width:fit-content;margin:20px 0 -6px;padding:4px;border:1px solid #dae4f4;border-radius:12px;background:#eef3fa}
-.rxSwitch a{padding:7px 18px;font-size:.93rem;color:#405979;font-weight:600;border-radius:8px}
-.rxSwitch a[aria-current]{background:white;color:#1f51c1;box-shadow:0 1px 5px #233e681c}
+.rxSwitch{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px;isolation:isolate;position:relative;width:fit-content;margin:0;padding:3px;border:1px solid var(--line);border-radius:24px;background:var(--well)}
+.rxSwitch a{padding:6px 15px;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:590;border-radius:20px;transition:color .25s;white-space:nowrap;text-align:center}
+.rxSwitch a[aria-current]{color:var(--ink)}
+.rxSwitch a:hover{color:var(--blue)}
 .rxContext,.rxDelta{margin:16px 0}
-.rxContext{background:radial-gradient(ellipse at 50% 140%,#214e8b,#0d224b);display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;color:white;padding:24px 6px;gap:10px}
+.rxContext{background:var(--well);display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;color:var(--ink);padding:21px 6px;gap:10px}
 .rxContext div{display:grid;justify-items:center;align-content:center}
-.rxContext i{width:65px;height:63px;background:radial-gradient(ellipse at 52% 54%,#ad90d9 2%,#57599d 28%,#3b99c8 32%,#32609c 61%,#69c3fe 73%);border:1px solid #82cfe5;border-radius:53% 50% 41% 60%;box-shadow:inset 0 0 8px #81d9f7,0 0 18px #7de2f03a;margin-bottom:12px}
-.rxContext div:nth-child(2) i{transform:rotate(47deg);filter:hue-rotate(28deg)}
-.rxContext div:nth-child(3) i{transform:rotate(-80deg);filter:hue-rotate(-25deg)}
-.rxContext span{font-size:.81rem;color:#c0d6ee}
-.rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e9edf2;align-items:center;font-size:.955rem}
-.rxDelta small{display:block;color:#61768d}.rxDelta strong{font-size:.895rem;color:#007768}
-.rxDelta strong.miss{color:#9a4b14}.rxDelta .myPick{background:#edf4ff;border-radius:10px;box-shadow:inset 3px 0 #2860d2}
+
+.rxContext span{font-size:.81rem;color:var(--muted)}
+.rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;font-size:.955rem}
+.rxDelta small{display:block;color:var(--muted)}.rxDelta strong{font-size:.895rem;color:var(--mint)}
+.rxDelta strong.miss{color:#9e501d}.rxDelta .myPick{background:var(--pale);border-radius:10px;box-shadow:inset 3px 0 var(--strong)}
 .rxProgress button:enabled:hover{color:var(--strong)}
 @media(max-width:700px){
-.rxSwitch{width:100%;margin:13px 0 0}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
+.rxSwitch{width:100%;margin:2px 0 4px}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
 .rxDelta>div{font-size:.82rem;padding:9px 7px}.rxDelta strong{font-size:.81rem;text-align:right}.rxDelta small{font-size:.76rem}
-.rxContext b{font-size:.9rem}.rxContext i{width:45px;height:45px}
+.rxContext b{font-size:.9rem}
 .rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
+}
+
+@media screen {
+ .rxChart .rxRow:hover{background:#f2f5fa}
+ .rxSide select{box-shadow:none}
+ .rxInput select:hover,.rxSquare:hover{border-color:var(--strong)}
+
+ .rxSource .rxDetail{margin:5px 0}
+ .rxSquare[aria-pressed=true] span{color:var(--ink)}
+ .rxBoundary[open] summary{margin-bottom:0}
+ .rxInput, .rxBoundary{min-width:0}
+ .rxCap button{padding:3px}
+ .rxResult :is(td,th){color:var(--text)}
+ .rxBars>div:nth-child(2) i{animation-delay:.18s}
+ .rxTrack i[data-negative]{transform-origin:right}
+ .rxPanel[data-phase="2"] .rxTrack i{animation-name:none}
+ .rxPanel[data-phase="2"] .rxBars>div:last-child i{animation-name:rxGrow}
+ .rxActions .btn:hover{background:var(--blue)}
+ #rxPanel .rxProgress{isolation:isolate}
+ .rxResult details{margin-bottom:6px}
+ .rxFocus{margin-top:14px}
+ .rxSide .rxInput button:hover{color:var(--blue)}
+ .rxSide .rxInput button{transition:background .2s,transform .32s var(--ease)}
+ .rxSide .rxInput button:active{transform:scale(.95)}
+ .rxLegend span,.rxName,.rxBars{font-variant-numeric:tabular-nums}
+ .rxKnown b{color:var(--text)}
+ .rxKnown.blind b{color:var(--ink)}
+ .rxCap button{color:#656972}
+ .rxFate{background:var(--well);color:var(--text)}
+ .rxHint{background:#f4f6fa}
+ .rxHint>b{color:var(--ink)}
+ .rxBoundary[open] .rxTip{animation:none}
+ .rxProgress i .ic{vertical-align:middle}
+ .rxSide .rxTip{color:var(--text)}
+ .rxLegend{min-height:18px}
+ .rxScroll :is(td,th){word-break:normal}
+
+ #simulate .rxScroll table{display:table;width:100%}
+ #simulate .rxScroll tr{display:table-row}
+ #simulate .rxScroll th,#simulate .rxScroll td{display:table-cell}
+ #simulate .rxScroll thead{display:table-header-group}
+ #simulate .rxScroll tbody{display:table-row-group}
+ .rxSource a{display:inline-block}
+}
+@media screen and (max-width:840px){
+ .rxTip{margin-top:9px}
+ .rxBoundary .rxKnown{padding-bottom:10px}
+}
+@media screen and (max-width:700px){
+ .rxBoundary .rxKnown{font-size:.86rem}
+ .rxSide .rxActions .btn{font-size:.86rem;min-height:42px}
+
+ #simulate .rxBoundary summary{font-size:.835rem}
+}
+@media screen and (max-width:365px){
+ .rxHeader h1{font-size:1.25rem}
+ .rxSide .rxActions .btn,.rxSide .rxActions .rxBack{font-size:.78rem;padding-inline:7px;gap:5px}
+ .rxProgress button{font-size:.755rem}
+}
+
+.rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;background:#eeeff1;border-radius:27px;padding:3px;gap:4px;margin-top:4px}
+.rankSwitch button{font-size:.865rem;font-weight:560;color:var(--text);text-align:center;padding:7px 16px;border-radius:23px;transition:color .2s}
+.rankSwitch button[aria-pressed=true]{color:var(--ink)}
+.rankSwitch i{position:absolute;inset:3px auto 3px 3px;border-radius:22px;width:calc(50% - 5px);background:white;box-shadow:0 1px 4px #1c212a17;z-index:-1;transition:transform .39s var(--spring)}
+.rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 4px))}
+#rxPanel .rankings .rxChart{margin-top:10px}
+#rxPanel .rankings #trueRanks .rxBars>div:last-child i{animation-name:none}
+.rxPanel .rxStory:only-child{margin-bottom:0}
+@media screen and (min-width:841px) and (max-width:1070px){
+ .rxSide .rxActions .btn{font-size:.855rem;padding:9px 12px}
+}
+@media screen and (max-width:700px){
+ .rankSwitch button{font-size:.81rem;padding:6px 14px}
+ .rxInput select{min-width:0}
+ .rxSide .rxActions .btn{padding-inline:18px}
+ .rxOptions{padding:14px}
+ .rxSide .rxActions .rxBack{padding:7px 0}
+ .rxPanel{padding-bottom:13px}
+ .rxSide .rxActions{padding-block:8px 12px}
+ .rxSide .rxBoundary .rxKnown{padding-top:6px}
+}
+.rxPanel .rxResult.refresh,.rxPanel .rxResult.refresh .rxTrack i{animation:none}
+.rxPanel .rxResult.refresh .rxSquare[aria-pressed=true]{animation:selectWell .32s var(--spring)}
+@keyframes selectWell{from{transform:scale(.955)}}
+.rxHeader .rxSwitch:before{content:"";z-index:-1;position:absolute;inset:3px auto 3px 3px;width:calc(50% - 6px);background:white;border-radius:24px;box-shadow:0 1px 3px #14172010}
+.rxHeader .rxSwitch:has(a:last-child[aria-current]):before{transform:translateX(calc(100% + 6px))}
+.rxHeader .rxSwitch:before{transition:transform .37s var(--spring)}
+.rxActions .rxBack:focus-visible,.rxActions .btn:focus-visible{outline-offset:2px}
+.rxProgress:has(.past) .past i{background:#edf1fc}
+.rxSide .rxActions .btn{font-weight:580}
+.rxSide .rxActions .rxBack{font-weight:480}
+.rxSide .rxActions .btn:active{transform:scale(.965)}
+.rxInput select{line-height:1.45}
+.rxScroll td{min-width:4em}
+.rxScroll :is(td,th){display:table-cell}
+.rxDelta .myPick{box-shadow:inset 2px 0 var(--ink)}
+@media(max-width:840px){
+ .rxPanel .rxResult :is(button,summary,select){scroll-margin-top:calc(var(--barH) + 76px)}
+ .rxShell .rxSide .rxActions{box-shadow:0 -1px 0 var(--paper);background:var(--paper)}
 }

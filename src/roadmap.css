@@ -23,7 +23,7 @@ main:focus{outline:0}
 .wrap{width:min(1200px,90%);margin-inline:auto}
 .bar{background:white;position:relative;border-bottom:1px solid #e7edf6;z-index:10}
 body[data-view=home] .bar{border:0}
-.navline,.brand,.barend,.handout,.heroActions,.cap,.autokeep,.pickHelp,.meta,.onward a,.end,.crumb,.subtle,.btn,.solid,.outline,.dlgTop,.dlgActions,.resources,.count,.courseTitle,.controls,.step,.navtools,.navtools button,.picklabel,.categories,.categories a,.vaultTop{display:flex;align-items:center}
+.navline,.brand,.barend,.handout,.cap,.autokeep,.pickHelp,.meta,.onward a,.end,.crumb,.subtle,.btn,.dlgTop,.dlgActions,.resources,.count,.courseTitle,.controls,.step,.navtools,.navtools button,.picklabel,.categories,.categories a,.vaultTop{display:flex;align-items:center}
 .navline,.cap,.meta,.end,.dlgTop,.dlgActions,.count,.navtools,.controls,.picklabel,.vaultTop{justify-content:space-between}
 .navline{height:66px;gap:30px}
 .brand{gap:9px;white-space:nowrap;color:var(--ink)}
@@ -31,28 +31,15 @@ body[data-view=home] .bar{border:0}
 .brand>svg{width:42px}
 .brand span{font-size:1.04rem;font-weight:650;line-height:1.15;border-left:1px solid #d7e0eb;padding-left:16px;margin-left:6px;letter-spacing:.03em}
 .barend{gap:16px}
-.handout,.outline,.solid,.subtle,.btn,.pickHelp{justify-content:center;gap:9px;font-size:.94rem;font-weight:600;white-space:nowrap}
+.handout,.subtle,.btn,.pickHelp{justify-content:center;gap:9px;font-size:.94rem;font-weight:600;white-space:nowrap}
 .handout{border:1px solid #d5deed;padding:8px 16px;border-radius:10px;line-height:1.5;color:#243958;background:#fff}
 .handout:hover{background:#f1f6ff;border-color:#adc5ed}
-.hero{background:#07162f;position:relative;overflow:hidden;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 47% 100%,#14346c66,transparent 72%),linear-gradient(85deg,#091834,#091b3d 52%,#07162f);z-index:-2}
-.hgroup{display:flex;align-items:center;min-height:clamp(324px,24vw,371px);position:relative}
-.cosmos{height:109%;width:auto;aspect-ratio:2.2;position:absolute;z-index:-1;left:75%;transform:translateX(-52%);pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 21%,#000 79%,transparent)}
-.cosmos img,.orbits{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
-.orbits{stroke:#8ad7ff;fill:none;stroke-width:1.4;transform-origin:53% 50%}
-.copy{padding:36px 0;color:#fff;max-width:54%}
+
 .kicker{display:flex;align-items:center;gap:13px;font:650 .77rem/1.55 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#82e4f2}
 .kicker:before{content:"";width:30px;height:2px;background:currentColor;border-radius:2px}
-.copy h1{font-size:clamp(2.45rem,4vw,3.54rem);letter-spacing:.01em;line-height:1.27;margin:13px 0;font-weight:750}
-.copy h1 span{color:#9bdeff;background:linear-gradient(108deg,#c0dcff 5%,#7fe7f7);background-clip:text;-webkit-text-fill-color:transparent}
-.copy p{color:#c2d5ee;font-size:clamp(1rem,1.25vw,1.115rem);max-width:29em;line-height:1.85}
-.heroActions{gap:16px;margin-top:25px;flex-wrap:wrap}
-.solid,.outline,.btn,.subtle{min-height:46px;border-radius:10px;padding:10px 20px;transition:background .16s,box-shadow .16s,transform .16s}
-.solid{background:#fbfdff;color:#102b5b;box-shadow:0 3px 20px #09295d30}
-.solid:hover{background:#e5f5ff;transform:translateY(-2px)}
-.solid .ic{color:#2156cd;font-size:1.12rem}
-.outline{background:#cce9ff0a;color:#e6f5ff;border:1px solid #c2d8ff5c}
-.outline:hover{background:#ffffff1c}
+
+.btn,.subtle{min-height:46px;border-radius:10px;padding:10px 20px;transition:background .16s,box-shadow .16s,transform .16s}
+
 .path{padding-block:38px 42px;scroll-margin-top:12px}
 .cap{gap:12px;align-items:center;margin-bottom:23px}
 .cap p{color:var(--muted);margin-top:5px;font-size:.97rem}
@@ -227,15 +214,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
  #content > [data-view]:not([hidden]),.stepBody,.summary,dialog[open]{animation:show .24s ease-out both}
  @keyframes show{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
- .orbits{animation:arc 25s ease-in-out infinite alternate}
- @keyframes arc{0%{transform:rotate(-7deg)}100%{transform:rotate(9deg)}}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
 @media screen and (max-width:1120px){
- .wrap{width:92%}.hero .wrap{width:90%}.topics{gap:12px}.txt{padding:7px 15px 16px}.txt h3{font-size:1.15rem}.txt p{font-size:.905rem}
+ .wrap{width:92%}.topics{gap:12px}.txt{padding:7px 15px 16px}.txt h3{font-size:1.15rem}.txt p{font-size:.905rem}
  .idMark{font-size:.7rem;left:11px;top:8px}
- .copy p{max-width:25em}
- .cosmos{left:76%;height:100%}
  .workspace{grid-template-columns:236px minmax(0,1fr);gap:16px}
  #courseNav{padding:17px 12px 14px}.step{font-size:.9rem;padding-inline:10px;gap:9px}
  #steps:before{left:23px}.step>.ic{font-size:.78rem}
@@ -248,10 +231,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media screen and (max-width:930px){
  .navline{height:66px;gap:14px}.brand>svg{width:35px}.brand b{font-size:1.32rem}.brand span{font-size:.92rem;padding-left:10px;margin-left:2px}
  .handout{font-size:.86rem}.handout{padding:7px 12px}
- .hgroup{min-height:300px}.copy{padding:32px 0;max-width:55%}.copy h1{font-size:2.35rem}
- .kicker{font-size:.71rem}.copy p{max-width:21em;font-size:.98rem}
- .solid,.outline{min-height:43px;padding:9px 15px;font-size:.88rem;gap:7px}
- .heroActions{gap:11px;margin-top:20px}
+ .kicker{font-size:.71rem}
  .path{padding-block:30px}.cap{margin-bottom:18px}.cap h2{font-size:1.48rem}
  .topics{gap:10px}
  .topics a{border-radius:16px}
@@ -271,15 +251,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .quizPanel,.shelf,.extra{padding:23px 24px}th,td{font-size:.91rem;padding:12px}
 }
 @media screen and (max-width:760px){
- .wrap,.hero .wrap{width:min(91%,615px)}.navline{height:62px}
+ .wrap{width:min(91%,615px)}.navline{height:62px}
  .bar{z-index:15}.brand{gap:8px}.brand span{display:none}
  .handout{font-size:.82rem;gap:6px;padding:7px 10px}
- .hgroup{min-height:271px}.cosmos{left:83%;height:79%;top:7%;mask-image:linear-gradient(90deg,transparent 22%,#000 48%,#000 80%,transparent);opacity:.88}
- .copy{max-width:100%;padding-block:34px}.copy h1{font-size:clamp(1.56rem,5.44vw,2.15rem);letter-spacing:0;margin:10px 0 12px}
- .copy p{font-size:.92rem;line-height:1.72;max-width:61%}.copy h1,.copy p{text-shadow:0 2px 9px #0d2343a3}
- .copy h1 span{text-shadow:none}.kicker{font-size:.65rem;letter-spacing:.14em;gap:8px}
+ .kicker{font-size:.65rem;letter-spacing:.14em;gap:8px}
  .kicker:before{width:19px}
- .heroActions{gap:12px;margin-top:22px}.solid,.outline{font-size:.86rem;padding:9px 14px;min-height:42px}
  .path{padding-block:26px}.cap{margin-bottom:15px;align-items:flex-start}
  .cap h2{font-size:1.34rem}.cap p{font-size:.87rem;margin-top:3px}.autokeep{display:none}
  #state{min-height:30px}.pickHelp{font-size:.82rem;gap:5px}
@@ -344,17 +320,12 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .chooser img{width:52px}.dlgTop h2{font-size:1.17rem}.dlgActions button,.dlgActions a{font-size:.9rem;padding:9px 13px}
 }
 @media screen and (max-width:490px){
- .cosmos{left:87%;height:64%;top:10%;opacity:.78;mask-image:linear-gradient(90deg,transparent 18%,#000 44%,#000 78%,transparent)}
- .hgroup{min-height:0}.copy{padding-block:28px}.copy h1{font-size:clamp(1.41rem,5.95vw,1.82rem)}.copy p{max-width:60%;font-size:.875rem}
- .heroActions{margin-top:19px;gap:10px}.solid,.outline{padding:9px 12px;font-size:.815rem;gap:6px}
  .topics a{grid-template-columns:97px minmax(0,1fr)}
  .topics figure img{width:113%}
  .txt{padding-right:40px;padding-left:14px}.txt p{font-size:.845rem}
  #state{align-self:flex-start}
 }
 @media screen and (max-width:375px){
- .heroActions{gap:7px}.solid,.outline{gap:5px;font-size:.765rem;padding:8px 9px}
- .copy h1{font-size:1.34rem}.copy p{font-size:.84rem}.cosmos{left:88%;height:59%;top:13%}
  .topics a{grid-template-columns:81px minmax(0,1fr)}
  .txt{padding:12px 33px 12px 11px}.txt p{font-size:.805rem}.meta i{right:8px;width:23px;height:23px}
  .cap{gap:6px}.cap p{font-size:.795rem}.cap h2{font-size:1.18rem}.pickHelp{font-size:.76rem}
@@ -394,8 +365,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #choices button{font-size:.82rem}
  #demoData b{font-size:.94rem}
  #answer{padding:12px}
- .cosmos{mask-image:radial-gradient(ellipse 41% 51% at 52% 50%,#000 60%,transparent 100%)}
- .hero .copy{width:100%}
 }
 @media screen and (max-width:375px){
  .tryIt img{width:36px}
