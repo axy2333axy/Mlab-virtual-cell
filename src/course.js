@@ -32,6 +32,7 @@ function go(){
  const archived=/^(?:path|library|models|gear|practice|(?:nutrition|expression|gene|metabolism|signals)(?:[\/-](?:all|complete|[0-7]))?)$/.test(hash);
  if(archived&&!openArchive)return location.replace('roadmap.html#'+hash);
  $('modal')?.close();
+ releaseViewer();
  let title;
  if(archived){
   [view,title]=openArchive(hash);

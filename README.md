@@ -4,9 +4,17 @@
 
 首页可切换「研究案例」和「动手模拟」。把鼠标移到任一问题上，或直接点击粒子，就能切换示意。粒子只用于展示问题，实验结果以模拟页的数据为准。选中粒子区域后，方向键可旋转粒子，空格可暂停，回车可切换。组会演示支持左右键和触屏滑动翻页，按 Esc 返回首页。
 
+## 在细胞上操作
+
+- [加入干扰素 β](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/effect) 时，可以拖动试剂到细胞上，也可以点按或用键盘操作。外圈每一处代表一个基因，向外表示升高，向内表示降低。点选外圈、按左右键或从下拉列表选择基因。蓝色对应预测，深灰对应实测。
+- [关闭基因](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/why) 时，先选择基因和实验，点开关，再揭晓实测。模型只给发育方向，百分比来自论文中各组的细胞占比。用图下的开关可在正常组与失去作用组之间切换。
+- [单药筛选](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/screen) 和[两种物质搭配](https://axy2333axy.github.io/Mlab-virtual-cell/#simulate/compare) 使用相同的生长读数刻度。负值表示低于起点，生长读数不能解释为存活率。
+
+可以暂停动效，系统开启减少动态效果时默认静止显示。点阵图用于解释方向、排名和数值。图形位置、细胞形态及动画时间都没有对应的实测含义。
+
 ## 四个研究问题
 
-选择研究对象，查看输入，再打开预测与实测。页面用本地 JavaScript，数据直接嵌入网页。实测值在揭晓前被程序隔离，浏览器源代码里仍有这些数值，适合教学，不能当作事先注册的盲测。切换实验条件会重新隐藏答案。课堂例子中的人 KGN 和营养物 A、D 都是假设，未上传组内数据。
+选择研究对象，查看输入，再打开预测与实测。页面用本地 JavaScript，数据直接嵌入网页。留出的实测值在揭晓前与图表和动画隔离，浏览器源代码里仍有这些数值，适合教学，不能当作事先注册的盲测。切换实验条件会重新隐藏答案。课堂例子中的人 KGN 和营养物 A、D 都是假设，未上传组内数据。
 
 | 科研用途 | 自己试一遍 | 网页实际完成的工作 |
 | --- | --- | --- |
@@ -49,7 +57,7 @@ python tools/prepare_atlas.py /path/to/public-data
 
 采用 [Sedaghat、Sherman 和 Quon 的模型](https://doi.org/10.1152/ajpendo.00571.2001) 与[作者公开的无反馈方程](https://artielbm.github.io/Models/Insulin/)。src/insulin.js 将受体相关浓度换算为 pM，按 0.001 分钟步长积分。默认 100 nM、15 分钟对应原文图 7D。分两次输入及 IRS-1 初始量设为零是本站的推演，未在此独立验证。交互与界面在 src/bench.js、src/bench.html、src/bench.css。
 
-主课只保留四种用途、KGN 假设练习、技术进展、组会讲解与模拟。旧讲义、分步课程和资源页不再出现在主课导航中。已收藏的历史链接仍可用。
+主课保留四种用途、技术进展、组会讲解与模拟。旧讲义、分步课程和资源页不再出现在主课导航中。已收藏的历史链接仍可用。
 
 ## 本地使用与维护
 
@@ -62,6 +70,6 @@ node build.mjs
 node check.mjs
 ```
 
-主课 index.html 和兼容旧书签的 roadmap.html 共用 src/roadmap.html、src/course.js、src/roadmap.css。首页版式与粒子交互在 src/studio.css 和 src/studio.js。四种用途和组会讲解共用 src/uses-data.js、src/uses.js 和 src/uses.css。只有 roadmap.html 载入旧课的 src/archive.html、src/roadmap.js 和 src/roadmap-data.js。guide.html、methods.html、review.html 和旧讲义保留原址，供已收藏的链接访问。
+主课 index.html 和兼容旧书签的 roadmap.html 共用 src/roadmap.html、src/course.js、src/roadmap.css。首页版式与粒子交互在 src/studio.css 和 src/studio.js。模拟面板的交互在 src/viewer.js，绘制在 src/specimen.js，样式在 src/glass.css。图表和动画共用 src/lab-ui.js 各阶段返回的数据。四种用途和组会讲解共用 src/uses-data.js、src/uses.js 和 src/uses.css。只有 roadmap.html 载入旧课的 src/archive.html、src/roadmap.js 和 src/roadmap-data.js。guide.html、methods.html、review.html 和旧讲义保留原址，供已收藏的链接访问。
 
 更新讲义时，从首页或组会模式打印 four-uses.pdf（六页），选择 A4 纵向，开启背景图形并关闭页眉页脚。GitHub Pages 的发布源为 main 分支根目录。

@@ -50,7 +50,8 @@ for(const u of purposes){
  assert(u.choices.length===2&&[0,1].includes(u.correct));
  assert(!u.simulation,'Every case should link to its own worksheet');
 }
-for(const id of ['useGrid','caseView','talk','kgnChoices','usePrint'])assert(root.includes('id="'+id+'"'));
+for(const id of ['useGrid','caseView','talk','uState','usePrint'])assert(root.includes('id="'+id+'"'));
+assert(!/kgnChoices|kgnAnswer|KGN 练习|id="example"/.test(root),'Home exercise has been retired');
 assert(root.includes('href="#seminar"')&&root.includes('href="#simulate"'));
 for(const old of ['#path','#talk','#practice','#library','#gear','#models','roadmap.pdf','brief.pdf','guide.html','methods.html','quick.html']){
  assert(!root.includes('href="'+old+'"'),'retired entry '+old);
@@ -61,12 +62,12 @@ for(const name of ['four-uses','brief','roadmap']){
  assert.equal(buf.toString('ascii',0,5),'%PDF-');
 }
 console.log('四种用途、原文、交互题和讲义检查通过。');
-const sandbox={uses:purposes};
+const sandbox={uses:purposes,sym:key=>key};
 const {d,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError}=vm.runInNewContext(
  (await read('src/atlas.js'))+(await read('src/lab-models.js'))+
  ';({d:atlasData,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError})',sandbox);
-const {leads,rankedReadout,rxScreen,rxImmune}=vm.runInNewContext(
- (await read('src/lab-ui.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune})',sandbox);
+const {leads,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneSlot,geneAtSlot,geneAtAngle}=vm.runInNewContext(
+ (await read('src/lab-ui.js'))+(await read('src/viewer.js'))+(await read('src/specimen.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneSlot,geneAtSlot,geneAtAngle})',sandbox);
 for(const id of ['particleField','motionToggle','chapters','useGrid'])assert(root.includes('id="'+id+'"'));
 function verifyRankings(rows,n,genes){
  const snapshot=JSON.stringify(rows);
@@ -143,6 +144,72 @@ for(const c of d.combo){
  }
 }
 console.log('120 轮单药留出、18 轮免疫细胞迁移、3 组发育实验、300 张组合矩阵与答案隔离检查通过。');
+// Check every selectable endpoint, including the entries outside the top
+// lists. The visual renderer never needs the target's held-out answers.
+for(let j=0;j<50;j++){
+ const position=geneSlot(j);
+ assert.equal(geneAtSlot(position),j);
+ const a=position*2*Math.PI/50-Math.PI/2;
+ for(const x of [-.04,0,.04])assert.equal(geneAtAngle(a+x),j);
+}
+let totalReadouts=0;
+function testViewer(fn,input,observed,desc){
+ const before=fn({...input,stage:0});
+ const pending=fn({...input,stage:1});
+ const result=fn({...input,stage:2});
+ const {scene}=result;
+ assert(!before.scene.rows&&!before.scene.p&&!before.scene.obs);
+ for(const [stage,test] of [before,pending,result].entries()){
+  assert(test.scene.kind);
+  if(stage<2){
+   assert(!test.csv.length);
+   assert(!('obs' in test.scene));
+   for(const row of test.scene.rows||test.scene.data||[])assert(!('v' in row));
+  }
+  const output=createViewer(test,{stage});
+  assert(!/NaN|Infinity|undefined/.test(output));
+  assert.match(output,/id="vxCanvas"/);
+  assert.equal(output.includes('id="vxDose"'),!stage);
+  assert.equal(output.includes('id="vxReplay"'),!!stage);
+  assert.equal(output.includes('id="vxRetry"'),stage===2);
+  assert.equal(output.includes('id="vxInspect"'),Boolean(test.scene.rows));
+  assert.equal(output.includes('id="vxPeek"'),!!stage&&!!test.scene.rows);
+ }
+ if(scene.kind==='why'){
+  for(const [j,row] of scene.data.entries()){
+   approx(before.scene.data[j].base,observed[j][0]*100);
+   approx(row.v,observed[j][1]*100);
+  }
+  assert(!('fate' in before.scene)&&!!pending.scene.fate);
+  return;
+ }
+ if(scene.kind==='gem'){
+  assert.equal(scene.obs,observed[4]);approx(scene.p,observed[2]);
+  assert.equal(scene.rank,observed[0]);approx(pending.scene.p,observed[2]);return;
+ }
+ const predicted=labOrder(scene.rows,'p',desc),measured=labOrder(scene.rows,'v',desc);
+ assert.equal(scene.rows.length,scene.kind==='effect'?50:scene.kind==='compare'?9:25);
+ for(const item of scene.rows){
+  const x=displayMetric(pending.scene,1,item.j),y=displayMetric(scene,2,item.j);
+  assert(!('actualRank' in x)&&!('v' in x));
+  approx(x.p,y.p);approx(y.v,observed[item.j]);
+  assert.equal(predicted[y.rank-1].j,item.j);
+  assert.equal(measured[y.actualRank-1].j,item.j);
+  assert.equal(x.rank,y.rank);
+  const scale=desc?specimenRange.expression:specimenRange.growth;
+  assert(Math.max(Math.abs(y.p),Math.abs(y.v))<=scale,'Outside display range '+item.label);
+  totalReadouts++;
+ }
+}
+for(const line of d.screen.lines.keys()){
+ for(const part of [0,1])testViewer(rxScreen,{line,part,drug:2+part},d.screen.growth[line],false);
+ for(const [pair,c] of d.combo.entries())testViewer(rxCompare,{line,pair,choice:4},c.v[line],false);
+}
+for(const line of d.immune.names.keys())for(const k of [1,3,5])testViewer(rxImmune,{line,k},d.immune.delta[line],true);
+for(const [run,trial] of d.fish.entries())testViewer(rxFish,{run,guess:0},trial);
+for(const [choice,item] of leads.entries())testViewer(rxGoogle,{choice},item);
+assert.equal(totalReadouts,6600);
+console.log(totalReadouts+' 个动画读数与两套排名逐项相符，三组发育对照、五项候选及各阶段答案隔离检查通过。');
 const m={};vm.runInNewContext(await read('src/insulin.js'),m);
 const {insulinDesign,insulinTrace}=m;
 const trace=spec=>insulinTrace(spec.pulses,spec.irs);

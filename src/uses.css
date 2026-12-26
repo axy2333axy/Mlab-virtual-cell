@@ -3,13 +3,7 @@
 .uLink,.uBar a,.uLabel,.uStoryHead,.uBottom,.uBar,.talkSource,.talkNav,.talkNav>div,.uChain{display:flex;align-items:center;gap:7px}
 .uLink{font-size:.94rem;font-weight:600;width:fit-content}
 .uBriefRow span{font:680 .9rem/1.4 system-ui,sans-serif;color:var(--strong);letter-spacing:.05em}
-.kgnTry{display:grid;grid-template-columns:36% 1fr;gap:5%;align-items:center}
-.kgnTry h2{font-size:1.5rem;margin:10px 0}
-.kgnTry p{line-height:1.75;font-size:.965rem}
-#kgnChoices{display:flex;flex-wrap:wrap;gap:9px}
-#kgnChoices button{font-size:.9rem;padding:8px 14px}
-#kgnAnswer h3{font-size:1.15rem;margin:17px 0 4px}
-#kgnAnswer a{margin-top:10px}
+
 .uBorders{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:27px}
 .uBorders h3{display:flex;align-items:center;gap:9px;font-size:1.08rem}
 .uBorders p{margin-top:7px;font-size:.95rem}
@@ -100,9 +94,8 @@
 .uChain b{color:var(--ink);font-size:1.13rem}
 @media screen and (max-width:1120px){
  #useGrid{gap:12px}.uCard{padding:17px}.uArt{height:60px}
- .uBorders{gap:20px}.kgnTry{grid-template-columns:33% 1fr;gap:4%;padding:26px}
- .kgnTry h2{font-size:1.28rem}
- #kgnChoices button{font-size:.84rem;padding:8px 10px}
+ .uBorders{gap:20px}
+
  .pathActions .autokeep{display:none}
  .uPair{gap:14px}
  .talkNav>div a{padding:5px 9px}
@@ -113,7 +106,6 @@
  .uBorders{grid-template-columns:repeat(2,1fr)}
  .uArt{height:45px}
  .uFoot{margin-top:10px}
- .kgnTry{grid-template-columns:1fr;gap:18px}
  .uTriplet p,.uKgn p,.uSteps p,.uData dd{font-size:.93rem}
  .uData>div{gap:3px;display:block}
  .uPair section{padding:19px}
@@ -130,12 +122,8 @@
  .uCard{padding:13px 14px;border-radius:15px}
  .uArt{height:55px}
  .uFoot{font-size:.75rem;gap:3px}
- .kgnTry{margin:21px 0 26px;padding:21px;border-radius:17px;gap:14px}
- .kgnTry h2{font-size:1.19rem;margin:7px 0}
- .kgnTry p{font-size:.895rem}
- #kgnChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- #kgnChoices button{text-align:center;padding:8px 4px;font-size:.83rem}
- #kgnAnswer h3{font-size:1.05rem}.uLink{font-size:.865rem}
+
+ .uLink{font-size:.865rem}
  .cap .pathActions{gap:6px}.pathActions .pickHelp,.pathActions .uLink{font-size:.78rem}
  #path .cap{display:block}#path .pathActions{flex-direction:row;justify-content:flex-start;align-items:center;gap:13px;flex-wrap:wrap;margin-top:10px}
  #path .pathActions #state:only-child,#path .pathActions #state:not(:has(.pickHelp)){display:none}
@@ -191,11 +179,9 @@
  #useGrid{gap:9px}.uCard{padding:11px}.uFoot{font-size:.71rem}.uArt{height:48px}
  .talkNav>div a{width:11px;padding:0 1px}
  .uBar{font-size:.77rem}.uBar a{gap:3px}.uChain b{font-size:.73rem}
- .kgnTry{padding:17px}
 }
 @media screen{
  body[data-view=talk]>.bar,body[data-view=talk]>.end{display:none}
-
  #talk .uBar span{color:var(--text);font-size:.92rem}
  #talk .uBar small{margin-left:20px;font-size:.85rem}
  .uData>div{padding-block:8px}
@@ -236,7 +222,6 @@
  .uStory,.talkPaper{background:var(--surface)}
  .uTriplet h3{font-size:1.055rem}
  #uChoices button{background:var(--well);transition:background .25s,border-color .25s}
-
  .talkPaper:before{height:2px;background:var(--blue);width:calc(var(--page,1) / 6 * 100%);transition:width .4s var(--ease)}
  .talkPaper{box-shadow:none}
  .uHeadline .caseStart,.talkSource .tryLab{background:var(--ink);color:#fff;padding:11px 20px;border-radius:27px;transition:background .25s,transform .35s var(--spring)}

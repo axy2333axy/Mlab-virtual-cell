@@ -26,18 +26,7 @@ const examples2026=()=>[
  ['要自己训练大模型吗？',`可以先用已有记录和小模型看能不能预测留出的实验。在 25 份数据的比较中，没有一种方法能在不同细胞类型间一直表现好。${ref(...showRefs.review)}`]
 ];
 const kgnProof='一项 KGN 研究发现，8-PN 使合成雌激素相关基因的 RNA 增多，相关酶活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。';
-const situations=[
- ['有一批候选物','哪几种先做？','明确要提高的指标。能查到同类细胞的干预记录时，先筛出少数候选，给实验留出验证名额。'],
- ['已经选定 A','还有哪些变化值得查？','从相似细胞对 A 的反应，找出可能一起变化的基因。若没有相近的参考，先承认缺少预测依据。'],
- ['分泌量已改变','哪些环节可能在起作用？','找出几条不同解释。让每条解释都预言一项额外变化，再挑出最能区分它们的指标。'],
- ['准备联合干预','哪组搭配值得先试？','先看模型在其他已做过的组合里，能否找回效果较强的那几组。只有 A 和 D 单用结果，还缺合用的信息。']
-];
-function setKGN(i){
- const u=uses[i];
- $('kgnChoices').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
- $('kgnAnswer').innerHTML=`<h3>${situations[i][1]}</h3><p>${situations[i][2]}</p><a class="uLink" href="${useURL(u)}">第 ${i+1} 种用途 · ${u.name} ${sym('right')}</a>`;
-}
-const labPrompts=['从 25 种候选里选出 3 种','预测 50 个基因的变化','观察基因失去作用后的变化','从 9 组搭配中挑选一组'];
+const labPrompts=['加一种物质，看细胞生长','加入干扰素 β，看基因变化','关闭一个基因，看发育去向','混合两种物质，比较九组搭配'];
 const casePrompts=['上千种物质，先试哪几种？','还会有哪些意外变化？','哪个基因可能改变细胞的去向？','两种物质怎么搭配效果更强？'];
 function setStudyPath(mode){
  const lab=mode==='lab',grid=$('useGrid');
@@ -65,9 +54,6 @@ function useHome(){
   history.replaceState(null,'',b.hash);
  }));
  setStudyPath('case');
- $('kgnChoices').innerHTML=situations.map(([choice])=>`<button type="button">${choice}</button>`).join('');
- $('kgnChoices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setKGN(i));
- setKGN(0);
  $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>不同任务的可靠程度不同。以下为 2026 年 12 月的教学归纳。</p></div></div>
  <div class="uBorders">${limits.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
  <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
@@ -169,6 +155,14 @@ function showTalk(page){
  el.style.setProperty('--page',page);
 }
 function printUses(){
+ // Keep the text of the six-page print handout self-contained.
+ const situations=[
+ ['有一批候选物','哪几种先做？','明确要提高的指标。能查到同类细胞的干预记录时，先筛出少数候选，给实验留出验证名额。'],
+ ['已经选定 A','还有哪些变化值得查？','从相似细胞对 A 的反应，找出可能一起变化的基因。若没有相近的参考，先承认缺少预测依据。'],
+ ['分泌量已改变','哪些环节可能在起作用？','找出几条不同解释。让每条解释都预言一项额外变化，再挑出最能区分它们的指标。'],
+ ['准备联合干预','哪组搭配值得先试？','先看模型在其他已做过的组合里，能否找回效果较强的那几组。只有 A 和 D 单用结果，还缺合用的信息。']
+];
+
  const paper=(n,title,body,link='#seminar',cls='t1')=>`<section class="uSheet ${cls}">
  <header><b>Mlab　·　虚拟细胞</b><span>科研用途讲义　 /　 2026 年 12 月</span></header>
  <h1>${title}</h1>${body}<footer><a href="${useSite+link}">打开对应的在线课程 ↗</a><span>${no(n)}　/　06</span></footer></section>`;

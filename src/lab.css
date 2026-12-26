@@ -5,7 +5,6 @@
 .caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
 .rxHeader{margin:24px 0;justify-content:space-between}
 .rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
-
 .rxHeader>div{max-width:100%}
 .rxHeader p{font-size:1.015rem;max-width:56em}
 .rxShell{display:grid;grid-template-columns:minmax(295px,32fr) minmax(0,68fr);gap:22px;align-items:start}
@@ -38,7 +37,6 @@
 .rxProgress button{color:var(--text);font-size:.94rem;font-weight:630;height:100%;position:relative;text-align:center;line-height:1.3}
 .rxProgress button[disabled]{cursor:default;color:#717782;font-weight:500}
 .rxProgress button[aria-current]{color:var(--ink)}
-
 .rxProgress i{display:grid;place-items:center;width:25px;height:25px;font:600 .8rem system-ui;border-radius:50%;background:#eff0f3}
 .rxProgress [aria-current] i{background:var(--ink);color:white}
 .rxProgress button.past i{color:var(--strong);background:var(--pale)}
@@ -62,9 +60,6 @@
 .rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
 .rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
 .rxActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
-.rxSide .rxActions .btn{flex:1}
-.rxSide .rxActions .rxBack{gap:4px;display:flex;align-items:center;font-size:.87rem}
-.rxSide .rxActions .btn:only-child{width:100%}
 .rxPanel{padding-bottom:21px}
 .rxSide{position:sticky;top:calc(var(--barH) + 16px)}
 .rxSide:has(.rxBoundary[open]){position:static}
@@ -81,15 +76,6 @@
 .rxScroll :is(td,th){padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .rxScroll th{position:sticky;top:0;background:#f0f1f5;color:var(--ink)}.rxScroll :is(td,th):first-child{text-align:left}
 .rxScroll tbody tr:nth-child(even){background:#f7f8fa}
-.rxFate,.rxBranches>div,.rxSeed{display:flex;align-items:center;justify-content:center}
-.rxFate{gap:12px;padding:18px 14px;background:var(--well);color:var(--ink);border-radius:15px;margin-bottom:20px;font-size:.92rem;min-height:130px}
-.rxFork{line-height:1.8;color:#9dadd9;font-size:1.43rem}
-.rxSeed{flex-direction:column;gap:6px}
-.rxSeed i{display:grid;place-items:center;width:36px;height:36px;border:2px dotted #3256c3;border-radius:50%}
-.rxSeed i:before{content:"";display:block;width:40%;height:40%;border-radius:50%;background:#294ddd}
-.rxBranches,.rxBadge{display:grid;gap:10px}.rxBranches>div{justify-content:flex-start;gap:7px}
-.rxBranches span,.rxBadge b{background:white;border:1px solid #d7dff4;border-radius:8px;padding:7px 11px;white-space:nowrap;line-height:1.5}
-.rxBadge b{background:none;color:var(--mint);border-color:transparent;padding-inline:4px}
 .rxMatrix{display:grid;grid-template-columns:15% repeat(3,1fr);font-variant-numeric:tabular-nums;gap:7px;text-align:center;margin:0 auto 10px;align-items:stretch}
 .rxCorner{align-self:center;color:var(--muted);font-size:.79rem}
 .rxMatrix strong{font-size:.915rem;align-self:center;line-height:1.3;color:var(--text)}
@@ -108,20 +94,14 @@
 .rxEnd a:nth-child(2):not(:last-child){color:var(--text);font-size:.9rem}
 @media(max-width:1000px){
  .rxSide,.rxPanel,.rxSource{padding-inline:18px}.rxShell{gap:15px}
- .rxProgress{gap:0}.rxProgress button{font-size:.85rem;gap:5px}.rxFate{font-size:.82rem;gap:6px}
- .rxBranches span,.rxBadge b{padding-inline:5px}
+ .rxProgress{gap:0}.rxProgress button{font-size:.85rem;gap:5px}
 }
 @media(max-width:840px){
  .rxShell{grid-template-columns:minmax(0,1fr)}
  .rxSide,.rxSide:has(.rxBoundary[open]){display:contents}
  .rxOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px;border:1px solid var(--line);background:white;border-radius:16px}
- .rxSide .rxActions{position:sticky;top:var(--barH);padding:9px 0;background:var(--paper);z-index:3;grid-row:3}
  .rxSide .rxBoundary{grid-row:2;border-top:0;padding:0 3px}
  .rxPanel{grid-row:4;scroll-margin-top:calc(var(--barH) + 70px)}
- .rxSide .rxActions .btn{margin-left:auto;flex:none;padding-inline:24px}
-
- .rxSide .rxActions .rxBack{padding:8px}
-
  .rxHeader>div{max-width:100%}.rxCap,.rxTip,.rxBoundary{grid-column:1/-1}.rxCap,.rxBoundary{margin:0}#simulate .rxBoundary summary{padding-top:11px;padding-bottom:4px}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
  .rxShell{gap:0}.rxMore{display:block}
 }
@@ -142,16 +122,13 @@
  .rxHint{font-size:.86rem;padding:12px}.rxLegend{font-size:.75rem}
  .rxActions{gap:8px}.rxActions button,.rxEnd a,.rxEnd a:nth-child(2):not(:last-child){font-size:.83rem}
  .rxActions .btn{padding:9px 13px}
- .rxFate{font-size:.75rem;gap:3px;padding:13px 4px;min-height:107px}
- .rxSeed i{width:28px;height:28px}.rxFork{font-size:1rem}.rxBranches>div{gap:2px}
- .rxBranches span,.rxBadge b{padding:6px 3px}.rxBadge b{padding-inline:0}
  .rxMatrix{gap:4px;grid-template-columns:16% repeat(3,1fr)}
  .rxMatrix strong small,.rxSquare span{font-size:.715rem}.rxSquare b,.rxSquare em{font-size:.92rem}
  .rxSource{font-size:.845rem;margin-block:14px}.rxSource small{font-size:.79rem}.rxEnd{justify-content:space-between}
  #simulate .rxDetail summary{font-size:.84rem}.rxDetail p{font-size:.84rem}
 }
 @media(max-width:390px){
- .uBar .demoLinks .ic{display:none}.rxFate{font-size:.675rem}.rxBranches span{padding:6px 1px}
+ .uBar .demoLinks .ic{display:none}
  .rxProgress i{display:none}.rxChart{padding:9px}.rxKnown p{line-height:1.55}
  .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
@@ -163,7 +140,6 @@
 .rxContext,.rxDelta{margin:16px 0}
 .rxContext{background:var(--well);display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;color:var(--ink);padding:21px 6px;gap:10px}
 .rxContext div{display:grid;justify-items:center;align-content:center}
-
 .rxContext span{font-size:.81rem;color:var(--muted)}
 .rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;font-size:.955rem}
 .rxDelta small{display:block;color:var(--muted)}.rxDelta strong{font-size:.895rem;color:var(--mint)}
@@ -175,12 +151,10 @@
 .rxContext b{font-size:.9rem}
 .rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
 }
-
 @media screen {
  .rxChart .rxRow:hover{background:#f2f5fa}
  .rxSide select{box-shadow:none}
  .rxInput select:hover,.rxSquare:hover{border-color:var(--strong)}
-
  .rxSource .rxDetail{margin:5px 0}
  .rxSquare[aria-pressed=true] span{color:var(--ink)}
  .rxBoundary[open] summary{margin-bottom:0}
@@ -202,7 +176,6 @@
  .rxKnown b{color:var(--text)}
  .rxKnown.blind b{color:var(--ink)}
  .rxCap button{color:#656972}
- .rxFate{background:var(--well);color:var(--text)}
  .rxHint{background:#f4f6fa}
  .rxHint>b{color:var(--ink)}
  .rxBoundary[open] .rxTip{animation:none}
@@ -210,7 +183,6 @@
  .rxSide .rxTip{color:var(--text)}
  .rxLegend{min-height:18px}
  .rxScroll :is(td,th){word-break:normal}
-
  #simulate .rxScroll table{display:table;width:100%}
  #simulate .rxScroll tr{display:table-row}
  #simulate .rxScroll th,#simulate .rxScroll td{display:table-cell}
@@ -224,35 +196,25 @@
 }
 @media screen and (max-width:700px){
  .rxBoundary .rxKnown{font-size:.86rem}
- .rxSide .rxActions .btn{font-size:.86rem;min-height:42px}
-
  #simulate .rxBoundary summary{font-size:.835rem}
 }
 @media screen and (max-width:365px){
  .rxHeader h1{font-size:1.25rem}
- .rxSide .rxActions .btn,.rxSide .rxActions .rxBack{font-size:.78rem;padding-inline:7px;gap:5px}
  .rxProgress button{font-size:.755rem}
 }
-
 .rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;background:#eeeff1;border-radius:27px;padding:3px;gap:4px;margin-top:4px}
 .rankSwitch button{font-size:.865rem;font-weight:560;color:var(--text);text-align:center;padding:7px 16px;border-radius:23px;transition:color .2s}
 .rankSwitch button[aria-pressed=true]{color:var(--ink)}
 .rankSwitch i{position:absolute;inset:3px auto 3px 3px;border-radius:22px;width:calc(50% - 5px);background:white;box-shadow:0 1px 4px #1c212a17;z-index:-1;transition:transform .39s var(--spring)}
 .rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 4px))}
-#rxPanel .rankings .rxChart{margin-top:10px}
-#rxPanel .rankings #trueRanks .rxBars>div:last-child i{animation-name:none}
+#rxEvidence .rankings .rxChart{margin-top:10px}
+#rxEvidence .rankings #trueRanks .rxBars>div:last-child i{animation-name:none}
 .rxPanel .rxStory:only-child{margin-bottom:0}
-@media screen and (min-width:841px) and (max-width:1070px){
- .rxSide .rxActions .btn{font-size:.855rem;padding:9px 12px}
-}
 @media screen and (max-width:700px){
  .rankSwitch button{font-size:.81rem;padding:6px 14px}
  .rxInput select{min-width:0}
- .rxSide .rxActions .btn{padding-inline:18px}
  .rxOptions{padding:14px}
- .rxSide .rxActions .rxBack{padding:7px 0}
  .rxPanel{padding-bottom:13px}
- .rxSide .rxActions{padding-block:8px 12px}
  .rxSide .rxBoundary .rxKnown{padding-top:6px}
 }
 .rxPanel .rxResult.refresh,.rxPanel .rxResult.refresh .rxTrack i{animation:none}
@@ -263,14 +225,10 @@
 .rxHeader .rxSwitch:before{transition:transform .37s var(--spring)}
 .rxActions .rxBack:focus-visible,.rxActions .btn:focus-visible{outline-offset:2px}
 .rxProgress:has(.past) .past i{background:#edf1fc}
-.rxSide .rxActions .btn{font-weight:580}
-.rxSide .rxActions .rxBack{font-weight:480}
-.rxSide .rxActions .btn:active{transform:scale(.965)}
 .rxInput select{line-height:1.45}
 .rxScroll td{min-width:4em}
 .rxScroll :is(td,th){display:table-cell}
 .rxDelta .myPick{box-shadow:inset 2px 0 var(--ink)}
 @media(max-width:840px){
  .rxPanel .rxResult :is(button,summary,select){scroll-margin-top:calc(var(--barH) + 76px)}
- .rxShell .rxSide .rxActions{box-shadow:0 -1px 0 var(--paper);background:var(--paper)}
 }

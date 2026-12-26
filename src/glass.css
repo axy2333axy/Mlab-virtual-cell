@@ -1,0 +1,390 @@
+/* Only the movable elements use an optical surface. Static content,
+   labels and charts stay on the original white and graphite palette. */
+@media screen{
+ body.printUses{
+  --lens:linear-gradient(148deg,#ffffffe0,#ffffff87 42%,#f6f7fa73 70%,#ffffffa6);
+  --ridge:inset 0 1px 1px #fffffffd,inset 1px 0 1px #ffffffd9,inset 0 -1px 1px #ffffffec,0 0 0 1px #1c273119,0 2px 3px -1px #0b162217,0 8px 20px -8px #17253f20;
+ }
+ .printUses .modes,.printUses .rankSwitch,.printUses .rxSwitch,.vxPicks{
+  --shine:24%;isolation:isolate;border:0;
+  background:linear-gradient(130deg,#eaecefbb,#f1f1f2aa);
+  box-shadow:inset 0 1px 2px #16263714,inset 0 -1px 1px #fffb,0 0 0 1px #1721310a;
+  backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
+ }
+ .printUses .modes i{
+  background:radial-gradient(ellipse 53% 75% at var(--shine) -27%,#ffffff47,transparent),linear-gradient(164deg,#242526,#141516);
+  box-shadow:inset 0 1px 1px #ffffff48,0 1px 3px #191b1f38;
+ }
+ .printUses .modes a{padding:8px 22px}
+ .printUses .kinetic figcaption{
+  padding:4px 9px 4px 4px;border-radius:40px;background:var(--lens);box-shadow:var(--ridge);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+ }
+ #motionToggle{border:0;background:#161d2e0b}
+ .printUses .rxSwitch:before,.printUses .rankSwitch i,.vxPicks button[aria-pressed=true]{
+  background:var(--lens);box-shadow:var(--ridge);border-radius:40px;
+ }
+ .printUses #simulate .rxHeader{margin:clamp(26px,4.1vh,48px) 0 clamp(21px,3.4vh,32px)}
+ .printUses #simulate .rxHeader h1{font-size:clamp(1.74rem,2.67vw,2.55rem);font-weight:650;margin:0 0 7px;letter-spacing:-.02em}
+ .printUses #simulate .rxHeader p{font-size:clamp(.95rem,1.13vw,1.06rem);color:#5b5f66;line-height:1.68}
+ #simulate .rxSwitch a{padding-block:9px}
+ #simulate{--prediction:#234ada;--observation:#16191f;--previous:#727985}
+ .vxBoard{
+  --pad:clamp(16px,1.5vw,22px);border-radius:23px;isolation:isolate;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,35%,435px);
+  border:1px solid #dfe1e5;scroll-margin-top:calc(var(--barH) + 10px);
+  background:#f4f5f6;
+ }
+ .vxScope{display:flex;flex-direction:column;min-width:0;padding:var(--pad) 2% 21px;min-height:clamp(485px,59.2svh,610px);align-items:center;position:relative;background:radial-gradient(ellipse at 50% 47%,#ffffff 4%,#f8f9fa 74%,#f6f7f8)}
+ .vxHead{display:flex;align-items:center;justify-content:space-between;align-self:stretch;padding-inline:1.45% .75%;gap:8px;position:relative;z-index:1}
+ .vxState{display:flex;align-items:center;gap:10px;font-size:.93rem;font-weight:620;line-height:1.3;color:var(--ink)}
+ .vxState em{font-style:normal;font-size:.838rem;font-weight:475;color:#5b6067;border-left:1px solid #cdd0d6;padding-left:10px}
+ .vxState i{width:6px;height:6px;border-radius:100%;background:#848a94;flex-shrink:0}
+ .vxBoard[data-phase="1"] .vxState i{background:var(--blue)}
+ .vxBoard[data-phase="2"] .vxState i{background:var(--ink)}
+ .vxBoard.viewControl .vxState i{background:#848a94}
+ .vxStage{flex:1;width:100%;isolation:isolate;position:relative;min-height:255px;pointer-events:auto}
+ #vxCanvas,.vxAnnotation{position:absolute;inset:0;display:block;width:100%;height:100%}
+ #vxCanvas{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+ .vxAnnotation{inset:0;pointer-events:none}
+ .vxPin{position:absolute;translate:-50% -50%;padding:7px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.28;text-align:center;color:var(--ink);background:transparent}
+ .vxPin b{font-size:.81rem;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+ .vxPin div{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--prediction);font:615 1.14rem/1.35 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+ .vxPin.idle div{color:#434852}
+ .vxPin div span+span,.vxPin.protein div{color:var(--ink)}
+ .vxPin.protein div{font-size:.89rem}
+ .vxPin.smallPin{padding:1px;line-height:1.16;gap:2px}
+ .vxPin.smallPin b{font-size:.686rem}
+ .vxPin.smallPin div{display:grid;gap:2px;font-size:.83rem;line-height:1.22}
+ .vxPin.smallPin.protein div{font-size:.704rem;line-height:1.42}
+ .vxPin:not(.smallPin) div{font-size:1.115rem}
+ .vxPin:not(.smallPin).protein div{font-size:.889rem}
+ .vxTools,.vxFoot,.vxTip,.vxDrag,.vxLegend,.vxPicks{display:flex;align-items:center;justify-content:center}
+ .vxTools{gap:7px;flex-shrink:0}
+ .vxTools button,.vxDrag,.vxLegend{display:inline-flex;align-items:center;justify-content:center;border-radius:60px;transition:background .23s,translate .3s var(--ease),color .25s,box-shadow .25s,opacity .2s}
+ .vxTools button{color:#414650;width:36px;height:36px}
+ .vxTools button:hover{background:#e8e9ed;color:var(--ink)}
+ .vxTools #vxPeek{width:auto;border-radius:0;padding-inline:5px;color:#505560;font-size:.825rem;gap:5px}
+ .vxTools #vxPeek:hover,.vxTools #vxPeek[aria-pressed=true]{color:var(--blue);background:transparent}
+ .vxTools .ic{width:17px;height:17px}
+ #vxPause .ic{width:14px;height:14px}
+ .vxTools button:active,.vxFoot button:active{scale:.98}
+ .vxFoot{min-height:49px;max-width:98%;position:relative;z-index:1}
+ .vxDrag,.vxLegend{color:var(--ink);font-size:.96rem;min-height:46px;padding:7px 19px 7px 14px;max-width:100%;gap:11px}
+ .vxDrag,.vxPicks{
+  background:radial-gradient(ellipse at var(--shine,16%) 0,#ffffffc0,transparent 70%),linear-gradient(140deg,#ffffffdf,#ffffff6e 44%,#e7e9ee61 88%,#ffffffa1);
+  backdrop-filter:blur(15px) saturate(118%);-webkit-backdrop-filter:blur(15px) saturate(118%);
+  box-shadow:var(--ridge),0 9px 24px -14px #07142538;
+ }
+ .vxLegend{font-size:.91rem;padding:10px 19px}
+ .vxDrag:not(.vxToggle){cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ .vxDrag:hover{translate:0 -1px;box-shadow:var(--ridge),0 14px 25px -11px #1725552e}
+ .vxDrag b{font-weight:605;overflow-wrap:anywhere;text-align:center}
+ .vxDrag .ic{width:16px;height:16px;flex:none;margin-left:2px;transition:translate .3s var(--ease);color:#5d626d}
+ .vxDrag:hover .ic{translate:0 -2px}
+ .reagent,#vxGhost{width:24px;height:24px;border-radius:50%;flex-shrink:0;position:relative;color:#2745dc;background:radial-gradient(currentColor .96px,transparent 1px) center/4px 4px;transform:rotate(-28deg)}
+ .reagent:before,#vxGhost:before{position:absolute;content:"";inset:5px;border-radius:50%;background:radial-gradient(currentColor 1px,transparent 1.14px) center/2.95px 2.95px;transform:rotate(-51deg)}
+ .reagent.mixed{margin-right:12px}
+ .reagent.mixed:after{content:"";position:absolute;inset:6px -12px -5px 12px;border-radius:50%;background:radial-gradient(#000 1px,transparent 1.14px) center/3.1px 3.1px;transform:rotate(43deg)}
+ #vxGhost{position:absolute;pointer-events:none;left:-19px;top:-19px;width:38px;height:38px;z-index:2;box-shadow:0 0 0 7px #fff8,0 4px 14px #11225d25}
+ .vxBoard.dragging #vxDose{cursor:grabbing;opacity:.45}
+ .vxBoard.inRange #vxGhost{box-shadow:0 0 0 9px #ffffffa1,0 4px 18px #3356e154}
+ .geneSwitch{width:40px;height:24px;border-radius:18px;display:block;padding:2px;background:#2246db;box-shadow:inset 0 1px 2px #0002}
+ .geneSwitch:after{content:"";width:20px;height:20px;border-radius:50%;background:white;box-shadow:var(--ridge);display:block;transform:translateX(16px);transition:transform .32s var(--ease)}
+ .geneSwitch.disabled{background:#c3c8d1}
+ .geneSwitch.disabled:after{transform:none}
+ .vxTip{gap:16px;color:#626874;font-size:.808rem;min-height:22px;line-height:1.32;margin-top:8px;text-align:center}
+ .vxBlue,.vxActual{display:inline-flex;align-items:center;gap:6px;color:var(--prediction)}
+ .vxActual{color:var(--observation)}
+ .vxBlue:before,.vxActual:before{content:"";height:7px;width:7px;background:currentColor;border-radius:50%}
+ .vxPicks{padding:4px;gap:4px;border-radius:40px}
+ .vxPicks button{font-size:.84rem;white-space:nowrap;color:#535967;text-align:center;border-radius:40px;padding:8px 16px;font-weight:520;transition:background .25s}
+ .vxPicks button[aria-pressed=true]{color:var(--ink);font-weight:615;background:#fff}
+ .vxPicks button:hover{color:var(--blue)}
+ .vxBoard[data-phase="1"]{--phase:1}
+ .vxBoard[data-phase="2"]{--phase:2}
+ .vxPanel{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;padding:0 clamp(26px,2.4vw,38px) clamp(24px,2vw,30px);background:#fff;border-left:1px solid var(--line)}
+ .vxPanel .rxProgress{height:68px;flex:none}
+ .vxPanel .rxProgress button{font-size:.895rem;gap:7px}
+ .vxPanel .rxProgress i{width:22px;height:22px;font-size:.735rem}
+ .vxInputs{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0;min-width:0}
+ .vxPanel .rxCap{margin-bottom:19px}
+ .vxPanel .rxCap h2{font-size:1.17rem;font-weight:650;color:var(--ink)}
+ .vxPanel .rxCap button{border-radius:16px;color:var(--text);font-size:.844rem}
+ .vxPanel .rxCap button:hover{color:var(--blue)}
+ .vxPanel .rxOptions{display:block;background:none;border:0;padding:0}
+ .vxPanel .rxInput{font-size:.858rem;color:#52565e;margin-bottom:16px;font-weight:550}
+ .vxPanel .rxInput:last-child{margin-bottom:0}
+ .vxPanel .rxInput select,.vxPanel .rxInput>div{padding:4px;margin-top:7px;background:#f1f2f4;border:0;border-radius:24px;box-shadow:inset 0 1px 2px #6579a025,0 1px #fffb}
+ .vxPanel .rxInput select{display:block;padding:10px 37px 10px 17px;height:46px;font-weight:600;appearance:none;font-size:.945rem;border-radius:22px;box-shadow:0 0 0 1px #dadce1;color:var(--ink);line-height:1.48;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23485f97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center / 19px 19px no-repeat,linear-gradient(132deg,#fff,#fdfdfe);
+  transition:box-shadow .25s}
+ .vxPanel .rxInput select:hover{box-shadow:0 0 0 1px #a9aeba}
+ .vxPanel .rxInput button{border-radius:32px;font-size:.846rem;color:#575c66;transition:scale .25s var(--spring)}
+ .vxPanel .rxInput button:active{scale:.92}
+ .vxPanel .rxInput button[aria-pressed=true]{background:#fff;box-shadow:var(--ridge);color:var(--ink)}
+ .vxPanel .vxPairs legend{width:100%}
+ .vxPanel .vxPairs legend small{font-weight:470;float:right;font-size:.79rem}
+ .vxPanel .vxPairs .vxDose{display:grid;grid-template-columns:minmax(72px,auto) repeat(3,minmax(0,1fr));align-items:center;gap:2px;padding:3px 4px 3px 10px}
+ .vxDose>span{font-weight:580;font-size:.8rem;color:var(--text)}
+ .vxPanel .vxDose button{font-size:.77rem;font-weight:540;line-height:1.25;padding-block:6px}
+ .vxDose b{display:block;font-size:.73rem}
+ .vxPanel .rxActions{margin-top:auto}
+ .vxPanel .rxBack{font-size:.87rem;display:flex;align-items:center;gap:3px;color:var(--text);font-weight:540;padding:10px 6px}
+ .vxPanel .rxBack:hover{color:var(--blue)}
+ .vxPanel .rxActions .btn{flex:1;background:#181a1f;color:white;border:0;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #0000000e;border-radius:38px;transition:background .23s,scale .28s var(--ease);min-height:48px;font-weight:600;font-size:.975rem}
+ .vxPanel .rxActions .btn:hover{background:#292c33}
+ .vxPanel .rxActions .btn:active{scale:.985}
+ .vxPanel .rxActions .btn .ic{width:19px;height:19px}
+ .vxPanel .rxActions .btn .ic:last-child{margin-left:2px;width:16px;height:16px}
+ .vxAnswer{animation:reveal .32s var(--ease) both;min-width:0;overflow-wrap:anywhere}
+ .vxAnswer h3{font-size:clamp(1.12rem,1.57vw,1.4rem);line-height:1.42;letter-spacing:-.01em;margin:4px 0 10px}
+ .vxAnswer p{font-size:.904rem;color:var(--text);line-height:1.65}
+ .vxExpected b{color:var(--blue);font-weight:590}
+ .vxExpected+p{margin-top:14px}
+ .vxAnswer .vxChoose{font-size:.835rem;margin-bottom:15px}
+ .vxLabel,.vxRecord{font-weight:550;letter-spacing:.01em;color:#5d616b;font-size:.855rem}
+ .vxScores{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;margin:11px 0 13px}
+ .vxMetric{display:flex;flex-direction:column;justify-content:flex-start;color:var(--prediction);font-size:.82rem;font-weight:550}
+ .vxMetric b{display:block;margin:3px 0;font:640 clamp(1.64rem,2.37vw,2.19rem)/1.18 "Segoe UI",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+ .vxMetric+.vxMetric{border-left:1px solid var(--line);padding-left:17%}
+ .vxMetric small{font-size:.795rem;line-height:1.38}
+ .vxMetric.actual{color:var(--observation)}
+ .vxMetric.prior{color:var(--previous)}
+ .vxMetric.words b{font-weight:630;font-family:inherit;font-size:1.03rem;margin-top:8px;letter-spacing:0;line-height:1.42}
+ .vxCaption{display:flex;align-items:baseline;justify-content:space-between;gap:20px;color:var(--text);font-size:.876rem;line-height:1.65;margin:16px 6px 31px}
+ .vxCaption a{white-space:nowrap}
+ .vxCaption .ic{transform:rotate(90deg);width:14px;height:14px}
+ #rxEvidence{grid-template-columns:minmax(0,1fr) clamp(320px,35%,430px);align-items:start;scroll-margin-top:calc(var(--barH) + 20px);margin-bottom:20px}
+ #rxEvidence .rxPanel,#rxEvidence .rxSide{grid-row:1;display:block;border-color:var(--line);border-radius:23px;background:#ffffff9e}
+ #rxEvidence .rxSide{padding:22px;position:static}
+ #rxEvidence .rxBoundary{margin:0}
+ #rxEvidence .rxBoundary summary{padding-block:0}
+ #rxEvidence .rxBoundary[open] summary{padding-bottom:14px}
+ #rxEvidence .rxSource{padding:16px 0 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:20px 0 0}
+ #rxEvidence :is(.rxChart,.rxHint){border-radius:15px}
+ #rxEvidence .rxSource h3{font-size:.98rem}
+ #rxEvidence .rxResult summary{scroll-margin-top:calc(var(--barH) + 8px)}
+ #rxEvidence .rxResult button{scroll-margin-top:calc(var(--barH) + 18px)}
+ .vxRecord{padding-top:21px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--text);font-size:.85rem}
+ .vxRecord button{padding:6px 13px;white-space:nowrap;font-size:.83rem;background:var(--lens);box-shadow:var(--ridge);border-radius:28px;color:var(--blue)}
+ .vxRecord button .ic{width:15px;height:15px;margin-right:4px}
+ #rxEvidence .rxStory{margin-top:12px}
+ .rxMore{margin-bottom:25px}
+ .rxEnd{margin-top:22px}
+ .printUses[data-frozen] :is(button,a):is(:hover,:active){translate:none!important;scale:none!important}
+}
+@media screen and (max-height:800px) and (min-width:841px){
+ .printUses #simulate .rxHeader{margin:18px 0 20px}
+ .vxScope{min-height:clamp(436px,61svh,482px)}
+ .vxPanel .rxProgress{height:54px}
+ .vxInputs{padding-block:16px}
+ .vxPanel .rxCap{margin-bottom:13px}
+ .vxPanel .rxInput{margin-bottom:12px}
+ .vxPanel .rxInput select{height:42px;padding-block:7px}
+ .vxPanel .rxInput>div{margin-top:4px}
+ .vxCaption{margin:12px 4px 24px}
+}
+@media screen and (min-width:841px) and (max-width:1090px){
+ .vxBoard{grid-template-columns:minmax(0,1fr) 338px}
+ .vxPanel{padding-inline:19px}
+ .vxScope{padding-inline:3%}
+ .vxHead{padding-left:4%}
+ .vxPanel .rxActions .btn{font-size:.889rem}
+
+
+
+
+ .vxMetric+.vxMetric{padding-left:12%}
+ .vxPanel .rxInput select{font-size:.88rem}
+ .vxPicks button{padding-inline:12px}
+ .vxCaption{font-size:.815rem}
+}
+@media screen and (max-width:920px){
+
+
+
+}
+@media screen and (max-width:840px){
+ .printUses #simulate.wrap{width:min(94%,670px)}
+ .printUses #simulate .rxHeader{margin:19px 6px 16px}
+ .printUses #simulate .rxHeader h1{font-size:clamp(1.24rem,4.85vw,1.73rem);margin-bottom:6px}
+ .printUses #simulate .rxHeader p{font-size:.888rem}
+ #simulate .rxSwitch a{font-size:.83rem;padding:7px}
+ .vxBoard{--pad:10px;grid-template-columns:minmax(0,1fr);border-radius:29px}
+
+ .vxPanel{margin:0;border-left:0;border-top:1px solid var(--line);padding:0 20px 19px}
+ .vxScope{min-height:0;height:clamp(320px,42svh,388px);padding:15px 2% 12px}
+ .vxScope:has(.vxToggle){height:clamp(331px,43svh,395px)}
+ .vxStage{min-height:0}
+ .vxHead{padding-inline:11px 7px}
+ .vxPanel .rxProgress{height:49px}
+ .vxInputs{padding:15px 0}
+ .vxPanel .rxCap{margin-bottom:12px}
+ .vxPanel .rxCap h2{font-size:1rem}
+ .vxPanel .rxOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .vxPanel .rxInput,.vxAnswer .vxChoose{margin:0;min-width:0;font-size:.828rem}
+ .vxPanel .rxInput{display:flex;flex-direction:column;justify-content:end}
+ .vxPanel .rxInput:nth-child(3),.vxPanel .rxInput:only-child{grid-column:1/-1}
+ .vxPanel .rxInput select{height:42px;font-size:.873rem;padding:8px 30px 8px 13px;background-position:right 9px center,center}
+ .vxPanel .rxInput>div,.vxPanel .rxInput select{margin-top:4px}
+ .vxPanel .rxInput button{font-size:.785rem}
+ .vxPanel .rxInput button[data-pick=k]{font-size:0}
+ .vxPanel .rxInput button[data-pick=k]:before{content:attr(data-num) ' 类';font-size:.8125rem}
+ .vxPanel .rxActions .btn{min-height:45px;font-size:.93rem}
+ .vxAnswer{display:grid;grid-template-columns:1fr 1fr;gap:5px 15px}
+ .vxAnswer p,.vxAnswer h3{grid-column:1/-1}
+ .vxAnswer .vxLabel{align-self:center}
+ .vxAnswer .vxChoose+.vxLabel{order:-1;grid-column:1/-1}
+ .vxAnswer .vxChoose{align-self:center}
+ .vxAnswer .vxChoose select{font-size:.92rem}
+ .vxScores{margin:3px 0}
+ .vxMetric+.vxMetric{padding-left:11%}
+ .vxAnswer:not(:has(select)) .vxScores,.vxAnswer:not(:has(select)) .vxLabel{grid-column:1/-1}
+ .vxAnswer p{font-size:.87rem}
+ .vxCaption{font-size:.81rem;margin:12px 6px 19px}
+ #rxEvidence{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
+ #rxEvidence .rxSide{grid-row:2;padding:19px}
+ #rxEvidence .rxSource{margin-top:14px;padding-top:16px}
+ .vxRecord{padding-top:16px}
+ .rxEnd{padding-inline:6px}
+ .vxPanel .rxInput select:focus{font-size:16px}
+ .vxPanel .vxAnswer .vxChoose{justify-content:center}
+}
+@media screen and (max-width:760px){
+
+
+
+
+
+
+
+
+ .vxCaption{display:block}
+ .vxCaption a{display:inline-block;margin-left:5px}
+ .vxState{font-size:.84rem}
+ .vxState em{font-size:.76rem}
+ .vxPanel .rxProgress i{display:grid;width:21px;height:21px}
+ .vxTip{font-size:.78rem;min-height:17px;margin-top:4px}
+ .vxTools button{height:32px;width:30px}
+ .vxTools #vxPeek{font-size:.77rem;padding-inline:2px}
+ .vxFoot{min-height:41px}
+ .vxDrag,.vxLegend{padding:5px 14px 5px 8px;font-size:.9rem;min-height:42px}
+ .vxLegend{padding-inline:14px}
+ .vxDrag .reagent{width:23px;height:23px}
+ .vxPicks button{font-size:.8rem;padding:7px 12px}
+ .vxPin{padding:6px 12px;border-radius:18px;gap:1px;min-width:75px}
+ .vxPin b{font-size:.75rem}
+ .vxPin div{font-size:1rem}
+}
+@media screen and (max-width:568px){
+
+
+ .printUses #simulate .rxHeader h1{font-size:clamp(1.18rem,5.15vw,1.49rem)}
+ .printUses #simulate .rxHeader p{font-size:.842rem;line-height:1.57}
+ .printUses #simulate .rxHeader{margin:13px 7px 14px}
+ .vxScope{height:clamp(307px,41.4svh,367px)}
+ .vxScope:has(.vxToggle){height:clamp(330px,42.8svh,375px)}
+ .vxBoard{--pad:8px}
+ .vxPanel{padding:0 15px 15px}
+ .vxPanel .rxProgress{height:45px;font-size:.86rem}
+ .vxPanel .rxProgress button{font-size:.84rem}
+ .vxPanel .rxInput>div{padding:3px}
+ .vxPanel .rxInput select{padding-left:10px;padding-right:26px;background-position:right 6px center,center;background-size:16px,auto;font-size:.83rem}
+ .vxPanel .rxCap{margin-bottom:8px}
+ .vxPanel .rxCap button{font-size:.8rem}
+ .vxPanel .rxCap h2{font-size:.98rem}
+ .vxInputs{padding:11px 0 14px}
+ .vxPanel .rxOptions{gap:8px 10px}
+ .vxPanel .rxActions .btn{font-size:.9rem}
+ .vxPanel .rxActions{gap:6px}
+ .vxPanel .vxPairs .vxDose{display:grid;grid-template-columns:minmax(60px,1fr) repeat(3,1fr)}
+ .vxAnswer{display:block}
+ .vxAnswer .vxChoose{display:flex;flex-direction:row;align-items:center;gap:10px;white-space:nowrap;margin-bottom:8px}
+ .vxAnswer .vxChoose select{height:37px;margin:0;min-width:0;font-size:.875rem;padding-block:5px}
+ .vxLabel{font-size:.813rem}
+ .vxScores{margin:7px 0 10px}
+ .vxMetric b{font-size:1.49rem}
+ .vxMetric small{font-size:.77rem}
+ .vxAnswer p{font-size:.855rem;line-height:1.53}
+ .vxLegend{font-size:.817rem;min-height:36px}
+ .vxPin{padding:6px 10px}
+ .vxPin b{font-size:.725rem}
+ .vxPin div{font-size:.925rem}
+ .vxPin.protein div{font-size:.76rem}
+ .vxCaption{font-size:.78rem;margin-bottom:16px}
+ .vxHead{padding-inline:12px 6px}
+ .vxTools{gap:7px}
+ #rxEvidence .rxPanel,#rxEvidence .rxSide{border-radius:19px}
+}
+@media screen and (max-width:382px){
+
+
+
+
+
+ .vxPicks button{font-size:.765rem;padding-inline:10px}
+ .vxPanel .rxOptions{column-gap:8px}
+ .vxState{font-size:.78rem;gap:7px;flex-wrap:wrap}
+ .vxTools{gap:1px}.vxTools #vxPeek{font-size:.738rem}
+ .vxState em{font-size:.71rem;padding-left:6px}
+ .vxPanel{padding-inline:12px}
+ .vxPanel .rxProgress button{font-size:.78rem}
+ .vxRecord{font-size:.77rem}
+}
+@media(forced-colors:active){
+ .vxPicks button[aria-pressed=true],.vxBoard button,.printUses .modes a[aria-current],.printUses .uNav a[aria-current]{outline:1px solid ButtonText}
+}
+@media screen and (max-width:840px) and (max-height:940px){
+ .printUses #simulate .rxHeader p{display:none}
+ .printUses #simulate .rxHeader{margin:14px 7px}
+ .printUses #simulate .rxHeader h1{margin:0;line-height:1.37}
+ .printUses #simulate .rxHeader:has(.rxSwitch){gap:6px}
+ .printUses #simulate .rxSwitch{margin:9px 0 0}
+ #simulate .rxSwitch a{padding:6px}
+ .vxPanel .rxInput.vxPairs .vxDose{padding-block:2px}
+ .vxPanel .vxPairs .vxDose button{padding-block:4px}
+ .vxPanel .vxPairs .vxDose b{font-size:.703rem}
+ .vxBoard[data-kind=screen] .vxScope,.vxBoard[data-kind=compare] .vxScope{height:clamp(274px,38svh,346px)}
+}
+@media screen and (min-width:569px) and (max-width:840px) and (max-height:925px){
+ .printUses #simulate .rxHeader:has(.rxSwitch){display:block}
+ .printUses #simulate .rxHeader h1{font-size:1.46rem}
+ .vxBoard[data-phase="0"] .vxScope{height:clamp(305px,36svh,341px)}
+ .vxInputs{padding-block:11px}
+ .vxPanel .rxCap{margin-bottom:8px}
+ .vxPanel .rxOptions{gap:8px}
+ .vxPanel .rxProgress{height:46px}
+}
+@media screen and (max-width:568px) and (max-height:809px){
+ .vxScope,.vxScope:has(.vxToggle){height:clamp(286px,40svh,328px)}
+ .vxBoard[data-kind=screen] .vxScope,.vxBoard[data-kind=compare] .vxScope{height:clamp(251px,35.5svh,280px)}
+ .vxBoard[data-kind=why] .vxScope{height:clamp(297px,41svh,334px)}
+ .vxPanel .rxProgress{height:40px}
+ .vxHead{padding-inline:8px 2px}
+ .vxScope{padding-block:9px}
+ .vxInputs{padding-block:9px}
+ .vxPanel .rxCap{margin-bottom:6px}
+ .vxPanel .rxInput select{margin-top:3px;height:39px}
+ .vxPanel .rxActions .btn{min-height:43px}
+ .vxBoard:not([data-phase="0"]) .vxScope:has(.vxToggle){height:295px}
+}
+@media screen and (max-width:568px) and (max-height:745px){
+ .printUses #simulate .rxHeader{margin:9px 7px}
+ .printUses #simulate .rxHeader h1{font-size:1.12rem}
+ .printUses #simulate .rxSwitch{margin-top:6px}
+ #simulate .rxSwitch a{padding-block:4px}
+ .vxBoard[data-kind=screen] .vxScope,.vxBoard[data-kind=compare] .vxScope{height:246px}
+ .vxBoard:not([data-phase="0"]) .vxScope{height:253px}
+ .vxBoard:not([data-phase="0"]) .vxScope:has(.vxToggle){height:285px}
+ .vxBoard .vxPanel{padding:0 12px 11px}
+ .vxPanel .rxInput,.vxPanel .rxCap button{font-size:.78rem}
+ .vxPanel .rxInput select{height:36px;padding-block:5px}
+ .vxPanel .rxInput button[data-pick]{padding-block:5px}
+ .vxScope .vxTip{margin-top:3px;font-size:.73rem}
+ .vxPicks button{font-size:.758rem;padding:6px 10px}
+}
+@media screen and (max-height:525px) and (orientation:landscape){
+ body.printUses[data-view=simulate] .bar{position:relative}
+ .vxBoard{scroll-margin-top:8px}
+}
