@@ -1,4 +1,4 @@
-/* Only revealed rows enter this view. Thresholds describe the display,
+/* Hidden measurements never enter the prediction view. Thresholds describe the display,
    not a hypothesis test. A sign disagreement can involve tiny changes. */
 const comparisonCuts=[.25,.5,1,2];
 const comparisonKinds=[
@@ -104,7 +104,7 @@ function cpSummary(m,key,state){
 }
 function cpFilters(revealed,cut){
  return `<div class="cpFilters">
-  <div class="cpFilterGroups" role="group" aria-label="筛选基因">
+  <div class="cpFilterGroups" role="group" aria-label="按${revealed?'实测':'预测'}变化筛选基因">
    <span class="cpBasis">${revealed?'按实测':'按预测'}</span>
    ${comparisonKinds.slice(0,revealed?6:4).map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('')}
   </div>
@@ -122,22 +122,22 @@ function comparisonBoard(m,s){
  const {effect,ko,combo,gem}=visualConfig(m,2);
  const revealed=s.stage===2;
  const names=[effect?'干预前':ko?'正常组':gem?'处理前':'未处理对照','模型预测','实验实测'];
- const legend=effect?'点选基因可同步定位。干预后 ▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
+ const legend=effect?'点选基因，三栏同步。▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
   ko?'三行依次展示不同的细胞群。占比以全部细胞为分母。':
   gem?'示意仅区分 RNA 和表面蛋白。原表没有列出对照组的绝对读数。':
   '外圈显示生长读数。100 表示与对照相当，0 表示没有净增长。';
  const label=effect?m.label+' · 参考 '+s.k+' 类细胞':ko?'关闭 '+m.label:combo||gem?m.label:'单药干预';
  return `<div id="rxPanel" class="cpBoard" data-phase="${s.stage}" data-kind="${m.kind}" role="region" aria-label="三组同步对照" tabindex="-1">
   <div class="cpBar">
-   <div class="vxState"><i></i>${m.line}<em>${label}</em></div>
+   <div class="vxState">${m.line}<em>${label}</em></div>
    <div class="vxTools">
-    <button id="rxReset" title="重置实验" aria-label="重置实验">${sym('reset')}<span>重置</span></button>
-    <button id="vxReplay" aria-label="重播三组对比" title="重播三组对比">${viewIcon('replay')}<span>重播</span></button>
+    <button id="rxReset" title="恢复默认条件" aria-label="恢复默认条件">${sym('reset')}<span>恢复默认</span></button>
+    <button id="vxReplay" aria-label="${revealed?'重播三组对比':'重播预测'}" title="${revealed?'重播三组对比':'重播预测'}">${viewIcon('replay')}<span>重播</span></button>
     <button id="vxPause" aria-label="暂停动效" title="暂停动效">${sym('pause')}</button>
    </div>
   </div>
   <div class="cpStage" id="vxScope">
-   ${names.map((name,i)=>!revealed&&i===2?`<section class="cpColumn cpHidden" aria-labelledby="cpHeading2"><h2 id="cpHeading2">实验实测</h2><div class="cpImage"><button id="cpUnmask" aria-label="揭晓干预后的实验结果">${sym('lock')}<span>点击揭晓</span></button></div><div class="cpReadout"><span>结果已隐藏</span></div></section>`:`<section class="cpColumn" aria-labelledby="cpHeading${i}">
+   ${names.map((name,i)=>!revealed&&i===2?`<section class="cpColumn cpHidden" aria-labelledby="cpHeading2"><h2 id="cpHeading2">实验实测</h2><div class="cpImage"><button id="rxNext" type="button" aria-label="揭晓实测"><span id="cpUnmask">${sym('lock')}<span>揭晓实测</span></span></button></div><div class="cpReadout" aria-hidden="true"></div></section>`:`<section class="cpColumn" aria-labelledby="cpHeading${i}">
     <h2 id="cpHeading${i}">${name}</h2>
     <div class="cpImage"><canvas id="${['cpStart','vxCanvas','cpMeasured'][i]}" data-channel="${i}" role="img" ${effect?'tabindex="0"':''} aria-label="${name}"></canvas></div>
     <div class="cpReadout" id="cpScore${i}"></div>
@@ -148,11 +148,11 @@ function comparisonBoard(m,s){
    ${m.rows?`<div class="cpPick">${cpSelect(m)}${effect?'<div id="cpNames" role="group" aria-label="点选基因联动三组"></div>':inspectShortcuts(m,2,m.key)}</div>`:''}
    <div class="cpDecision">
     <p id="cpText" aria-live="polite" aria-atomic="true"></p>
-    <div class="rxActions"><button class="rxBack" id="rxBack">${sym('left')} 上一步</button>${revealed?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 换个条件</button>`:`<button class="btn" id="rxNext">${viewIcon('eye')} 揭晓实测 ${sym('right')}</button>`}</div>
+    <div class="rxActions"><button class="rxBack" id="rxBack">${sym('left')} ${revealed?'只看预测':'调整条件'}</button>${revealed?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 调整条件</button>`:''}</div>
    </div>
   </div>
  </div>
- <div class="vxCaption cpCaption"><div>${legend}${effect?' <span>箭头旁是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
+ <div class="vxCaption cpCaption"><div>${effect?`<span class="cpBasisHint">按${revealed?'实测':'预测'}变化分组。</span>`:''}${legend}${effect?' <span>箭头旁的数字是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
  ${effect&&revealed?`<details class="cpHow"><summary>如何判断上调、下调和漏判？</summary>
  <p>这 50 个基因来自同一组公开数据。模型参考其他免疫细胞的反应来预测目标细胞，实验列展示 8 位供者的平均结果。点位只用于对齐基因，动画不反映实际位置或反应速度。</p>
  <p>实测变化的绝对值达到所选门槛时，正数算上调，负数算下调，其余归为小变化。大数字是表达读数，预测值由起始读数加上预测变化得到。门槛按未取整的变化量判断，显示值有四舍五入。</p>
@@ -163,6 +163,9 @@ function cpGeneKeys(m,group,info,expanded){
  const list=info.groups[group],all=group==='all';
  const picks=all?[info.groups.up[0],info.groups.down[0],...info.groups.miss.slice(0,2),info.groups.flip[0],...list]:list;
  const chosen=[...new Set(picks.filter(Boolean))].slice(0,5);
+ // A pick from the full table, canvas or keyboard stays visible when collapsed.
+ const active=list.find(r=>r.j===m.key);
+ if(active&&!chosen.includes(active))chosen[chosen.length-1]=active;
  const shown=expanded?list:chosen;
  const buttons=shown.map(r=>{
   const {type,miss,flip}=info.marks.get(r.j);
@@ -178,7 +181,6 @@ function bindComparison(m,s,change,arrival){
  let key=m.key,focus=key,group='all',expanded=false;
  const revealed=s.stage===2;
  let info=effect?geneComparison(m.rows,s.cut??1,revealed):null;
- if(!revealed)$('cpUnmask').onclick=()=>$('rxNext').click();
  const plot=comparisonPlot(board,m,preview,choose,step,effect&&arrival?.reveal);
  const motion=bindMotion(plot);
  function filterControls(){
@@ -223,8 +225,10 @@ function bindComparison(m,s,change,arrival){
   }
   const animate=key!==id;
   key=m.key=id;
-  if(effect)s.gene=id;
-  else if(!combo)s.drug=id;
+  if(effect){
+   s.gene=id;
+   if(!expanded&&!$('cpNames').querySelector('[data-view-key="'+id+'"]'))filterControls();
+  }else if(!combo)s.drug=id;
   show(id,animate);
   if(source==='quick'&&board.querySelector('.cpStage').getBoundingClientRect().top<document.querySelector('.bar').offsetHeight){
    board.scrollIntoView({block:'start',behavior:document.body.hasAttribute('data-frozen')?'instant':'smooth'});
@@ -265,4 +269,5 @@ function bindComparison(m,s,change,arrival){
  if($('vxInspect'))$('vxInspect').onchange=e=>choose(+e.target.value,'select');
  show(key);
  disposeScene=()=>{motion();plot.destroy()};
+ return choose;
 }

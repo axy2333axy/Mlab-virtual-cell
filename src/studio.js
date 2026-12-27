@@ -9,13 +9,13 @@ function setupStudio(){
  // Confine the moving reflection to the handled surface.
  document.addEventListener('pointermove',e=>{
   if(frozen||e.pointerType!=='mouse')return;
-  const target=e.target.closest?.('.modes,.vxDrag,.vxPicks');
+  const target=e.target.closest?.('.vxDrag,.vxPicks');
   if(!target)return;
   const b=target.getBoundingClientRect();
   const x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));
   target.style.setProperty('--shine',Math.round(100*x)+'%');
  },{passive:true});
- const labels=['细胞示意　·　拖动旋转','初筛示意　·　从 25 种里选 3 种','反应示意　·　50 个基因','分支示意　·　两条发育路径','实验示意　·　9 组搭配'];
+ const labels=['拖动细胞可旋转','筛选候选物','观察基因变化','比较发育分支','比较浓度搭配'];
  const buttons=[...document.querySelectorAll('.moreLinks button')];
  buttons.forEach(b=>b.onclick=()=>{
   const show=b.getAttribute('aria-expanded')!=='true';

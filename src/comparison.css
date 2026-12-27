@@ -20,7 +20,6 @@
  .cpBar{padding-block:10px;background:#f9fafb;border-radius:22px 22px 0 0;border-bottom:1px solid var(--rule)}
  .cpBar .vxState{flex-wrap:wrap;gap:8px 10px;min-width:0}
  .cpBar .vxState em{overflow-wrap:anywhere}
- .cpBar .vxState i{background:var(--blue)}
  .cpBar .vxTools{gap:5px}
  .cpBar #vxReplay,.cpBar #rxReset{font-size:.81rem;font-weight:520;gap:6px;width:auto;padding:0 11px}
  .cpBar #vxReplay[hidden]{display:none}
@@ -48,11 +47,11 @@
  .cpReadout.minus span{color:var(--down)}
  .cpReadout.text b{font-weight:620;line-height:1.26;font-family:inherit;font-size:1.15rem;letter-spacing:0}
  .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{flex-direction:column;gap:5px;min-height:61px;padding-inline:8px}
- .cpFilters{border-block:1px solid var(--rule);padding-block:11px;background:#fcfcfd}
+ .cpFilters{border-block:1px solid var(--rule);padding-block:8px}
  .cpFilterGroups{gap:4px}
  .cpFilterGroups button,#cpNames button,.cpLimit select,.cpSelect select,.cpDecision .rxBack{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:28px;
+  line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:7px;
   padding:9px 14px;white-space:nowrap;transition:background .22s,color .22s,box-shadow .27s
  }
  .cpFilterGroups button span{font:550 .88rem/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
@@ -63,10 +62,11 @@
  .cpFilterGroups [data-gene-filter=miss]{margin-left:16px;position:relative}
  .cpFilterGroups [data-gene-filter=miss]::before{content:"";position:absolute;top:20%;left:-10px;height:60%;border-left:1px solid #dadce1}
  .cpBoard button:disabled{cursor:default;color:#848994}
- .cpFilterGroups button[aria-pressed=true],#cpNames button[aria-pressed=true]{
-  color:white;background:#1c2027;box-shadow:inset 0 1px 1px #ffffff30,0 1px 3px #12192820
+ .cpFilterGroups button[aria-pressed=true]{color:var(--ink);font-weight:650;box-shadow:inset 0 -2px var(--ink);border-radius:0}
+ #cpNames button[aria-pressed=true]{color:#1538b2;background:#eaf0ff;box-shadow:inset 0 0 0 1px #ccd9fa}
+ @media (forced-colors:active){
+  .cpFilterGroups button[aria-pressed=true],#cpNames button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
  }
- .cpFilterGroups button[aria-pressed=true] i,#cpNames button[aria-pressed=true] i{color:inherit}
  .cpLimit,.cpSelect{gap:10px;font-size:.85rem;color:var(--muted);white-space:nowrap;font-weight:510}
  .cpLimit select,.cpSelect select{
   appearance:none;-webkit-appearance:none;border:1px solid #d7dbe3;cursor:pointer;color:#15181e;
@@ -78,18 +78,19 @@
  .cpPick{gap:16px;flex-wrap:wrap;justify-content:space-between}
  .cpPick .vxPicks{align-self:center}
  .cpBoard[data-kind=effect] .cpPick{justify-content:start;align-items:flex-start}
- #cpNames{gap:4px;flex:1;flex-wrap:wrap}
+ #cpNames{gap:4px;flex:1;flex-wrap:wrap;min-height:38px;align-content:start}
  #cpNames button{min-height:38px;font:580 .895rem/1.3 "Segoe UI",sans-serif;padding:6px 12px}
  #cpNames button i{font-size:.92rem}
  #cpNames #cpExpand{margin-left:auto;border-radius:0;font-family:inherit;color:#5c626e;font-weight:500;font-size:.84rem}
  #cpNames #cpExpand .ic{width:13px;transform:rotate(90deg);transition:transform .3s var(--ease)}
  #cpNames #cpExpand[aria-expanded=true] .ic{transform:rotate(-90deg)}
  .cpDecision p{margin:0;color:#393e47;font-size:.965rem;line-height:1.7;overflow-wrap:anywhere}
+ .cpBoard[data-kind=effect] .cpDecision p{min-height:3.4em;align-content:center}
  .cpDecision b{font-weight:650;color:#17191e}
  .cpPick+.cpDecision{margin-top:12px}
  .cpDecision .rxActions{flex-shrink:0}
  .cpDecision .rxBack{padding:9px 11px}
- .cpDecision .rxActions .btn{min-height:41px;font-size:.875rem;padding:9px 19px;gap:7px}
+ .cpDecision .rxActions .btn{border-radius:9px;min-height:41px;font-size:.875rem;padding:9px 19px;gap:7px}
  .cpDecision .ic{width:16px;height:16px}
  .cpCaption{align-items:flex-start}
  .cpHow{margin:-19px 6px 30px;max-width:78ch;color:#505967;font-size:.875rem;line-height:1.75}
@@ -134,8 +135,9 @@
 @media screen and (max-width:840px){
  .cpBoard{--height:clamp(155px,24vw,201px);border-radius:20px}
  .cpBar{padding-block:7px;border-radius:19px 19px 0 0}
- .cpBar :is(#vxReplay,#rxReset) span{display:none}
- .cpBar #vxReplay,.cpBar #rxReset{padding:0 7px}
+ .cpBar :is(#vxReplay,#rxReset) .ic{display:none}
+ .cpBar :is(#vxReplay,#rxReset) span{display:inline;white-space:nowrap;font-size:.78rem}
+ .cpBar #vxReplay,.cpBar #rxReset{padding:0 5px}
  .cpBar .vxTools{gap:1px}
  .cpColumn{padding-block:12px 14px}
  .cpReadout{flex-direction:column;gap:4px}
@@ -167,7 +169,7 @@
  .cpBoard{--height:clamp(112px,34vw,170px);--inset:12px;border-radius:18px}
  .cpBar{border-radius:17px 17px 0 0;padding-block:7px;gap:5px;padding-right:5px}
  .cpBar .vxState{font-size:.79rem;gap:4px 6px;line-height:1.4}
- .cpBar .vxState em{font-size:.715rem;flex-basis:100%;border:none;padding-left:12px}
+ .cpBar .vxState em{font-size:.715rem;flex-basis:100%;border:none;padding-left:0}
  .cpBar .vxTools button{height:35px}
  .cpBar .vxTools .ic{width:16px}
  .cpColumn{padding-block:10px 12px}
@@ -191,7 +193,8 @@
  .cpBoard[data-kind=effect] .cpSelect{width:49%}
  .cpLimit,.cpSelect{font-size:.765rem}
  .cpLimit select,.cpSelect select{background-position:right 7px center;padding-right:25px;font-size:.8rem}
- #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:71px}
+ .cpBoard[data-kind=effect] .cpDecision p{min-height:3.3em}
  #cpNames button{font-size:.765rem;padding:7px 2px;min-height:34px;gap:3px}
  #cpNames #cpExpand{font-size:.735rem;margin:0}
  .cpInfo{padding-bottom:13px}
@@ -203,6 +206,7 @@
 }
 @media screen and (max-width:380px){
  .cpBoard{--inset:8px}
+ .cpBar :is(#vxReplay,#rxReset) span{font-size:.72rem}
  .cpBar .vxState{font-size:.735rem}
  .cpBar .vxState em{font-size:.68rem}
  .cpReadout:is(.plus,.minus) span,.cpReadout span{font-size:.71rem}
@@ -215,11 +219,13 @@
  .cpBoard button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }
 @media screen{
+ .cpBasisHint{display:none}
  .cpBasis{font-size:.82rem;color:#576077;padding-right:6px;white-space:nowrap}
- .cpHidden .cpImage{display:grid;place-items:center}
- #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:radial-gradient(#fff,#f3f5f9);color:#424958;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
+ .cpHidden #rxNext{width:100%;height:100%;display:grid;place-items:center;border-radius:8px}
+ .cpHidden #rxNext:focus-visible{outline-offset:-3px}
+ #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:#f6f7f9;color:#363e50;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
  #cpUnmask .ic{width:22px;height:22px}
- #cpUnmask:hover{color:var(--up);border-color:var(--up);box-shadow:0 3px 15px #22336a12}
+ #rxNext:is(:hover,:focus-visible) #cpUnmask{color:var(--up);border-color:var(--up);box-shadow:0 3px 15px #22336a12}
  .cpBoard[data-phase="1"] .cpHow{display:none}
  .cpBoard[data-phase="1"] .cpPick{flex-wrap:wrap}
  .cpBoard .rxActions .btn .ic{flex-shrink:0}
@@ -227,7 +233,7 @@
  .cpBoard .cpSelect select{flex:1 1 auto;min-width:0}
  .cpBoard[data-kind=effect] .cpSelect select{min-width:115px}
 }
-@media screen and (max-width:1050px){.cpBasis{display:none}}
+@media screen and (max-width:1050px){.cpBasis{display:none}.cpBasisHint{display:inline}}
 @media screen and (max-width:840px){
  .cpHidden .cpReadout{min-height:49px}
  #cpUnmask{font-size:.77rem}

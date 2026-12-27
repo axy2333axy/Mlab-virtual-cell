@@ -1,8 +1,8 @@
 /* Discoveries, four independent activities. */
 #simulate{--prediction:#294edd;--observation:#067861;--previous:#52617b}
-.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
-.demoLinks{gap:18px}.demoLinks .tryLab,.caseStart{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
-.caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
+.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b{display:flex;align-items:center;gap:9px}
+.demoLinks{gap:18px}.demoLinks .tryLab{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
+.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
 .rxHeader{margin:24px 0;justify-content:space-between}
 .rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
 .rxHeader>div{max-width:100%}
@@ -47,6 +47,7 @@
 .rxStory p,.rxFocus{font-size:.96rem;line-height:1.68}
 .rxChart{padding:14px 20px 11px;background:#fafafb;border:1px solid var(--line);border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
 .rxLegend{flex-wrap:wrap;gap:6px 14px;color:var(--text);font-size:.827rem;margin-bottom:8px;line-height:1.5}
+.rxLegend small{margin-left:auto;color:#555e69;font-size:.806rem}
 .rxLegend span{font-weight:630;display:inline-flex;align-items:center;gap:5px}
 .rxChart .rxLegend span:before{content:'';height:9px;width:9px;background:var(--dot);border-radius:3px}
 .rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid var(--line);padding:9px 0}
@@ -58,7 +59,7 @@
 .rxTrack:before{content:'';height:15px;width:1px;background:#adb0c2;position:absolute;left:var(--zero);top:-3px}
 @keyframes rxGrow{from{transform:scaleX(.1)}}
 .rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
-.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
+.rxHint>b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
 .rxActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
 .rxPanel{padding-bottom:21px}
 .rxSide{position:sticky;top:calc(var(--barH) + 16px)}
@@ -86,8 +87,6 @@
 .rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#42517b}
 .rxSquare b,.rxSquare em{display:block;font:640 1.06rem/1.35 system-ui}
 .rxSquare em,.rxLegend em{color:var(--observation);font-style:normal;font-weight:700}.rxLegend b{color:var(--prediction)}
-.rxMore{gap:20px;background:var(--pale);padding:14px 24px;border-radius:14px;margin-top:18px}
-.rxMore b{white-space:nowrap}
 .rxSource{padding:20px 25px;font-size:.92rem;margin:20px 0 22px}
 .rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:var(--muted);font-size:.84rem}.rxSource p{line-height:1.85}
 .rxEnd{justify-content:space-between;font-weight:580;flex-wrap:wrap;gap:12px;margin-bottom:38px}
@@ -103,14 +102,14 @@
  .rxSide .rxBoundary{grid-row:2;border-top:0;padding:0 3px}
  .rxPanel{grid-row:4;scroll-margin-top:calc(var(--barH) + 70px)}
  .rxHeader>div{max-width:100%}.rxCap,.rxTip,.rxBoundary{grid-column:1/-1}.rxCap,.rxBoundary{margin:0}#simulate .rxBoundary summary{padding-top:11px;padding-bottom:4px}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
- .rxShell{gap:0}.rxMore{display:block}
+ .rxShell{gap:0}
 }
 @media(max-width:700px){
  .demoLinks{gap:12px;flex-wrap:wrap}.demoLinks .tryLab{padding:6px 8px}
  .talkSource .demoLinks{margin-top:12px}
- .uBar .demoLinks a{font-size:.8rem;gap:4px}.caseStart{font-size:.91rem}
+ .uBar .demoLinks a{font-size:.8rem;gap:4px}
  .rxHeader{margin:15px 0 16px}.rxHeader h1{font-size:1.39rem}
- .rxHeader p,.rxStory p,.rxFocus,.rxMore p{font-size:.89rem}
+ .rxHeader p,.rxStory p,.rxFocus{font-size:.89rem}
  .rxPanel,.rxSide,.rxSource,.rxOptions{border-radius:15px;padding-inline:14px}
  .rxCap h2{font-size:1rem}.rxInput,.rxCap button,.rxKnown{font-size:.84rem}
  .rxInput select{height:41px;font-size:.86rem;padding:7px}.rxInput button{font-size:.79rem}
@@ -133,8 +132,8 @@
  .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.rxTrack i{animation:none}}
-.rxSwitch{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px;isolation:isolate;position:relative;width:fit-content;margin:0;padding:3px;border:1px solid var(--line);border-radius:24px;background:var(--well)}
-.rxSwitch a{padding:6px 15px;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:590;border-radius:20px;transition:color .25s;white-space:nowrap;text-align:center}
+.rxSwitch{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px;isolation:isolate;position:relative;width:fit-content;margin:0;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--well)}
+.rxSwitch a{padding:6px 15px;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:590;border-radius:7px;transition:color .25s;white-space:nowrap;text-align:center}
 .rxSwitch a[aria-current]{color:var(--ink)}
 .rxSwitch a:hover{color:var(--blue)}
 .rxContext,.rxDelta{margin:16px 0}
@@ -143,7 +142,11 @@
 .rxContext span{font-size:.81rem;color:var(--muted)}
 .rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;font-size:.955rem}
 .rxDelta small{display:block;color:var(--muted)}.rxDelta strong{font-size:.895rem;color:var(--mint)}
-.rxDelta strong.miss{color:#9e501d}.rxDelta .myPick{background:var(--pale);border-radius:10px;box-shadow:inset 3px 0 var(--strong)}
+.rxDelta strong.miss{color:#9e501d}.rxDelta .myPick{background:#edf1fc}
+.rxDelta>div{cursor:pointer;transition:background .18s}
+.rxDelta>div:hover,.rxDelta>div:focus-within{background:#edf1fc}
+.rxDelta .rxLocate{font-weight:620}
+.rxDelta .myPick .rxLocate,.rxDelta>div:hover .rxLocate{text-decoration:underline;text-underline-offset:3px}
 .rxProgress button:enabled:hover{color:var(--strong)}
 @media(max-width:700px){
 .rxSwitch{width:100%;margin:2px 0 4px}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
@@ -152,7 +155,13 @@
 .rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
 }
 @media screen {
- .rxChart .rxRow:hover{background:#f2f5fa}
+ .rxLocate{color:#2746a4;text-align:left;font:inherit}
+ .rxRow:has(.rxLocate),.rxScroll tbody tr:has(.rxLocate){cursor:pointer;transition:background .18s}
+ .rxChart .rxRow:has(.rxLocate):is(:hover,:focus-within),.rxScroll tbody tr:has(.rxLocate):is(:hover,:focus-within){background:#edf1fc}
+ :is(.rxRow,tr):is(:hover,:focus-within) .rxLocate{text-decoration:underline;text-underline-offset:3px}
+ .rxScroll .rxLocate{min-height:24px}
+ .rxScroll th{z-index:1}
+ .rxScroll .rxLocate:focus-visible{scroll-margin-top:44px}
  .rxSide select{box-shadow:none}
  .rxInput select:hover,.rxSquare:hover{border-color:var(--strong)}
  .rxSource .rxDetail{margin:5px 0}
@@ -202,16 +211,19 @@
  .rxHeader h1{font-size:1.25rem}
  .rxProgress button{font-size:.755rem}
 }
-.rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;background:#eeeff1;border-radius:27px;padding:3px;gap:4px;margin-top:4px}
-.rankSwitch button{font-size:.865rem;font-weight:560;color:var(--text);text-align:center;padding:7px 16px;border-radius:23px;transition:color .2s}
-.rankSwitch button[aria-pressed=true]{color:var(--ink)}
-.rankSwitch i{position:absolute;inset:3px auto 3px 3px;border-radius:22px;width:calc(50% - 5px);background:white;box-shadow:0 1px 4px #1c212a17;z-index:-1;transition:transform .39s var(--spring)}
-.rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 4px))}
+.rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;gap:22px;margin-top:4px;border-bottom:1px solid var(--line)}
+.rankSwitch button{font-size:.87rem;font-weight:560;color:var(--text);text-align:center;padding:8px 1px;transition:color .2s}
+.rankSwitch button[aria-pressed=true]{color:var(--ink);font-weight:650}
+.rankSwitch button:hover{color:var(--blue)}
+@media (forced-colors:active){.rankSwitch button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+.rankSwitch i{position:absolute;bottom:-1px;left:0;background:var(--ink);height:2px;width:calc(50% - 11px);transition:transform .3s var(--ease)}
+.rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 22px))}
 #rxEvidence .rankings .rxChart{margin-top:10px}
 #rxEvidence .rankings #trueRanks .rxBars>div:last-child i{animation-name:none}
 .rxPanel .rxStory:only-child{margin-bottom:0}
 @media screen and (max-width:700px){
- .rankSwitch button{font-size:.81rem;padding:6px 14px}
+ .rankSwitch button{font-size:.86rem;padding:9px 3px}
+ .rxLegend small{width:100%;margin:0}
  .rxInput select{min-width:0}
  .rxOptions{padding:14px}
  .rxPanel{padding-bottom:13px}
@@ -220,7 +232,7 @@
 .rxPanel .rxResult.refresh,.rxPanel .rxResult.refresh .rxTrack i{animation:none}
 .rxPanel .rxResult.refresh .rxSquare[aria-pressed=true]{animation:selectWell .32s var(--spring)}
 @keyframes selectWell{from{transform:scale(.955)}}
-.rxHeader .rxSwitch:before{content:"";z-index:-1;position:absolute;inset:3px auto 3px 3px;width:calc(50% - 6px);background:white;border-radius:24px;box-shadow:0 1px 3px #14172010}
+.rxHeader .rxSwitch:before{content:"";z-index:-1;position:absolute;inset:3px auto 3px 3px;width:calc(50% - 6px);background:white;border-radius:7px;box-shadow:0 1px 3px #14172010}
 .rxHeader .rxSwitch:has(a:last-child[aria-current]):before{transform:translateX(calc(100% + 6px))}
 .rxHeader .rxSwitch:before{transition:transform .37s var(--spring)}
 .rxActions .rxBack:focus-visible,.rxActions .btn:focus-visible{outline-offset:2px}
@@ -228,7 +240,6 @@
 .rxInput select{line-height:1.45}
 .rxScroll td{min-width:4em}
 .rxScroll :is(td,th){display:table-cell}
-.rxDelta .myPick{box-shadow:inset 2px 0 var(--ink)}
 @media(max-width:840px){
  .rxPanel .rxResult :is(button,summary,select){scroll-margin-top:calc(var(--barH) + 76px)}
 }

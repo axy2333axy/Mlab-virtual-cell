@@ -14,14 +14,14 @@ function rxGoogle(s){
  const options=g.map(x=>x[1]).sort(),scale=`<div class="rxContext">${['B-CPAP','IHH-4','TPC-1'].map((c,i)=>`<div><span>细胞系 0${i+1}</span><b>${c}</b></div>`).join('')}</div>`;
  let csv=[],panel=labStory('能把细胞表面的标记变多吗？','有些肿瘤细胞的 GPNMB 标记很少，免疫细胞难以认出它们。研究者想找到能让这个标记增多的物质。看看你会先试哪一种。')+scale+
   labHint('从约 1.5 万种物质到 5 个实验对象','先按基因和药物两条线索综合排序，再从前十名中挑出五个不同类别的候选。这里隐藏了它们的排名和实验结果。');
- if(s.stage===1)panel=labStory('只看基因读数，和看综合排名会选出不同的候选',`只挑预测升幅最大的一项会选 TGX-221。结合基因和药物两轮筛选，第一名变成了 ${best[1]}。你选的 ${chosen[1]} 综合排第 ${chosen[0]}。`)+
-  rxAxes(g.map(x=>({label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','var(--prediction)']],v=>labSigned(v),'按综合排名排列')+
+ if(s.stage===1)panel=labStory('按 RNA 升幅和综合排名，首选不同',`TGX-221 的预测 RNA 升幅最大。结合基因和药物两轮筛选，${best[1]} 的综合排名最高。`)+
+  rxAxes(g.map((x,j)=>({j,label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','var(--prediction)']],v=>labSigned(v),'按综合排名排列')+
   labHint('实验要查另一件事','图中是模型估计的 RNA 对数变化。真正关心的是细胞表面的蛋白标记有没有增加。两者未必同步。');
  if(answer){
-  panel=labStory('5 个送检候选中，3 个出现了预期的变化',`你选择的 <b>${chosen[1]}</b> ${chosen[4]}。只挑预测基因升幅最大的 TGX-221，在这里会选空。综合第一名在三种细胞系里都有反应。`)+
-   `<div class="rxDelta">${g.map((x,j)=>`<div class="${s.choice===j?'myPick':''}"><div><b>${x[1]}</b><small>综合第 ${x[0]} 名　·　预测 RNA ${labSigned(x[2])}</small></div><strong class="${j===1||j===2?'miss':''}">${x[4]}</strong></div>`).join('')}</div>`+
+  panel=labStory('5 种候选物中，3 种使表面标记增多','TGX-221 的预测 RNA 升幅最大，实测表面蛋白却没有明显升高。综合排名第一的候选物在三种细胞系中都有反应。点选下表任意一行，对照这两项结果。')+
+   `<div class="rxDelta">${g.map((x,j)=>`<div class="${s.choice===j?'myPick':''}"><div>${labLocate(j,x[1])}<small>综合第 ${x[0]} 名　·　预测 RNA ${labSigned(x[2])}</small></div><strong class="${j===1||j===2?'miss':''}">${x[4]}</strong></div>`).join('')}</div>`+
    labHint('为什么不能说模型准确率是 60%？','只测了前十里的五个，它们经过人工挑选。其他候选缺少同样的核对，算不出整体命中率。表面蛋白升高也不能直接推断临床效果。');
-  csv=[['综合排名','候选物','关联靶点（待验证）','模型预测 GPNMB RNA 对数变化','表面蛋白实验观察','我的选择'],...g.map((x,j)=>[x[0],x[1],x[3],x[2],x[4],s.choice===j?'是':'否'])];
+  csv=[['综合排名','候选物','关联靶点（待验证）','模型预测 GPNMB RNA 对数变化','表面蛋白实验观察','当前选择'],...g.map((x,j)=>[x[0],x[1],x[3],x[2],x[4],s.choice===j?'是':'否'])];
  }
  return {scene:{kind:'gem',line:'人甲状腺癌细胞',label:chosen[1],...(s.stage?{p:chosen[2],rank:chosen[0]}:{}),...(answer?{obs:chosen[4]}:{})},panel,csv,controls:labSelect('choice','挑一个你想先验证的候选',options,options.indexOf(chosen[1])),
  given:'三种人甲状腺癌细胞系原有的基因读数、候选物结构和基因调控线索。',hidden:'五个候选经实验核对后，细胞表面的 GPNMB 蛋白是否升高。',note:'Google DeepMind 技术报告，2026 年 12 月。这里逐步打开原报告的预测与验证记录，不在网页启动 CellGemma。',
@@ -37,7 +37,7 @@ const labDefaults=[
 const labState=labDefaults.map(x=>({...x,stage:0}));
 const labTitle=[
  ['加一种物质，细胞生长会变慢吗？','从 25 种候选中选一种。模型同时给出全部候选的排名。','浏览器计算'],
- ['加入干扰素 β，哪些基因会变？','对照干预前、模型预测和真实实验，找出模型漏掉的变化。','浏览器计算'],
+ ['加入干扰素 β，哪些基因会变？','对照干预前、模型预测和真实实验，找出模型漏掉的变化。','教学模型'],
  ['关掉一个基因，细胞会走向哪里？','先看斑马鱼胚胎的两条发育路径，再用实验数据核对预测方向。','论文复盘'],
  ['两种物质一起加，会发生什么？','比较九组搭配，找出生长读数最低的一组。','论文复盘']
 ];
@@ -57,7 +57,8 @@ const labNum=(v,d=1)=>Number(v).toFixed(d);
 const labSigned=(v,n=2)=>(v>0?'+':'')+labNum(v,n);
 const labDose=a=>+((a*1e9).toPrecision(6));
 const labSlot=j=>['A','B','C'][Math.floor(j/3)]+(j%3+1);
-const labTable=(cols,rows)=>`<div class="rxScroll" tabindex="0" role="region" aria-label="数据明细"><table><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const labLocate=(j,name)=>j==null?name:`<button type="button" class="rxLocate" data-locate="${j}" aria-controls="rxPanel" title="在细胞图中查看" aria-label="在细胞图中查看 ${name}">${name}</button>`;
+const labTable=(cols,rows,items)=>`<div class="rxScroll" tabindex="0" role="region" aria-label="数据明细"><table><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((x,k)=>`<td>${k===0&&items?labLocate(items[i].j,x):x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const labDetails=(title,s)=>`<details class="rxDetail"><summary>${title}</summary>${s}</details>`;
 const labSelect=(key,label,opts,val)=>`<label class="rxInput">${label}<select data-field="${key}" id="rx-${key}">${opts.map((x,j)=>`<option value="${j}" ${val===j?'selected':''}>${x}</option>`).join('')}</select></label>`;
 const labChoice=(key,label,opts,val,values)=>`<fieldset class="rxInput"><legend>${label}</legend><div>${opts.map((x,j)=>`<button data-pick="${key}" data-num="${values?values[j]:j}" aria-pressed="${val===(values?values[j]:j)}">${x}</button>`).join('')}</div></fieldset>`;
@@ -69,8 +70,8 @@ const growthInfo='生长读数越低，抑制越强。100 表示与对照生长�
 function rxAxes(rows,keys,fmt,extra='',extent=rows){
  const ns=extent.flatMap(r=>keys.map(([key])=>r[key])),lo=Math.min(0,...ns),hi=Math.max(0,...ns),range=hi-lo||1;
  const x=n=>Math.max(0,Math.min(100,(n-lo)/range*100));
- return `<div class="rxChart"><div class="rxLegend">${keys.map(([,name,color])=>`<span style="--dot:${color}">${name}</span>`).join('')}${extra}</div>
- ${rows.map(r=>`<div class="rxRow" data-record="${r.j??''}"><div class="rxName">${r.label}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i ${r[k]<0?'data-negative':''} style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
+ return `<div class="rxChart"><div class="rxLegend">${keys.map(([,name,color])=>`<span style="--dot:${color}">${name}</span>`).join('')}${extra}${rows.some(r=>r.j!=null)?'<small>点选一行，在细胞图中查看</small>':''}</div>
+ ${rows.map(r=>`<div class="rxRow" data-record="${r.j??''}"><div class="rxName">${labLocate(r.j,r.label)}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i ${r[k]<0?'data-negative':''} style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
 }
 const rxP=['p','模型预测','var(--prediction)'],rxV=['v','实验实测','var(--observation)'],rxO=['base','对照占比','var(--previous)'];
 
@@ -99,7 +100,7 @@ function rankedReadout(rows,n,genes){
 function initRankings(el){
  const section=el.querySelector('.rankings');
  if(!section)return;
- const controls=section.querySelectorAll('button');
+ const controls=section.querySelectorAll('.rankSwitch button');
  controls.forEach(b=>b.onclick=()=>{
   if(b.getAttribute('aria-pressed')==='true')return;
   const rects=new Map();
@@ -120,7 +121,7 @@ function initRankings(el){
 }
 const rxLine=(s)=>labSelect('line','选择目标细胞系',atlasData.screen.lines,s.line);
 const rxSources=(linked)=>linked.map(pair=>ref(...pair)).join('　');
-const rxShared='数据来自公开研究。点阵和动画用来解释数据，不代表显微图像、形态变化或真实反应速度。操作只在本页完成。';
+const rxShared='动画只表示数据变化，不能反映真实形态和反应速度。';
 function rxBenchmarks(part){
  const d=atlasData.screen;
  let win=0,first=0,avg=0;
@@ -160,7 +161,7 @@ function rxScreen(s){
    panel+=labHint('不能只看猜中的一个',`25 个候选对实测的${labScore(r,' 点')} 将 60 种细胞轮流留出，模型在其中 ${bench.win} 种误差更小。按首选是否命中，模型为 ${bench.first}/60，平均值为 ${bench.avg}/60。`);
    csv=[['细胞系','用途','药物','原始实验浓度 nM','模型估计','其他细胞平均','实测生长读数'],...training.map(r=>[name,'输入',r.sub,labDose(r.dose),'','',r.v]),...r.map(v=>[name,'留出',v.label,labDose(v.dose),v.p,v.base,v.v])];
   }
-  panel+=labDetails('查看全部 25 种候选（按预测排序）',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])])));
+  panel+=labDetails('查看全部 25 种候选（按预测排序）',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])]),r));
  }
  return {scene,panel,csv,controls:rxLine(s)+labChoice('part','候选批次',['A 组','B 组'],s.part)+labSelect('drug','选择加入的物质',split.hidden.map(j=>labDrug(d.agents[j])+' · '+labDose(d.dose[j])+' nM'),split.hidden.indexOf(selected)),
  given:'另外 59 种细胞的反应表，以及目标细胞对 25 种已测物质的反应。',hidden:name+' 对剩余 25 种的实测生长读数。',
@@ -182,15 +183,15 @@ function rxImmune(s){
   const pred=labImmune(d,t,s.k),r=answer?labAnswers(pred,d.delta[t]):pred;
   scene.rows=r;
   const first=answer&&labOrder(r,'v',true)[0],err=answer&&[...r].sort((x,y)=>Math.abs(y.p-y.v)-Math.abs(x.p-x.v))[0];
-  panel=answer?labStory(`实测升幅第一是 ${first.label}`,`预测前五有 <b>${labHits(r,5,false)} 个</b>进了实测前五。${first.label} 在预测里排第 ${r.indexOf(first)+1}。${first===r[0]?'方向和首位都对，还要看幅度。':'如果只测模型的第一名，就会漏掉它。'}`):
+  panel=answer?labStory(`实测升幅第一是 ${first.label}`,`预测前五名中，有 <b>${labHits(r,5,false)} 个</b>进入实测前五。${first.label} 在预测中排第 ${r.indexOf(first)+1} 名。${first===r[0]?'方向和首位都对，还要看幅度。':'如果只测模型的第一名，就会漏掉它。'}`):
     labStory(`模型把 ${r[0].label} 排在第一`,`它根据${names}的反应，推测${name}受刺激后的变化。这是预测升幅最大的五个基因，实测排第一的也会是它吗？`);
   panel+=answer?rankedReadout(r,5,true):rxAxes(r.slice(0,5),[rxP],v=>labSigned(v),'按预测升幅');
   if(answer){
    const refError=labMean(r.map(q=>Math.abs(q.v-labMean(d.delta.filter((_,i)=>i!==t).map(v=>v[q.j])))));
-   panel+=labHint('哪一个最意外？',`偏差最大的是 <b>${err.label}</b>，预测 ${labSigned(err.p)}，实测 ${labSigned(err.v)}。50 项的平均误差为 <b>${labNum(labError(r),2)}</b>，直接平均其余 5 类细胞的变化为 ${labNum(refError,2)}，全部猜不变为 ${labNum(labError(r,'base'),2)}。这次${labError(r)<refError?'按相似程度参考更准。':'直接平均至少一样准。'}`);
+   panel+=labHint('哪一个最意外？',`偏差最大的是 <b>${err.label}</b>，预测 ${labSigned(err.p)}，实测 ${labSigned(err.v)}。50 项的平均误差为 <b>${labNum(labError(r),2)}</b>，直接平均其余 5 类细胞的变化为 ${labNum(refError,2)}，全部猜不变为 ${labNum(labError(r,'base'),2)}。这次${labError(r)<refError?'按细胞相似程度加权，误差更小。':'直接取平均值的误差没有更大。'}`);
    csv=[['目标','基因','刺激前','预测变化','实测变化',...other.map(e=>cellCN[e.i]+' 参考变化')],...r.map(v=>[name,v.label,v.start,v.p,v.v,...other.map(e=>d.delta[e.i][v.j])])];
   }
-  panel+=labDetails('查看全部 50 个基因（按预测排序）',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])])));
+  panel+=labDetails('查看全部 50 个基因（按预测排序）',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])]),r));
  }
  return {scene,panel,csv,controls:labSelect('line','选择免疫细胞',cellCN,t)+labChoice('k','参考几类相似的细胞？',['最近 1 类','最近 3 类','全部 5 类'],s.k,[1,3,5]),
  given:`8 位供者，6 类细胞。${name}刺激前的读数，以及参考细胞前后的变化。`,hidden:name+' 刺激后的基因读数，刺激为干扰素 β。',
@@ -263,7 +264,7 @@ function openLab(i,arrival){
  const info=gem?['哪一种物质能让表面标记增多？','重看 CellGemma 筛选记录，核对五个候选的表面蛋白实验。','CellGemma 复盘']:labTitle[i];
  const r=gem?rxGoogle(s):[rxScreen,rxImmune,rxFish,rxCompare][i](s);
  const last=s.stage===2;
- const caption=i===1&&s.stage?'用其他 '+s.k+' 类免疫细胞预测反应，再与 8 位供者的实验均值对照。图中展示的是 RNA 表达变化。':info[1];
+ const caption=i===1&&s.stage?'教学模型参考其他免疫细胞的反应，预测 RNA 变化，再与 8 位供者的实测均值对照。':info[1];
  el.className='wrap simRoom '+useType(u);
  const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
  el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${caption}</p></div>${i===0?modeSwitch:''}</header>
@@ -275,12 +276,12 @@ function openLab(i,arrival){
  </section>
  <aside class="rxSide">
  <details class="rxBoundary" ${(s.showNotes??matchMedia('(min-width:841px)').matches)?'open':''}>
- <summary>哪些数据参与了预测？</summary><div class="rxKnown"><b>${sym('data')} 给模型看</b><p>${r.given}</p></div>
- <div class="rxKnown blind"><b>${sym(last?'done':'lock')} ${last?'已揭晓':'先藏起来'}</b><p>${r.hidden}</p></div>
+ <summary>哪些数据参与了预测？</summary><div class="rxKnown"><b>模型输入</b><p>${r.given}</p></div>
+ <div class="rxKnown blind"><b>${last?'用于验证':'暂不参与预测'}</b><p>${r.hidden}</p></div>
  <p class="rxTip">${r.note}</p></details>
- <div class="rxSource"><h3>数据来源与计算方式</h3><p>${rxSources(r.refs)}</p>${labDetails('这些结果是怎么算出来的？','<p>'+r.method+'</p>')}<small>${rxShared}${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
+ ${last?`<p class="rxTry"><b>换个条件</b>${r.try}</p>`:''}
+ <div class="rxSource"><h3>数据来源</h3><p>${rxSources(r.refs)}</p>${labDetails('计算方法与限制','<p>'+r.method+'</p>')}<small>${rxShared}${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
  </aside></div>
- ${last?`<div class="rxMore"><b>再试一次</b><p>${r.try}</p></div>`:''}
  <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
  initRankings(el);
  function rerender(focus,scroll=false,impact){
@@ -340,5 +341,8 @@ function openLab(i,arrival){
   $('rxCsv').onclick=()=>labCSVFile(i,r,s);
   $('vxRetry').onclick=()=>advance(0);
  }else $('rxNext').onclick=()=>advance(s.stage+1);
- connectViewer(r,s,advance,change,arrival);
+ const choose=connectViewer(r,s,advance,change,arrival);
+ connectReadoutRows(gem?id=>{
+  if(id!==s.choice)change(id,'#rxPanel');
+ }:choose);
 }

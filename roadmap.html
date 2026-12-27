@@ -617,7 +617,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .uStory,.uPair section,.uKgn,.uCheck,.talkPaper{padding:clamp(22px,2.5vw,35px);border:1px solid var(--line);background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
 #caseView h2{font-size:1.39rem;line-height:1.45;letter-spacing:0}
 .uStoryHead,.uBar,.uBottom,.talkNav,.talkSource{justify-content:space-between}
-.uStoryHead>span{color:var(--strong);font-size:.95rem;background:var(--pale);padding:5px 13px;border-radius:8px;font-weight:630}
 .uStory h2,.uKgn h2,.uCheck h2{margin-top:6px}
 .uTriplet{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0}
 .uTriplet section{padding:0 clamp(16px,2.1vw,31px);border-left:1px solid var(--line)}
@@ -639,7 +638,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .uData dt{color:var(--strong);font-weight:620}
 .uKgn{background:linear-gradient(107deg,var(--pale),var(--surface));border-color:rgb(var(--tone)/.15)}
 .uKgn p{margin-top:10px}
-.uKgn aside{margin-top:14px;border-left:3px solid var(--strong);padding-left:16px}
+.uKgn aside{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
 .uKgn aside p{margin-top:4px}
 .uCheck{margin:20px 0}
 #uChoices{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
@@ -648,8 +647,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 #uChoices button.uYes{color:#005845;background:#edfaf5;border-color:#71b9a4}
 #uChoices button.uNo{color:#8f431c;background:#fff5ed;border-color:#d68f68}
 #uFeedback:not(:empty){margin-top:12px}
-.uSay{background:var(--pale);border:1px solid rgb(var(--tone)/.23);border-radius:16px;padding:21px 28px;display:flex;gap:14px;align-items:center}
-.uSay .ic{color:var(--strong);font-size:1.28rem}.uSay p{color:var(--ink);font-size:1.08rem;margin:0}
 .uBottom{margin-top:25px;gap:15px}
 .uBottom .btn{margin-left:auto}
 .talkPaper{border-radius:22px;box-shadow:0 15px 40px #2139740b;padding:clamp(25px,3.25vw,52px);position:relative;overflow:hidden}
@@ -714,15 +711,13 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .uBottom{display:flex;justify-content:space-between}
  .uBottom .uLink{font-size:.85rem}
  .uBottom .btn{font-size:.86rem;padding:9px 14px}
- .uSay .ic{display:none}
  .uHeadline{margin:20px 0 18px}.uHeadline img{display:none}
  .uLabel{font-size:.78rem;gap:8px}
  .uHeadline h1,.talkPaper h1{font-size:1.45rem;line-height:1.44;margin:6px 0}
- .uHeadline p,.talkLead,.talkFoot,.uSay p{font-size:.96rem}
- .uStory,.uPair section,.uCheck,.uKgn,.uSay,.talkPaper{padding:18px;border-radius:15px}
+ .uHeadline p,.talkLead,.talkFoot{font-size:.96rem}
+ .uStory,.uPair section,.uCheck,.uKgn,.talkPaper{padding:18px;border-radius:15px}
  #caseView h2{font-size:1.15rem}
  .uStoryHead,.talkSource{display:block}
- .uStoryHead>span{font-size:.8rem;margin-top:8px;display:inline-block;padding:3px 10px}
  .uTriplet,.uPair{display:grid;grid-template-columns:1fr;margin:14px 0;gap:14px}
  .uTriplet section{padding:13px 0 0;border:0;border-top:1px solid var(--line)}
  .uTriplet section:first-child{padding-top:0}
@@ -806,26 +801,22 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #uChoices button{background:var(--well);transition:background .25s,border-color .25s}
  .talkPaper:before{height:2px;background:var(--blue);width:calc(var(--page,1) / 6 * 100%);transition:width .4s var(--ease)}
  .talkPaper{box-shadow:none}
- .uHeadline .caseStart,.talkSource .tryLab{background:var(--ink);color:#fff;padding:11px 20px;border-radius:27px;transition:background .25s,transform .35s var(--spring)}
- .uHeadline .caseStart:hover,.talkSource .tryLab:hover{box-shadow:none;background:var(--blue);transform:translateY(-1px)}
- .uHeadline .caseStart .ic:last-child{transition:transform .35s var(--spring)}
- .uHeadline .caseStart:hover .ic:last-child{transform:translateX(4px)}
+ .talkSource .tryLab{background:var(--ink);color:#fff;padding:11px 20px;border-radius:27px;transition:background .25s,transform .35s var(--spring)}
+ .talkSource .tryLab:hover{box-shadow:none;background:var(--blue);transform:translateY(-1px)}
  .uHeadline h1,.talkPaper h1,.rxHeader h1{font-weight:630;letter-spacing:-.025em}
  .uLabel{color:var(--muted);font-weight:510}
  .uLabel i{color:#a3a7b0}
- .uStoryHead>span{font-weight:520;border-radius:20px;color:#464952;background:var(--well)}
  .uTriplet h3{color:var(--ink)}
- .uSay,.uKgn,.uCheck,.uPair section,.uStory{border-radius:16px}
- .uKgn,.uSay{border:1px solid var(--line);background:var(--surface)}
+ .uKgn,.uCheck,.uPair section,.uStory{border-radius:16px}
+ .uKgn{border:1px solid var(--line);background:var(--surface)}
  .uCheck{border-color:var(--line)}
- .uSay .ic{color:var(--ink)}
  #uChoices button{border-radius:24px}
  .talkNav .subtle{border-radius:24px}
  .talkFoot,.uTake{background:#f3f5fb}
  .uHeadline p{color:#45484f}
  .uNav a:active{transform:scale(.967)}
  @media(max-width:760px){
-  .uHeadline .caseStart,.talkSource .tryLab{font-size:.84rem;padding:10px 15px}
+  .talkSource .tryLab{font-size:.84rem;padding:10px 15px}
   .talkNav>div a[aria-current]:after{background:var(--ink)}
  }
  .talkNav>div a{transition:color .2s,background .25s}
@@ -868,9 +859,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 
 /* Discoveries, four independent activities. */
 #simulate{--prediction:#294edd;--observation:#067861;--previous:#52617b}
-.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.caseStart,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b,.rxMore{display:flex;align-items:center;gap:9px}
-.demoLinks{gap:18px}.demoLinks .tryLab,.caseStart{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
-.caseStart{width:fit-content;margin-top:14px}.caseStart:hover,.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
+.demoLinks,.rxActions,.rxEnd,.rxEnd a,.rxCap,.rxCap button,.rxHeader,.rxProgress,.rxProgress button,.rxLegend,.rxKnown b{display:flex;align-items:center;gap:9px}
+.demoLinks{gap:18px}.demoLinks .tryLab{color:var(--strong);background:var(--pale);border-radius:10px;padding:9px 14px;font-weight:670}
+.tryLab:hover{box-shadow:inset 0 0 0 1px var(--strong)}
 .rxHeader{margin:24px 0;justify-content:space-between}
 .rxHeader h1{font-size:clamp(1.62rem,2.6vw,2.2rem);margin:5px 0 7px}
 .rxHeader>div{max-width:100%}
@@ -915,6 +906,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxStory p,.rxFocus{font-size:.96rem;line-height:1.68}
 .rxChart{padding:14px 20px 11px;background:#fafafb;border:1px solid var(--line);border-radius:14px;margin:13px 0 16px;font-variant-numeric:tabular-nums}
 .rxLegend{flex-wrap:wrap;gap:6px 14px;color:var(--text);font-size:.827rem;margin-bottom:8px;line-height:1.5}
+.rxLegend small{margin-left:auto;color:#555e69;font-size:.806rem}
 .rxLegend span{font-weight:630;display:inline-flex;align-items:center;gap:5px}
 .rxChart .rxLegend span:before{content:'';height:9px;width:9px;background:var(--dot);border-radius:3px}
 .rxRow{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:4%;border-top:1px solid var(--line);padding:9px 0}
@@ -926,7 +918,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxTrack:before{content:'';height:15px;width:1px;background:#adb0c2;position:absolute;left:var(--zero);top:-3px}
 @keyframes rxGrow{from{transform:scaleX(.1)}}
 .rxHint{border-radius:12px;background:var(--pale);padding:14px 17px;margin:12px 0;font-size:.94rem}
-.rxHint>b,.rxMore b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
+.rxHint>b{color:var(--strong)}.rxHint p{margin-top:4px;color:var(--text)}
 .rxActions{display:flex;align-items:center;justify-content:space-between;gap:9px}
 .rxPanel{padding-bottom:21px}
 .rxSide{position:sticky;top:calc(var(--barH) + 16px)}
@@ -954,8 +946,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxSquare span{display:block;font-size:.76rem;line-height:1.4;color:#42517b}
 .rxSquare b,.rxSquare em{display:block;font:640 1.06rem/1.35 system-ui}
 .rxSquare em,.rxLegend em{color:var(--observation);font-style:normal;font-weight:700}.rxLegend b{color:var(--prediction)}
-.rxMore{gap:20px;background:var(--pale);padding:14px 24px;border-radius:14px;margin-top:18px}
-.rxMore b{white-space:nowrap}
 .rxSource{padding:20px 25px;font-size:.92rem;margin:20px 0 22px}
 .rxSource h3{font-size:1.02rem;margin-bottom:7px}.rxSource small{color:var(--muted);font-size:.84rem}.rxSource p{line-height:1.85}
 .rxEnd{justify-content:space-between;font-weight:580;flex-wrap:wrap;gap:12px;margin-bottom:38px}
@@ -971,14 +961,14 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .rxSide .rxBoundary{grid-row:2;border-top:0;padding:0 3px}
  .rxPanel{grid-row:4;scroll-margin-top:calc(var(--barH) + 70px)}
  .rxHeader>div{max-width:100%}.rxCap,.rxTip,.rxBoundary{grid-column:1/-1}.rxCap,.rxBoundary{margin:0}#simulate .rxBoundary summary{padding-top:11px;padding-bottom:4px}.rxKnown{padding:10px 0 0}.rxInput{margin:0}
- .rxShell{gap:0}.rxMore{display:block}
+ .rxShell{gap:0}
 }
 @media(max-width:700px){
  .demoLinks{gap:12px;flex-wrap:wrap}.demoLinks .tryLab{padding:6px 8px}
  .talkSource .demoLinks{margin-top:12px}
- .uBar .demoLinks a{font-size:.8rem;gap:4px}.caseStart{font-size:.91rem}
+ .uBar .demoLinks a{font-size:.8rem;gap:4px}
  .rxHeader{margin:15px 0 16px}.rxHeader h1{font-size:1.39rem}
- .rxHeader p,.rxStory p,.rxFocus,.rxMore p{font-size:.89rem}
+ .rxHeader p,.rxStory p,.rxFocus{font-size:.89rem}
  .rxPanel,.rxSide,.rxSource,.rxOptions{border-radius:15px;padding-inline:14px}
  .rxCap h2{font-size:1rem}.rxInput,.rxCap button,.rxKnown{font-size:.84rem}
  .rxInput select{height:41px;font-size:.86rem;padding:7px}.rxInput button{font-size:.79rem}
@@ -1001,8 +991,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .rxEnd a:nth-child(2):not(:last-child){order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.rxTrack i{animation:none}}
-.rxSwitch{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px;isolation:isolate;position:relative;width:fit-content;margin:0;padding:3px;border:1px solid var(--line);border-radius:24px;background:var(--well)}
-.rxSwitch a{padding:6px 15px;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:590;border-radius:20px;transition:color .25s;white-space:nowrap;text-align:center}
+.rxSwitch{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px;isolation:isolate;position:relative;width:fit-content;margin:0;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--well)}
+.rxSwitch a{padding:6px 15px;font-size:.875rem;line-height:1.5;color:var(--text);font-weight:590;border-radius:7px;transition:color .25s;white-space:nowrap;text-align:center}
 .rxSwitch a[aria-current]{color:var(--ink)}
 .rxSwitch a:hover{color:var(--blue)}
 .rxContext,.rxDelta{margin:16px 0}
@@ -1011,7 +1001,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxContext span{font-size:.81rem;color:var(--muted)}
 .rxDelta>div{display:flex;gap:10px;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;font-size:.955rem}
 .rxDelta small{display:block;color:var(--muted)}.rxDelta strong{font-size:.895rem;color:var(--mint)}
-.rxDelta strong.miss{color:#9e501d}.rxDelta .myPick{background:var(--pale);border-radius:10px;box-shadow:inset 3px 0 var(--strong)}
+.rxDelta strong.miss{color:#9e501d}.rxDelta .myPick{background:#edf1fc}
+.rxDelta>div{cursor:pointer;transition:background .18s}
+.rxDelta>div:hover,.rxDelta>div:focus-within{background:#edf1fc}
+.rxDelta .rxLocate{font-weight:620}
+.rxDelta .myPick .rxLocate,.rxDelta>div:hover .rxLocate{text-decoration:underline;text-underline-offset:3px}
 .rxProgress button:enabled:hover{color:var(--strong)}
 @media(max-width:700px){
 .rxSwitch{width:100%;margin:2px 0 4px}.rxSwitch a{flex:1;text-align:center;font-size:.8rem;padding:6px 0}
@@ -1020,7 +1014,13 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxSide:has(#rx-choice) .rxInput{grid-column:1/-1}
 }
 @media screen {
- .rxChart .rxRow:hover{background:#f2f5fa}
+ .rxLocate{color:#2746a4;text-align:left;font:inherit}
+ .rxRow:has(.rxLocate),.rxScroll tbody tr:has(.rxLocate){cursor:pointer;transition:background .18s}
+ .rxChart .rxRow:has(.rxLocate):is(:hover,:focus-within),.rxScroll tbody tr:has(.rxLocate):is(:hover,:focus-within){background:#edf1fc}
+ :is(.rxRow,tr):is(:hover,:focus-within) .rxLocate{text-decoration:underline;text-underline-offset:3px}
+ .rxScroll .rxLocate{min-height:24px}
+ .rxScroll th{z-index:1}
+ .rxScroll .rxLocate:focus-visible{scroll-margin-top:44px}
  .rxSide select{box-shadow:none}
  .rxInput select:hover,.rxSquare:hover{border-color:var(--strong)}
  .rxSource .rxDetail{margin:5px 0}
@@ -1070,16 +1070,19 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .rxHeader h1{font-size:1.25rem}
  .rxProgress button{font-size:.755rem}
 }
-.rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;background:#eeeff1;border-radius:27px;padding:3px;gap:4px;margin-top:4px}
-.rankSwitch button{font-size:.865rem;font-weight:560;color:var(--text);text-align:center;padding:7px 16px;border-radius:23px;transition:color .2s}
-.rankSwitch button[aria-pressed=true]{color:var(--ink)}
-.rankSwitch i{position:absolute;inset:3px auto 3px 3px;border-radius:22px;width:calc(50% - 5px);background:white;box-shadow:0 1px 4px #1c212a17;z-index:-1;transition:transform .39s var(--spring)}
-.rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 4px))}
+.rankSwitch{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;gap:22px;margin-top:4px;border-bottom:1px solid var(--line)}
+.rankSwitch button{font-size:.87rem;font-weight:560;color:var(--text);text-align:center;padding:8px 1px;transition:color .2s}
+.rankSwitch button[aria-pressed=true]{color:var(--ink);font-weight:650}
+.rankSwitch button:hover{color:var(--blue)}
+@media (forced-colors:active){.rankSwitch button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+.rankSwitch i{position:absolute;bottom:-1px;left:0;background:var(--ink);height:2px;width:calc(50% - 11px);transition:transform .3s var(--ease)}
+.rankSwitch:has([aria-controls=trueRanks][aria-pressed=true]) i{transform:translateX(calc(100% + 22px))}
 #rxEvidence .rankings .rxChart{margin-top:10px}
 #rxEvidence .rankings #trueRanks .rxBars>div:last-child i{animation-name:none}
 .rxPanel .rxStory:only-child{margin-bottom:0}
 @media screen and (max-width:700px){
- .rankSwitch button{font-size:.81rem;padding:6px 14px}
+ .rankSwitch button{font-size:.86rem;padding:9px 3px}
+ .rxLegend small{width:100%;margin:0}
  .rxInput select{min-width:0}
  .rxOptions{padding:14px}
  .rxPanel{padding-bottom:13px}
@@ -1088,7 +1091,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxPanel .rxResult.refresh,.rxPanel .rxResult.refresh .rxTrack i{animation:none}
 .rxPanel .rxResult.refresh .rxSquare[aria-pressed=true]{animation:selectWell .32s var(--spring)}
 @keyframes selectWell{from{transform:scale(.955)}}
-.rxHeader .rxSwitch:before{content:"";z-index:-1;position:absolute;inset:3px auto 3px 3px;width:calc(50% - 6px);background:white;border-radius:24px;box-shadow:0 1px 3px #14172010}
+.rxHeader .rxSwitch:before{content:"";z-index:-1;position:absolute;inset:3px auto 3px 3px;width:calc(50% - 6px);background:white;border-radius:7px;box-shadow:0 1px 3px #14172010}
 .rxHeader .rxSwitch:has(a:last-child[aria-current]):before{transform:translateX(calc(100% + 6px))}
 .rxHeader .rxSwitch:before{transition:transform .37s var(--spring)}
 .rxActions .rxBack:focus-visible,.rxActions .btn:focus-visible{outline-offset:2px}
@@ -1096,7 +1099,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 .rxInput select{line-height:1.45}
 .rxScroll td{min-width:4em}
 .rxScroll :is(td,th){display:table-cell}
-.rxDelta .myPick{box-shadow:inset 2px 0 var(--ink)}
 @media(max-width:840px){
  .rxPanel .rxResult :is(button,summary,select){scroll-margin-top:calc(var(--barH) + 76px)}
 }
@@ -1138,7 +1140,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .bar:has(.uNav:not([hidden])){box-shadow:0 1px #12141e14}
  .navline:has(.uNav:not([hidden])) .barend{gap:23px}
  .navline:has(.uNav:not([hidden])) .brand span{display:none}
- .crossLink{font-weight:560;color:var(--blue)}
+ .barend .crossLink{font-weight:560;color:var(--ink);box-shadow:none;margin:0}
+ .barend .crossLink:hover{color:var(--blue);box-shadow:none}
  .barend .crossLink .ic{width:18px;height:18px}
  #caseView .uHeadline,#simulate .rxHeader{margin:clamp(27px,4.8vh,57px) 0 clamp(23px,3.4vh,36px)}
  #caseView .uHeadline h1,#simulate .rxHeader h1{font-size:clamp(1.75rem,2.67vw,2.48rem);margin:7px 0 10px;letter-spacing:-.012em;line-height:1.39}
@@ -1156,18 +1159,16 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .sceneIntro h1 span{font-weight:540;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif}
  .sceneIntro p{font-size:clamp(1rem,1.22vw,1.13rem);color:#5d6169;margin-top:14px;line-height:1.7;letter-spacing:.012em;pointer-events:auto}
  .directory{grid-area:2/1/3/2;position:relative;z-index:1;margin-top:clamp(35px,5vh,64px)}
- .modes{display:inline-flex;gap:5px;align-items:center;position:relative;isolation:isolate;padding:4px;border-radius:28px;background:#ecedee}
- .modes i{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 6.5px);border-radius:24px;background:#1b1d21;transition:transform .44s var(--spring);z-index:-1}
- .modes:has([data-path=lab][aria-current]) i{transform:translateX(calc(100% + 5px))}
- .modes a{padding:8px 21px;font-size:.91rem;white-space:nowrap;font-weight:550;color:#545861;border-radius:24px;transition:color .29s,transform .32s var(--spring);line-height:1.55}
- .modes a:hover{color:#111}
- .modes a[aria-current]{color:white}
- .modes a:active{transform:scale(.94)}
- #useGrid{margin-top:18px}
- .studyRow{position:relative;border-bottom:1px solid var(--line);min-height:clamp(72px,8.6vh,89px);display:grid;align-items:center;grid-template-columns:40px minmax(126px,29%) 1fr 31px;gap:4px;color:var(--ink);transition:color .28s;padding:14px 0}
+ .modes{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:28px;position:relative;align-items:center}
+ .modes i{position:absolute;left:0;bottom:-1px;width:calc(50% - 14px);height:2px;background:var(--ink);transition:transform .28s var(--ease)}
+ .modes:has([data-path=lab][aria-current]) i{transform:translateX(calc(100% + 28px))}
+ .modes a{padding:10px 0;font-size:1rem;white-space:nowrap;font-weight:560;color:#606572;transition:color .2s;line-height:1.55}
+ .modes a:hover{color:var(--blue)}
+ .modes a[aria-current]{color:var(--ink);font-weight:625}
+ #useGrid{border-top:1px solid var(--line)}
+ .studyRow{position:relative;border-bottom:1px solid var(--line);min-height:clamp(72px,8.6vh,89px);display:grid;align-items:center;grid-template-columns:minmax(143px,34%) 1fr 31px;gap:4px;color:var(--ink);transition:color .28s;padding:14px 0}
  .studyRow:last-child{border-color:transparent}
  .studyRow:before{content:"";height:1px;position:absolute;inset:auto 0 -1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .46s var(--ease)}
- .serial{font:400 .84rem/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.025em;color:#787b85}
  .studyRow h2{font-size:clamp(1.15rem,1.46vw,1.36rem);line-height:1.45;font-weight:610;letter-spacing:.005em;white-space:nowrap;transition:transform .37s var(--ease)}
  .taskLabel{display:grid;position:relative;align-items:center;min-width:0;color:#646870;font-size:clamp(.875rem,1.01vw,.96rem);line-height:1.55;transition:color .25s}
  .taskLabel span{grid-area:1/1;transition:opacity .28s,transform .39s var(--ease);transition-delay:calc(var(--seq,0)*35ms)}
@@ -1177,12 +1178,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .arrow{justify-self:end;display:grid;place-items:center;color:#25282e;transition:color .3s,transform .42s var(--spring)}
  .arrow .ic{width:22px;height:22px;stroke-width:1.5}
  .studyRow:active .arrow{transform:scale(.89)}
- .studyRow:is(:hover,:focus-visible),.studyRow:is(:hover,:focus-visible) :is(.serial,.arrow){color:var(--blue)}
+ .studyRow:is(:hover,:focus-visible),.studyRow:is(:hover,:focus-visible) .arrow{color:var(--blue)}
  .studyRow:is(:hover,:focus-visible) .taskLabel{color:#303444}
  .studyRow:is(:hover,:focus-visible):before{transform-origin:left;transform:scaleX(1)}
  @media(hover:hover){
-  .studyRow:hover h2{transform:translateX(4px)}
-  .studyRow:hover .arrow{transform:translateX(3px) rotate(-39deg)}
+  .studyRow:hover .arrow{transform:translateX(3px)}
  }
  .kinetic{grid-area:1/2/3/3;position:relative;margin:-7% -6% -4% -2%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;isolation:isolate}
  #particleField{display:block;width:100%;max-width:100%;height:100%;position:absolute;inset:-3% 0 0;cursor:grab;touch-action:pan-y;border-radius:47%;user-select:none;-webkit-user-select:none}
@@ -1199,7 +1199,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #motionToggle:active{transform:scale(.92)}
  .lower{border-top:1px solid var(--line);scroll-margin-top:calc(var(--barH) + 6px)}
  .moreLinks{display:flex;align-items:center;gap:55px;min-height:92px}
- .moreLinks button{display:inline-flex;justify-content:space-between;align-items:center;padding:11px 0;gap:11px;font-weight:540;font-size:.94rem;color:#484b54}
+ .moreLinks button{width:100%;align-self:stretch;display:inline-flex;justify-content:space-between;align-items:center;padding:11px 0;gap:11px;font-weight:540;font-size:.94rem;color:#484b54}
  .moreLinks .ic{width:17px;height:17px;transition:transform .35s var(--spring)}
  .moreLinks button:is(:hover,[aria-expanded=true]){color:var(--blue)}
  .moreLinks button[aria-expanded=true] .ic{transform:rotate(45deg)}
@@ -1227,7 +1227,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media screen and (max-width:1200px){
  .printUses .wrap,.navline.wrap{width:91%}
  .scene{grid-template-columns:minmax(0,53fr) minmax(0,47fr);column-gap:1.5%}
- .studyRow{grid-template-columns:31px minmax(120px,28%) 1fr 26px}
+ .studyRow{grid-template-columns:minmax(137px,33%) 1fr 26px}
  .sceneIntro h1{font-size:4.8vw}
  .studyRow h2{font-size:1.16rem}
  .kinetic{margin:-3% -5% 0 0}
@@ -1238,7 +1238,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .scene{padding:30px 0 40px;min-height:max(520px,calc(100svh - 154px))}
  .sceneIntro h1{font-size:clamp(40px,4.15vw,58px)}
  .directory{margin-top:34px}
- #useGrid{margin-top:12px}
  .studyRow{min-height:clamp(63px,9.25vh,75px)}
  .moreLinks{min-height:78px}
 }
@@ -1248,7 +1247,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .navline:has(.uNav:not([hidden])){gap:12px}
  .navline:has(.uNav:not([hidden])) .barend{gap:18px}
  .navline:has(.uNav:not([hidden])) .barend a{font-size:.86rem}
- .uNav b{display:none}
 }
 @media screen and (max-width:960px){
  #simulate .rxHeader{gap:14px}
@@ -1264,12 +1262,10 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .sceneIntro h1{font-size:4.85vw}
  .sceneIntro p{font-size:.9rem}
  .scene{column-gap:2%;min-height:clamp(580px,calc(100svh - var(--barH) - 100px),735px)}
- .studyRow{grid-template-columns:26px 111px 1fr 20px;gap:2px;min-height:76px}
+ .studyRow{grid-template-columns:minmax(115px,33%) 1fr 20px;gap:2px;min-height:76px}
  .studyRow h2{font-size:1.06rem}
- .serial{font-size:.75rem}
  .taskLabel{font-size:.82rem}
  .arrow .ic{width:19px}
- .modes a{padding:7px 19px}
  .kinetic figcaption{bottom:8%}
  .uBorders{gap:22px}
 }
@@ -1306,13 +1302,10 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #motionToggle{width:30px;height:30px}
  .directory{margin-top:13px}
  .directory{order:3}
- .studyRow{grid-template-columns:33px minmax(122px,30%) 1fr 25px;gap:4px;min-height:70px}
+ .studyRow{grid-template-columns:minmax(126px,32%) 1fr 25px;gap:4px;min-height:70px}
  .studyRow h2{font-size:1.16rem}
  .taskLabel{font-size:.895rem}
- #useGrid{margin-top:10px}
- .modes{padding:3px}
- .modes i{top:3px;bottom:3px;left:3px;width:calc(50% - 5.5px)}
- .modes a{padding:7px 17px;font-size:.85rem}
+ .modes a{font-size:.93rem;padding-block:11px}
  .moreLinks{min-height:72px;gap:27px}
  .moreLinks button{font-size:.87rem;gap:7px}
  .moreLinks .ic{width:16px}
@@ -1333,11 +1326,10 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .sceneIntro h1{font-size:clamp(1.85rem,8.55vw,2.6rem)}
  .sceneIntro p{font-size:clamp(.795rem,3.44vw,.92rem)}
  .kinetic{height:clamp(190px,28.5svh,259px)}
- .studyRow{grid-template-columns:29px 1fr 30px;grid-template-rows:auto auto;gap:2px;padding:12px 0;min-height:73px}
- .serial{grid-row:1;grid-column:1;align-self:center}
- .studyRow h2{grid-column:2;grid-row:1;font-size:1.07rem}
- .arrow{grid-row:1/-1;grid-column:3}
- .taskLabel{grid-row:2;grid-column:2;font-size:.825rem}
+ .studyRow{grid-template-columns:1fr 30px;grid-template-rows:auto auto;gap:2px;padding:12px 0;min-height:73px}
+ .studyRow h2{grid-column:1;grid-row:1;font-size:1.07rem}
+ .arrow{grid-row:1/-1;grid-column:2}
+ .taskLabel{grid-row:2;grid-column:1;font-size:.825rem}
  .arrow .ic{width:21px}
  .moreLinks{justify-content:space-between;gap:7px}
  .moreLinks button{font-size:.845rem}
@@ -1360,20 +1352,12 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 }
 
 @media screen{
- .caseNotes{margin-block:23px}
  .caseNotes details{border-bottom:1px solid var(--line);border-top:none}
- .caseNotes summary{gap:13px;font-size:1.04rem;padding:19px 3px}
- .caseNotes .uPair{margin:2px 0 21px}
- .caseNotes .uPair section,.caseNotes .uKgn{margin:0;padding:18px 22px 21px;background:#f2f3f5;border:none}
- .caseNotes .uKgn{margin-bottom:21px}
- .caseNotes .uSteps i{background:#fff;color:var(--ink)}
+ .caseNotes summary{gap:13px;font-size:1.04rem}
  .caseNotes .uData>div{border-color:#d9dade}
  #caseView .caseNotes h2{font-size:1.105rem}
  .caseNotes .uKgn .uLabel{color:var(--muted)}
- .printUses .uSay:not([hidden]),#uFeedback:not(:empty){animation:reveal .34s var(--ease) both}
- .uSay{margin-top:-8px;border:0;background:none}
- .printUses .uCheck{padding-block:22px}
- .printUses .uCheck .uLabel{display:none}
+ #uFeedback:not(:empty){animation:reveal .25s var(--ease) both}
  .printUses .uCheck h2{margin-top:0}
  .uCheck #uChoices button{font-size:.95rem;line-height:1.6}
  .caseNotes .uPair p,.caseNotes .uKgn p{margin-bottom:0}
@@ -1412,14 +1396,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  }
 }
 @media screen and (max-width:760px){
- .caseNotes{margin:14px 0}
- .caseNotes summary{font-size:.94rem;padding:15px 0}
- .caseNotes .uPair section,.caseNotes .uKgn{padding:16px}
+ .caseNotes summary{font-size:.94rem}
  #caseView .caseNotes h2{font-size:1rem}
- .caseNotes .uPair{margin-bottom:15px}
- .printUses .uCheck{padding:16px}
  .uCheck #uChoices button{font-size:.865rem}
- .uBottom{margin-top:16px}
  .talkPaper .talkSource .tryLab{font-size:.84rem}
  .talkPaper .talkSource .uLink{margin:0;font-size:.845rem}
 }
@@ -1430,6 +1409,63 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .talkPaper .talkPoints>div{padding-block:11px}
  .talkNav{margin-top:12px}
 }
+/* A single reading order for the study, the workflow and the self-check. */
+@media screen{
+ .barend .crossLink.caseStart{color:var(--blue)}
+ .barend .caseStart:hover .ic{transform:translateX(3px)}
+ #caseView .uHeadline{margin:clamp(32px,5vh,58px) 0 clamp(26px,3.8vh,48px)}
+ #caseView :is(.uHeadline h1,.uStoryHead h2,.uCheck h2),#simulate .rxHeader h1{text-wrap:balance}
+ #caseView .uHeadline p{max-width:48em;line-height:1.85;text-wrap:pretty}
+ #caseView :is(.uTriplet,.uKgn,.uPair) p,#caseView .uTake{text-wrap:pretty}
+ #caseView .uStory,#caseView .uCheck,#caseView .uKgn,#caseView .uPair section{
+  background:transparent;box-shadow:none;padding:0;border:0;border-radius:0
+ }
+ #caseView .uStory{border-block:1px solid var(--line);padding-block:clamp(24px,3.8vh,38px)}
+ #caseView .uStoryHead{align-items:baseline;flex-wrap:wrap;gap:6px 24px}
+ #caseView .uStoryHead h2{margin:0;font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:630}
+ #caseView .uStoryHead p{font-size:.9rem;line-height:1.6;color:#5c626a}
+ #caseView .uStoryHead span{padding-left:14px;margin-left:14px;border-left:1px solid #cdd1d6}
+ #caseView .uTriplet{margin:25px 0 20px;gap:clamp(22px,3vw,48px)}
+ #caseView .uTriplet section{padding:0;border:0}
+ #caseView .uTriplet h3{font-weight:630;font-size:1rem;color:var(--ink);margin:0 0 7px}
+ #caseView .uTriplet p,#caseView .uTake{font-weight:400;color:#40454f;line-height:1.85}
+ #caseView .uTake{background:transparent;padding:0;border-radius:0}
+ #caseView .uTake b{color:var(--ink);font-weight:620;display:inline-block;margin-right:1em}
+ #caseView .uCite{margin-top:14px;font-size:.865rem}
+ #caseView .uCite a{color:#555e6d;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5c8cf}
+ #caseView .uCite a:hover{color:var(--blue);text-decoration-color:currentColor}
+ #caseView .caseNotes{margin:0}
+ #caseView .caseNotes summary{padding:18px 0;font-weight:550}
+ #caseView .uPair,#caseView .uKgn{margin:8px 0 23px}
+ #caseView .uPair{gap:5%}
+ #caseView .uSteps{gap:18px}
+ #caseView .uSteps li{gap:8px}
+ #caseView .uSteps i{width:19px;height:auto;background:none;color:var(--muted);font:500 .94rem/1.65 system-ui;align-self:flex-start}
+ #caseView .uData dt{color:var(--ink)}
+ #caseView .uCheck{margin:30px 0 32px}
+ #caseView .uCheck h2{font-weight:615;font-size:clamp(1rem,1.33vw,1.18rem)}
+ #caseView #uChoices{gap:10px;margin-top:14px}
+ #caseView #uChoices button{padding:10px 16px;font-size:.94rem;font-weight:510;border-radius:9px;background:#fff}
+ #caseView #uChoices button.uYes{color:#155847;background:#ecf7f3}
+ #caseView #uChoices button.uNo{color:#913f1f;background:#fff4ef}
+ #caseView .uBottom{border-top:1px solid var(--line);padding:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+ #caseView .uBottom a{font-weight:530;margin:0}
+ #caseView .uBottom a:first-child{color:var(--text)}
+ #caseView{padding-bottom:28px}
+}
+@media screen and (max-width:760px){
+ #caseView .uHeadline{margin:23px 0 20px}
+ #caseView .uStory{padding-block:20px}
+ #caseView .uStoryHead h2{font-size:1.1rem}
+ #caseView .uStoryHead p,#caseView .uCite{font-size:.8rem}
+ #caseView .uTriplet{margin-block:16px;gap:15px;grid-template-columns:1fr}
+ #caseView .uTriplet h3{font-size:.94rem;margin:0 0 3px}
+ #caseView .uTake{padding-top:14px;border-top:1px solid var(--line)}
+ #caseView .uPair{gap:22px;grid-template-columns:1fr}
+ #caseView .caseNotes summary{padding-block:15px}
+ #caseView #uChoices button{font-size:.86rem;flex:auto;text-align:left}
+ #caseView .uBottom a{font-size:.85rem}
+}
 
 /* Only the movable elements use an optical surface. Static content,
    labels and charts stay on the original white and graphite palette. */
@@ -1438,23 +1474,18 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   --lens:linear-gradient(148deg,#ffffffe0,#ffffff87 42%,#f6f7fa73 70%,#ffffffa6);
   --ridge:inset 0 1px 1px #fffffffd,inset 1px 0 1px #ffffffd9,inset 0 -1px 1px #ffffffec,0 0 0 1px #1c273119,0 2px 3px -1px #0b162217,0 8px 20px -8px #17253f20;
  }
- .printUses .modes,.printUses .rankSwitch,.printUses .rxSwitch,.vxPicks{
+ .vxPicks{
   --shine:24%;isolation:isolate;border:0;
   background:linear-gradient(130deg,#eaecefbb,#f1f1f2aa);
   box-shadow:inset 0 1px 2px #16263714,inset 0 -1px 1px #fffb,0 0 0 1px #1721310a;
   backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
  }
- .printUses .modes i{
-  background:radial-gradient(ellipse 53% 75% at var(--shine) -27%,#ffffff47,transparent),linear-gradient(164deg,#242526,#141516);
-  box-shadow:inset 0 1px 1px #ffffff48,0 1px 3px #191b1f38;
- }
- .printUses .modes a{padding:8px 22px}
  .printUses .kinetic figcaption{
   padding:4px 9px 4px 4px;border-radius:40px;background:var(--lens);box-shadow:var(--ridge);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
  }
  #motionToggle{border:0;background:#161d2e0b}
- .printUses .rxSwitch:before,.printUses .rankSwitch i,.vxPicks button[aria-pressed=true]{
+ .vxPicks button[aria-pressed=true]{
   background:var(--lens);box-shadow:var(--ridge);border-radius:40px;
  }
  .printUses #simulate .rxHeader{margin:clamp(26px,4.1vh,48px) 0 clamp(21px,3.4vh,32px)}
@@ -1472,10 +1503,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxHead{display:flex;align-items:center;justify-content:space-between;align-self:stretch;padding-inline:1.45% .75%;gap:8px;position:relative;z-index:1}
  .vxState{display:flex;align-items:center;gap:10px;font-size:.93rem;font-weight:620;line-height:1.3;color:var(--ink)}
  .vxState em{font-style:normal;font-size:.838rem;font-weight:475;color:#5b6067;border-left:1px solid #cdd0d6;padding-left:10px}
- .vxState i{width:6px;height:6px;border-radius:100%;background:#848a94;flex-shrink:0}
- .vxBoard[data-phase="1"] .vxState i{background:var(--blue)}
- .vxBoard[data-phase="2"] .vxState i{background:var(--ink)}
- .vxBoard.viewControl .vxState i{background:#848a94}
  .vxStage{flex:1;width:100%;isolation:isolate;position:relative;min-height:255px;pointer-events:auto}
  #vxCanvas,.vxAnnotation{position:absolute;inset:0;display:block;width:100%;height:100%}
  #vxCanvas{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;outline-offset:-3px}
@@ -1548,12 +1575,12 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxPanel .rxOptions{display:block;background:none;border:0;padding:0}
  .vxPanel .rxInput{font-size:.858rem;color:#52565e;margin-bottom:16px;font-weight:550}
  .vxPanel .rxInput:last-child{margin-bottom:0}
- .vxPanel .rxInput select,.vxPanel .rxInput>div{padding:4px;margin-top:7px;background:#f1f2f4;border:0;border-radius:24px;box-shadow:inset 0 1px 2px #6579a025,0 1px #fffb}
- .vxPanel .rxInput select{display:block;padding:10px 37px 10px 17px;height:46px;font-weight:600;appearance:none;font-size:.945rem;border-radius:22px;box-shadow:0 0 0 1px #dadce1;color:var(--ink);line-height:1.48;
+ .vxPanel .rxInput select,.vxPanel .rxInput>div{padding:4px;margin-top:7px;background:#f1f2f4;border:0;border-radius:10px;box-shadow:inset 0 1px 2px #6579a025,0 1px #fffb}
+ .vxPanel .rxInput select{display:block;padding:10px 37px 10px 17px;height:46px;font-weight:600;appearance:none;font-size:.945rem;border-radius:9px;box-shadow:0 0 0 1px #dadce1;color:var(--ink);line-height:1.48;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23485f97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center / 19px 19px no-repeat,linear-gradient(132deg,#fff,#fdfdfe);
   transition:box-shadow .25s}
  .vxPanel .rxInput select:hover{box-shadow:0 0 0 1px #a9aeba}
- .vxPanel .rxInput button{border-radius:32px;font-size:.846rem;color:#575c66;transition:scale .25s var(--spring)}
+ .vxPanel .rxInput button{border-radius:7px;font-size:.846rem;color:#575c66;transition:scale .25s var(--spring)}
  .vxPanel .rxInput button:active{scale:.92}
  .vxPanel .rxInput button[aria-pressed=true]{background:#fff;box-shadow:var(--ridge);color:var(--ink)}
  .vxPanel .vxPairs legend{width:100%}
@@ -1565,7 +1592,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxPanel .rxActions{margin-top:auto}
  .vxPanel .rxBack{font-size:.87rem;display:flex;align-items:center;gap:3px;color:var(--text);font-weight:540;padding:10px 6px}
  .vxPanel .rxBack:hover{color:var(--blue)}
- .vxPanel .rxActions .btn{flex:1;background:#181a1f;color:white;border:0;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #0000000e;border-radius:38px;transition:background .23s,scale .28s var(--ease);min-height:48px;font-weight:600;font-size:.975rem}
+ .vxPanel .rxActions .btn{flex:1;background:#181a1f;color:white;border:0;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #0000000e;border-radius:10px;transition:background .23s,scale .28s var(--ease);min-height:48px;font-weight:600;font-size:.975rem}
  .vxPanel .rxActions .btn:hover{background:#292c33}
  .vxPanel .rxActions .btn:active{scale:.985}
  .vxPanel .rxActions .btn .ic{width:19px;height:19px}
@@ -1588,22 +1615,27 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxCaption{display:flex;align-items:baseline;justify-content:space-between;gap:20px;color:var(--text);font-size:.876rem;line-height:1.65;margin:16px 6px 31px}
  .vxCaption a{white-space:nowrap}
  .vxCaption .ic{transform:rotate(90deg);width:14px;height:14px}
- #rxEvidence{grid-template-columns:minmax(0,1fr) clamp(320px,35%,430px);align-items:start;scroll-margin-top:calc(var(--barH) + 20px);margin-bottom:20px}
- #rxEvidence .rxPanel,#rxEvidence .rxSide{grid-row:1;display:block;border-color:var(--line);border-radius:23px;background:#ffffff9e}
- #rxEvidence .rxSide{padding:22px;position:static}
+ #rxEvidence{grid-template-columns:minmax(0,1fr) clamp(320px,35%,430px);align-items:start;scroll-margin-top:calc(var(--barH) + 20px);margin-bottom:20px;border-top:1px solid var(--line);gap:clamp(28px,4.5vw,70px)}
+ #rxEvidence .rxPanel,#rxEvidence .rxSide{grid-row:1;display:block;border:0;padding-inline:0;background:transparent;border-radius:0}
+ #rxEvidence .rxSide{padding-block:24px;position:static}
  #rxEvidence .rxBoundary{margin:0}
  #rxEvidence .rxBoundary summary{padding-block:0}
  #rxEvidence .rxBoundary[open] summary{padding-bottom:14px}
  #rxEvidence .rxSource{padding:16px 0 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:20px 0 0}
- #rxEvidence :is(.rxChart,.rxHint){border-radius:15px}
+ #rxEvidence .rxChart{border:0;border-radius:0;padding:0;background:transparent;border-bottom:1px solid var(--line);margin-block:18px}
+ #rxEvidence .rxHint,#rxEvidence .rxTip{background:transparent;padding:0;border:0;border-radius:0}
+ #rxEvidence .rxHint>b,.rxTry b,#rxEvidence .rxKnown b{color:var(--ink);font-weight:620}
+ #rxEvidence .rxTip{margin:4px 0 0;color:#555d6c}
+ .rxTry{margin-top:16px;line-height:1.7;font-size:.91rem;color:var(--text)}
+ .rxTry b{display:block;margin-bottom:3px}
  #rxEvidence .rxSource h3{font-size:.98rem}
  #rxEvidence .rxResult summary{scroll-margin-top:calc(var(--barH) + 8px)}
  #rxEvidence .rxResult button{scroll-margin-top:calc(var(--barH) + 18px)}
  .vxRecord{padding-top:21px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--text);font-size:.85rem}
- .vxRecord button{padding:6px 13px;white-space:nowrap;font-size:.83rem;background:var(--lens);box-shadow:var(--ridge);border-radius:28px;color:var(--blue)}
+ .vxRecord button{padding:6px 0;white-space:nowrap;font-size:.87rem;color:var(--blue)}
+ .vxRecord button:hover{text-decoration:underline;text-underline-offset:3px}
  .vxRecord button .ic{width:15px;height:15px;margin-right:4px}
  #rxEvidence .rxStory{margin-top:12px}
- .rxMore{margin-bottom:25px}
  .rxEnd{margin-top:22px}
  .printUses[data-frozen] :is(button,a):is(:hover,:active){translate:none!important;scale:none!important}
 }
@@ -1677,7 +1709,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxAnswer p{font-size:.87rem}
  .vxCaption{font-size:.81rem;margin:12px 6px 19px}
  #rxEvidence{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
- #rxEvidence .rxSide{grid-row:2;padding:19px}
+ #rxEvidence .rxSide{grid-row:2;padding:16px 0 8px;border-top:1px solid var(--line)}
  #rxEvidence .rxSource{margin-top:14px;padding-top:16px}
  .vxRecord{padding-top:16px}
  .rxEnd{padding-inline:6px}
@@ -1748,7 +1780,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxCaption{font-size:.78rem;margin-bottom:16px}
  .vxHead{padding-inline:12px 6px}
  .vxTools{gap:7px}
- #rxEvidence .rxPanel,#rxEvidence .rxSide{border-radius:19px}
 }
 @media screen and (max-width:382px){
 
@@ -1844,7 +1875,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBar{padding-block:10px;background:#f9fafb;border-radius:22px 22px 0 0;border-bottom:1px solid var(--rule)}
  .cpBar .vxState{flex-wrap:wrap;gap:8px 10px;min-width:0}
  .cpBar .vxState em{overflow-wrap:anywhere}
- .cpBar .vxState i{background:var(--blue)}
  .cpBar .vxTools{gap:5px}
  .cpBar #vxReplay,.cpBar #rxReset{font-size:.81rem;font-weight:520;gap:6px;width:auto;padding:0 11px}
  .cpBar #vxReplay[hidden]{display:none}
@@ -1872,11 +1902,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpReadout.minus span{color:var(--down)}
  .cpReadout.text b{font-weight:620;line-height:1.26;font-family:inherit;font-size:1.15rem;letter-spacing:0}
  .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{flex-direction:column;gap:5px;min-height:61px;padding-inline:8px}
- .cpFilters{border-block:1px solid var(--rule);padding-block:11px;background:#fcfcfd}
+ .cpFilters{border-block:1px solid var(--rule);padding-block:8px}
  .cpFilterGroups{gap:4px}
  .cpFilterGroups button,#cpNames button,.cpLimit select,.cpSelect select,.cpDecision .rxBack{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:28px;
+  line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:7px;
   padding:9px 14px;white-space:nowrap;transition:background .22s,color .22s,box-shadow .27s
  }
  .cpFilterGroups button span{font:550 .88rem/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
@@ -1887,10 +1917,11 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpFilterGroups [data-gene-filter=miss]{margin-left:16px;position:relative}
  .cpFilterGroups [data-gene-filter=miss]::before{content:"";position:absolute;top:20%;left:-10px;height:60%;border-left:1px solid #dadce1}
  .cpBoard button:disabled{cursor:default;color:#848994}
- .cpFilterGroups button[aria-pressed=true],#cpNames button[aria-pressed=true]{
-  color:white;background:#1c2027;box-shadow:inset 0 1px 1px #ffffff30,0 1px 3px #12192820
+ .cpFilterGroups button[aria-pressed=true]{color:var(--ink);font-weight:650;box-shadow:inset 0 -2px var(--ink);border-radius:0}
+ #cpNames button[aria-pressed=true]{color:#1538b2;background:#eaf0ff;box-shadow:inset 0 0 0 1px #ccd9fa}
+ @media (forced-colors:active){
+  .cpFilterGroups button[aria-pressed=true],#cpNames button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
  }
- .cpFilterGroups button[aria-pressed=true] i,#cpNames button[aria-pressed=true] i{color:inherit}
  .cpLimit,.cpSelect{gap:10px;font-size:.85rem;color:var(--muted);white-space:nowrap;font-weight:510}
  .cpLimit select,.cpSelect select{
   appearance:none;-webkit-appearance:none;border:1px solid #d7dbe3;cursor:pointer;color:#15181e;
@@ -1902,18 +1933,19 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpPick{gap:16px;flex-wrap:wrap;justify-content:space-between}
  .cpPick .vxPicks{align-self:center}
  .cpBoard[data-kind=effect] .cpPick{justify-content:start;align-items:flex-start}
- #cpNames{gap:4px;flex:1;flex-wrap:wrap}
+ #cpNames{gap:4px;flex:1;flex-wrap:wrap;min-height:38px;align-content:start}
  #cpNames button{min-height:38px;font:580 .895rem/1.3 "Segoe UI",sans-serif;padding:6px 12px}
  #cpNames button i{font-size:.92rem}
  #cpNames #cpExpand{margin-left:auto;border-radius:0;font-family:inherit;color:#5c626e;font-weight:500;font-size:.84rem}
  #cpNames #cpExpand .ic{width:13px;transform:rotate(90deg);transition:transform .3s var(--ease)}
  #cpNames #cpExpand[aria-expanded=true] .ic{transform:rotate(-90deg)}
  .cpDecision p{margin:0;color:#393e47;font-size:.965rem;line-height:1.7;overflow-wrap:anywhere}
+ .cpBoard[data-kind=effect] .cpDecision p{min-height:3.4em;align-content:center}
  .cpDecision b{font-weight:650;color:#17191e}
  .cpPick+.cpDecision{margin-top:12px}
  .cpDecision .rxActions{flex-shrink:0}
  .cpDecision .rxBack{padding:9px 11px}
- .cpDecision .rxActions .btn{min-height:41px;font-size:.875rem;padding:9px 19px;gap:7px}
+ .cpDecision .rxActions .btn{border-radius:9px;min-height:41px;font-size:.875rem;padding:9px 19px;gap:7px}
  .cpDecision .ic{width:16px;height:16px}
  .cpCaption{align-items:flex-start}
  .cpHow{margin:-19px 6px 30px;max-width:78ch;color:#505967;font-size:.875rem;line-height:1.75}
@@ -1958,8 +1990,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media screen and (max-width:840px){
  .cpBoard{--height:clamp(155px,24vw,201px);border-radius:20px}
  .cpBar{padding-block:7px;border-radius:19px 19px 0 0}
- .cpBar :is(#vxReplay,#rxReset) span{display:none}
- .cpBar #vxReplay,.cpBar #rxReset{padding:0 7px}
+ .cpBar :is(#vxReplay,#rxReset) .ic{display:none}
+ .cpBar :is(#vxReplay,#rxReset) span{display:inline;white-space:nowrap;font-size:.78rem}
+ .cpBar #vxReplay,.cpBar #rxReset{padding:0 5px}
  .cpBar .vxTools{gap:1px}
  .cpColumn{padding-block:12px 14px}
  .cpReadout{flex-direction:column;gap:4px}
@@ -1991,7 +2024,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard{--height:clamp(112px,34vw,170px);--inset:12px;border-radius:18px}
  .cpBar{border-radius:17px 17px 0 0;padding-block:7px;gap:5px;padding-right:5px}
  .cpBar .vxState{font-size:.79rem;gap:4px 6px;line-height:1.4}
- .cpBar .vxState em{font-size:.715rem;flex-basis:100%;border:none;padding-left:12px}
+ .cpBar .vxState em{font-size:.715rem;flex-basis:100%;border:none;padding-left:0}
  .cpBar .vxTools button{height:35px}
  .cpBar .vxTools .ic{width:16px}
  .cpColumn{padding-block:10px 12px}
@@ -2015,7 +2048,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard[data-kind=effect] .cpSelect{width:49%}
  .cpLimit,.cpSelect{font-size:.765rem}
  .cpLimit select,.cpSelect select{background-position:right 7px center;padding-right:25px;font-size:.8rem}
- #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:71px}
+ .cpBoard[data-kind=effect] .cpDecision p{min-height:3.3em}
  #cpNames button{font-size:.765rem;padding:7px 2px;min-height:34px;gap:3px}
  #cpNames #cpExpand{font-size:.735rem;margin:0}
  .cpInfo{padding-bottom:13px}
@@ -2027,6 +2061,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 }
 @media screen and (max-width:380px){
  .cpBoard{--inset:8px}
+ .cpBar :is(#vxReplay,#rxReset) span{font-size:.72rem}
  .cpBar .vxState{font-size:.735rem}
  .cpBar .vxState em{font-size:.68rem}
  .cpReadout:is(.plus,.minus) span,.cpReadout span{font-size:.71rem}
@@ -2039,11 +2074,13 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }
 @media screen{
+ .cpBasisHint{display:none}
  .cpBasis{font-size:.82rem;color:#576077;padding-right:6px;white-space:nowrap}
- .cpHidden .cpImage{display:grid;place-items:center}
- #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:radial-gradient(#fff,#f3f5f9);color:#424958;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
+ .cpHidden #rxNext{width:100%;height:100%;display:grid;place-items:center;border-radius:8px}
+ .cpHidden #rxNext:focus-visible{outline-offset:-3px}
+ #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:#f6f7f9;color:#363e50;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
  #cpUnmask .ic{width:22px;height:22px}
- #cpUnmask:hover{color:var(--up);border-color:var(--up);box-shadow:0 3px 15px #22336a12}
+ #rxNext:is(:hover,:focus-visible) #cpUnmask{color:var(--up);border-color:var(--up);box-shadow:0 3px 15px #22336a12}
  .cpBoard[data-phase="1"] .cpHow{display:none}
  .cpBoard[data-phase="1"] .cpPick{flex-wrap:wrap}
  .cpBoard .rxActions .btn .ic{flex-shrink:0}
@@ -2051,7 +2088,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard .cpSelect select{flex:1 1 auto;min-width:0}
  .cpBoard[data-kind=effect] .cpSelect select{min-width:115px}
 }
-@media screen and (max-width:1050px){.cpBasis{display:none}}
+@media screen and (max-width:1050px){.cpBasis{display:none}.cpBasisHint{display:inline}}
 @media screen and (max-width:840px){
  .cpHidden .cpReadout{min-height:49px}
  #cpUnmask{font-size:.77rem}
@@ -2126,7 +2163,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   <section class="wrap scene" id="uses" aria-labelledby="homeTitle">
    <div class="sceneIntro">
     <h1 id="homeTitle">虚拟细胞能做什么<span>？</span></h1>
-    <p>用公开数据做一次预测，再和真实实验结果对照。</p>
+    <p>用公开实验数据，看看模型能预测什么、会漏掉什么。</p>
    </div>
    <div class="directory">
     <nav class="modes" aria-label="选择学习方式">
@@ -2140,13 +2177,13 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
     <canvas id="particleField" width="680" height="610" role="img" tabindex="0" aria-label="粒子示意，拖动或按方向键旋转，点击或按回车切换，按空格暂停"></canvas>
     <figcaption>
      <button type="button" id="motionToggle" aria-label="暂停动效" title="暂停动效"><svg class="ic" aria-hidden="true"><use href="#u-pause"/></svg></button>
-     <button type="button" id="cycleScene" title="切换示意" aria-label="细胞示意，点击切换示意"><span id="sceneNote">细胞示意　·　拖动旋转</span><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
+     <button type="button" id="cycleScene" title="切换示意" aria-label="拖动细胞可旋转，点击切换示意"><span id="sceneNote">拖动细胞可旋转</span><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
     </figcaption>
    </figure>
   </section>
-  <section class="wrap lower" aria-label="能力边界与常见问题">
+  <section class="wrap lower" aria-label="技术进展与常见问题">
    <div class="moreLinks">
-    <button type="button" aria-controls="uState" aria-expanded="false"><span>能力边界与常见问题</span><svg class="ic" aria-hidden="true"><use href="#u-plus"/></svg></button>
+    <button type="button" aria-controls="uState" aria-expanded="false"><span>技术进展与常见问题</span><svg class="ic" aria-hidden="true"><use href="#u-plus"/></svg></button>
    </div>
    <section class="uState" id="uState" hidden></section>
   </section>
@@ -2535,13 +2572,13 @@ const uses=[
 {
  id:"screen",art:1,name:"筛选新干预物",short:"筛干预物",when:"还没确定研究对象",
  question:"上千种物质，优先试哪几种？",card:"把大名单缩到几种值得实测的候选。",level:"可辅助初筛",
- answer:"先说清想要的效果，再用模型给候选排序。能用更少的实验找到有反应的物质，这次筛选才有价值。",
- example:"怎样让原本难识别的肿瘤细胞露出标记？",system:"人甲状腺癌细胞",tool:"CellGemma",
+ answer:"先确定要测的指标，让模型按预期效果给候选物排序，再用实验检查排在前面的物质是否有效。",
+ example:"哪些物质能让肿瘤细胞表面的标记增多？",system:"人甲状腺癌细胞",tool:"CellGemma",
  source:"Google DeepMind · 2026 · 图 5、表 A.21",url:"https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=85",
  prior:"一种免疫细胞要认出肿瘤，得先看到它表面的标记 GPNMB。有的肿瘤细胞表面，这个标记很少。",
  model:"Google 团队在电脑里筛查约 2 万个人类基因和 1.5 万种药物，挑出可能让 GPNMB 表达升高的候选。",
  observed:"团队从综合前十中挑了五种验证。一种在三种细胞系都使标记增多，两种只在部分细胞中有反应，还有两种没看到明显升高。",
- lesson:"筛选给出了值得验证的对象。团队还做了免疫细胞共培养实验。只验证了挑出的五项，不能把三项有反应当作整体准确率。",
+ lesson:"团队还做了免疫细胞共培养实验。五种候选物中有三种出现反应，这个比例只适用于入选验证的五种，不能代表模型的整体准确率。",
  steps:[["定一个能测的目标","先定要找的变化和筛选名额，例如某个标记升高，只能试三种物质。"],["遮住一批已有结果","用其他细胞的反应和目标细胞已有的记录给候选排序。"],["看排前面的是谁","揭开实测，比较模型和简单平均各选中了几个。也看模型漏掉了什么。"]],
  data:"候选名单、目标细胞的起始数据、可比较的处理记录和明确的目标指标。",
  public:"先核对 Google 报告表 A.21，再用美国国家癌症研究所的另一套公开数据现场筛选。",
@@ -2553,18 +2590,18 @@ const uses=[
 },
 {
  id:"effect",art:0,name:"发现未知效应",short:"看新效应",when:"已经选好一种干预",
- question:"除了盯着的指标，还会变什么？",card:"一次预测很多基因，寻找漏看的反应。",level:"能找部分反应",
- answer:"给模型看细胞原来的状态，以及其他细胞受同一种刺激后的变化。让它一次预测一批基因，找出你事先没打算测的反应。",
- example:"同一种刺激，不同免疫细胞都会怎样变？",system:"人血液免疫细胞",tool:"scGen",
+ question:"哪些基因也会受影响？",card:"一次预测很多基因，寻找漏看的反应。",level:"能发现部分变化",
+ answer:"模型参考其他细胞对同一种刺激的反应，预测目标细胞中哪些基因会变化。你可以据此补充原本没打算测的指标。",
+ example:"干扰素 β 会影响哪些基因？",system:"人血液免疫细胞",tool:"scGen",
  source:"Lotfollahi 等 · Nature Methods · 2019 · 补图 5、7",url:"https://www.nature.com/articles/s41592-019-0494-8",
- prior:"Kang 团队测过多类人免疫细胞接触干扰素 β 前后的基因读数。它是一种能让细胞启动防御反应的信号。",
- model:"scGen 研究者把某类细胞受刺激后的结果藏起来，让模型从其他细胞学到的变化，推测这一类细胞的反应。",
- observed:"揭开数据后，部分应答基因的变化能被预测到。换一种细胞，有些反应的强度和排序也会随之改变。",
- lesson:"如果只查一个熟悉的指标，就看不到其他候选。模型可以给出更长的观察名单，也可能漏掉某类细胞特有的反应。",
+ prior:"干扰素 β 能让细胞启动防御反应。Kang 团队测量了多类人免疫细胞受到刺激前后的基因表达。",
+ model:"研究者先留出一类细胞受刺激后的数据，再让 scGen 根据其他细胞的变化，预测这一类细胞的反应。",
+ observed:"与留出的实测数据对照后，研究者发现模型能预测到部分基因的变化。不同细胞的反应强度和排序仍有差异。",
+ lesson:"模型能提示还值得测哪些基因，也会漏掉某类细胞特有的反应。网页练习用同一研究的公开数据演示，预测由简化的教学模型完成。",
  steps:[["选一种细胞和一种刺激","留出这种细胞受刺激后的所有记录，只看刺激前的数据。"],["让模型找意料之外的变化","从参考细胞学习变化，按预测升幅排列基因。记录名单里原来没有关注的名字。"],["拿实测找遗漏","对照实测升幅最大的几个基因，检查谁被漏掉、谁被高估。"]],
  data:"不同细胞在同一种刺激前后的成对数据，目标细胞的未处理数据，以及供者信息。",
  public:"练习从 GEO 的 GSE96583 提取 8 位供者的 6 类细胞，用相似性推算。没有运行论文中的神经网络。",
- verify:"检查整类细胞留出的误差。基因读数变化还不能说明蛋白、代谢或分泌功能也会改变。",
+ verify:"用留出的那类细胞的实测结果检查误差。只看基因表达，还不能判断蛋白水平、代谢或分泌功能的变化。",
  kgn:"原本想研究雌二醇，还该留意什么？",transfer:"可以查同一种物质在相似细胞中还影响哪些基因。若多项变化都指向能量代谢，就多了一条可查的线索。",
  missing:"要确认功能变化，还需要 KGN 自己的代谢或分泌测量。",
  say:"把预先只想查的一个指标，扩展成一组有主次的预测。最值得追问的，有时是模型和实验分歧最大的那一项。",
@@ -2572,14 +2609,14 @@ const uses=[
 },
 {
  id:"why",art:2,name:"寻找新机制",short:"找机制",when:"想知道谁在调控",
- question:"哪个基因可能改变细胞的去向？",card:"逐个模拟失去作用，找出被忽略的调控因素。",level:"可提机制假说",
+ question:"哪些基因会影响细胞发育？",card:"逐个模拟失去作用，找出被忽略的调控因素。",level:"可以提出机制假说",
  answer:"从正常细胞的数据推断哪些基因可能相互影响。在电脑里逐个关掉调控基因，看哪些变化值得回到实验中查。",
  example:"脊索细胞变少，哪些细胞可能变多？",system:"斑马鱼胚胎",tool:"CellOracle",
  source:"Kamimoto 等 · Nature · 2023 · 图 3–5、附表 4",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
  prior:"脊索在胚胎早期起支撑作用。研究者已知 noto 失去作用会影响脊索，但还不清楚其他细胞会怎样变。",
  model:"团队利用 38,731 个细胞的公开图谱和调控信息，逐个模拟 232 个基因失去作用。模型提示另一类细胞会变多，还筛出了新候选 lhx1a。",
  observed:"noto 突变胚胎中，脊索前板细胞的占比相对增加约 39%。lhx1a 失去作用时，早期脊索细胞积累，成熟脊索细胞占比下降。",
- lesson:"两个改变都能让成熟脊索细胞减少，背后的过程可能不同。进一步观察早期细胞，才看出发育可能在哪一步受影响。",
+ lesson:"两种干预都能让成熟脊索细胞减少。比较早期细胞的变化，有助于判断发育可能在哪一步受到影响。",
  steps:[["找出正常的发育路线","从不同阶段的细胞读数和已知调控信息，估计基因间的影响。"],["逐个模拟基因失效","看模型预期哪些细胞难以成熟，选择一个可能改变发育方向的基因。"],["比较不同阶段","核对早期、成熟及另一条发育分支的细胞占比，看哪种解释更符合实测。"]],
  data:"包含不同发育阶段的单细胞数据、基因调控线索和独立的干预测量。",
  public:"练习重看论文的模型方向，并从作者公开附表 4 读取三组实测占比。网页没有重跑 CellOracle。",
@@ -2592,12 +2629,12 @@ const uses=[
 {
  id:"compare",art:3,name:"预演新实验",short:"试新方案",when:"想比较几套实验条件",
  question:"两种物质一起加，哪组变化最大？",card:"先预测没见过的组合，再用实测找出误差。",level:"组合需单独验证",
- answer:"让模型学习其他组合的表现，预演一个没见过的组合。一次比较九种浓度搭配，看它选中的方案实测排第几。",
- example:"没见过的两种药搭配，能提前排出顺序吗？",system:"NCI-60 人肿瘤细胞系",tool:"comboFM",
+ answer:"模型从已有的药物组合中学习规律，再预测一对新组合的效果。比较九种浓度搭配，看看模型选出的那组在实验中排第几。",
+ example:"新药物组合的哪组浓度最能抑制细胞生长？",system:"NCI-60 人肿瘤细胞系",tool:"comboFM",
  source:"Julkunen 等 · Nature Communications · 2020 · 图 2、4",url:"https://www.nature.com/articles/s41467-020-19950-z",
  prior:"研究者拿到 60 种细胞系、50 种药物的单独处理记录和 617 组搭配的实验数据。",
  model:"测试时把一部分药物搭配整体留出，让 comboFM 学习其余搭配的规律，再预测未见搭配下的细胞生长读数。",
- observed:"研究者用留出的数据逐项核对，还另外做了实验验证。网页可以看见，模型可能选对最强的一格，却把其他格子的数值估偏。",
+ observed:"研究者用留出的数据逐项核对，也另外做了验证实验。网页练习中，模型有时能选对抑制作用最强的那组，却高估或低估其他组的效果。",
  lesson:"预测最值得试哪一组，和准确预测每个数值，是两个问题。要说两种物质有协同作用，还得另外检验。",
  steps:[["指定要比较的条件","选同一细胞系和一对物质，先读单独处理时的结果。"],["隐藏整对组合","让模型看其他搭配。现在选一格你最想试的方案，对照模型给出的九格预测。"],["比较名次和误差","查实测最强的是哪一格，再看全部九格的误差，和简单办法比较。"]],
  data:"单独处理、其他组合、不同浓度的生长读数，以及各组对应的细胞系信息。",
@@ -2639,7 +2676,7 @@ const examples2026=()=>[
 ];
 const kgnProof='一项 KGN 研究发现，8-PN 使合成雌激素相关基因的 RNA 增多，相关酶活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。';
 const labPrompts=['加一种物质，看细胞生长','加入干扰素 β，看基因变化','关闭一个基因，看发育去向','混合两种物质，比较九组搭配'];
-const casePrompts=['上千种物质，先试哪几种？','还会有哪些意外变化？','哪个基因可能改变细胞的去向？','两种物质怎么搭配效果更强？'];
+const casePrompts=['上千种物质，先试哪几种？','还有哪些基因会变化？','哪个基因影响细胞发育？','两种物质怎么搭配？'];
 function setStudyPath(mode){
  const lab=mode==='lab',grid=$('useGrid');
  grid.dataset.path=mode;
@@ -2655,7 +2692,6 @@ function setStudyPath(mode){
 }
 function useHome(){
  $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="studyRow" data-idx="${i}">
-  <span class="serial">${no(i+1)}</span>
   <h2>${u.name}</h2>
   <span class="taskLabel" aria-hidden="true"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></span>
   <span class="arrow">${sym('right')}</span></a>`).join('');
@@ -2666,7 +2702,7 @@ function useHome(){
   history.replaceState(null,'',b.hash);
  }));
  setStudyPath('case');
- $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>不同任务的可靠程度不同。以下为 2026 年 12 月的教学归纳。</p></div></div>
+ $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>截至 2026 年 12 月</p></div></div>
  <div class="uBorders">${limits.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
  <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
 }
@@ -2674,7 +2710,7 @@ function highlight(s){
  return s.replace(/1.5 万种药物|同一种刺激|232 个基因|617 组搭配|相对增加约 39%/g,t=>'<strong>'+t+'</strong>');
 }
 function caseEvidence(u){
- return [['已有的观察',u.prior],['模型的预测',u.model],['实测与核对',u.observed]];
+ return [['实验起点',u.prior],['模型预测',u.model],['实验验证',u.observed]];
 }
 function caseSteps(u){
  return `<ol class="uSteps">${u.steps.map(([h,s],i)=>`<li><i>${i+1}</i><div><b>${h}</b><p>${s}</p></div></li>`).join('')}</ol>`;
@@ -2694,7 +2730,7 @@ function updateChapters(view,hash){
  const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
  const u=uses[i];
  if(!nav.childElementCount){
-  nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><b>${no(j+1)}</b><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
+  nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
  }
  nav.querySelectorAll('a').forEach((link,j)=>{
   link.href=lab?(hash==='simulate/cellgemma'&&j===0?primaryLab(uses[j]):labURL(uses[j])):useURL(uses[j]);
@@ -2703,16 +2739,21 @@ function updateChapters(view,hash){
  });
  nav.style.setProperty('--index',i);
  jump.href=lab?useURL(u):primaryLab(u);
- jump.innerHTML=(lab?sym('book')+'研究案例':sym('flask')+'动手模拟');
+ jump.classList.toggle('caseStart',!lab);
+ jump.innerHTML=lab?sym('book')+'研究案例':'动手模拟 '+sym('right');
+ jump.title=lab?'阅读研究案例':['核对五种候选物的实验结果','预测 50 个基因的反应','模拟基因失去作用','比较九种搭配'][i];
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
  el.className='wrap '+useType(u);
  el.innerHTML=`
- <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div></header>
- <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
- <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
- <div class="uTake">${u.lesson}</div><div class="uCite">原文　${ref(u.url,u.source)}</div></article>
+ <header class="uHeadline"><div><h1>${u.question}</h1><p>${u.answer}</p></div></header>
+ <article class="uStory">
+  <div class="uStoryHead"><h2>${u.example}</h2><p>${u.system}<span>${u.tool}</span></p></div>
+  <div class="uTriplet">${caseEvidence(u).map(([h,p])=>`<section><h3>${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
+  <p class="uTake"><b>${u.level}</b>${u.lesson}</p>
+  <div class="uCite">${ref(u.url,u.source)}</div>
+ </article>
  <div class="caseNotes">
   <details><summary>实验步骤与所需数据</summary>
    <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
@@ -2722,14 +2763,13 @@ function showUse(i){
    ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
   </details>
  </div>
- <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
- <section class="uSay" hidden>${sym("idea")}<p>${u.say}</p></section>
- <div class="uBottom"><a class="uLink" href="#uses">${sym('left')} 返回四种用途</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <section class="uCheck"><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
+
+ <div class="uBottom"><a class="uLink" href="#uses">${sym('left')} 返回四种用途</a><a class="uLink" href="${n?useURL(n):'#seminar'}">${n?n.name:'回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
-  $('uFeedback').innerHTML=`<b>${j===u.correct?'选对了。':'再想一下。'}</b>${u.reason}`;
-  el.querySelector('.uSay').hidden=false;
+  $('uFeedback').innerHTML=`<b>${j===u.correct?'正确。':'还不能这样判断。'}</b>${u.reason}`;
  });
 }
 function talkRows(linked=true){
@@ -2907,14 +2947,14 @@ function rxGoogle(s){
  const options=g.map(x=>x[1]).sort(),scale=`<div class="rxContext">${['B-CPAP','IHH-4','TPC-1'].map((c,i)=>`<div><span>细胞系 0${i+1}</span><b>${c}</b></div>`).join('')}</div>`;
  let csv=[],panel=labStory('能把细胞表面的标记变多吗？','有些肿瘤细胞的 GPNMB 标记很少，免疫细胞难以认出它们。研究者想找到能让这个标记增多的物质。看看你会先试哪一种。')+scale+
   labHint('从约 1.5 万种物质到 5 个实验对象','先按基因和药物两条线索综合排序，再从前十名中挑出五个不同类别的候选。这里隐藏了它们的排名和实验结果。');
- if(s.stage===1)panel=labStory('只看基因读数，和看综合排名会选出不同的候选',`只挑预测升幅最大的一项会选 TGX-221。结合基因和药物两轮筛选，第一名变成了 ${best[1]}。你选的 ${chosen[1]} 综合排第 ${chosen[0]}。`)+
-  rxAxes(g.map(x=>({label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','var(--prediction)']],v=>labSigned(v),'按综合排名排列')+
+ if(s.stage===1)panel=labStory('按 RNA 升幅和综合排名，首选不同',`TGX-221 的预测 RNA 升幅最大。结合基因和药物两轮筛选，${best[1]} 的综合排名最高。`)+
+  rxAxes(g.map((x,j)=>({j,label:x[1],sub:'综合第 '+x[0]+' 名',p:x[2]})),[['p','模型预测的 GPNMB 基因表达变化','var(--prediction)']],v=>labSigned(v),'按综合排名排列')+
   labHint('实验要查另一件事','图中是模型估计的 RNA 对数变化。真正关心的是细胞表面的蛋白标记有没有增加。两者未必同步。');
  if(answer){
-  panel=labStory('5 个送检候选中，3 个出现了预期的变化',`你选择的 <b>${chosen[1]}</b> ${chosen[4]}。只挑预测基因升幅最大的 TGX-221，在这里会选空。综合第一名在三种细胞系里都有反应。`)+
-   `<div class="rxDelta">${g.map((x,j)=>`<div class="${s.choice===j?'myPick':''}"><div><b>${x[1]}</b><small>综合第 ${x[0]} 名　·　预测 RNA ${labSigned(x[2])}</small></div><strong class="${j===1||j===2?'miss':''}">${x[4]}</strong></div>`).join('')}</div>`+
+  panel=labStory('5 种候选物中，3 种使表面标记增多','TGX-221 的预测 RNA 升幅最大，实测表面蛋白却没有明显升高。综合排名第一的候选物在三种细胞系中都有反应。点选下表任意一行，对照这两项结果。')+
+   `<div class="rxDelta">${g.map((x,j)=>`<div class="${s.choice===j?'myPick':''}"><div>${labLocate(j,x[1])}<small>综合第 ${x[0]} 名　·　预测 RNA ${labSigned(x[2])}</small></div><strong class="${j===1||j===2?'miss':''}">${x[4]}</strong></div>`).join('')}</div>`+
    labHint('为什么不能说模型准确率是 60%？','只测了前十里的五个，它们经过人工挑选。其他候选缺少同样的核对，算不出整体命中率。表面蛋白升高也不能直接推断临床效果。');
-  csv=[['综合排名','候选物','关联靶点（待验证）','模型预测 GPNMB RNA 对数变化','表面蛋白实验观察','我的选择'],...g.map((x,j)=>[x[0],x[1],x[3],x[2],x[4],s.choice===j?'是':'否'])];
+  csv=[['综合排名','候选物','关联靶点（待验证）','模型预测 GPNMB RNA 对数变化','表面蛋白实验观察','当前选择'],...g.map((x,j)=>[x[0],x[1],x[3],x[2],x[4],s.choice===j?'是':'否'])];
  }
  return {scene:{kind:'gem',line:'人甲状腺癌细胞',label:chosen[1],...(s.stage?{p:chosen[2],rank:chosen[0]}:{}),...(answer?{obs:chosen[4]}:{})},panel,csv,controls:labSelect('choice','挑一个你想先验证的候选',options,options.indexOf(chosen[1])),
  given:'三种人甲状腺癌细胞系原有的基因读数、候选物结构和基因调控线索。',hidden:'五个候选经实验核对后，细胞表面的 GPNMB 蛋白是否升高。',note:'Google DeepMind 技术报告，2026 年 12 月。这里逐步打开原报告的预测与验证记录，不在网页启动 CellGemma。',
@@ -2930,7 +2970,7 @@ const labDefaults=[
 const labState=labDefaults.map(x=>({...x,stage:0}));
 const labTitle=[
  ['加一种物质，细胞生长会变慢吗？','从 25 种候选中选一种。模型同时给出全部候选的排名。','浏览器计算'],
- ['加入干扰素 β，哪些基因会变？','对照干预前、模型预测和真实实验，找出模型漏掉的变化。','浏览器计算'],
+ ['加入干扰素 β，哪些基因会变？','对照干预前、模型预测和真实实验，找出模型漏掉的变化。','教学模型'],
  ['关掉一个基因，细胞会走向哪里？','先看斑马鱼胚胎的两条发育路径，再用实验数据核对预测方向。','论文复盘'],
  ['两种物质一起加，会发生什么？','比较九组搭配，找出生长读数最低的一组。','论文复盘']
 ];
@@ -2950,7 +2990,8 @@ const labNum=(v,d=1)=>Number(v).toFixed(d);
 const labSigned=(v,n=2)=>(v>0?'+':'')+labNum(v,n);
 const labDose=a=>+((a*1e9).toPrecision(6));
 const labSlot=j=>['A','B','C'][Math.floor(j/3)]+(j%3+1);
-const labTable=(cols,rows)=>`<div class="rxScroll" tabindex="0" role="region" aria-label="数据明细"><table><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const labLocate=(j,name)=>j==null?name:`<button type="button" class="rxLocate" data-locate="${j}" aria-controls="rxPanel" title="在细胞图中查看" aria-label="在细胞图中查看 ${name}">${name}</button>`;
+const labTable=(cols,rows,items)=>`<div class="rxScroll" tabindex="0" role="region" aria-label="数据明细"><table><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((x,k)=>`<td>${k===0&&items?labLocate(items[i].j,x):x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const labDetails=(title,s)=>`<details class="rxDetail"><summary>${title}</summary>${s}</details>`;
 const labSelect=(key,label,opts,val)=>`<label class="rxInput">${label}<select data-field="${key}" id="rx-${key}">${opts.map((x,j)=>`<option value="${j}" ${val===j?'selected':''}>${x}</option>`).join('')}</select></label>`;
 const labChoice=(key,label,opts,val,values)=>`<fieldset class="rxInput"><legend>${label}</legend><div>${opts.map((x,j)=>`<button data-pick="${key}" data-num="${values?values[j]:j}" aria-pressed="${val===(values?values[j]:j)}">${x}</button>`).join('')}</div></fieldset>`;
@@ -2962,8 +3003,8 @@ const growthInfo='生长读数越低，抑制越强。100 表示与对照生长�
 function rxAxes(rows,keys,fmt,extra='',extent=rows){
  const ns=extent.flatMap(r=>keys.map(([key])=>r[key])),lo=Math.min(0,...ns),hi=Math.max(0,...ns),range=hi-lo||1;
  const x=n=>Math.max(0,Math.min(100,(n-lo)/range*100));
- return `<div class="rxChart"><div class="rxLegend">${keys.map(([,name,color])=>`<span style="--dot:${color}">${name}</span>`).join('')}${extra}</div>
- ${rows.map(r=>`<div class="rxRow" data-record="${r.j??''}"><div class="rxName">${r.label}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i ${r[k]<0?'data-negative':''} style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
+ return `<div class="rxChart"><div class="rxLegend">${keys.map(([,name,color])=>`<span style="--dot:${color}">${name}</span>`).join('')}${extra}${rows.some(r=>r.j!=null)?'<small>点选一行，在细胞图中查看</small>':''}</div>
+ ${rows.map(r=>`<div class="rxRow" data-record="${r.j??''}"><div class="rxName">${labLocate(r.j,r.label)}${r.sub?`<small>${r.sub}</small>`:''}</div><div class="rxBars">${keys.map(([k,name,color])=>`<div><div class="rxTrack" style="--zero:${x(0)}%"><i ${r[k]<0?'data-negative':''} style="left:${Math.min(x(0),x(r[k]))}%;width:${Math.abs(x(0)-x(r[k]))}%;background:${color}"></i></div><b style="color:${color}" aria-label="${name} ${fmt(r[k])}">${fmt(r[k])}</b></div>`).join('')}</div></div>`).join('')}</div>`;
 }
 const rxP=['p','模型预测','var(--prediction)'],rxV=['v','实验实测','var(--observation)'],rxO=['base','对照占比','var(--previous)'];
 
@@ -2992,7 +3033,7 @@ function rankedReadout(rows,n,genes){
 function initRankings(el){
  const section=el.querySelector('.rankings');
  if(!section)return;
- const controls=section.querySelectorAll('button');
+ const controls=section.querySelectorAll('.rankSwitch button');
  controls.forEach(b=>b.onclick=()=>{
   if(b.getAttribute('aria-pressed')==='true')return;
   const rects=new Map();
@@ -3013,7 +3054,7 @@ function initRankings(el){
 }
 const rxLine=(s)=>labSelect('line','选择目标细胞系',atlasData.screen.lines,s.line);
 const rxSources=(linked)=>linked.map(pair=>ref(...pair)).join('　');
-const rxShared='数据来自公开研究。点阵和动画用来解释数据，不代表显微图像、形态变化或真实反应速度。操作只在本页完成。';
+const rxShared='动画只表示数据变化，不能反映真实形态和反应速度。';
 function rxBenchmarks(part){
  const d=atlasData.screen;
  let win=0,first=0,avg=0;
@@ -3053,7 +3094,7 @@ function rxScreen(s){
    panel+=labHint('不能只看猜中的一个',`25 个候选对实测的${labScore(r,' 点')} 将 60 种细胞轮流留出，模型在其中 ${bench.win} 种误差更小。按首选是否命中，模型为 ${bench.first}/60，平均值为 ${bench.avg}/60。`);
    csv=[['细胞系','用途','药物','原始实验浓度 nM','模型估计','其他细胞平均','实测生长读数'],...training.map(r=>[name,'输入',r.sub,labDose(r.dose),'','',r.v]),...r.map(v=>[name,'留出',v.label,labDose(v.dose),v.p,v.base,v.v])];
   }
-  panel+=labDetails('查看全部 25 种候选（按预测排序）',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])])));
+  panel+=labDetails('查看全部 25 种候选（按预测排序）',labTable(['药物','nM','预测','平均',...(answer?['实测']:[])],r.map(q=>[q.label,labDose(q.dose),labNum(q.p),labNum(q.base),...(answer?[labNum(q.v)]:[])]),r));
  }
  return {scene,panel,csv,controls:rxLine(s)+labChoice('part','候选批次',['A 组','B 组'],s.part)+labSelect('drug','选择加入的物质',split.hidden.map(j=>labDrug(d.agents[j])+' · '+labDose(d.dose[j])+' nM'),split.hidden.indexOf(selected)),
  given:'另外 59 种细胞的反应表，以及目标细胞对 25 种已测物质的反应。',hidden:name+' 对剩余 25 种的实测生长读数。',
@@ -3075,15 +3116,15 @@ function rxImmune(s){
   const pred=labImmune(d,t,s.k),r=answer?labAnswers(pred,d.delta[t]):pred;
   scene.rows=r;
   const first=answer&&labOrder(r,'v',true)[0],err=answer&&[...r].sort((x,y)=>Math.abs(y.p-y.v)-Math.abs(x.p-x.v))[0];
-  panel=answer?labStory(`实测升幅第一是 ${first.label}`,`预测前五有 <b>${labHits(r,5,false)} 个</b>进了实测前五。${first.label} 在预测里排第 ${r.indexOf(first)+1}。${first===r[0]?'方向和首位都对，还要看幅度。':'如果只测模型的第一名，就会漏掉它。'}`):
+  panel=answer?labStory(`实测升幅第一是 ${first.label}`,`预测前五名中，有 <b>${labHits(r,5,false)} 个</b>进入实测前五。${first.label} 在预测中排第 ${r.indexOf(first)+1} 名。${first===r[0]?'方向和首位都对，还要看幅度。':'如果只测模型的第一名，就会漏掉它。'}`):
     labStory(`模型把 ${r[0].label} 排在第一`,`它根据${names}的反应，推测${name}受刺激后的变化。这是预测升幅最大的五个基因，实测排第一的也会是它吗？`);
   panel+=answer?rankedReadout(r,5,true):rxAxes(r.slice(0,5),[rxP],v=>labSigned(v),'按预测升幅');
   if(answer){
    const refError=labMean(r.map(q=>Math.abs(q.v-labMean(d.delta.filter((_,i)=>i!==t).map(v=>v[q.j])))));
-   panel+=labHint('哪一个最意外？',`偏差最大的是 <b>${err.label}</b>，预测 ${labSigned(err.p)}，实测 ${labSigned(err.v)}。50 项的平均误差为 <b>${labNum(labError(r),2)}</b>，直接平均其余 5 类细胞的变化为 ${labNum(refError,2)}，全部猜不变为 ${labNum(labError(r,'base'),2)}。这次${labError(r)<refError?'按相似程度参考更准。':'直接平均至少一样准。'}`);
+   panel+=labHint('哪一个最意外？',`偏差最大的是 <b>${err.label}</b>，预测 ${labSigned(err.p)}，实测 ${labSigned(err.v)}。50 项的平均误差为 <b>${labNum(labError(r),2)}</b>，直接平均其余 5 类细胞的变化为 ${labNum(refError,2)}，全部猜不变为 ${labNum(labError(r,'base'),2)}。这次${labError(r)<refError?'按细胞相似程度加权，误差更小。':'直接取平均值的误差没有更大。'}`);
    csv=[['目标','基因','刺激前','预测变化','实测变化',...other.map(e=>cellCN[e.i]+' 参考变化')],...r.map(v=>[name,v.label,v.start,v.p,v.v,...other.map(e=>d.delta[e.i][v.j])])];
   }
-  panel+=labDetails('查看全部 50 个基因（按预测排序）',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])])));
+  panel+=labDetails('查看全部 50 个基因（按预测排序）',labTable(cols,r.map(v=>[v.label,labNum(v.start,3),labSigned(v.p),...(answer?[labSigned(v.v)]:[])]),r));
  }
  return {scene,panel,csv,controls:labSelect('line','选择免疫细胞',cellCN,t)+labChoice('k','参考几类相似的细胞？',['最近 1 类','最近 3 类','全部 5 类'],s.k,[1,3,5]),
  given:`8 位供者，6 类细胞。${name}刺激前的读数，以及参考细胞前后的变化。`,hidden:name+' 刺激后的基因读数，刺激为干扰素 β。',
@@ -3156,7 +3197,7 @@ function openLab(i,arrival){
  const info=gem?['哪一种物质能让表面标记增多？','重看 CellGemma 筛选记录，核对五个候选的表面蛋白实验。','CellGemma 复盘']:labTitle[i];
  const r=gem?rxGoogle(s):[rxScreen,rxImmune,rxFish,rxCompare][i](s);
  const last=s.stage===2;
- const caption=i===1&&s.stage?'用其他 '+s.k+' 类免疫细胞预测反应，再与 8 位供者的实验均值对照。图中展示的是 RNA 表达变化。':info[1];
+ const caption=i===1&&s.stage?'教学模型参考其他免疫细胞的反应，预测 RNA 变化，再与 8 位供者的实测均值对照。':info[1];
  el.className='wrap simRoom '+useType(u);
  const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
  el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${caption}</p></div>${i===0?modeSwitch:''}</header>
@@ -3168,12 +3209,12 @@ function openLab(i,arrival){
  </section>
  <aside class="rxSide">
  <details class="rxBoundary" ${(s.showNotes??matchMedia('(min-width:841px)').matches)?'open':''}>
- <summary>哪些数据参与了预测？</summary><div class="rxKnown"><b>${sym('data')} 给模型看</b><p>${r.given}</p></div>
- <div class="rxKnown blind"><b>${sym(last?'done':'lock')} ${last?'已揭晓':'先藏起来'}</b><p>${r.hidden}</p></div>
+ <summary>哪些数据参与了预测？</summary><div class="rxKnown"><b>模型输入</b><p>${r.given}</p></div>
+ <div class="rxKnown blind"><b>${last?'用于验证':'暂不参与预测'}</b><p>${r.hidden}</p></div>
  <p class="rxTip">${r.note}</p></details>
- <div class="rxSource"><h3>数据来源与计算方式</h3><p>${rxSources(r.refs)}</p>${labDetails('这些结果是怎么算出来的？','<p>'+r.method+'</p>')}<small>${rxShared}${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
+ ${last?`<p class="rxTry"><b>换个条件</b>${r.try}</p>`:''}
+ <div class="rxSource"><h3>数据来源</h3><p>${rxSources(r.refs)}</p>${labDetails('计算方法与限制','<p>'+r.method+'</p>')}<small>${rxShared}${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
  </aside></div>
- ${last?`<div class="rxMore"><b>再试一次</b><p>${r.try}</p></div>`:''}
  <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
  initRankings(el);
  function rerender(focus,scroll=false,impact){
@@ -3233,7 +3274,10 @@ function openLab(i,arrival){
   $('rxCsv').onclick=()=>labCSVFile(i,r,s);
   $('vxRetry').onclick=()=>advance(0);
  }else $('rxNext').onclick=()=>advance(s.stage+1);
- connectViewer(r,s,advance,change,arrival);
+ const choose=connectViewer(r,s,advance,change,arrival);
+ connectReadoutRows(gem?id=>{
+  if(id!==s.choice)change(id,'#rxPanel');
+ }:choose);
 }
 
 /* The homepage is a directory. Its motion only illustrates each question,
@@ -3247,13 +3291,13 @@ function setupStudio(){
  // Confine the moving reflection to the handled surface.
  document.addEventListener('pointermove',e=>{
   if(frozen||e.pointerType!=='mouse')return;
-  const target=e.target.closest?.('.modes,.vxDrag,.vxPicks');
+  const target=e.target.closest?.('.vxDrag,.vxPicks');
   if(!target)return;
   const b=target.getBoundingClientRect();
   const x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));
   target.style.setProperty('--shine',Math.round(100*x)+'%');
  },{passive:true});
- const labels=['细胞示意　·　拖动旋转','初筛示意　·　从 25 种里选 3 种','反应示意　·　50 个基因','分支示意　·　两条发育路径','实验示意　·　9 组搭配'];
+ const labels=['拖动细胞可旋转','筛选候选物','观察基因变化','比较发育分支','比较浓度搭配'];
  const buttons=[...document.querySelectorAll('.moreLinks button')];
  buttons.forEach(b=>b.onclick=()=>{
   const show=b.getAttribute('aria-expanded')!=='true';
@@ -3982,6 +4026,17 @@ function signalControls(m,n,key){
  return inspectShortcuts(m,n,key);
 }
 const usesComparison=(m,n)=>n===2||(n===1&&m.kind==='effect');
+function specimenLabel(m,n,key,control=false){
+ const {ko,effect,combo,tip,legend}=visualConfig(m,n);
+ if(control)return ko?m.line+'，正常组，各类细胞的占比':m.line+'，未处理对照，生长读数 100';
+ if(n&&(m.kind==='screen'||combo)){
+  const r=displayMetric(m,1,key);
+  const name=combo?m.label+'，'+axisLabel(m,key):labDrug(r.label)+'，'+labDose(r.dose)+' nM';
+  return m.line+'，'+name+'，预测生长读数 '+labNum(r.p)+'。'+legend;
+ }
+ const measure=ko?'分支方向来自论文预测':effect?'基因表达读数':m.kind==='gem'?'原研究记录':'生长读数';
+ return m.line+'，'+m.label+'，'+measure+'。'+(n?legend:tip);
+}
 function createViewer(r,s){
  if(usesComparison(r.scene,s.stage))return comparisonBoard(r.scene,s);
  const m=r.scene,n=s.stage,key=m.key;
@@ -3989,13 +4044,13 @@ function createViewer(r,s){
  const readout=ko?'分支方向来自论文预测':effect?'基因表达读数':m.kind==='gem'?'原研究记录':'生长读数';
  return `<div class="vxBoard" id="rxPanel" role="region" aria-label="细胞互动模拟" data-phase="${n}" data-kind="${m.kind}" tabindex="-1">
    <div class="vxScope" id="vxScope">
-    <div class="vxHead"><span class="vxState"><i></i>${m.line}<em>${label}</em></span><div class="vxTools">
+    <div class="vxHead"><span class="vxState">${m.line}<em>${label}</em></span><div class="vxTools">
      ${n&&!ko&&m.kind!=='gem'?'<button type="button" id="vxPeek" aria-pressed="false">看对照</button>':''}
      ${n?`<button type="button" id="vxReplay" aria-label="重播本步示意" title="重播本步示意">${viewIcon('replay')}</button>`:''}
      <button type="button" id="vxPause" aria-label="暂停动效" title="暂停动效">${sym('pause')}</button>
     </div></div>
     <div class="vxStage">
-     <canvas id="vxCanvas" width="720" height="400" role="img" aria-label="${m.line}，${m.label}，${readout}。${n?legend:tip}"></canvas>
+     <canvas id="vxCanvas" width="720" height="400" role="img" aria-label="${specimenLabel(m,n,key)}"></canvas>
      <div id="vxAnnotation" class="vxAnnotation" aria-hidden="true"></div>
      <div id="vxGhost" aria-hidden="true" hidden></div>
     </div>
@@ -4006,10 +4061,10 @@ function createViewer(r,s){
     <div class="rxProgress" aria-label="实验进度"><span class="phaseLine" aria-hidden="true"></span>${['设置','预测','实测'].map((txt,j)=>`<button data-stage="${j}" ${n===j?'aria-current="step"':''} ${j>n+1?'disabled':''} ${j<n?'class="past"':''}><i>${j<n?sym('done'):j+1}</i> ${txt}</button>`).join('')}</div>
     <div class="vxInputs">
      <div class="rxCap"><h2>${n?'观察预测':'实验条件'}</h2>
-      <button id="rxReset">${sym('reset')} 重置</button></div>
+      <button id="rxReset">${sym('reset')} 恢复默认</button></div>
      ${n?`<div id="vxData" aria-live="polite">${dataLens(m,key)}</div>`:`<div class="rxOptions">${r.controls}${combo?pairChooser(m):''}</div>`}
     </div>
-    <div class="rxActions" role="group" aria-label="实验操作">${n?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
+    <div class="rxActions" role="group" aria-label="实验操作">${n?`<button class="rxBack" id="rxBack">${sym('left')} 调整条件</button>`:''}
     <button id="rxNext" class="btn">${n?viewIcon('eye'):viewIcon(ko?'dna':'drop')} ${n?'揭晓实测':action} ${sym('right')}</button></div>
    </div>
   </div>
@@ -4037,6 +4092,19 @@ function bindMotion(graphics){
  if(replay)replay.onclick=()=>graphics.replay();
  return ()=>watch.disconnect();
 }
+// Keep the chart and table on the same selection as the canvas, even after sorting.
+function connectReadoutRows(choose){
+ const results=$('rxEvidence').querySelector('.rxResult');
+ if(!results.querySelector('[data-locate]'))return;
+ results.addEventListener('click',e=>{
+  const row=e.target.closest('.rxRow, .rxDelta>div, tbody tr');
+  const link=row?.querySelector('[data-locate]');
+  if(!link)return;
+  choose(Number(link.dataset.locate),'readout');
+  ($('vxInspect')||$('rxPanel')).focus({preventScroll:true});
+  $('rxPanel').scrollIntoView({block:'start',behavior:document.body.hasAttribute('data-frozen')?'instant':'smooth'});
+ });
+}
 function connectViewer(r,s,advance,change,impact){
  if(usesComparison(r.scene,s.stage))return bindComparison(r.scene,s,change,impact);
  const m=r.scene,n=s.stage,{effect,ko,combo}=visualConfig(m,n);
@@ -4060,6 +4128,8 @@ function connectViewer(r,s,advance,change,impact){
   }else toggle.textContent=on?'返回结果':'看对照';
   if(on)tip.textContent=ko?'各类细胞在正常胚胎中的占比':'未处理对照的生长读数为 100';
   else tip.innerHTML=caption;
+  toggle.setAttribute('aria-pressed',String(on));
+  canvas.setAttribute('aria-label',specimenLabel(m,n,key,on));
   graphics.control(on);
  }
  if(toggle)toggle.onclick=()=>showControl(!peek);
@@ -4076,6 +4146,7 @@ function connectViewer(r,s,advance,change,impact){
   m.key=key;
   const answer=$('vxData');
   answer.innerHTML=dataLens(m,key);
+  canvas.setAttribute('aria-label',specimenLabel(m,n,key));
   if(source==='select')$('vxInspect').focus({preventScroll:true});
   foot.querySelectorAll('[data-view-key]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.viewKey===id)));
   graphics.inspect(key);
@@ -4138,9 +4209,10 @@ function connectViewer(r,s,advance,change,impact){
   }
  }
  disposeScene=()=>{motion();graphics.destroy()};
+ return choose;
 }
 
-/* Only revealed rows enter this view. Thresholds describe the display,
+/* Hidden measurements never enter the prediction view. Thresholds describe the display,
    not a hypothesis test. A sign disagreement can involve tiny changes. */
 const comparisonCuts=[.25,.5,1,2];
 const comparisonKinds=[
@@ -4246,7 +4318,7 @@ function cpSummary(m,key,state){
 }
 function cpFilters(revealed,cut){
  return `<div class="cpFilters">
-  <div class="cpFilterGroups" role="group" aria-label="筛选基因">
+  <div class="cpFilterGroups" role="group" aria-label="按${revealed?'实测':'预测'}变化筛选基因">
    <span class="cpBasis">${revealed?'按实测':'按预测'}</span>
    ${comparisonKinds.slice(0,revealed?6:4).map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('')}
   </div>
@@ -4264,22 +4336,22 @@ function comparisonBoard(m,s){
  const {effect,ko,combo,gem}=visualConfig(m,2);
  const revealed=s.stage===2;
  const names=[effect?'干预前':ko?'正常组':gem?'处理前':'未处理对照','模型预测','实验实测'];
- const legend=effect?'点选基因可同步定位。干预后 ▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
+ const legend=effect?'点选基因，三栏同步。▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
   ko?'三行依次展示不同的细胞群。占比以全部细胞为分母。':
   gem?'示意仅区分 RNA 和表面蛋白。原表没有列出对照组的绝对读数。':
   '外圈显示生长读数。100 表示与对照相当，0 表示没有净增长。';
  const label=effect?m.label+' · 参考 '+s.k+' 类细胞':ko?'关闭 '+m.label:combo||gem?m.label:'单药干预';
  return `<div id="rxPanel" class="cpBoard" data-phase="${s.stage}" data-kind="${m.kind}" role="region" aria-label="三组同步对照" tabindex="-1">
   <div class="cpBar">
-   <div class="vxState"><i></i>${m.line}<em>${label}</em></div>
+   <div class="vxState">${m.line}<em>${label}</em></div>
    <div class="vxTools">
-    <button id="rxReset" title="重置实验" aria-label="重置实验">${sym('reset')}<span>重置</span></button>
-    <button id="vxReplay" aria-label="重播三组对比" title="重播三组对比">${viewIcon('replay')}<span>重播</span></button>
+    <button id="rxReset" title="恢复默认条件" aria-label="恢复默认条件">${sym('reset')}<span>恢复默认</span></button>
+    <button id="vxReplay" aria-label="${revealed?'重播三组对比':'重播预测'}" title="${revealed?'重播三组对比':'重播预测'}">${viewIcon('replay')}<span>重播</span></button>
     <button id="vxPause" aria-label="暂停动效" title="暂停动效">${sym('pause')}</button>
    </div>
   </div>
   <div class="cpStage" id="vxScope">
-   ${names.map((name,i)=>!revealed&&i===2?`<section class="cpColumn cpHidden" aria-labelledby="cpHeading2"><h2 id="cpHeading2">实验实测</h2><div class="cpImage"><button id="cpUnmask" aria-label="揭晓干预后的实验结果">${sym('lock')}<span>点击揭晓</span></button></div><div class="cpReadout"><span>结果已隐藏</span></div></section>`:`<section class="cpColumn" aria-labelledby="cpHeading${i}">
+   ${names.map((name,i)=>!revealed&&i===2?`<section class="cpColumn cpHidden" aria-labelledby="cpHeading2"><h2 id="cpHeading2">实验实测</h2><div class="cpImage"><button id="rxNext" type="button" aria-label="揭晓实测"><span id="cpUnmask">${sym('lock')}<span>揭晓实测</span></span></button></div><div class="cpReadout" aria-hidden="true"></div></section>`:`<section class="cpColumn" aria-labelledby="cpHeading${i}">
     <h2 id="cpHeading${i}">${name}</h2>
     <div class="cpImage"><canvas id="${['cpStart','vxCanvas','cpMeasured'][i]}" data-channel="${i}" role="img" ${effect?'tabindex="0"':''} aria-label="${name}"></canvas></div>
     <div class="cpReadout" id="cpScore${i}"></div>
@@ -4290,11 +4362,11 @@ function comparisonBoard(m,s){
    ${m.rows?`<div class="cpPick">${cpSelect(m)}${effect?'<div id="cpNames" role="group" aria-label="点选基因联动三组"></div>':inspectShortcuts(m,2,m.key)}</div>`:''}
    <div class="cpDecision">
     <p id="cpText" aria-live="polite" aria-atomic="true"></p>
-    <div class="rxActions"><button class="rxBack" id="rxBack">${sym('left')} 上一步</button>${revealed?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 换个条件</button>`:`<button class="btn" id="rxNext">${viewIcon('eye')} 揭晓实测 ${sym('right')}</button>`}</div>
+    <div class="rxActions"><button class="rxBack" id="rxBack">${sym('left')} ${revealed?'只看预测':'调整条件'}</button>${revealed?`<button class="btn" id="vxRetry">${viewIcon('adjust')} 调整条件</button>`:''}</div>
    </div>
   </div>
  </div>
- <div class="vxCaption cpCaption"><div>${legend}${effect?' <span>箭头旁是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
+ <div class="vxCaption cpCaption"><div>${effect?`<span class="cpBasisHint">按${revealed?'实测':'预测'}变化分组。</span>`:''}${legend}${effect?' <span>箭头旁的数字是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
  ${effect&&revealed?`<details class="cpHow"><summary>如何判断上调、下调和漏判？</summary>
  <p>这 50 个基因来自同一组公开数据。模型参考其他免疫细胞的反应来预测目标细胞，实验列展示 8 位供者的平均结果。点位只用于对齐基因，动画不反映实际位置或反应速度。</p>
  <p>实测变化的绝对值达到所选门槛时，正数算上调，负数算下调，其余归为小变化。大数字是表达读数，预测值由起始读数加上预测变化得到。门槛按未取整的变化量判断，显示值有四舍五入。</p>
@@ -4305,6 +4377,9 @@ function cpGeneKeys(m,group,info,expanded){
  const list=info.groups[group],all=group==='all';
  const picks=all?[info.groups.up[0],info.groups.down[0],...info.groups.miss.slice(0,2),info.groups.flip[0],...list]:list;
  const chosen=[...new Set(picks.filter(Boolean))].slice(0,5);
+ // A pick from the full table, canvas or keyboard stays visible when collapsed.
+ const active=list.find(r=>r.j===m.key);
+ if(active&&!chosen.includes(active))chosen[chosen.length-1]=active;
  const shown=expanded?list:chosen;
  const buttons=shown.map(r=>{
   const {type,miss,flip}=info.marks.get(r.j);
@@ -4320,7 +4395,6 @@ function bindComparison(m,s,change,arrival){
  let key=m.key,focus=key,group='all',expanded=false;
  const revealed=s.stage===2;
  let info=effect?geneComparison(m.rows,s.cut??1,revealed):null;
- if(!revealed)$('cpUnmask').onclick=()=>$('rxNext').click();
  const plot=comparisonPlot(board,m,preview,choose,step,effect&&arrival?.reveal);
  const motion=bindMotion(plot);
  function filterControls(){
@@ -4365,8 +4439,10 @@ function bindComparison(m,s,change,arrival){
   }
   const animate=key!==id;
   key=m.key=id;
-  if(effect)s.gene=id;
-  else if(!combo)s.drug=id;
+  if(effect){
+   s.gene=id;
+   if(!expanded&&!$('cpNames').querySelector('[data-view-key="'+id+'"]'))filterControls();
+  }else if(!combo)s.drug=id;
   show(id,animate);
   if(source==='quick'&&board.querySelector('.cpStage').getBoundingClientRect().top<document.querySelector('.bar').offsetHeight){
    board.scrollIntoView({block:'start',behavior:document.body.hasAttribute('data-frozen')?'instant':'smooth'});
@@ -4407,6 +4483,7 @@ function bindComparison(m,s,change,arrival){
  if($('vxInspect'))$('vxInspect').onchange=e=>choose(+e.target.value,'select');
  show(key);
  disposeScene=()=>{motion();plot.destroy()};
+ return choose;
 }
 
 /* The sites are stable graphical addresses, never measured intracellular

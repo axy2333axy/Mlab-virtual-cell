@@ -27,7 +27,7 @@ const examples2026=()=>[
 ];
 const kgnProof='一项 KGN 研究发现，8-PN 使合成雌激素相关基因的 RNA 增多，相关酶活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。';
 const labPrompts=['加一种物质，看细胞生长','加入干扰素 β，看基因变化','关闭一个基因，看发育去向','混合两种物质，比较九组搭配'];
-const casePrompts=['上千种物质，先试哪几种？','还会有哪些意外变化？','哪个基因可能改变细胞的去向？','两种物质怎么搭配效果更强？'];
+const casePrompts=['上千种物质，先试哪几种？','还有哪些基因会变化？','哪个基因影响细胞发育？','两种物质怎么搭配？'];
 function setStudyPath(mode){
  const lab=mode==='lab',grid=$('useGrid');
  grid.dataset.path=mode;
@@ -43,7 +43,6 @@ function setStudyPath(mode){
 }
 function useHome(){
  $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="studyRow" data-idx="${i}">
-  <span class="serial">${no(i+1)}</span>
   <h2>${u.name}</h2>
   <span class="taskLabel" aria-hidden="true"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></span>
   <span class="arrow">${sym('right')}</span></a>`).join('');
@@ -54,7 +53,7 @@ function useHome(){
   history.replaceState(null,'',b.hash);
  }));
  setStudyPath('case');
- $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>不同任务的可靠程度不同。以下为 2026 年 12 月的教学归纳。</p></div></div>
+ $('uState').innerHTML=`<div class="cap"><div><h2>现在能做到哪一步？</h2><p>截至 2026 年 12 月</p></div></div>
  <div class="uBorders">${limits.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
  <div class="uQAs">${examples2026().map(([h,t])=>`<details><summary>${h}</summary><p>${t}</p></details>`).join('')}</div>`;
 }
@@ -62,7 +61,7 @@ function highlight(s){
  return s.replace(/1.5 万种药物|同一种刺激|232 个基因|617 组搭配|相对增加约 39%/g,t=>'<strong>'+t+'</strong>');
 }
 function caseEvidence(u){
- return [['已有的观察',u.prior],['模型的预测',u.model],['实测与核对',u.observed]];
+ return [['实验起点',u.prior],['模型预测',u.model],['实验验证',u.observed]];
 }
 function caseSteps(u){
  return `<ol class="uSteps">${u.steps.map(([h,s],i)=>`<li><i>${i+1}</i><div><b>${h}</b><p>${s}</p></div></li>`).join('')}</ol>`;
@@ -82,7 +81,7 @@ function updateChapters(view,hash){
  const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
  const u=uses[i];
  if(!nav.childElementCount){
-  nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><b>${no(j+1)}</b><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
+  nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
  }
  nav.querySelectorAll('a').forEach((link,j)=>{
   link.href=lab?(hash==='simulate/cellgemma'&&j===0?primaryLab(uses[j]):labURL(uses[j])):useURL(uses[j]);
@@ -91,16 +90,21 @@ function updateChapters(view,hash){
  });
  nav.style.setProperty('--index',i);
  jump.href=lab?useURL(u):primaryLab(u);
- jump.innerHTML=(lab?sym('book')+'研究案例':sym('flask')+'动手模拟');
+ jump.classList.toggle('caseStart',!lab);
+ jump.innerHTML=lab?sym('book')+'研究案例':'动手模拟 '+sym('right');
+ jump.title=lab?'阅读研究案例':['核对五种候选物的实验结果','预测 50 个基因的反应','模拟基因失去作用','比较九种搭配'][i];
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
  el.className='wrap '+useType(u);
  el.innerHTML=`
- <header class="uHeadline"><div><div class="uLabel">${u.when}<i>·</i>${u.level}</div><h1>${u.question}</h1><p>${u.answer}</p><a href="${primaryLab(u)}" class="caseStart">${sym("flask")} ${["核对 Google 送检的五个候选","预测 50 个基因的反应","模拟基因失去作用","比较九种搭配"][i]} ${sym("right")}</a></div></header>
- <article class="uStory"><div class="uStoryHead"><div><div class="uLabel">真实研究　/　${u.system}</div><h2>${u.example}</h2></div><span>${u.tool}</span></div>
- <div class="uTriplet">${caseEvidence(u).map(([h,p],j)=>`<section><h3>${sym(['data','idea','test'][j])}${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
- <div class="uTake">${u.lesson}</div><div class="uCite">原文　${ref(u.url,u.source)}</div></article>
+ <header class="uHeadline"><div><h1>${u.question}</h1><p>${u.answer}</p></div></header>
+ <article class="uStory">
+  <div class="uStoryHead"><h2>${u.example}</h2><p>${u.system}<span>${u.tool}</span></p></div>
+  <div class="uTriplet">${caseEvidence(u).map(([h,p])=>`<section><h3>${h}</h3><p>${highlight(p)}</p></section>`).join('')}</div>
+  <p class="uTake"><b>${u.level}</b>${u.lesson}</p>
+  <div class="uCite">${ref(u.url,u.source)}</div>
+ </article>
  <div class="caseNotes">
   <details><summary>实验步骤与所需数据</summary>
    <div class="uPair"><section><h2>具体怎么做？</h2>${caseSteps(u)}</section><section><h2>需要哪些数据？</h2>${caseData(u)}</section></div>
@@ -110,14 +114,13 @@ function showUse(i){
    ${i===1?`<aside><b>真实的 KGN 反例</b><p>${kgnProof} ${ref(...showRefs.kgn)}</p></aside>`:''}</section>
   </details>
  </div>
- <section class="uCheck"><div class="uLabel">试着判断</div><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
- <section class="uSay" hidden>${sym("idea")}<p>${u.say}</p></section>
- <div class="uBottom"><a class="uLink" href="#uses">${sym('left')} 返回四种用途</a><a class="btn" href="${n?useURL(n):'#seminar'}">${n?'下一种 · '+n.name:'组会回顾四种用途'} ${sym('right')}</a></div>`;
+ <section class="uCheck"><h2>${u.check}</h2><div id="uChoices">${u.choices.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('')}</div><p role="status" id="uFeedback"></p></section>
+
+ <div class="uBottom"><a class="uLink" href="#uses">${sym('left')} 返回四种用途</a><a class="uLink" href="${n?useURL(n):'#seminar'}">${n?n.name:'回顾四种用途'} ${sym('right')}</a></div>`;
  const buttons=el.querySelectorAll('#uChoices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   buttons.forEach((c,k)=>{c.setAttribute('aria-pressed',String(j===k));c.className=j!==k?'':k===u.correct?'uYes':'uNo'});
-  $('uFeedback').innerHTML=`<b>${j===u.correct?'选对了。':'再想一下。'}</b>${u.reason}`;
-  el.querySelector('.uSay').hidden=false;
+  $('uFeedback').innerHTML=`<b>${j===u.correct?'正确。':'还不能这样判断。'}</b>${u.reason}`;
  });
 }
 function talkRows(linked=true){

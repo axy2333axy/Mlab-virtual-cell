@@ -35,7 +35,8 @@
  .bar:has(.uNav:not([hidden])){box-shadow:0 1px #12141e14}
  .navline:has(.uNav:not([hidden])) .barend{gap:23px}
  .navline:has(.uNav:not([hidden])) .brand span{display:none}
- .crossLink{font-weight:560;color:var(--blue)}
+ .barend .crossLink{font-weight:560;color:var(--ink);box-shadow:none;margin:0}
+ .barend .crossLink:hover{color:var(--blue);box-shadow:none}
  .barend .crossLink .ic{width:18px;height:18px}
  #caseView .uHeadline,#simulate .rxHeader{margin:clamp(27px,4.8vh,57px) 0 clamp(23px,3.4vh,36px)}
  #caseView .uHeadline h1,#simulate .rxHeader h1{font-size:clamp(1.75rem,2.67vw,2.48rem);margin:7px 0 10px;letter-spacing:-.012em;line-height:1.39}
@@ -53,18 +54,16 @@
  .sceneIntro h1 span{font-weight:540;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif}
  .sceneIntro p{font-size:clamp(1rem,1.22vw,1.13rem);color:#5d6169;margin-top:14px;line-height:1.7;letter-spacing:.012em;pointer-events:auto}
  .directory{grid-area:2/1/3/2;position:relative;z-index:1;margin-top:clamp(35px,5vh,64px)}
- .modes{display:inline-flex;gap:5px;align-items:center;position:relative;isolation:isolate;padding:4px;border-radius:28px;background:#ecedee}
- .modes i{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 6.5px);border-radius:24px;background:#1b1d21;transition:transform .44s var(--spring);z-index:-1}
- .modes:has([data-path=lab][aria-current]) i{transform:translateX(calc(100% + 5px))}
- .modes a{padding:8px 21px;font-size:.91rem;white-space:nowrap;font-weight:550;color:#545861;border-radius:24px;transition:color .29s,transform .32s var(--spring);line-height:1.55}
- .modes a:hover{color:#111}
- .modes a[aria-current]{color:white}
- .modes a:active{transform:scale(.94)}
- #useGrid{margin-top:18px}
- .studyRow{position:relative;border-bottom:1px solid var(--line);min-height:clamp(72px,8.6vh,89px);display:grid;align-items:center;grid-template-columns:40px minmax(126px,29%) 1fr 31px;gap:4px;color:var(--ink);transition:color .28s;padding:14px 0}
+ .modes{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:28px;position:relative;align-items:center}
+ .modes i{position:absolute;left:0;bottom:-1px;width:calc(50% - 14px);height:2px;background:var(--ink);transition:transform .28s var(--ease)}
+ .modes:has([data-path=lab][aria-current]) i{transform:translateX(calc(100% + 28px))}
+ .modes a{padding:10px 0;font-size:1rem;white-space:nowrap;font-weight:560;color:#606572;transition:color .2s;line-height:1.55}
+ .modes a:hover{color:var(--blue)}
+ .modes a[aria-current]{color:var(--ink);font-weight:625}
+ #useGrid{border-top:1px solid var(--line)}
+ .studyRow{position:relative;border-bottom:1px solid var(--line);min-height:clamp(72px,8.6vh,89px);display:grid;align-items:center;grid-template-columns:minmax(143px,34%) 1fr 31px;gap:4px;color:var(--ink);transition:color .28s;padding:14px 0}
  .studyRow:last-child{border-color:transparent}
  .studyRow:before{content:"";height:1px;position:absolute;inset:auto 0 -1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .46s var(--ease)}
- .serial{font:400 .84rem/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.025em;color:#787b85}
  .studyRow h2{font-size:clamp(1.15rem,1.46vw,1.36rem);line-height:1.45;font-weight:610;letter-spacing:.005em;white-space:nowrap;transition:transform .37s var(--ease)}
  .taskLabel{display:grid;position:relative;align-items:center;min-width:0;color:#646870;font-size:clamp(.875rem,1.01vw,.96rem);line-height:1.55;transition:color .25s}
  .taskLabel span{grid-area:1/1;transition:opacity .28s,transform .39s var(--ease);transition-delay:calc(var(--seq,0)*35ms)}
@@ -74,12 +73,11 @@
  .arrow{justify-self:end;display:grid;place-items:center;color:#25282e;transition:color .3s,transform .42s var(--spring)}
  .arrow .ic{width:22px;height:22px;stroke-width:1.5}
  .studyRow:active .arrow{transform:scale(.89)}
- .studyRow:is(:hover,:focus-visible),.studyRow:is(:hover,:focus-visible) :is(.serial,.arrow){color:var(--blue)}
+ .studyRow:is(:hover,:focus-visible),.studyRow:is(:hover,:focus-visible) .arrow{color:var(--blue)}
  .studyRow:is(:hover,:focus-visible) .taskLabel{color:#303444}
  .studyRow:is(:hover,:focus-visible):before{transform-origin:left;transform:scaleX(1)}
  @media(hover:hover){
-  .studyRow:hover h2{transform:translateX(4px)}
-  .studyRow:hover .arrow{transform:translateX(3px) rotate(-39deg)}
+  .studyRow:hover .arrow{transform:translateX(3px)}
  }
  .kinetic{grid-area:1/2/3/3;position:relative;margin:-7% -6% -4% -2%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;isolation:isolate}
  #particleField{display:block;width:100%;max-width:100%;height:100%;position:absolute;inset:-3% 0 0;cursor:grab;touch-action:pan-y;border-radius:47%;user-select:none;-webkit-user-select:none}
@@ -96,7 +94,7 @@
  #motionToggle:active{transform:scale(.92)}
  .lower{border-top:1px solid var(--line);scroll-margin-top:calc(var(--barH) + 6px)}
  .moreLinks{display:flex;align-items:center;gap:55px;min-height:92px}
- .moreLinks button{display:inline-flex;justify-content:space-between;align-items:center;padding:11px 0;gap:11px;font-weight:540;font-size:.94rem;color:#484b54}
+ .moreLinks button{width:100%;align-self:stretch;display:inline-flex;justify-content:space-between;align-items:center;padding:11px 0;gap:11px;font-weight:540;font-size:.94rem;color:#484b54}
  .moreLinks .ic{width:17px;height:17px;transition:transform .35s var(--spring)}
  .moreLinks button:is(:hover,[aria-expanded=true]){color:var(--blue)}
  .moreLinks button[aria-expanded=true] .ic{transform:rotate(45deg)}
@@ -124,7 +122,7 @@
 @media screen and (max-width:1200px){
  .printUses .wrap,.navline.wrap{width:91%}
  .scene{grid-template-columns:minmax(0,53fr) minmax(0,47fr);column-gap:1.5%}
- .studyRow{grid-template-columns:31px minmax(120px,28%) 1fr 26px}
+ .studyRow{grid-template-columns:minmax(137px,33%) 1fr 26px}
  .sceneIntro h1{font-size:4.8vw}
  .studyRow h2{font-size:1.16rem}
  .kinetic{margin:-3% -5% 0 0}
@@ -135,7 +133,6 @@
  .scene{padding:30px 0 40px;min-height:max(520px,calc(100svh - 154px))}
  .sceneIntro h1{font-size:clamp(40px,4.15vw,58px)}
  .directory{margin-top:34px}
- #useGrid{margin-top:12px}
  .studyRow{min-height:clamp(63px,9.25vh,75px)}
  .moreLinks{min-height:78px}
 }
@@ -145,7 +142,6 @@
  .navline:has(.uNav:not([hidden])){gap:12px}
  .navline:has(.uNav:not([hidden])) .barend{gap:18px}
  .navline:has(.uNav:not([hidden])) .barend a{font-size:.86rem}
- .uNav b{display:none}
 }
 @media screen and (max-width:960px){
  #simulate .rxHeader{gap:14px}
@@ -161,12 +157,10 @@
  .sceneIntro h1{font-size:4.85vw}
  .sceneIntro p{font-size:.9rem}
  .scene{column-gap:2%;min-height:clamp(580px,calc(100svh - var(--barH) - 100px),735px)}
- .studyRow{grid-template-columns:26px 111px 1fr 20px;gap:2px;min-height:76px}
+ .studyRow{grid-template-columns:minmax(115px,33%) 1fr 20px;gap:2px;min-height:76px}
  .studyRow h2{font-size:1.06rem}
- .serial{font-size:.75rem}
  .taskLabel{font-size:.82rem}
  .arrow .ic{width:19px}
- .modes a{padding:7px 19px}
  .kinetic figcaption{bottom:8%}
  .uBorders{gap:22px}
 }
@@ -203,13 +197,10 @@
  #motionToggle{width:30px;height:30px}
  .directory{margin-top:13px}
  .directory{order:3}
- .studyRow{grid-template-columns:33px minmax(122px,30%) 1fr 25px;gap:4px;min-height:70px}
+ .studyRow{grid-template-columns:minmax(126px,32%) 1fr 25px;gap:4px;min-height:70px}
  .studyRow h2{font-size:1.16rem}
  .taskLabel{font-size:.895rem}
- #useGrid{margin-top:10px}
- .modes{padding:3px}
- .modes i{top:3px;bottom:3px;left:3px;width:calc(50% - 5.5px)}
- .modes a{padding:7px 17px;font-size:.85rem}
+ .modes a{font-size:.93rem;padding-block:11px}
  .moreLinks{min-height:72px;gap:27px}
  .moreLinks button{font-size:.87rem;gap:7px}
  .moreLinks .ic{width:16px}
@@ -230,11 +221,10 @@
  .sceneIntro h1{font-size:clamp(1.85rem,8.55vw,2.6rem)}
  .sceneIntro p{font-size:clamp(.795rem,3.44vw,.92rem)}
  .kinetic{height:clamp(190px,28.5svh,259px)}
- .studyRow{grid-template-columns:29px 1fr 30px;grid-template-rows:auto auto;gap:2px;padding:12px 0;min-height:73px}
- .serial{grid-row:1;grid-column:1;align-self:center}
- .studyRow h2{grid-column:2;grid-row:1;font-size:1.07rem}
- .arrow{grid-row:1/-1;grid-column:3}
- .taskLabel{grid-row:2;grid-column:2;font-size:.825rem}
+ .studyRow{grid-template-columns:1fr 30px;grid-template-rows:auto auto;gap:2px;padding:12px 0;min-height:73px}
+ .studyRow h2{grid-column:1;grid-row:1;font-size:1.07rem}
+ .arrow{grid-row:1/-1;grid-column:2}
+ .taskLabel{grid-row:2;grid-column:1;font-size:.825rem}
  .arrow .ic{width:21px}
  .moreLinks{justify-content:space-between;gap:7px}
  .moreLinks button{font-size:.845rem}
@@ -257,20 +247,12 @@
 }
 
 @media screen{
- .caseNotes{margin-block:23px}
  .caseNotes details{border-bottom:1px solid var(--line);border-top:none}
- .caseNotes summary{gap:13px;font-size:1.04rem;padding:19px 3px}
- .caseNotes .uPair{margin:2px 0 21px}
- .caseNotes .uPair section,.caseNotes .uKgn{margin:0;padding:18px 22px 21px;background:#f2f3f5;border:none}
- .caseNotes .uKgn{margin-bottom:21px}
- .caseNotes .uSteps i{background:#fff;color:var(--ink)}
+ .caseNotes summary{gap:13px;font-size:1.04rem}
  .caseNotes .uData>div{border-color:#d9dade}
  #caseView .caseNotes h2{font-size:1.105rem}
  .caseNotes .uKgn .uLabel{color:var(--muted)}
- .printUses .uSay:not([hidden]),#uFeedback:not(:empty){animation:reveal .34s var(--ease) both}
- .uSay{margin-top:-8px;border:0;background:none}
- .printUses .uCheck{padding-block:22px}
- .printUses .uCheck .uLabel{display:none}
+ #uFeedback:not(:empty){animation:reveal .25s var(--ease) both}
  .printUses .uCheck h2{margin-top:0}
  .uCheck #uChoices button{font-size:.95rem;line-height:1.6}
  .caseNotes .uPair p,.caseNotes .uKgn p{margin-bottom:0}
@@ -309,14 +291,9 @@
  }
 }
 @media screen and (max-width:760px){
- .caseNotes{margin:14px 0}
- .caseNotes summary{font-size:.94rem;padding:15px 0}
- .caseNotes .uPair section,.caseNotes .uKgn{padding:16px}
+ .caseNotes summary{font-size:.94rem}
  #caseView .caseNotes h2{font-size:1rem}
- .caseNotes .uPair{margin-bottom:15px}
- .printUses .uCheck{padding:16px}
  .uCheck #uChoices button{font-size:.865rem}
- .uBottom{margin-top:16px}
  .talkPaper .talkSource .tryLab{font-size:.84rem}
  .talkPaper .talkSource .uLink{margin:0;font-size:.845rem}
 }
@@ -326,4 +303,61 @@
  .talkPaper .talkLead,.talkPaper .talkFoot,.talkPaper .talkPoints>div{font-size:1.02rem}
  .talkPaper .talkPoints>div{padding-block:11px}
  .talkNav{margin-top:12px}
+}
+/* A single reading order for the study, the workflow and the self-check. */
+@media screen{
+ .barend .crossLink.caseStart{color:var(--blue)}
+ .barend .caseStart:hover .ic{transform:translateX(3px)}
+ #caseView .uHeadline{margin:clamp(32px,5vh,58px) 0 clamp(26px,3.8vh,48px)}
+ #caseView :is(.uHeadline h1,.uStoryHead h2,.uCheck h2),#simulate .rxHeader h1{text-wrap:balance}
+ #caseView .uHeadline p{max-width:48em;line-height:1.85;text-wrap:pretty}
+ #caseView :is(.uTriplet,.uKgn,.uPair) p,#caseView .uTake{text-wrap:pretty}
+ #caseView .uStory,#caseView .uCheck,#caseView .uKgn,#caseView .uPair section{
+  background:transparent;box-shadow:none;padding:0;border:0;border-radius:0
+ }
+ #caseView .uStory{border-block:1px solid var(--line);padding-block:clamp(24px,3.8vh,38px)}
+ #caseView .uStoryHead{align-items:baseline;flex-wrap:wrap;gap:6px 24px}
+ #caseView .uStoryHead h2{margin:0;font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:630}
+ #caseView .uStoryHead p{font-size:.9rem;line-height:1.6;color:#5c626a}
+ #caseView .uStoryHead span{padding-left:14px;margin-left:14px;border-left:1px solid #cdd1d6}
+ #caseView .uTriplet{margin:25px 0 20px;gap:clamp(22px,3vw,48px)}
+ #caseView .uTriplet section{padding:0;border:0}
+ #caseView .uTriplet h3{font-weight:630;font-size:1rem;color:var(--ink);margin:0 0 7px}
+ #caseView .uTriplet p,#caseView .uTake{font-weight:400;color:#40454f;line-height:1.85}
+ #caseView .uTake{background:transparent;padding:0;border-radius:0}
+ #caseView .uTake b{color:var(--ink);font-weight:620;display:inline-block;margin-right:1em}
+ #caseView .uCite{margin-top:14px;font-size:.865rem}
+ #caseView .uCite a{color:#555e6d;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5c8cf}
+ #caseView .uCite a:hover{color:var(--blue);text-decoration-color:currentColor}
+ #caseView .caseNotes{margin:0}
+ #caseView .caseNotes summary{padding:18px 0;font-weight:550}
+ #caseView .uPair,#caseView .uKgn{margin:8px 0 23px}
+ #caseView .uPair{gap:5%}
+ #caseView .uSteps{gap:18px}
+ #caseView .uSteps li{gap:8px}
+ #caseView .uSteps i{width:19px;height:auto;background:none;color:var(--muted);font:500 .94rem/1.65 system-ui;align-self:flex-start}
+ #caseView .uData dt{color:var(--ink)}
+ #caseView .uCheck{margin:30px 0 32px}
+ #caseView .uCheck h2{font-weight:615;font-size:clamp(1rem,1.33vw,1.18rem)}
+ #caseView #uChoices{gap:10px;margin-top:14px}
+ #caseView #uChoices button{padding:10px 16px;font-size:.94rem;font-weight:510;border-radius:9px;background:#fff}
+ #caseView #uChoices button.uYes{color:#155847;background:#ecf7f3}
+ #caseView #uChoices button.uNo{color:#913f1f;background:#fff4ef}
+ #caseView .uBottom{border-top:1px solid var(--line);padding:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+ #caseView .uBottom a{font-weight:530;margin:0}
+ #caseView .uBottom a:first-child{color:var(--text)}
+ #caseView{padding-bottom:28px}
+}
+@media screen and (max-width:760px){
+ #caseView .uHeadline{margin:23px 0 20px}
+ #caseView .uStory{padding-block:20px}
+ #caseView .uStoryHead h2{font-size:1.1rem}
+ #caseView .uStoryHead p,#caseView .uCite{font-size:.8rem}
+ #caseView .uTriplet{margin-block:16px;gap:15px;grid-template-columns:1fr}
+ #caseView .uTriplet h3{font-size:.94rem;margin:0 0 3px}
+ #caseView .uTake{padding-top:14px;border-top:1px solid var(--line)}
+ #caseView .uPair{gap:22px;grid-template-columns:1fr}
+ #caseView .caseNotes summary{padding-block:15px}
+ #caseView #uChoices button{font-size:.86rem;flex:auto;text-align:left}
+ #caseView .uBottom a{font-size:.85rem}
 }

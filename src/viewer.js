@@ -88,6 +88,17 @@ function signalControls(m,n,key){
  return inspectShortcuts(m,n,key);
 }
 const usesComparison=(m,n)=>n===2||(n===1&&m.kind==='effect');
+function specimenLabel(m,n,key,control=false){
+ const {ko,effect,combo,tip,legend}=visualConfig(m,n);
+ if(control)return ko?m.line+'，正常组，各类细胞的占比':m.line+'，未处理对照，生长读数 100';
+ if(n&&(m.kind==='screen'||combo)){
+  const r=displayMetric(m,1,key);
+  const name=combo?m.label+'，'+axisLabel(m,key):labDrug(r.label)+'，'+labDose(r.dose)+' nM';
+  return m.line+'，'+name+'，预测生长读数 '+labNum(r.p)+'。'+legend;
+ }
+ const measure=ko?'分支方向来自论文预测':effect?'基因表达读数':m.kind==='gem'?'原研究记录':'生长读数';
+ return m.line+'，'+m.label+'，'+measure+'。'+(n?legend:tip);
+}
 function createViewer(r,s){
  if(usesComparison(r.scene,s.stage))return comparisonBoard(r.scene,s);
  const m=r.scene,n=s.stage,key=m.key;
@@ -95,13 +106,13 @@ function createViewer(r,s){
  const readout=ko?'分支方向来自论文预测':effect?'基因表达读数':m.kind==='gem'?'原研究记录':'生长读数';
  return `<div class="vxBoard" id="rxPanel" role="region" aria-label="细胞互动模拟" data-phase="${n}" data-kind="${m.kind}" tabindex="-1">
    <div class="vxScope" id="vxScope">
-    <div class="vxHead"><span class="vxState"><i></i>${m.line}<em>${label}</em></span><div class="vxTools">
+    <div class="vxHead"><span class="vxState">${m.line}<em>${label}</em></span><div class="vxTools">
      ${n&&!ko&&m.kind!=='gem'?'<button type="button" id="vxPeek" aria-pressed="false">看对照</button>':''}
      ${n?`<button type="button" id="vxReplay" aria-label="重播本步示意" title="重播本步示意">${viewIcon('replay')}</button>`:''}
      <button type="button" id="vxPause" aria-label="暂停动效" title="暂停动效">${sym('pause')}</button>
     </div></div>
     <div class="vxStage">
-     <canvas id="vxCanvas" width="720" height="400" role="img" aria-label="${m.line}，${m.label}，${readout}。${n?legend:tip}"></canvas>
+     <canvas id="vxCanvas" width="720" height="400" role="img" aria-label="${specimenLabel(m,n,key)}"></canvas>
      <div id="vxAnnotation" class="vxAnnotation" aria-hidden="true"></div>
      <div id="vxGhost" aria-hidden="true" hidden></div>
     </div>
@@ -112,10 +123,10 @@ function createViewer(r,s){
     <div class="rxProgress" aria-label="实验进度"><span class="phaseLine" aria-hidden="true"></span>${['设置','预测','实测'].map((txt,j)=>`<button data-stage="${j}" ${n===j?'aria-current="step"':''} ${j>n+1?'disabled':''} ${j<n?'class="past"':''}><i>${j<n?sym('done'):j+1}</i> ${txt}</button>`).join('')}</div>
     <div class="vxInputs">
      <div class="rxCap"><h2>${n?'观察预测':'实验条件'}</h2>
-      <button id="rxReset">${sym('reset')} 重置</button></div>
+      <button id="rxReset">${sym('reset')} 恢复默认</button></div>
      ${n?`<div id="vxData" aria-live="polite">${dataLens(m,key)}</div>`:`<div class="rxOptions">${r.controls}${combo?pairChooser(m):''}</div>`}
     </div>
-    <div class="rxActions" role="group" aria-label="实验操作">${n?`<button class="rxBack" id="rxBack">${sym('left')} 上一步</button>`:''}
+    <div class="rxActions" role="group" aria-label="实验操作">${n?`<button class="rxBack" id="rxBack">${sym('left')} 调整条件</button>`:''}
     <button id="rxNext" class="btn">${n?viewIcon('eye'):viewIcon(ko?'dna':'drop')} ${n?'揭晓实测':action} ${sym('right')}</button></div>
    </div>
   </div>
@@ -143,6 +154,19 @@ function bindMotion(graphics){
  if(replay)replay.onclick=()=>graphics.replay();
  return ()=>watch.disconnect();
 }
+// Keep the chart and table on the same selection as the canvas, even after sorting.
+function connectReadoutRows(choose){
+ const results=$('rxEvidence').querySelector('.rxResult');
+ if(!results.querySelector('[data-locate]'))return;
+ results.addEventListener('click',e=>{
+  const row=e.target.closest('.rxRow, .rxDelta>div, tbody tr');
+  const link=row?.querySelector('[data-locate]');
+  if(!link)return;
+  choose(Number(link.dataset.locate),'readout');
+  ($('vxInspect')||$('rxPanel')).focus({preventScroll:true});
+  $('rxPanel').scrollIntoView({block:'start',behavior:document.body.hasAttribute('data-frozen')?'instant':'smooth'});
+ });
+}
 function connectViewer(r,s,advance,change,impact){
  if(usesComparison(r.scene,s.stage))return bindComparison(r.scene,s,change,impact);
  const m=r.scene,n=s.stage,{effect,ko,combo}=visualConfig(m,n);
@@ -166,6 +190,8 @@ function connectViewer(r,s,advance,change,impact){
   }else toggle.textContent=on?'返回结果':'看对照';
   if(on)tip.textContent=ko?'各类细胞在正常胚胎中的占比':'未处理对照的生长读数为 100';
   else tip.innerHTML=caption;
+  toggle.setAttribute('aria-pressed',String(on));
+  canvas.setAttribute('aria-label',specimenLabel(m,n,key,on));
   graphics.control(on);
  }
  if(toggle)toggle.onclick=()=>showControl(!peek);
@@ -182,6 +208,7 @@ function connectViewer(r,s,advance,change,impact){
   m.key=key;
   const answer=$('vxData');
   answer.innerHTML=dataLens(m,key);
+  canvas.setAttribute('aria-label',specimenLabel(m,n,key));
   if(source==='select')$('vxInspect').focus({preventScroll:true});
   foot.querySelectorAll('[data-view-key]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.viewKey===id)));
   graphics.inspect(key);
@@ -244,4 +271,5 @@ function connectViewer(r,s,advance,change,impact){
   }
  }
  disposeScene=()=>{motion();graphics.destroy()};
+ return choose;
 }

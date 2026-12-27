@@ -5,23 +5,18 @@
   --lens:linear-gradient(148deg,#ffffffe0,#ffffff87 42%,#f6f7fa73 70%,#ffffffa6);
   --ridge:inset 0 1px 1px #fffffffd,inset 1px 0 1px #ffffffd9,inset 0 -1px 1px #ffffffec,0 0 0 1px #1c273119,0 2px 3px -1px #0b162217,0 8px 20px -8px #17253f20;
  }
- .printUses .modes,.printUses .rankSwitch,.printUses .rxSwitch,.vxPicks{
+ .vxPicks{
   --shine:24%;isolation:isolate;border:0;
   background:linear-gradient(130deg,#eaecefbb,#f1f1f2aa);
   box-shadow:inset 0 1px 2px #16263714,inset 0 -1px 1px #fffb,0 0 0 1px #1721310a;
   backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
  }
- .printUses .modes i{
-  background:radial-gradient(ellipse 53% 75% at var(--shine) -27%,#ffffff47,transparent),linear-gradient(164deg,#242526,#141516);
-  box-shadow:inset 0 1px 1px #ffffff48,0 1px 3px #191b1f38;
- }
- .printUses .modes a{padding:8px 22px}
  .printUses .kinetic figcaption{
   padding:4px 9px 4px 4px;border-radius:40px;background:var(--lens);box-shadow:var(--ridge);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
  }
  #motionToggle{border:0;background:#161d2e0b}
- .printUses .rxSwitch:before,.printUses .rankSwitch i,.vxPicks button[aria-pressed=true]{
+ .vxPicks button[aria-pressed=true]{
   background:var(--lens);box-shadow:var(--ridge);border-radius:40px;
  }
  .printUses #simulate .rxHeader{margin:clamp(26px,4.1vh,48px) 0 clamp(21px,3.4vh,32px)}
@@ -39,10 +34,6 @@
  .vxHead{display:flex;align-items:center;justify-content:space-between;align-self:stretch;padding-inline:1.45% .75%;gap:8px;position:relative;z-index:1}
  .vxState{display:flex;align-items:center;gap:10px;font-size:.93rem;font-weight:620;line-height:1.3;color:var(--ink)}
  .vxState em{font-style:normal;font-size:.838rem;font-weight:475;color:#5b6067;border-left:1px solid #cdd0d6;padding-left:10px}
- .vxState i{width:6px;height:6px;border-radius:100%;background:#848a94;flex-shrink:0}
- .vxBoard[data-phase="1"] .vxState i{background:var(--blue)}
- .vxBoard[data-phase="2"] .vxState i{background:var(--ink)}
- .vxBoard.viewControl .vxState i{background:#848a94}
  .vxStage{flex:1;width:100%;isolation:isolate;position:relative;min-height:255px;pointer-events:auto}
  #vxCanvas,.vxAnnotation{position:absolute;inset:0;display:block;width:100%;height:100%}
  #vxCanvas{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;outline-offset:-3px}
@@ -115,12 +106,12 @@
  .vxPanel .rxOptions{display:block;background:none;border:0;padding:0}
  .vxPanel .rxInput{font-size:.858rem;color:#52565e;margin-bottom:16px;font-weight:550}
  .vxPanel .rxInput:last-child{margin-bottom:0}
- .vxPanel .rxInput select,.vxPanel .rxInput>div{padding:4px;margin-top:7px;background:#f1f2f4;border:0;border-radius:24px;box-shadow:inset 0 1px 2px #6579a025,0 1px #fffb}
- .vxPanel .rxInput select{display:block;padding:10px 37px 10px 17px;height:46px;font-weight:600;appearance:none;font-size:.945rem;border-radius:22px;box-shadow:0 0 0 1px #dadce1;color:var(--ink);line-height:1.48;
+ .vxPanel .rxInput select,.vxPanel .rxInput>div{padding:4px;margin-top:7px;background:#f1f2f4;border:0;border-radius:10px;box-shadow:inset 0 1px 2px #6579a025,0 1px #fffb}
+ .vxPanel .rxInput select{display:block;padding:10px 37px 10px 17px;height:46px;font-weight:600;appearance:none;font-size:.945rem;border-radius:9px;box-shadow:0 0 0 1px #dadce1;color:var(--ink);line-height:1.48;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23485f97' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center / 19px 19px no-repeat,linear-gradient(132deg,#fff,#fdfdfe);
   transition:box-shadow .25s}
  .vxPanel .rxInput select:hover{box-shadow:0 0 0 1px #a9aeba}
- .vxPanel .rxInput button{border-radius:32px;font-size:.846rem;color:#575c66;transition:scale .25s var(--spring)}
+ .vxPanel .rxInput button{border-radius:7px;font-size:.846rem;color:#575c66;transition:scale .25s var(--spring)}
  .vxPanel .rxInput button:active{scale:.92}
  .vxPanel .rxInput button[aria-pressed=true]{background:#fff;box-shadow:var(--ridge);color:var(--ink)}
  .vxPanel .vxPairs legend{width:100%}
@@ -132,7 +123,7 @@
  .vxPanel .rxActions{margin-top:auto}
  .vxPanel .rxBack{font-size:.87rem;display:flex;align-items:center;gap:3px;color:var(--text);font-weight:540;padding:10px 6px}
  .vxPanel .rxBack:hover{color:var(--blue)}
- .vxPanel .rxActions .btn{flex:1;background:#181a1f;color:white;border:0;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #0000000e;border-radius:38px;transition:background .23s,scale .28s var(--ease);min-height:48px;font-weight:600;font-size:.975rem}
+ .vxPanel .rxActions .btn{flex:1;background:#181a1f;color:white;border:0;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #0000000e;border-radius:10px;transition:background .23s,scale .28s var(--ease);min-height:48px;font-weight:600;font-size:.975rem}
  .vxPanel .rxActions .btn:hover{background:#292c33}
  .vxPanel .rxActions .btn:active{scale:.985}
  .vxPanel .rxActions .btn .ic{width:19px;height:19px}
@@ -155,22 +146,27 @@
  .vxCaption{display:flex;align-items:baseline;justify-content:space-between;gap:20px;color:var(--text);font-size:.876rem;line-height:1.65;margin:16px 6px 31px}
  .vxCaption a{white-space:nowrap}
  .vxCaption .ic{transform:rotate(90deg);width:14px;height:14px}
- #rxEvidence{grid-template-columns:minmax(0,1fr) clamp(320px,35%,430px);align-items:start;scroll-margin-top:calc(var(--barH) + 20px);margin-bottom:20px}
- #rxEvidence .rxPanel,#rxEvidence .rxSide{grid-row:1;display:block;border-color:var(--line);border-radius:23px;background:#ffffff9e}
- #rxEvidence .rxSide{padding:22px;position:static}
+ #rxEvidence{grid-template-columns:minmax(0,1fr) clamp(320px,35%,430px);align-items:start;scroll-margin-top:calc(var(--barH) + 20px);margin-bottom:20px;border-top:1px solid var(--line);gap:clamp(28px,4.5vw,70px)}
+ #rxEvidence .rxPanel,#rxEvidence .rxSide{grid-row:1;display:block;border:0;padding-inline:0;background:transparent;border-radius:0}
+ #rxEvidence .rxSide{padding-block:24px;position:static}
  #rxEvidence .rxBoundary{margin:0}
  #rxEvidence .rxBoundary summary{padding-block:0}
  #rxEvidence .rxBoundary[open] summary{padding-bottom:14px}
  #rxEvidence .rxSource{padding:16px 0 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:20px 0 0}
- #rxEvidence :is(.rxChart,.rxHint){border-radius:15px}
+ #rxEvidence .rxChart{border:0;border-radius:0;padding:0;background:transparent;border-bottom:1px solid var(--line);margin-block:18px}
+ #rxEvidence .rxHint,#rxEvidence .rxTip{background:transparent;padding:0;border:0;border-radius:0}
+ #rxEvidence .rxHint>b,.rxTry b,#rxEvidence .rxKnown b{color:var(--ink);font-weight:620}
+ #rxEvidence .rxTip{margin:4px 0 0;color:#555d6c}
+ .rxTry{margin-top:16px;line-height:1.7;font-size:.91rem;color:var(--text)}
+ .rxTry b{display:block;margin-bottom:3px}
  #rxEvidence .rxSource h3{font-size:.98rem}
  #rxEvidence .rxResult summary{scroll-margin-top:calc(var(--barH) + 8px)}
  #rxEvidence .rxResult button{scroll-margin-top:calc(var(--barH) + 18px)}
  .vxRecord{padding-top:21px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--text);font-size:.85rem}
- .vxRecord button{padding:6px 13px;white-space:nowrap;font-size:.83rem;background:var(--lens);box-shadow:var(--ridge);border-radius:28px;color:var(--blue)}
+ .vxRecord button{padding:6px 0;white-space:nowrap;font-size:.87rem;color:var(--blue)}
+ .vxRecord button:hover{text-decoration:underline;text-underline-offset:3px}
  .vxRecord button .ic{width:15px;height:15px;margin-right:4px}
  #rxEvidence .rxStory{margin-top:12px}
- .rxMore{margin-bottom:25px}
  .rxEnd{margin-top:22px}
  .printUses[data-frozen] :is(button,a):is(:hover,:active){translate:none!important;scale:none!important}
 }
@@ -244,7 +240,7 @@
  .vxAnswer p{font-size:.87rem}
  .vxCaption{font-size:.81rem;margin:12px 6px 19px}
  #rxEvidence{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
- #rxEvidence .rxSide{grid-row:2;padding:19px}
+ #rxEvidence .rxSide{grid-row:2;padding:16px 0 8px;border-top:1px solid var(--line)}
  #rxEvidence .rxSource{margin-top:14px;padding-top:16px}
  .vxRecord{padding-top:16px}
  .rxEnd{padding-inline:6px}
@@ -315,7 +311,6 @@
  .vxCaption{font-size:.78rem;margin-bottom:16px}
  .vxHead{padding-inline:12px 6px}
  .vxTools{gap:7px}
- #rxEvidence .rxPanel,#rxEvidence .rxSide{border-radius:19px}
 }
 @media screen and (max-width:382px){
 

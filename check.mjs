@@ -71,9 +71,9 @@ const sandbox={uses:purposes,sym:key=>key};
 const {d,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError}=vm.runInNewContext(
  (await read('src/atlas.js'))+(await read('src/lab-models.js'))+
  ';({d:atlasData,labSplit,labScreen,labImmune,labGrid,labAnswers,labOrder,labHits,labError})',sandbox);
-const {leads,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneComparison,geneSite,cpSummary,comparisonCuts,geneTable}=vm.runInNewContext(
+const {leads,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenLabel,specimenRange,geneComparison,geneSite,cpSummary,cpGeneKeys,comparisonCuts,geneTable}=vm.runInNewContext(
  (await read('src/lab-ui.js'))+(await read('src/viewer.js'))+(await read('src/specimen.js'))+
- (await read('src/comparison.js'))+(await read('src/comparison-plot.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenRange,geneComparison,geneSite,cpSummary,comparisonCuts,geneTable})',sandbox);
+ (await read('src/comparison.js'))+(await read('src/comparison-plot.js'))+';({leads:labGemData,rankedReadout,rxScreen,rxImmune,rxFish,rxCompare,rxGoogle,displayMetric,createViewer,specimenLabel,specimenRange,geneComparison,geneSite,cpSummary,cpGeneKeys,comparisonCuts,geneTable})',sandbox);
 for(const id of ['particleField','motionToggle','chapters','useGrid'])assert(root.includes('id="'+id+'"'));
 function verifyRankings(rows,n,genes){
  const snapshot=JSON.stringify(rows);
@@ -84,6 +84,8 @@ function verifyRankings(rows,n,genes){
  const p=sorted('p'),v=sorted('v');
  const displayed=[...html.matchAll(/data-record="(\d+)"/g)].map(m=>Number(m[1]));
  assert.deepEqual(displayed,[...p,...v].map(r=>r.j));
+ const targets=[...html.matchAll(/data-locate="(\d+)"/g)].map(m=>Number(m[1]));
+ assert.deepEqual(targets,displayed,'Each ranked row must select the corresponding item in the cell view');
  const numbers=[...p,...v].flatMap(r=>[r.p,r.v]);
  const range=Math.max(0,...numbers)-Math.min(0,...numbers)||1;
  const lengths=[...html.matchAll(/;width:([\d.e+-]+)%;background:/g)].map(m=>Number(m[1]));
@@ -134,6 +136,12 @@ for(const stage of [0,1,2]){
  for(const result of [rxScreen({line:2,part:1,stage}),rxImmune({line:4,k:3,stage})]){
   assert.equal(result.panel.includes('id="trueRanks"'),stage===2,'Ranking by measured values requires reveal');
   if(stage<2)assert.equal(result.csv.length,0);
+  const links=[...result.panel.matchAll(/data-locate="(\d+)"/g)].map(m=>Number(m[1]));
+  const items=Array.from(result.scene.rows??[],row=>row.j);
+  if(stage){
+   assert.deepEqual(links.slice(-items.length),items,'Each table row must locate the matching item, including item 0');
+   assert(links.every(id=>items.includes(id)));
+  }else assert.equal(links.length,0,'Do not link the training examples to held-out results');
  }
 }
 console.log('138 组预测与实测排名、共同坐标范围和揭晓时机核对通过。');
@@ -187,6 +195,12 @@ for(const line of d.immune.names.keys())for(const k of [1,3,5]){
   }
   for(const r of truth.rows){
    const seen=after.marks.get(r.j);
+   for(const stage of [before,after]){
+    const keys=cpGeneKeys({key:r.j},'all',stage,false);
+    const pressed=[...keys.matchAll(/data-view-key="(\d+)"[^>]+aria-pressed="true"/g)];
+    assert.deepEqual(pressed.map(m=>Number(m[1])),[r.j],'Selected gene missing from collapsed shortcuts');
+    assert.equal((keys.match(/data-view-key=/g)??[]).length,5);
+   }
    assert.equal(seen.miss,Math.abs(r.p)<cut&&Math.abs(r.v)>=cut);
    assert.equal(seen.flip,r.v*r.p<0);
    assert.equal(after.groups.miss.includes(r),seen.miss);
@@ -238,13 +252,22 @@ function testViewer(fn,input,observed,desc){
   assert.equal(output.includes('id="vxRetry"'),stage===2);
   assert.equal(output.includes('id="vxInspect"'),Boolean(test.scene.rows));
   const genes=test.scene.kind==='effect',revealed=stage===2;
+  if(test.scene.kind==='gem'){
+   const located=[...test.panel.matchAll(/data-locate="(\d+)"/g)].map(m=>Number(m[1]));
+   assert.deepEqual(located,stage?[0,1,2,3,4]:[]);
+   if(stage<2)assert(!test.panel.includes('未见明显升高')&&!test.panel.includes('在 B-CPAP 中升高'));
+  }
   assert.equal(output.includes('id="vxPeek"'),stage===1&&!genes&&!!test.scene.rows);
   assert.equal(output.includes('id="cpMeasured"'),revealed);
   assert.equal(output.includes('id="cpStart"'),revealed||(stage===1&&genes));
   assert.equal(output.includes('id="cpUnmask"'),stage===1&&genes);
   assert.equal(output.includes('id="vxDirect"'),!stage&&genes);
   assert.equal(output.includes('data-gene-filter="miss"'),revealed&&genes);
-  assert.equal(output.includes('id="rxNext"'),!revealed);
+  assert.equal((output.match(/id="rxNext"/g)??[]).length,revealed?0:1);
+  if(genes&&stage===1){
+   assert.match(output,/<button id="rxNext"[^>]*><span id="cpUnmask">/);
+   assert.equal((output.match(/<button[^>]*id="cpUnmask"/g)??[]).length,0);
+  }
   if(revealed)assert.equal((output.match(/data-channel="/g)||[]).length,3);
  }
  if(scene.kind==='why'){
@@ -265,6 +288,11 @@ function testViewer(fn,input,observed,desc){
   const x=displayMetric(pending.scene,1,item.j),y=displayMetric(scene,2,item.j);
   assert(!('actualRank' in x)&&!('v' in x));
   approx(x.p,y.p);approx(y.v,observed[item.j]);
+  if(scene.kind==='screen'){
+   const desc=specimenLabel(pending.scene,1,item.j);
+   assert(desc.includes('预测生长读数 ')&&!desc.includes('undefined'));
+   assert(specimenLabel(pending.scene,1,item.j,true).includes('未处理对照'));
+  }
   assert.equal(predicted[y.rank-1].j,item.j);
   assert.equal(measured[y.actualRank-1].j,item.j);
   assert.equal(x.rank,y.rank);
