@@ -115,7 +115,7 @@ function initRankings(el){
   const next=$(b.getAttribute('aria-controls'));
   next.querySelectorAll('.rxRow').forEach(row=>{
    const before=rects.get(row.dataset.record),delta=before-row.getBoundingClientRect().top;
-   row.animate?.([before==null?{opacity:0,transform:'translateY(12px)'}:{transform:'translateY('+delta+'px)'},{opacity:1,transform:'none'}],{duration:385,easing:'cubic-bezier(.2,.79,.27,1)'});
+   row.animate?.([before==null?{opacity:0,transform:'translateY(12px)'}:{transform:'translateY('+delta+'px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
   });
  });
 }
@@ -197,7 +197,7 @@ function rxImmune(s){
  given:`8 位供者，6 类细胞。${name}刺激前的读数，以及参考细胞前后的变化。`,hidden:name+' 刺激后的基因读数，刺激为干扰素 β。',
  note:'正数表示升高，负数表示降低。图中用的是经过对数换算的基因读数变化，不能直接读成倍数。',
  method:`GSE96583 第二批。选取六类明确的单个细胞，共 23,981 个。每位供者按细胞类型和处理汇总计数，换算成每万份读数，取 log₂(1+读数)，再对 8 人等权平均。目标细胞刺激前 ${d.counts[0][t]} 个，刺激后 ${d.counts[1][t]} 个。按未刺激细胞中差别最大的 150 个基因计算距离，越相似的参考细胞权重越高。用距离倒数加权推测 50 个指定基因的变化。这里考的是同一批供者跨细胞类型预测，基因面板偏重干扰素反应，不能推及整个转录组或新供者。此处使用教学模型，未运行 scGen。`,
- refs:[labRef.geo,labRef.kang,[uses[1].url,'scGen 原研究']],try:'把 CD14⁺ 单核细胞换成 CD4 T 细胞，看看同一个信号下 CXCL10 的升幅。'};
+ refs:[labRef.geo,labRef.kang,[uses[1].url,'scGen 原研究']],try:'比较 CD14⁺ 单核细胞和 CD4 T 细胞中 CXCL10 的升幅。'};
 }
 function rxFish(s){
  const test=atlasData.fish[s.run],lh=s.run===2,g=lh?'lhx1a':'noto',answer=s.stage===2;
@@ -266,7 +266,7 @@ function openLab(i,arrival){
  const last=s.stage===2;
  const caption=i===1&&s.stage?'教学模型参考其他免疫细胞的反应，预测 RNA 变化，再与 8 位供者的实测均值对照。':info[1];
  el.className='wrap simRoom '+useType(u);
- const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
+ const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>CellGemma 复盘</a></div>`;
  el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${caption}</p></div>${i===0?modeSwitch:''}</header>
  ${createViewer(r,s)}
  <div class="rxShell" id="rxEvidence" tabindex="-1" aria-label="公开数据与详细结果">
@@ -282,7 +282,7 @@ function openLab(i,arrival){
  ${last?`<p class="rxTry"><b>换个条件</b>${r.try}</p>`:''}
  <div class="rxSource"><h3>数据来源</h3><p>${rxSources(r.refs)}</p>${labDetails('计算方法与限制','<p>'+r.method+'</p>')}<small>${rxShared}${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
  </aside></div>
- <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
+ <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'回顾四种用途':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
  initRankings(el);
  function rerender(focus,scroll=false,impact){
   const oldStage=Number($('rxPanel').dataset.phase);
@@ -293,7 +293,7 @@ function openLab(i,arrival){
   if(oldStage===s.stage)el.querySelector('.rxResult').classList.add('refresh');
   else if(!document.body.hasAttribute('data-frozen')){
    const line=el.querySelector('.phaseLine');
-   line?.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
+   line?.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
   }
   if(scroll){
    const panel=$('rxPanel'),rect=panel.getBoundingClientRect();
@@ -342,6 +342,7 @@ function openLab(i,arrival){
   $('vxRetry').onclick=()=>advance(0);
  }else $('rxNext').onclick=()=>advance(s.stage+1);
  const choose=connectViewer(r,s,advance,change,arrival);
+ syncReadoutSelection(gem?s.choice:r.scene.key);
  connectReadoutRows(gem?id=>{
   if(id!==s.choice)change(id,'#rxPanel');
  }:choose);

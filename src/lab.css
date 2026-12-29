@@ -159,7 +159,9 @@
  .rxRow:has(.rxLocate),.rxScroll tbody tr:has(.rxLocate){cursor:pointer;transition:background .18s}
  .rxChart .rxRow:has(.rxLocate):is(:hover,:focus-within),.rxScroll tbody tr:has(.rxLocate):is(:hover,:focus-within){background:#edf1fc}
  :is(.rxRow,tr):is(:hover,:focus-within) .rxLocate{text-decoration:underline;text-underline-offset:3px}
- .rxScroll .rxLocate{min-height:24px}
+ .rxChart .rxRow:has(.rxLocate[aria-current]),.rxScroll tbody tr:has(.rxLocate[aria-current]),.rxDelta>div:has(.rxLocate[aria-current]){background:#edf1fc}
+ .rxLocate[aria-current]{font-weight:600;color:var(--dark);text-decoration:underline;text-underline-offset:3px}
+ .rxScroll .rxLocate{min-height:28px}
  .rxScroll th{z-index:1}
  .rxScroll .rxLocate:focus-visible{scroll-margin-top:44px}
  .rxSide select{box-shadow:none}

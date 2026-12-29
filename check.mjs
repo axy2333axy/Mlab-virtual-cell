@@ -263,6 +263,9 @@ function testViewer(fn,input,observed,desc){
   assert.equal(output.includes('id="cpUnmask"'),stage===1&&genes);
   assert.equal(output.includes('id="vxDirect"'),!stage&&genes);
   assert.equal(output.includes('data-gene-filter="miss"'),revealed&&genes);
+  assert.equal(output.includes('aria-label="预测偏差"'),revealed&&genes);
+  assert.equal(output.includes('aria-label="实测变化"'),revealed&&genes);
+  assert.equal(output.includes('aria-label="预测变化"'),stage===1&&genes);
   assert.equal((output.match(/id="rxNext"/g)??[]).length,revealed?0:1);
   if(genes&&stage===1){
    assert.match(output,/<button id="rxNext"[^>]*><span id="cpUnmask">/);

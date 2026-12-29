@@ -155,6 +155,12 @@ function bindMotion(graphics){
  return ()=>watch.disconnect();
 }
 // Keep the chart and table on the same selection as the canvas, even after sorting.
+function syncReadoutSelection(id){
+ for(const button of $('rxEvidence').querySelectorAll('[data-locate]')){
+  if(Number(button.dataset.locate)===id)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ }
+}
 function connectReadoutRows(choose){
  const results=$('rxEvidence').querySelector('.rxResult');
  if(!results.querySelector('[data-locate]'))return;
@@ -205,6 +211,7 @@ function connectViewer(r,s,advance,change,impact){
    return;
   }
   s.drug=key;
+  syncReadoutSelection(key);
   m.key=key;
   const answer=$('vxData');
   answer.innerHTML=dataLens(m,key);
@@ -262,7 +269,7 @@ function connectViewer(r,s,advance,change,impact){
     if(moved){
      blocked=true;
      if(ok)advance(1,{x:Math.cos(angle),y:Math.sin(angle)});
-     else if(!still())pill.animate?.([{transform:'translateY(-6px)'},{transform:'none'}],{duration:310,easing:'ease-out'});
+     else if(!still())pill.animate?.([{transform:'translateY(-6px)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
     }
    };
    pill.onlostpointercapture=pill.onpointercancel=clear;

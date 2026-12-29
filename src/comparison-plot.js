@@ -5,7 +5,7 @@ function geneSite(j){
  const a=j*2.399963229728653-.56,r=.905*Math.sqrt((j+.58)/50);
  return [Math.cos(a)*r,Math.sin(a)*r];
 }
-function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
+function comparisonPlot(board,m,choose,step,keepPrediction=false){
  const {effect,ko,gem}=visualConfig(m,2);
  const {PI,sin,cos,min,max,abs,sqrt}=Math,turn=2*PI;
  const blue='#2347d5',rust='#a24528',ink='#1a2130',quiet='#707a90';
@@ -13,7 +13,7 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
  const cells=Array.from(board.querySelectorAll('[data-channel]'),el=>({el,ctx:el.getContext('2d'),hits:[],labels:[]}));
  const rows=new Map((m.rows||[]).map(row=>[row.j,row]));
  const offscreen=document.createElement('canvas'),texture=offscreen.getContext('2d');
- let focus=m.key,group='all',info,mask,previous,fade=1,labels=[],marquee=1;
+ let focus=m.key,hovered=null,group='all',info,mask,previous,fade=1,labels=[],marquee=1;
  let width=0,height=0,cx=0,cy=0,r=0,ratio=1,textureAge=-1;
  let paused=false,visible=true,ended=false,raf=0,clock=0,age=0,prev=0;
  let ctx;
@@ -128,6 +128,14 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
       path(corners,'#fff',max(2.1,scale*3.3));
       path(corners,ink,max(1.1,scale*1.6));
      }
+    }else if(j===hovered){
+     // Keep hover distinct from the selected corners and the missed-change ring.
+     const d=outer+max(2,2.35*scale);
+     ctx.beginPath();
+     if(ctx.roundRect)ctx.roundRect(x-d,dy-d,2*d,2*d,d*.38);
+     else ctx.rect(x-d,dy-d,2*d,2*d);
+     ctx.strokeStyle='#ffffffeb';ctx.lineWidth=2.7;ctx.stroke();
+     ctx.strokeStyle=quiet;ctx.lineWidth=1.15;ctx.stroke();
     }
     ctx.globalAlpha=1;
    }
@@ -204,6 +212,7 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
  }
  function resize(){
   if(ended)return;
+  hovered=null;
   const b=cells[0].el.getBoundingClientRect();
   width=b.width;height=b.height;
   if(!width||!height)return;
@@ -247,15 +256,20 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
   }
   return id;
  }
+ function hover(id){
+  if(id===hovered)return;
+  hovered=id;
+  paint(); // Redraw all visible channels even when motion is paused.
+ }
  if(effect)for(const cell of cells){
   const el=cell.el;
   el.onpointermove=e=>{
    if(e.pointerType!=='mouse')return;
    const id=hit(cell,e);
    el.style.cursor=id===null?'default':'pointer';
-   preview(id);
+   hover(id);
   };
-  el.onpointerleave=()=>preview(null);
+  el.onpointerleave=el.onpointercancel=()=>hover(null);
   el.onclick=e=>{const j=hit(cell,e);if(j!==null)choose(j)};
   el.onkeydown=e=>{
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -275,6 +289,7 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
   inspect(id,state,filter,animate){
    focus=id;
    if(effect){
+    hovered=null;
     const changed=info!==state||filter!==group;
     info=state;group=filter;
     const items=info.groups[group];

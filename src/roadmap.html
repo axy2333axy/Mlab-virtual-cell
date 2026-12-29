@@ -57,7 +57,7 @@
   <section class="wrap scene" id="uses" aria-labelledby="homeTitle">
    <div class="sceneIntro">
     <h1 id="homeTitle">虚拟细胞能做什么<span>？</span></h1>
-    <p>用公开实验数据，看看模型能预测什么、会漏掉什么。</p>
+    <p>先做预测，再用公开实验核对。<a href="#simulate/effect/results">看干扰素 β 示例<svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></p>
    </div>
    <div class="directory">
     <nav class="modes" aria-label="选择学习方式">
@@ -71,7 +71,8 @@
     <canvas id="particleField" width="680" height="610" role="img" tabindex="0" aria-label="粒子示意，拖动或按方向键旋转，点击或按回车切换，按空格暂停"></canvas>
     <figcaption>
      <button type="button" id="motionToggle" aria-label="暂停动效" title="暂停动效"><svg class="ic" aria-hidden="true"><use href="#u-pause"/></svg></button>
-     <button type="button" id="cycleScene" title="切换示意" aria-label="拖动细胞可旋转，点击切换示意"><span id="sceneNote">拖动细胞可旋转</span><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
+     <span id="sceneNote">拖动可旋转</span>
+     <button type="button" id="cycleScene" title="切换示意" aria-label="拖动可旋转，点击切换示意">切换示意<svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
     </figcaption>
    </figure>
   </section>

@@ -26,8 +26,8 @@ const examples2026=()=>[
  ['要自己训练大模型吗？',`可以先用已有记录和小模型看能不能预测留出的实验。在 25 份数据的比较中，没有一种方法能在不同细胞类型间一直表现好。${ref(...showRefs.review)}`]
 ];
 const kgnProof='一项 KGN 研究发现，8-PN 使合成雌激素相关基因的 RNA 增多，相关酶活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。';
-const labPrompts=['加一种物质，看细胞生长','加入干扰素 β，看基因变化','关闭一个基因，看发育去向','混合两种物质，比较九组搭配'];
-const casePrompts=['上千种物质，先试哪几种？','还有哪些基因会变化？','哪个基因影响细胞发育？','两种物质怎么搭配？'];
+const labPrompts=['预测 25 种物质对细胞生长的影响','加入干扰素 β，观察 50 个基因','关闭一个基因，比较发育方向','比较两种药物的 9 组搭配'];
+const casePrompts=['上千种物质，先试哪几种？','干扰素 β 还会影响哪些基因？','哪个基因会影响细胞发育？','哪组药物浓度最能抑制生长？'];
 function setStudyPath(mode){
  const lab=mode==='lab',grid=$('useGrid');
  grid.dataset.path=mode;
@@ -38,13 +38,14 @@ function setStudyPath(mode){
  grid.querySelectorAll('a').forEach((a,i)=>{
   const u=uses[i];
   a.href=lab?labURL(u):useURL(u);
+  a.querySelectorAll('.taskLabel span').forEach((line,j)=>line.setAttribute('aria-hidden',String(j!==Number(lab))));
   a.setAttribute('aria-label',(lab?'动手模拟':'研究案例')+'，'+u.name+'，'+(lab?labPrompts[i]:casePrompts[i]));
  });
 }
 function useHome(){
  $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="studyRow" data-idx="${i}">
-  <h2>${u.name}</h2>
-  <span class="taskLabel" aria-hidden="true"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></span>
+  <h2 class="taskLabel"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></h2>
+  <span class="purpose">${u.name}</span>
   <span class="arrow">${sym('right')}</span></a>`).join('');
  document.querySelectorAll('.modes a').forEach(b=>b.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
@@ -69,7 +70,9 @@ function caseSteps(u){
 function caseData(u){
  return `<dl class="uData">${[['至少要有',u.data],['公开资料',u.public],['如何核对',u.verify]].map(([h,s])=>`<div><dt>${h}</dt><dd>${s}</dd></div>`).join('')}</dl>`;
 }
+let lastScreenLab='';
 function updateChapters(view,hash){
+ if(view==='home')lastScreenLab='';
  const nav=$('chapters'),jump=$('swapStudy'),lab=view==='simulate';
  const enabled=lab||view==='caseView';
  nav.hidden=jump.hidden=!enabled;
@@ -80,19 +83,20 @@ function updateChapters(view,hash){
  if(!enabled)return;
  const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
  const u=uses[i];
+ if(lab&&i===0)lastScreenLab=hash==='simulate/cellgemma'?primaryLab(u):labURL(u);
  if(!nav.childElementCount){
   nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
  }
  nav.querySelectorAll('a').forEach((link,j)=>{
-  link.href=lab?(hash==='simulate/cellgemma'&&j===0?primaryLab(uses[j]):labURL(uses[j])):useURL(uses[j]);
+  link.href=lab?(j===0&&lastScreenLab?lastScreenLab:labURL(uses[j])):useURL(uses[j]);
   if(j===i)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  });
  nav.style.setProperty('--index',i);
- jump.href=lab?useURL(u):primaryLab(u);
+ jump.href=lab?useURL(u):i===0&&lastScreenLab?lastScreenLab:primaryLab(u);
  jump.classList.toggle('caseStart',!lab);
  jump.innerHTML=lab?sym('book')+'研究案例':'动手模拟 '+sym('right');
- jump.title=lab?'阅读研究案例':['核对五种候选物的实验结果','预测 50 个基因的反应','模拟基因失去作用','比较九种搭配'][i];
+ jump.title=lab?'阅读研究案例':[lastScreenLab==='#simulate/screen'?'比较 25 种物质的影响':'核对五种候选物的实验结果','预测 50 个基因的反应','模拟基因失去作用','比较九种搭配'][i];
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];

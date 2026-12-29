@@ -50,7 +50,10 @@ function cpGeneNote(r,state){
  }
  const out=[];
  const describe=n=>(n>0?'上升 ':n<0?'下降 ':'变化 ')+cpNumber(Math.abs(n));
- if(miss)out.push('模型预测'+describe(r.p)+'，实测'+describe(r.v)+'。预测幅度小于门槛 '+state.cut.toFixed(2)+'，漏判了这次变化。');
+ if(miss){
+  const direction=r.p*r.v>0?'方向预测正确。模型预计':'模型预测';
+  out.push(direction+describe(r.p)+'，实测'+describe(r.v)+'。预测幅度未达 '+state.cut.toFixed(2)+' 的门槛，记为漏判。');
+ }
  if(flip)out.push((miss?'方向也相反。':'模型预测'+describe(r.p)+'，实测'+describe(r.v)+'，方向相反。')+(!v&&!p?'两边都未达门槛，解读要谨慎。':''));
  if(!flip&&!miss){
   if(p&&!v)out.push('预测变化达到门槛，实测没有达到。');
@@ -103,11 +106,11 @@ function cpSummary(m,key,state){
   note:`<b>${combo?labSlot(key):label+' · '+labDose(row.dose)+' nM'}</b>　实测${Math.abs(gap)<.05?'与预测很接近':'比预测'+(gap<0?'低 ':'高 ')+labNum(Math.abs(gap))}。实测生长读数最低的是 ${first}。`};
 }
 function cpFilters(revealed,cut){
+ const controls=items=>items.map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('');
+ const basis=revealed?'实测变化':'预测变化';
  return `<div class="cpFilters">
-  <div class="cpFilterGroups" role="group" aria-label="按${revealed?'实测':'预测'}变化筛选基因">
-   <span class="cpBasis">${revealed?'按实测':'按预测'}</span>
-   ${comparisonKinds.slice(0,revealed?6:4).map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('')}
-  </div>
+  <div class="cpFilterGroups" role="group" aria-label="${basis}"><span class="cpBasis">${basis}</span>${controls(comparisonKinds.slice(0,4))}</div>
+  ${revealed?`<div class="cpFilterGroups cpErrors" role="group" aria-label="预测偏差"><span class="cpBasis">预测偏差</span>${controls(comparisonKinds.slice(4))}</div>`:''}
   <label class="cpLimit">变化门槛 <select id="cpCut" aria-label="选择变化绝对值门槛">${comparisonCuts.map(t=>`<option value="${t}" ${t===cut?'selected':''}>≥ ${t.toFixed(2)}</option>`).join('')}</select></label>
  </div>`;
 }
@@ -122,7 +125,7 @@ function comparisonBoard(m,s){
  const {effect,ko,combo,gem}=visualConfig(m,2);
  const revealed=s.stage===2;
  const names=[effect?'干预前':ko?'正常组':gem?'处理前':'未处理对照','模型预测','实验实测'];
- const legend=effect?'点选基因，三栏同步。▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
+ const legend=effect?'点选基因，三栏同步切换。大数字是 RNA 表达量的对数读数。箭头表示相对干预前的变化，灰点表示变化小。'+(revealed?'实测图另标 ○ 漏判和 × 反向。这些基因已计入实测变化分组。':''):
   ko?'三行依次展示不同的细胞群。占比以全部细胞为分母。':
   gem?'示意仅区分 RNA 和表面蛋白。原表没有列出对照组的绝对读数。':
   '外圈显示生长读数。100 表示与对照相当，0 表示没有净增长。';
@@ -152,7 +155,7 @@ function comparisonBoard(m,s){
    </div>
   </div>
  </div>
- <div class="vxCaption cpCaption"><div>${effect?`<span class="cpBasisHint">按${revealed?'实测':'预测'}变化分组。</span>`:''}${legend}${effect?' <span>箭头旁的数字是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
+ <div class="vxCaption cpCaption"><div>${legend}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
  ${effect&&revealed?`<details class="cpHow"><summary>如何判断上调、下调和漏判？</summary>
  <p>这 50 个基因来自同一组公开数据。模型参考其他免疫细胞的反应来预测目标细胞，实验列展示 8 位供者的平均结果。点位只用于对齐基因，动画不反映实际位置或反应速度。</p>
  <p>实测变化的绝对值达到所选门槛时，正数算上调，负数算下调，其余归为小变化。大数字是表达读数，预测值由起始读数加上预测变化得到。门槛按未取整的变化量判断，显示值有四舍五入。</p>
@@ -178,10 +181,10 @@ function cpGeneKeys(m,group,info,expanded){
 }
 function bindComparison(m,s,change,arrival){
  const {effect,combo}=visualConfig(m,2),board=$('rxPanel');
- let key=m.key,focus=key,group='all',expanded=false;
+ let key=m.key,group='all',expanded=false;
  const revealed=s.stage===2;
  let info=effect?geneComparison(m.rows,s.cut??1,revealed):null;
- const plot=comparisonPlot(board,m,preview,choose,step,effect&&arrival?.reveal);
+ const plot=comparisonPlot(board,m,choose,step,effect&&arrival?.reveal);
  const motion=bindMotion(plot);
  function filterControls(){
   board.querySelectorAll('[data-gene-filter]').forEach(b=>{
@@ -193,13 +196,13 @@ function bindComparison(m,s,change,arrival){
   $('cpNames').innerHTML=cpGeneKeys(m,group,info,expanded);
  }
  function show(id,animate=false){
-  focus=id;
+  syncReadoutSelection(id);
   const {name,items,note}=cpSummary(m,id,info);
   for(const [i,[value,sub,style]] of items.entries()){
    const cell=$('cpScore'+i);
    cell.innerHTML=`<b>${value}</b><span>${sub}</span>`;
    cell.className='cpReadout '+style;
-   if(animate&&!document.body.hasAttribute('data-frozen'))cell.animate?.([{opacity:.52,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+   if(animate&&!document.body.hasAttribute('data-frozen'))cell.animate?.([{opacity:.52,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.22,1,.36,1)'});
    const canvas=cell.previousElementSibling.firstElementChild;
    const heading=$('cpHeading'+i).textContent;
    canvas.setAttribute('aria-label',heading+'，'+name+'，'+value+'，'+sub.replace('↑','升高').replace('↓','降低')+(effect?'。点选基因或按左右键切换。':''));
@@ -212,10 +215,6 @@ function bindComparison(m,s,change,arrival){
    board.dataset.match=d.miss?'miss':d.flip?'flip':d.type;
   }
   plot.inspect(id,info,group,animate);
- }
- function preview(id){
-  const j=id??key;
-  if(j!==focus)show(j);
  }
  function choose(id,source='canvas'){
   if(!m.rows?.some(o=>o.j===id))return;

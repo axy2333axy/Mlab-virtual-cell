@@ -1018,7 +1018,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .rxRow:has(.rxLocate),.rxScroll tbody tr:has(.rxLocate){cursor:pointer;transition:background .18s}
  .rxChart .rxRow:has(.rxLocate):is(:hover,:focus-within),.rxScroll tbody tr:has(.rxLocate):is(:hover,:focus-within){background:#edf1fc}
  :is(.rxRow,tr):is(:hover,:focus-within) .rxLocate{text-decoration:underline;text-underline-offset:3px}
- .rxScroll .rxLocate{min-height:24px}
+ .rxChart .rxRow:has(.rxLocate[aria-current]),.rxScroll tbody tr:has(.rxLocate[aria-current]),.rxDelta>div:has(.rxLocate[aria-current]){background:#edf1fc}
+ .rxLocate[aria-current]{font-weight:600;color:var(--dark);text-decoration:underline;text-underline-offset:3px}
+ .rxScroll .rxLocate{min-height:28px}
  .rxScroll th{z-index:1}
  .rxScroll .rxLocate:focus-visible{scroll-margin-top:44px}
  .rxSide select{box-shadow:none}
@@ -1106,18 +1108,21 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 /* A small set of surfaces and one interaction color. Keep the PDFs and
    bookmarked historical chapters independent of the current course. */
 @media screen{
- :root{--ease:cubic-bezier(.2,.77,.27,1);--spring:cubic-bezier(.22,.88,.26,1.23);--barH:80px}
+ :root{--ease:cubic-bezier(.22,1,.36,1);--spring:var(--ease);--barH:72px}
  body.printUses{
-  --paper:#fafaf9;--surface:#fff;--well:#f2f3f5;--ink:#17181b;--text:#4a4e55;--muted:#6b7078;
-  --line:#e0e1e3;--strong:#214adc;--blue:#204bdd;--dark:#1635b3;--mint:#007460;
+  --paper:#fafaf9;--surface:#fff;--well:#f2f3f5;--ink:#17181b;--text:#404651;--muted:#606671;
+  --line:#e0e1e3;--strong:#204bdd;--blue:#204bdd;--dark:#1635b3;--mint:#007460;
   --pale:#eef2fd;--shadow:none;--tone:35 73 211;--soft:#636872;
-  font-family:"Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+  line-break:strict;line-height:1.65;letter-spacing:0;
   -webkit-font-smoothing:antialiased;min-height:100svh;
  }
  .printUses :is(.t1,.t0,.t2,.t3){--strong:var(--blue);--pale:#eef2fd}
+ .printUses :is(h1,h2,h3,button,a,summary){letter-spacing:0}
+ .printUses :is(.rxResult,.vxPanel,.uData){font-variant-numeric:tabular-nums}
  .printUses ::selection{background:#d2dfff;color:#11131d}
  .printUses strong{color:var(--blue)}
- .printUses :is(a,button,summary,canvas):focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+ .printUses :is(a,button,summary,select,canvas):focus-visible{outline:2px solid var(--blue);outline-offset:4px}
  .printUses :is(button,a,summary,select,canvas){scroll-margin-top:calc(var(--barH) + 14px);scroll-margin-bottom:20px}
  .printUses .wrap,.navline.wrap{width:min(87%,1272px)}
  .printUses .end{padding:25px 0 30px;gap:10px;color:var(--muted)}
@@ -1127,15 +1132,15 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  /* Header */
  .bar,body[data-view=home]>.bar{position:sticky;top:0;z-index:20;background:#fafaf9ed;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:0;box-shadow:0 1px transparent;transition:box-shadow .25s}
  .bar.scrolled,body[data-view=home]>.bar.scrolled{box-shadow:0 1px #12141e14}
- .navline{height:var(--barH);gap:22px}
+ .navline{height:var(--barH);gap:24px}
  .brand,.brand:hover{color:#131518;gap:9px}
  .brand>svg{width:37px;height:auto;margin-left:-2px;transition:transform .56s var(--spring)}
- .brand:hover>svg{transform:rotate(-35deg)}
+ .brand:hover>svg{transform:rotate(-16deg)}
  .brand b{font:670 1.52rem/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.057em}
- .brand span{font-size:.94rem;letter-spacing:.035em;font-weight:500;padding-left:15px;margin-left:7px;color:#56585f;border-color:#d9dbde}
+ .brand span{font-size:.94rem;letter-spacing:0;font-weight:500;padding-left:15px;margin-left:7px;color:#56585f;border-color:#d9dbde}
  .barend{gap:27px}
  .barend a{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:7px 0;font-size:.91rem;color:#27292f;font-weight:520;transition:color .2s}
- .barend .ic{width:17px;height:17px;stroke-width:1.7;transition:transform .36s var(--spring)}
+ .barend .ic{width:17px;height:17px;stroke-width:1.5;transition:transform .36s var(--spring)}
  .barend a:hover{color:var(--blue)}
  .bar:has(.uNav:not([hidden])){box-shadow:0 1px #12141e14}
  .navline:has(.uNav:not([hidden])) .barend{gap:23px}
@@ -1144,7 +1149,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .barend .crossLink:hover{color:var(--blue);box-shadow:none}
  .barend .crossLink .ic{width:18px;height:18px}
  #caseView .uHeadline,#simulate .rxHeader{margin:clamp(27px,4.8vh,57px) 0 clamp(23px,3.4vh,36px)}
- #caseView .uHeadline h1,#simulate .rxHeader h1{font-size:clamp(1.75rem,2.67vw,2.48rem);margin:7px 0 10px;letter-spacing:-.012em;line-height:1.39}
+ #caseView .uHeadline h1,#simulate .rxHeader h1{font-size:clamp(1.75rem,2.67vw,2.48rem);margin:7px 0 10px;letter-spacing:0;line-height:1.39}
  #caseView .uHeadline p,#simulate .rxHeader p{font-size:clamp(.965rem,1.16vw,1.07rem);max-width:55em}
  #simulate .rxHeader{display:flex;align-items:center;gap:30px}
  #simulate .rxSwitch{flex-shrink:0}
@@ -1153,12 +1158,16 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .printUses .rxResult b,.printUses .rxResult h3,.printUses .rxCap h2{font-weight:620}
  .printUses .rxInput select{border-radius:10px}
  /* Directory */
- .scene{display:grid;position:relative;grid-template-columns:minmax(0,49fr) minmax(0,51fr);grid-template-rows:auto auto;align-content:center;column-gap:2%;min-height:clamp(620px,calc(100svh - var(--barH) - 97px),815px);padding:42px 0 56px;scroll-margin-top:var(--barH)}
+ .scene{display:grid;position:relative;grid-template-columns:minmax(0,49fr) minmax(0,51fr);grid-template-rows:auto auto;align-content:center;column-gap:2%;min-height:clamp(620px,calc(100svh - var(--barH) - 97px),815px);padding:40px 0 56px;scroll-margin-top:var(--barH)}
  .sceneIntro{grid-area:1/1/2/2;position:relative;z-index:1}
- .sceneIntro h1{font-size:clamp(2.65rem,4.42vw,4.38rem);font-weight:630;letter-spacing:-.02em;line-height:1.27;white-space:nowrap;color:#111216;margin-left:-.04em}
+ .sceneIntro h1{font-size:clamp(2.65rem,4.42vw,4.38rem);font-weight:650;letter-spacing:0;line-height:1.28;white-space:nowrap;color:#111216;margin-left:-.04em}
  .sceneIntro h1 span{font-weight:540;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif}
- .sceneIntro p{font-size:clamp(1rem,1.22vw,1.13rem);color:#5d6169;margin-top:14px;line-height:1.7;letter-spacing:.012em;pointer-events:auto}
- .directory{grid-area:2/1/3/2;position:relative;z-index:1;margin-top:clamp(35px,5vh,64px)}
+ .sceneIntro p{display:flex;flex-wrap:wrap;column-gap:4px;align-items:baseline;font-size:clamp(1rem,1.22vw,1.125rem);color:var(--text);margin-top:16px;line-height:1.7}
+ .sceneIntro p a{display:inline-flex;align-items:center;gap:4px;color:var(--blue);white-space:nowrap}
+ .sceneIntro p a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+ .sceneIntro p .ic{width:1em;height:1em;stroke-width:1.6;transition:transform .2s var(--ease)}
+ .sceneIntro p a:hover .ic{transform:translateX(3px)}
+ .directory{grid-area:2/1/3/2;position:relative;z-index:1;margin-top:clamp(32px,5vh,56px)}
  .modes{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:28px;position:relative;align-items:center}
  .modes i{position:absolute;left:0;bottom:-1px;width:calc(50% - 14px);height:2px;background:var(--ink);transition:transform .28s var(--ease)}
  .modes:has([data-path=lab][aria-current]) i{transform:translateX(calc(100% + 28px))}
@@ -1166,37 +1175,28 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .modes a:hover{color:var(--blue)}
  .modes a[aria-current]{color:var(--ink);font-weight:625}
  #useGrid{border-top:1px solid var(--line)}
- .studyRow{position:relative;border-bottom:1px solid var(--line);min-height:clamp(72px,8.6vh,89px);display:grid;align-items:center;grid-template-columns:minmax(143px,34%) 1fr 31px;gap:4px;color:var(--ink);transition:color .28s;padding:14px 0}
+ .studyRow{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto 24px;gap:16px;min-height:clamp(72px,8.6vh,88px);padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);transition:color .18s}
  .studyRow:last-child{border-color:transparent}
- .studyRow:before{content:"";height:1px;position:absolute;inset:auto 0 -1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .46s var(--ease)}
- .studyRow h2{font-size:clamp(1.15rem,1.46vw,1.36rem);line-height:1.45;font-weight:610;letter-spacing:.005em;white-space:nowrap;transition:transform .37s var(--ease)}
- .taskLabel{display:grid;position:relative;align-items:center;min-width:0;color:#646870;font-size:clamp(.875rem,1.01vw,.96rem);line-height:1.55;transition:color .25s}
- .taskLabel span{grid-area:1/1;transition:opacity .28s,transform .39s var(--ease);transition-delay:calc(var(--seq,0)*35ms)}
- .studyRow:nth-child(2){--seq:1}.studyRow:nth-child(3){--seq:2}.studyRow:nth-child(4){--seq:3}
- #useGrid[data-path=case] .taskLabel span:last-child{opacity:0;transform:translateY(9px)}
- #useGrid[data-path=lab] .taskLabel span:first-child{opacity:0;transform:translateY(-9px)}
- .arrow{justify-self:end;display:grid;place-items:center;color:#25282e;transition:color .3s,transform .42s var(--spring)}
- .arrow .ic{width:22px;height:22px;stroke-width:1.5}
- .studyRow:active .arrow{transform:scale(.89)}
+ .studyRow .taskLabel{display:grid;align-items:center;min-width:0;margin:0;font-size:clamp(1rem,1.38vw,1.25rem);line-height:1.5;font-weight:600;color:inherit}
+ .taskLabel span{grid-area:1/1;transition:opacity .18s,transform .26s var(--ease)}
+ .taskLabel span[aria-hidden=true]{opacity:0;pointer-events:none;user-select:none;transform:translateY(4px)}
+ .purpose{font-size:.875rem;line-height:1.5;color:var(--muted);white-space:nowrap}
+ .arrow{justify-self:end;display:grid;place-items:center;color:var(--text);transition:color .18s,transform .25s var(--ease)}
+ .arrow .ic{width:20px;height:20px;stroke-width:1.5}
  .studyRow:is(:hover,:focus-visible),.studyRow:is(:hover,:focus-visible) .arrow{color:var(--blue)}
- .studyRow:is(:hover,:focus-visible) .taskLabel{color:#303444}
- .studyRow:is(:hover,:focus-visible):before{transform-origin:left;transform:scaleX(1)}
  @media(hover:hover){
-  .studyRow:hover .arrow{transform:translateX(3px)}
+  .studyRow:hover .arrow{transform:translateX(4px)}
  }
  .kinetic{grid-area:1/2/3/3;position:relative;margin:-7% -6% -4% -2%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;isolation:isolate}
  #particleField{display:block;width:100%;max-width:100%;height:100%;position:absolute;inset:-3% 0 0;cursor:grab;touch-action:pan-y;border-radius:47%;user-select:none;-webkit-user-select:none}
  #particleField:active{cursor:grabbing}
  .printUses #particleField:focus-visible{outline:1px dashed #5067ac;outline-offset:-24px}
- #cycleScene{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:33px;color:#5f626b;border-radius:15px;padding:0 4px}
- #cycleScene:hover{color:var(--blue)}
- #cycleScene .ic{height:13px;width:13px;transition:transform .4s var(--spring)}
- #cycleScene:hover .ic{transform:translateX(3px)}
- .kinetic figcaption{position:absolute;bottom:1.6%;display:flex;align-items:center;gap:7px;color:#71747e;font-size:.79rem;font-weight:450;letter-spacing:.045em;white-space:nowrap}
- #motionToggle{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#545963;border:1px solid #dadcdf;transition:background .28s,transform .36s var(--spring)}
- #motionToggle .ic{width:13px;height:13px}
- #motionToggle:hover{transform:scale(1.08);color:#252731;background:white}
- #motionToggle:active{transform:scale(.92)}
+ .kinetic figcaption{position:absolute;bottom:1.6%;display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);font-size:.875rem}
+ #cycleScene,#motionToggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 8px;border-radius:8px;transition:color .18s,background .18s;color:var(--text)}
+ #cycleScene .ic,#motionToggle .ic{width:16px;height:16px}
+ #motionToggle{width:40px}
+ #sceneNote{min-width:5em;text-align:center}
+ #cycleScene:is(:hover,:focus-visible),#motionToggle:is(:hover,:focus-visible){color:var(--blue);background:#ebedf3}
  .lower{border-top:1px solid var(--line);scroll-margin-top:calc(var(--barH) + 6px)}
  .moreLinks{display:flex;align-items:center;gap:55px;min-height:92px}
  .moreLinks button{width:100%;align-self:stretch;display:inline-flex;justify-content:space-between;align-items:center;padding:11px 0;gap:11px;font-weight:540;font-size:.94rem;color:#484b54}
@@ -1214,8 +1214,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .printUses summary:after{content:"+";font:350 1.3rem/1 system-ui,sans-serif;color:#60646e;transition:transform .35s var(--spring)}
  .printUses details[open] summary:after{content:"+";transform:rotate(45deg);color:var(--blue)}
  .printUses details[open] summary{color:var(--blue)}
- .printUses details[open]>:not(summary),.uTriplet,.talkPaper,.rxResult{animation:reveal .38s var(--ease) both}
- @keyframes reveal{from{opacity:0;transform:translateY(6px)}}
+ .printUses details[open]>:not(summary),.rxResult{animation:reveal .2s var(--ease) both}
+ @keyframes reveal{from{opacity:.6;transform:translateY(3px)}}
  .printUses[data-frozen] *,.printUses[data-frozen] *:before,.printUses[data-frozen] *:after{transition:none!important;animation:none!important}
  .printUses[data-frozen] :is(.studyRow h2,.arrow,.brand svg,.ic,.btn,#motionToggle){transform:none!important}
 }
@@ -1227,9 +1227,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 @media screen and (max-width:1200px){
  .printUses .wrap,.navline.wrap{width:91%}
  .scene{grid-template-columns:minmax(0,53fr) minmax(0,47fr);column-gap:1.5%}
- .studyRow{grid-template-columns:minmax(137px,33%) 1fr 26px}
+ .studyRow{gap:12px}
  .sceneIntro h1{font-size:4.8vw}
- .studyRow h2{font-size:1.16rem}
  .kinetic{margin:-3% -5% 0 0}
  .kinetic figcaption{bottom:4%}
 }
@@ -1262,10 +1261,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .sceneIntro h1{font-size:4.85vw}
  .sceneIntro p{font-size:.9rem}
  .scene{column-gap:2%;min-height:clamp(580px,calc(100svh - var(--barH) - 100px),735px)}
- .studyRow{grid-template-columns:minmax(115px,33%) 1fr 20px;gap:2px;min-height:76px}
- .studyRow h2{font-size:1.06rem}
- .taskLabel{font-size:.82rem}
- .arrow .ic{width:19px}
+ .studyRow{grid-template-columns:1fr 24px;grid-template-rows:auto auto;gap:4px 8px;min-height:76px}
+ .purpose{grid-column:1;grid-row:2;font-size:.8125rem}
+ .arrow{grid-row:1/-1;grid-column:2}
  .kinetic figcaption{bottom:8%}
  .uBorders{gap:22px}
 }
@@ -1296,15 +1294,13 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .scene{display:flex;flex-direction:column;min-height:0;padding:18px 0 23px}
  .sceneIntro h1{font-size:clamp(1.95rem,7.5vw,2.85rem);white-space:normal}
  .sceneIntro p{font-size:clamp(.86rem,2.5vw,1rem);margin-top:8px;letter-spacing:0}
- .kinetic{order:2;width:100%;margin:0;height:clamp(216px,30svh,310px)}
- #particleField{border-radius:20%;inset:0;height:calc(100% - 30px)}
- .kinetic figcaption{bottom:0;gap:3px;font-size:.735rem}
- #motionToggle{width:30px;height:30px}
- .directory{margin-top:13px}
- .directory{order:3}
- .studyRow{grid-template-columns:minmax(126px,32%) 1fr 25px;gap:4px;min-height:70px}
- .studyRow h2{font-size:1.16rem}
- .taskLabel{font-size:.895rem}
+ .directory{order:2;margin-top:20px}
+ .kinetic{order:3;width:100%;margin:8px 0 0;height:clamp(224px,31svh,320px)}
+ #particleField{border-radius:20%;inset:0;height:calc(100% - 36px)}
+ .kinetic figcaption{bottom:0;font-size:.8125rem}
+ #cycleScene,#motionToggle{min-height:44px}
+ #motionToggle{width:44px}
+ .studyRow .taskLabel{font-size:1.0625rem}
  .modes a{font-size:.93rem;padding-block:11px}
  .moreLinks{min-height:72px;gap:27px}
  .moreLinks button{font-size:.87rem;gap:7px}
@@ -1324,12 +1320,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .brand>svg{width:30px}
  .scene{padding:18px 0 10px}
  .sceneIntro h1{font-size:clamp(1.85rem,8.55vw,2.6rem)}
- .sceneIntro p{font-size:clamp(.795rem,3.44vw,.92rem)}
- .kinetic{height:clamp(190px,28.5svh,259px)}
- .studyRow{grid-template-columns:1fr 30px;grid-template-rows:auto auto;gap:2px;padding:12px 0;min-height:73px}
- .studyRow h2{grid-column:1;grid-row:1;font-size:1.07rem}
- .arrow{grid-row:1/-1;grid-column:2}
- .taskLabel{grid-row:2;grid-column:1;font-size:.825rem}
+ .sceneIntro p{font-size:.875rem}
+ .kinetic{height:clamp(208px,28svh,264px)}
  .arrow .ic{width:21px}
  .moreLinks{justify-content:space-between;gap:7px}
  .moreLinks button{font-size:.845rem}
@@ -1344,7 +1336,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .barend a{font-size:.765rem}
  .barend .ic{width:14px}
  .sceneIntro h1{font-size:8.7vw}
- .sceneIntro p{font-size:3.59vw}
+ .studyRow .taskLabel{font-size:1rem}
  .moreLinks button{font-size:.78rem;gap:5px}
 }
 @media(forced-colors:active){
@@ -1361,14 +1353,12 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .printUses .uCheck h2{margin-top:0}
  .uCheck #uChoices button{font-size:.95rem;line-height:1.6}
  .caseNotes .uPair p,.caseNotes .uKgn p{margin-bottom:0}
- .printUses .talkPaper{animation:slideLesson .37s var(--ease);touch-action:pan-y pinch-zoom}
+ .printUses .talkPaper{animation:slideLesson .28s var(--ease);touch-action:pan-y pinch-zoom}
  @keyframes slideLesson{from{opacity:.4;transform:translateX(var(--arrival,0))}}
- .talkPaper .talkSource .tryLab{background:var(--ink);color:white;border-radius:24px;padding:10px 17px}
+ .talkPaper .talkSource .tryLab{background:var(--ink);color:white;border-radius:10px;padding:10px 17px}
  .talkSource .tryLab:hover{box-shadow:none;background:var(--blue)}
- .talkPaper .talkSource .tryLab:active{transform:scale(.975)}
  .talkPaper .talkSource .uLink{font-size:.91rem}
- .printUses .talkNav .btn,.printUses .talkNav .subtle{border-radius:24px}
- .printUses .talkNav .btn:active{transform:scale(.95)}
+ .printUses .talkNav .btn,.printUses .talkNav .subtle{border-radius:10px}
  .uCheck #uChoices button:active,.rxSquare:active{scale:.97}
  .uCheck #uChoices button,.rxSquare{transition:scale .27s var(--spring),background .24s,border-color .22s}
  .printUses .liveNumbers strong{color:inherit}
@@ -1389,11 +1379,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cellLab #labClock{accent-color:var(--ink)}
  .printUses .benchFoot .benchExplain strong{color:var(--blue)}
  .printUses:not([data-view=home]) .end a{display:none}
- @supports selector(::details-content){
-  .printUses details::details-content{block-size:0;overflow:clip;transition:block-size .34s var(--ease),content-visibility .34s allow-discrete;interpolate-size:allow-keywords}
-  .printUses details[open]::details-content{block-size:auto}
-  .printUses[data-frozen] details::details-content{transition:none}
- }
 }
 @media screen and (max-width:760px){
  .caseNotes summary{font-size:.94rem}
@@ -1415,7 +1400,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .barend .caseStart:hover .ic{transform:translateX(3px)}
  #caseView .uHeadline{margin:clamp(32px,5vh,58px) 0 clamp(26px,3.8vh,48px)}
  #caseView :is(.uHeadline h1,.uStoryHead h2,.uCheck h2),#simulate .rxHeader h1{text-wrap:balance}
- #caseView .uHeadline p{max-width:48em;line-height:1.85;text-wrap:pretty}
+ #caseView .uHeadline p{max-width:46em;line-height:1.75;text-wrap:pretty}
  #caseView :is(.uTriplet,.uKgn,.uPair) p,#caseView .uTake{text-wrap:pretty}
  #caseView .uStory,#caseView .uCheck,#caseView .uKgn,#caseView .uPair section{
   background:transparent;box-shadow:none;padding:0;border:0;border-radius:0
@@ -1425,17 +1410,18 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #caseView .uStoryHead h2{margin:0;font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:630}
  #caseView .uStoryHead p{font-size:.9rem;line-height:1.6;color:#5c626a}
  #caseView .uStoryHead span{padding-left:14px;margin-left:14px;border-left:1px solid #cdd1d6}
- #caseView .uTriplet{margin:25px 0 20px;gap:clamp(22px,3vw,48px)}
+ #caseView .uTriplet{margin:24px 0 20px;gap:clamp(22px,3vw,48px)}
  #caseView .uTriplet section{padding:0;border:0}
  #caseView .uTriplet h3{font-weight:630;font-size:1rem;color:var(--ink);margin:0 0 7px}
- #caseView .uTriplet p,#caseView .uTake{font-weight:400;color:#40454f;line-height:1.85}
+ #caseView .uTriplet p,#caseView .uTake{font-weight:400;color:var(--text);line-height:1.75}
  #caseView .uTake{background:transparent;padding:0;border-radius:0}
  #caseView .uTake b{color:var(--ink);font-weight:620;display:inline-block;margin-right:1em}
  #caseView .uCite{margin-top:14px;font-size:.865rem}
  #caseView .uCite a{color:#555e6d;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5c8cf}
  #caseView .uCite a:hover{color:var(--blue);text-decoration-color:currentColor}
  #caseView .caseNotes{margin:0}
- #caseView .caseNotes summary{padding:18px 0;font-weight:550}
+ #caseView .caseNotes summary{padding:16px 0;font-weight:600}
+ #caseView .caseNotes[open] summary{color:var(--blue)}
  #caseView .uPair,#caseView .uKgn{margin:8px 0 23px}
  #caseView .uPair{gap:5%}
  #caseView .uSteps{gap:18px}
@@ -1467,34 +1453,18 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  #caseView .uBottom a{font-size:.85rem}
 }
 
-/* Only the movable elements use an optical surface. Static content,
-   labels and charts stay on the original white and graphite palette. */
+/* Translucency belongs to the reagent handle over the moving cell. */
 @media screen{
- body.printUses{
-  --lens:linear-gradient(148deg,#ffffffe0,#ffffff87 42%,#f6f7fa73 70%,#ffffffa6);
-  --ridge:inset 0 1px 1px #fffffffd,inset 1px 0 1px #ffffffd9,inset 0 -1px 1px #ffffffec,0 0 0 1px #1c273119,0 2px 3px -1px #0b162217,0 8px 20px -8px #17253f20;
- }
- .vxPicks{
-  --shine:24%;isolation:isolate;border:0;
-  background:linear-gradient(130deg,#eaecefbb,#f1f1f2aa);
-  box-shadow:inset 0 1px 2px #16263714,inset 0 -1px 1px #fffb,0 0 0 1px #1721310a;
-  backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
- }
- .printUses .kinetic figcaption{
-  padding:4px 9px 4px 4px;border-radius:40px;background:var(--lens);box-shadow:var(--ridge);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
- }
- #motionToggle{border:0;background:#161d2e0b}
- .vxPicks button[aria-pressed=true]{
-  background:var(--lens);box-shadow:var(--ridge);border-radius:40px;
- }
+ body.printUses{--ridge:0 0 0 1px #17213114,0 2px 4px #1721310a}
+ .vxPicks{isolation:isolate;border:0;background:var(--well)}
+ .vxPicks button[aria-pressed=true]{background:white;box-shadow:var(--ridge)}
  .printUses #simulate .rxHeader{margin:clamp(26px,4.1vh,48px) 0 clamp(21px,3.4vh,32px)}
- .printUses #simulate .rxHeader h1{font-size:clamp(1.74rem,2.67vw,2.55rem);font-weight:650;margin:0 0 7px;letter-spacing:-.02em}
+ .printUses #simulate .rxHeader h1{font-size:clamp(1.74rem,2.67vw,2.55rem);font-weight:650;margin:0 0 7px;letter-spacing:0}
  .printUses #simulate .rxHeader p{font-size:clamp(.95rem,1.13vw,1.06rem);color:#5b5f66;line-height:1.68}
  #simulate .rxSwitch a{padding-block:9px}
  #simulate{--prediction:#234ada;--observation:#16191f;--previous:#727985}
  .vxBoard{
-  --pad:clamp(16px,1.5vw,22px);border-radius:23px;isolation:isolate;position:relative;overflow:hidden;
+  --pad:clamp(16px,1.5vw,22px);border-radius:18px;isolation:isolate;position:relative;overflow:hidden;
   display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,35%,435px);
   border:1px solid #dfe1e5;scroll-margin-top:calc(var(--barH) + 10px);
   background:#f4f5f6;
@@ -1521,18 +1491,17 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxPin:not(.smallPin).protein div{font-size:.889rem}
  .vxTools,.vxFoot,.vxTip,.vxDrag,.vxLegend,.vxPicks{display:flex;align-items:center;justify-content:center}
  .vxTools{gap:7px;flex-shrink:0}
- .vxTools button,.vxDrag,.vxLegend{display:inline-flex;align-items:center;justify-content:center;border-radius:60px;transition:background .23s,translate .3s var(--ease),color .25s,box-shadow .25s,opacity .2s}
+ .vxTools button,.vxDrag,.vxLegend{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;transition:background .23s,translate .3s var(--ease),color .25s,box-shadow .25s,opacity .2s}
  .vxTools button{color:#414650;width:36px;height:36px}
  .vxTools button:hover{background:#e8e9ed;color:var(--ink)}
  .vxTools #vxPeek{width:auto;border-radius:0;padding-inline:5px;color:#505560;font-size:.825rem;gap:5px}
  .vxTools #vxPeek:hover,.vxTools #vxPeek[aria-pressed=true]{color:var(--blue);background:transparent}
  .vxTools .ic{width:17px;height:17px}
  #vxPause .ic{width:14px;height:14px}
- .vxTools button:active,.vxFoot button:active{scale:.98}
  .vxFoot{min-height:49px;max-width:98%;position:relative;z-index:1}
  .vxDrag,.vxLegend{color:var(--ink);font-size:.96rem;min-height:46px;padding:7px 19px 7px 14px;max-width:100%;gap:11px}
- .vxDrag,.vxPicks{
-  background:radial-gradient(ellipse at var(--shine,16%) 0,#ffffffc0,transparent 70%),linear-gradient(140deg,#ffffffdf,#ffffff6e 44%,#e7e9ee61 88%,#ffffffa1);
+ .vxDrag{
+  background:radial-gradient(ellipse at var(--shine,16%) 0,#fff,transparent 70%),#ffffffba;
   backdrop-filter:blur(15px) saturate(118%);-webkit-backdrop-filter:blur(15px) saturate(118%);
   box-shadow:var(--ridge),0 9px 24px -14px #07142538;
  }
@@ -1557,8 +1526,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxBlue,.vxActual{display:inline-flex;align-items:center;gap:6px;color:var(--prediction)}
  .vxActual{color:var(--observation)}
  .vxBlue:before,.vxActual:before{content:"";height:7px;width:7px;background:currentColor;border-radius:50%}
- .vxPicks{padding:4px;gap:4px;border-radius:40px}
- .vxPicks button{font-size:.84rem;white-space:nowrap;color:#535967;text-align:center;border-radius:40px;padding:8px 16px;font-weight:520;transition:background .25s}
+ .vxPicks{padding:4px;gap:4px;border-radius:12px}
+ .vxPicks button{font-size:.84rem;white-space:nowrap;color:#535967;text-align:center;border-radius:8px;padding:8px 16px;font-weight:520;transition:background .25s}
  .vxPicks button[aria-pressed=true]{color:var(--ink);font-weight:615;background:#fff}
  .vxPicks button:hover{color:var(--blue)}
  .vxBoard[data-phase="1"]{--phase:1}
@@ -1581,7 +1550,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   transition:box-shadow .25s}
  .vxPanel .rxInput select:hover{box-shadow:0 0 0 1px #a9aeba}
  .vxPanel .rxInput button{border-radius:7px;font-size:.846rem;color:#575c66;transition:scale .25s var(--spring)}
- .vxPanel .rxInput button:active{scale:.92}
  .vxPanel .rxInput button[aria-pressed=true]{background:#fff;box-shadow:var(--ridge);color:var(--ink)}
  .vxPanel .vxPairs legend{width:100%}
  .vxPanel .vxPairs legend small{font-weight:470;float:right;font-size:.79rem}
@@ -1594,7 +1562,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .vxPanel .rxBack:hover{color:var(--blue)}
  .vxPanel .rxActions .btn{flex:1;background:#181a1f;color:white;border:0;box-shadow:inset 0 1px 0 #ffffff29,0 2px 3px #0000000e;border-radius:10px;transition:background .23s,scale .28s var(--ease);min-height:48px;font-weight:600;font-size:.975rem}
  .vxPanel .rxActions .btn:hover{background:#292c33}
- .vxPanel .rxActions .btn:active{scale:.985}
  .vxPanel .rxActions .btn .ic{width:19px;height:19px}
  .vxPanel .rxActions .btn .ic:last-child{margin-left:2px;width:16px;height:16px}
  .vxAnswer{animation:reveal .32s var(--ease) both;min-width:0;overflow-wrap:anywhere}
@@ -1676,7 +1643,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .printUses #simulate .rxHeader h1{font-size:clamp(1.24rem,4.85vw,1.73rem);margin-bottom:6px}
  .printUses #simulate .rxHeader p{font-size:.888rem}
  #simulate .rxSwitch a{font-size:.83rem;padding:7px}
- .vxBoard{--pad:10px;grid-template-columns:minmax(0,1fr);border-radius:29px}
+ .vxBoard{--pad:10px;grid-template-columns:minmax(0,1fr);border-radius:16px}
 
  .vxPanel{margin:0;border-left:0;border-top:1px solid var(--line);padding:0 20px 19px}
  .vxScope{min-height:0;height:clamp(320px,42svh,388px);padding:15px 2% 12px}
@@ -1863,7 +1830,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   --up:#2145ce;--down:#a24528;--rule:#e3e5e9;--muted:#555e6e;
   --inset:clamp(19px,2.3vw,32px);--height:clamp(219px,min(30.5vh,21vw),305px);
   color:var(--ink);font-variant-numeric:tabular-nums;
-  border:1px solid #dfe1e5;isolation:isolate;position:relative;background:white;border-radius:23px;
+  border:1px solid #dfe1e5;isolation:isolate;position:relative;background:white;border-radius:18px;
   scroll-margin-top:calc(var(--barH) + 10px);
  }
  .cpBoard:focus{outline:none}
@@ -1872,7 +1839,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   display:flex;align-items:center
  }
  .cpBar,.cpDecision,.cpFilters{justify-content:space-between;gap:14px}
- .cpBar{padding-block:10px;background:#f9fafb;border-radius:22px 22px 0 0;border-bottom:1px solid var(--rule)}
+ .cpBar{padding-block:10px;background:#f9fafb;border-radius:17px 17px 0 0;border-bottom:1px solid var(--rule)}
  .cpBar .vxState{flex-wrap:wrap;gap:8px 10px;min-width:0}
  .cpBar .vxState em{overflow-wrap:anywhere}
  .cpBar .vxTools{gap:5px}
@@ -1902,20 +1869,21 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpReadout.minus span{color:var(--down)}
  .cpReadout.text b{font-weight:620;line-height:1.26;font-family:inherit;font-size:1.15rem;letter-spacing:0}
  .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{flex-direction:column;gap:5px;min-height:61px;padding-inline:8px}
- .cpFilters{border-block:1px solid var(--rule);padding-block:8px}
+ .cpFilters{border-block:1px solid var(--rule);padding-block:8px;gap:16px}
  .cpFilterGroups{gap:4px}
+ .cpBasis{font-size:.875rem;color:var(--muted);white-space:nowrap;font-weight:500;margin-right:4px}
+ .cpErrors{border-left:1px solid var(--rule);padding-left:24px}
  .cpFilterGroups button,#cpNames button,.cpLimit select,.cpSelect select,.cpDecision .rxBack{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:7px;
   padding:9px 14px;white-space:nowrap;transition:background .22s,color .22s,box-shadow .27s
  }
+ .cpFilterGroups button{padding:10px;font-weight:500}
  .cpFilterGroups button span{font:550 .88rem/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
  .cpFilterGroups button i,#cpNames button i{font:650 1.04rem/1 system-ui,sans-serif}
  .cpFilterGroups button i:empty{display:none}
  .cpFilterGroups [data-gene-filter=up] i,#cpNames [data-effect=up] i{color:var(--up)}
  .cpFilterGroups [data-gene-filter=down] i,#cpNames [data-effect=down] i{color:var(--down)}
- .cpFilterGroups [data-gene-filter=miss]{margin-left:16px;position:relative}
- .cpFilterGroups [data-gene-filter=miss]::before{content:"";position:absolute;top:20%;left:-10px;height:60%;border-left:1px solid #dadce1}
  .cpBoard button:disabled{cursor:default;color:#848994}
  .cpFilterGroups button[aria-pressed=true]{color:var(--ink);font-weight:650;box-shadow:inset 0 -2px var(--ink);border-radius:0}
  #cpNames button[aria-pressed=true]{color:#1538b2;background:#eaf0ff;box-shadow:inset 0 0 0 1px #ccd9fa}
@@ -1963,27 +1931,31 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBar{padding-block:6px}
  .cpColumn{padding-block:13px 12px}
  .cpInfo{padding-block:12px}
- .cpFilters{padding-block:7px}
  .cpPick+.cpDecision{margin-top:8px}
  .cpHow{margin-top:-16px}
 }
 @media screen and (max-width:1120px){
  .cpBoard{--inset:20px}
- .cpFilterGroups button{padding-inline:10px;font-size:.84rem;gap:4px}
+ .cpFilters{gap:8px}
+ .cpErrors{padding-left:12px}
+ .cpFilterGroups button{padding-inline:6px;font-size:.84rem;gap:4px}
  .cpBoard[data-kind=effect] .cpPick{gap:10px}
  #cpNames{gap:2px}
  #cpNames button{padding-inline:7px;font-size:.823rem}
  .cpLimit,.cpSelect{gap:6px}
- .cpFilters{gap:7px}
  .cpDecision p{font-size:.91rem}
+}
+@media screen and (max-width:1024px){
+ .cpFilters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ .cpFilterGroups{gap:8px}
+ .cpErrors{grid-column:1/-1;padding-left:0;border:0}
+ .cpLimit{grid-area:1/2}
 }
 @media screen and (max-width:975px){
  .cpLimit select{padding-left:9px;padding-right:27px;min-width:78px;background-position:right 6px center}
  .cpFilterGroups button{padding-inline:7px}
  .cpFilterGroups button i,.cpFilterGroups button span{font-size:.83rem}
  .cpLimit,.cpSelect{font-size:.8rem}
- .cpFilterGroups [data-gene-filter=miss]{margin-left:7px}
- .cpFilterGroups [data-gene-filter=miss]::before{left:-5px}
  .cpBoard{--inset:15px}
  .cpSelect select{min-width:112px;padding-left:10px;font-size:.84rem}
 }
@@ -1999,11 +1971,9 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpReadout b{font-size:1.44rem}
  .cpReadout span,.cpReadout:is(.plus,.minus) span{font-size:.81rem}
  .cpReadout.text b{font-size:1rem}
- .cpFilters{position:relative;display:block;padding-block:8px}
- .cpFilterGroups{width:100%;justify-content:space-between}
- .cpFilterGroups button{flex:1;padding:9px 4px;font-size:.81rem}
- .cpFilterGroups [data-gene-filter=miss]{margin-left:8px}
- .cpLimit{position:absolute;right:var(--inset);top:calc(100% + 13px)}
+ .cpFilters{gap:4px}
+ .cpFilterGroups{gap:4px}
+ .cpFilterGroups button{font-size:.84rem;min-height:40px}
  .cpLimit select{height:36px}
  .cpSelect select{height:36px}
  .cpInfo{padding-block:12px}
@@ -2037,15 +2007,19 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard[data-kind=why] .cpImage{height:151px}
  .cpBoard[data-kind=why] .cpReadout b{font-size:.99rem}
  .cpBoard[data-kind=why] .cpReadout.text b{font-size:.8rem}
- .cpFilterGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
- .cpFilterGroups button{gap:5px;padding:8px 3px;font-size:.82rem}
- .cpFilterGroups [data-gene-filter=miss]{margin:0}
- .cpFilterGroups [data-gene-filter=miss]::before{display:none}
+ .cpFilters{grid-template-columns:minmax(0,1fr);position:relative}
+ .cpFilterGroups:first-child{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 0}
+ .cpBasis{font-size:.8125rem}
+ .cpFilterGroups:first-child .cpBasis{grid-column:1/-1;min-height:36px;display:flex;align-items:center}
+ .cpFilterGroups button{gap:3px;padding:8px 2px;font-size:.8125rem}
+ .cpFilterGroups button[data-gene-filter=all]{padding-inline:6px}
+ .cpErrors{gap:8px}
+ .cpErrors button{padding-inline:8px}
+ .cpLimit{position:absolute;top:8px;right:var(--inset);grid-area:auto}
  .cpPick .vxPicks{flex-wrap:wrap;max-width:100%;border-radius:18px}
  .cpPick .vxPicks button{font-size:.74rem;padding:7px 8px}
  .cpSelect{flex:1;width:100%;min-width:0}
  .cpSelect select{width:100%;min-width:0}
- .cpBoard[data-kind=effect] .cpSelect{width:49%}
  .cpLimit,.cpSelect{font-size:.765rem}
  .cpLimit select,.cpSelect select{background-position:right 7px center;padding-right:25px;font-size:.8rem}
  #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:71px}
@@ -2061,6 +2035,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
 }
 @media screen and (max-width:380px){
  .cpBoard{--inset:8px}
+ .cpFilterGroups button,.cpFilterGroups button span{font-size:.75rem}
+ .cpFilterGroups button{gap:2px}
  .cpBar :is(#vxReplay,#rxReset) span{font-size:.72rem}
  .cpBar .vxState{font-size:.735rem}
  .cpBar .vxState em{font-size:.68rem}
@@ -2074,8 +2050,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }
 @media screen{
- .cpBasisHint{display:none}
- .cpBasis{font-size:.82rem;color:#576077;padding-right:6px;white-space:nowrap}
  .cpHidden #rxNext{width:100%;height:100%;display:grid;place-items:center;border-radius:8px}
  .cpHidden #rxNext:focus-visible{outline-offset:-3px}
  #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:#f6f7f9;color:#363e50;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
@@ -2088,7 +2062,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpBoard .cpSelect select{flex:1 1 auto;min-width:0}
  .cpBoard[data-kind=effect] .cpSelect select{min-width:115px}
 }
-@media screen and (max-width:1050px){.cpBasis{display:none}.cpBasisHint{display:inline}}
 @media screen and (max-width:840px){
  .cpHidden .cpReadout{min-height:49px}
  #cpUnmask{font-size:.77rem}
@@ -2098,7 +2071,6 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
  .cpHidden .cpReadout{min-height:42px}
  #cpUnmask{width:79%;font-size:.75rem}
  #cpUnmask .ic{width:18px;height:18px}
- .cpBoard[data-phase="1"] .cpFilterGroups{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cpBoard[data-kind=effect] .cpSelect select{min-width:0}
  .cpBoard[data-kind=screen] .cpSelect,.cpBoard[data-kind=compare] .cpSelect{flex-basis:100%}
 }
@@ -2163,7 +2135,7 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
   <section class="wrap scene" id="uses" aria-labelledby="homeTitle">
    <div class="sceneIntro">
     <h1 id="homeTitle">虚拟细胞能做什么<span>？</span></h1>
-    <p>用公开实验数据，看看模型能预测什么、会漏掉什么。</p>
+    <p>先做预测，再用公开实验核对。<a href="#simulate/effect/results">看干扰素 β 示例<svg class="ic" aria-hidden="true"><use href="#u-right"/></svg></a></p>
    </div>
    <div class="directory">
     <nav class="modes" aria-label="选择学习方式">
@@ -2177,7 +2149,8 @@ th a,.src a{font-size:.91rem;overflow-wrap:anywhere}
     <canvas id="particleField" width="680" height="610" role="img" tabindex="0" aria-label="粒子示意，拖动或按方向键旋转，点击或按回车切换，按空格暂停"></canvas>
     <figcaption>
      <button type="button" id="motionToggle" aria-label="暂停动效" title="暂停动效"><svg class="ic" aria-hidden="true"><use href="#u-pause"/></svg></button>
-     <button type="button" id="cycleScene" title="切换示意" aria-label="拖动细胞可旋转，点击切换示意"><span id="sceneNote">拖动细胞可旋转</span><svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
+     <span id="sceneNote">拖动可旋转</span>
+     <button type="button" id="cycleScene" title="切换示意" aria-label="拖动可旋转，点击切换示意">切换示意<svg class="ic" aria-hidden="true"><use href="#u-chevron"/></svg></button>
     </figcaption>
    </figure>
   </section>
@@ -2606,8 +2579,8 @@ const examples2026=()=>[
  ['要自己训练大模型吗？',`可以先用已有记录和小模型看能不能预测留出的实验。在 25 份数据的比较中，没有一种方法能在不同细胞类型间一直表现好。${ref(...showRefs.review)}`]
 ];
 const kgnProof='一项 KGN 研究发现，8-PN 使合成雌激素相关基因的 RNA 增多，相关酶活性却受到抑制。只看 RNA，连酶活性的变化方向都可能判断错。';
-const labPrompts=['加一种物质，看细胞生长','加入干扰素 β，看基因变化','关闭一个基因，看发育去向','混合两种物质，比较九组搭配'];
-const casePrompts=['上千种物质，先试哪几种？','还有哪些基因会变化？','哪个基因影响细胞发育？','两种物质怎么搭配？'];
+const labPrompts=['预测 25 种物质对细胞生长的影响','加入干扰素 β，观察 50 个基因','关闭一个基因，比较发育方向','比较两种药物的 9 组搭配'];
+const casePrompts=['上千种物质，先试哪几种？','干扰素 β 还会影响哪些基因？','哪个基因会影响细胞发育？','哪组药物浓度最能抑制生长？'];
 function setStudyPath(mode){
  const lab=mode==='lab',grid=$('useGrid');
  grid.dataset.path=mode;
@@ -2618,13 +2591,14 @@ function setStudyPath(mode){
  grid.querySelectorAll('a').forEach((a,i)=>{
   const u=uses[i];
   a.href=lab?labURL(u):useURL(u);
+  a.querySelectorAll('.taskLabel span').forEach((line,j)=>line.setAttribute('aria-hidden',String(j!==Number(lab))));
   a.setAttribute('aria-label',(lab?'动手模拟':'研究案例')+'，'+u.name+'，'+(lab?labPrompts[i]:casePrompts[i]));
  });
 }
 function useHome(){
  $('useGrid').innerHTML=uses.map((u,i)=>`<a href="${useURL(u)}" class="studyRow" data-idx="${i}">
-  <h2>${u.name}</h2>
-  <span class="taskLabel" aria-hidden="true"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></span>
+  <h2 class="taskLabel"><span>${casePrompts[i]}</span><span>${labPrompts[i]}</span></h2>
+  <span class="purpose">${u.name}</span>
   <span class="arrow">${sym('right')}</span></a>`).join('');
  document.querySelectorAll('.modes a').forEach(b=>b.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
@@ -2649,7 +2623,9 @@ function caseSteps(u){
 function caseData(u){
  return `<dl class="uData">${[['至少要有',u.data],['公开资料',u.public],['如何核对',u.verify]].map(([h,s])=>`<div><dt>${h}</dt><dd>${s}</dd></div>`).join('')}</dl>`;
 }
+let lastScreenLab='';
 function updateChapters(view,hash){
+ if(view==='home')lastScreenLab='';
  const nav=$('chapters'),jump=$('swapStudy'),lab=view==='simulate';
  const enabled=lab||view==='caseView';
  nav.hidden=jump.hidden=!enabled;
@@ -2660,19 +2636,20 @@ function updateChapters(view,hash){
  if(!enabled)return;
  const i=Math.max(0,uses.findIndex(item=>hash.split('/')[1]===item.id));
  const u=uses[i];
+ if(lab&&i===0)lastScreenLab=hash==='simulate/cellgemma'?primaryLab(u):labURL(u);
  if(!nav.childElementCount){
   nav.innerHTML=uses.map((item,j)=>`<a aria-label="${item.name}"><span>${item.name}</span><span class="navShort">${item.short}</span></a>`).join('')+'<i aria-hidden="true"></i>';
  }
  nav.querySelectorAll('a').forEach((link,j)=>{
-  link.href=lab?(hash==='simulate/cellgemma'&&j===0?primaryLab(uses[j]):labURL(uses[j])):useURL(uses[j]);
+  link.href=lab?(j===0&&lastScreenLab?lastScreenLab:labURL(uses[j])):useURL(uses[j]);
   if(j===i)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  });
  nav.style.setProperty('--index',i);
- jump.href=lab?useURL(u):primaryLab(u);
+ jump.href=lab?useURL(u):i===0&&lastScreenLab?lastScreenLab:primaryLab(u);
  jump.classList.toggle('caseStart',!lab);
  jump.innerHTML=lab?sym('book')+'研究案例':'动手模拟 '+sym('right');
- jump.title=lab?'阅读研究案例':['核对五种候选物的实验结果','预测 50 个基因的反应','模拟基因失去作用','比较九种搭配'][i];
+ jump.title=lab?'阅读研究案例':[lastScreenLab==='#simulate/screen'?'比较 25 种物质的影响':'核对五种候选物的实验结果','预测 50 个基因的反应','模拟基因失去作用','比较九种搭配'][i];
 }
 function showUse(i){
  const u=uses[i],el=$('caseView'),n=uses[i+1];
@@ -2979,7 +2956,7 @@ function initRankings(el){
   const next=$(b.getAttribute('aria-controls'));
   next.querySelectorAll('.rxRow').forEach(row=>{
    const before=rects.get(row.dataset.record),delta=before-row.getBoundingClientRect().top;
-   row.animate?.([before==null?{opacity:0,transform:'translateY(12px)'}:{transform:'translateY('+delta+'px)'},{opacity:1,transform:'none'}],{duration:385,easing:'cubic-bezier(.2,.79,.27,1)'});
+   row.animate?.([before==null?{opacity:0,transform:'translateY(12px)'}:{transform:'translateY('+delta+'px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
   });
  });
 }
@@ -3061,7 +3038,7 @@ function rxImmune(s){
  given:`8 位供者，6 类细胞。${name}刺激前的读数，以及参考细胞前后的变化。`,hidden:name+' 刺激后的基因读数，刺激为干扰素 β。',
  note:'正数表示升高，负数表示降低。图中用的是经过对数换算的基因读数变化，不能直接读成倍数。',
  method:`GSE96583 第二批。选取六类明确的单个细胞，共 23,981 个。每位供者按细胞类型和处理汇总计数，换算成每万份读数，取 log₂(1+读数)，再对 8 人等权平均。目标细胞刺激前 ${d.counts[0][t]} 个，刺激后 ${d.counts[1][t]} 个。按未刺激细胞中差别最大的 150 个基因计算距离，越相似的参考细胞权重越高。用距离倒数加权推测 50 个指定基因的变化。这里考的是同一批供者跨细胞类型预测，基因面板偏重干扰素反应，不能推及整个转录组或新供者。此处使用教学模型，未运行 scGen。`,
- refs:[labRef.geo,labRef.kang,[uses[1].url,'scGen 原研究']],try:'把 CD14⁺ 单核细胞换成 CD4 T 细胞，看看同一个信号下 CXCL10 的升幅。'};
+ refs:[labRef.geo,labRef.kang,[uses[1].url,'scGen 原研究']],try:'比较 CD14⁺ 单核细胞和 CD4 T 细胞中 CXCL10 的升幅。'};
 }
 function rxFish(s){
  const test=atlasData.fish[s.run],lh=s.run===2,g=lh?'lhx1a':'noto',answer=s.stage===2;
@@ -3130,7 +3107,7 @@ function openLab(i,arrival){
  const last=s.stage===2;
  const caption=i===1&&s.stage?'教学模型参考其他免疫细胞的反应，预测 RNA 变化，再与 8 位供者的实测均值对照。':info[1];
  el.className='wrap simRoom '+useType(u);
- const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>Google 实验复盘</a></div>`;
+ const modeSwitch=`<div class="rxSwitch" role="group" aria-label="选择初筛方式"><a href="#simulate/screen" ${!gem?'aria-current=page':''}>单药模拟</a><a href="#simulate/cellgemma" ${gem?'aria-current=page':''}>CellGemma 复盘</a></div>`;
  el.innerHTML=`<header class="rxHeader"><div><h1>${info[0]}</h1><p>${caption}</p></div>${i===0?modeSwitch:''}</header>
  ${createViewer(r,s)}
  <div class="rxShell" id="rxEvidence" tabindex="-1" aria-label="公开数据与详细结果">
@@ -3146,7 +3123,7 @@ function openLab(i,arrival){
  ${last?`<p class="rxTry"><b>换个条件</b>${r.try}</p>`:''}
  <div class="rxSource"><h3>数据来源</h3><p>${rxSources(r.refs)}</p>${labDetails('计算方法与限制','<p>'+r.method+'</p>')}<small>${rxShared}${i===0&&!gem?'课堂模型和 Google 论文的研究对象、指标及算法不同。':''}</small></div>
  </aside></div>
- <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'组会总结':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
+ <div class="rxEnd"><a href="#uses/lab">${sym('left')} 返回四种用途</a>${i>=2?`<a href="#simulate/${i===2?'ko':'split'}">拓展 · 胰岛素通路</a>`:''}<a href="${i===3?'#seminar/6':labURL(uses[i+1])}">${i===3?'回顾四种用途':'下一项 · '+uses[i+1].short} ${sym('right')}</a></div>`;
  initRankings(el);
  function rerender(focus,scroll=false,impact){
   const oldStage=Number($('rxPanel').dataset.phase);
@@ -3157,7 +3134,7 @@ function openLab(i,arrival){
   if(oldStage===s.stage)el.querySelector('.rxResult').classList.add('refresh');
   else if(!document.body.hasAttribute('data-frozen')){
    const line=el.querySelector('.phaseLine');
-   line?.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:450,easing:'cubic-bezier(.2,.79,.25,1)'});
+   line?.animate?.([{transform:'translateX('+oldStage*100+'%)'},{transform:'translateX('+s.stage*100+'%)'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
   }
   if(scroll){
    const panel=$('rxPanel'),rect=panel.getBoundingClientRect();
@@ -3206,6 +3183,7 @@ function openLab(i,arrival){
   $('vxRetry').onclick=()=>advance(0);
  }else $('rxNext').onclick=()=>advance(s.stage+1);
  const choose=connectViewer(r,s,advance,change,arrival);
+ syncReadoutSelection(gem?s.choice:r.scene.key);
  connectReadoutRows(gem?id=>{
   if(id!==s.choice)change(id,'#rxPanel');
  }:choose);
@@ -3222,13 +3200,13 @@ function setupStudio(){
  // Confine the moving reflection to the handled surface.
  document.addEventListener('pointermove',e=>{
   if(frozen||e.pointerType!=='mouse')return;
-  const target=e.target.closest?.('.vxDrag,.vxPicks');
+  const target=e.target.closest?.('.vxDrag');
   if(!target)return;
   const b=target.getBoundingClientRect();
   const x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));
   target.style.setProperty('--shine',Math.round(100*x)+'%');
  },{passive:true});
- const labels=['拖动细胞可旋转','筛选候选物','观察基因变化','比较发育分支','比较浓度搭配'];
+ const labels=['拖动可旋转','候选物筛选','基因表达','发育分支','浓度搭配'];
  const buttons=[...document.querySelectorAll('.moreLinks button')];
  buttons.forEach(b=>b.onclick=()=>{
   const show=b.getAttribute('aria-expanded')!=='true';
@@ -4024,6 +4002,12 @@ function bindMotion(graphics){
  return ()=>watch.disconnect();
 }
 // Keep the chart and table on the same selection as the canvas, even after sorting.
+function syncReadoutSelection(id){
+ for(const button of $('rxEvidence').querySelectorAll('[data-locate]')){
+  if(Number(button.dataset.locate)===id)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ }
+}
 function connectReadoutRows(choose){
  const results=$('rxEvidence').querySelector('.rxResult');
  if(!results.querySelector('[data-locate]'))return;
@@ -4074,6 +4058,7 @@ function connectViewer(r,s,advance,change,impact){
    return;
   }
   s.drug=key;
+  syncReadoutSelection(key);
   m.key=key;
   const answer=$('vxData');
   answer.innerHTML=dataLens(m,key);
@@ -4131,7 +4116,7 @@ function connectViewer(r,s,advance,change,impact){
     if(moved){
      blocked=true;
      if(ok)advance(1,{x:Math.cos(angle),y:Math.sin(angle)});
-     else if(!still())pill.animate?.([{transform:'translateY(-6px)'},{transform:'none'}],{duration:310,easing:'ease-out'});
+     else if(!still())pill.animate?.([{transform:'translateY(-6px)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
     }
    };
    pill.onlostpointercapture=pill.onpointercancel=clear;
@@ -4195,7 +4180,10 @@ function cpGeneNote(r,state){
  }
  const out=[];
  const describe=n=>(n>0?'上升 ':n<0?'下降 ':'变化 ')+cpNumber(Math.abs(n));
- if(miss)out.push('模型预测'+describe(r.p)+'，实测'+describe(r.v)+'。预测幅度小于门槛 '+state.cut.toFixed(2)+'，漏判了这次变化。');
+ if(miss){
+  const direction=r.p*r.v>0?'方向预测正确。模型预计':'模型预测';
+  out.push(direction+describe(r.p)+'，实测'+describe(r.v)+'。预测幅度未达 '+state.cut.toFixed(2)+' 的门槛，记为漏判。');
+ }
  if(flip)out.push((miss?'方向也相反。':'模型预测'+describe(r.p)+'，实测'+describe(r.v)+'，方向相反。')+(!v&&!p?'两边都未达门槛，解读要谨慎。':''));
  if(!flip&&!miss){
   if(p&&!v)out.push('预测变化达到门槛，实测没有达到。');
@@ -4248,11 +4236,11 @@ function cpSummary(m,key,state){
   note:`<b>${combo?labSlot(key):label+' · '+labDose(row.dose)+' nM'}</b>　实测${Math.abs(gap)<.05?'与预测很接近':'比预测'+(gap<0?'低 ':'高 ')+labNum(Math.abs(gap))}。实测生长读数最低的是 ${first}。`};
 }
 function cpFilters(revealed,cut){
+ const controls=items=>items.map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('');
+ const basis=revealed?'实测变化':'预测变化';
  return `<div class="cpFilters">
-  <div class="cpFilterGroups" role="group" aria-label="按${revealed?'实测':'预测'}变化筛选基因">
-   <span class="cpBasis">${revealed?'按实测':'按预测'}</span>
-   ${comparisonKinds.slice(0,revealed?6:4).map(([id,title,icon])=>`<button type="button" data-gene-filter="${id}" aria-pressed="${id==='all'}"><i aria-hidden="true">${icon}</i>${title} <span></span></button>`).join('')}
-  </div>
+  <div class="cpFilterGroups" role="group" aria-label="${basis}"><span class="cpBasis">${basis}</span>${controls(comparisonKinds.slice(0,4))}</div>
+  ${revealed?`<div class="cpFilterGroups cpErrors" role="group" aria-label="预测偏差"><span class="cpBasis">预测偏差</span>${controls(comparisonKinds.slice(4))}</div>`:''}
   <label class="cpLimit">变化门槛 <select id="cpCut" aria-label="选择变化绝对值门槛">${comparisonCuts.map(t=>`<option value="${t}" ${t===cut?'selected':''}>≥ ${t.toFixed(2)}</option>`).join('')}</select></label>
  </div>`;
 }
@@ -4267,7 +4255,7 @@ function comparisonBoard(m,s){
  const {effect,ko,combo,gem}=visualConfig(m,2);
  const revealed=s.stage===2;
  const names=[effect?'干预前':ko?'正常组':gem?'处理前':'未处理对照','模型预测','实验实测'];
- const legend=effect?'点选基因，三栏同步。▲ 上调，▼ 下调，灰点表示变化小。'+(revealed?'实测图中 ○ 漏判，× 反向。':''):
+ const legend=effect?'点选基因，三栏同步切换。大数字是 RNA 表达量的对数读数。箭头表示相对干预前的变化，灰点表示变化小。'+(revealed?'实测图另标 ○ 漏判和 × 反向。这些基因已计入实测变化分组。':''):
   ko?'三行依次展示不同的细胞群。占比以全部细胞为分母。':
   gem?'示意仅区分 RNA 和表面蛋白。原表没有列出对照组的绝对读数。':
   '外圈显示生长读数。100 表示与对照相当，0 表示没有净增长。';
@@ -4297,7 +4285,7 @@ function comparisonBoard(m,s){
    </div>
   </div>
  </div>
- <div class="vxCaption cpCaption"><div>${effect?`<span class="cpBasisHint">按${revealed?'实测':'预测'}变化分组。</span>`:''}${legend}${effect?' <span>箭头旁的数字是 RNA 对数读数的变化量。</span>':''}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
+ <div class="vxCaption cpCaption"><div>${legend}</div><a href="#rxEvidence" id="vxDetails">${revealed?'查看详细对照':'查看预测依据'} ${sym('chevron')}</a></div>
  ${effect&&revealed?`<details class="cpHow"><summary>如何判断上调、下调和漏判？</summary>
  <p>这 50 个基因来自同一组公开数据。模型参考其他免疫细胞的反应来预测目标细胞，实验列展示 8 位供者的平均结果。点位只用于对齐基因，动画不反映实际位置或反应速度。</p>
  <p>实测变化的绝对值达到所选门槛时，正数算上调，负数算下调，其余归为小变化。大数字是表达读数，预测值由起始读数加上预测变化得到。门槛按未取整的变化量判断，显示值有四舍五入。</p>
@@ -4323,10 +4311,10 @@ function cpGeneKeys(m,group,info,expanded){
 }
 function bindComparison(m,s,change,arrival){
  const {effect,combo}=visualConfig(m,2),board=$('rxPanel');
- let key=m.key,focus=key,group='all',expanded=false;
+ let key=m.key,group='all',expanded=false;
  const revealed=s.stage===2;
  let info=effect?geneComparison(m.rows,s.cut??1,revealed):null;
- const plot=comparisonPlot(board,m,preview,choose,step,effect&&arrival?.reveal);
+ const plot=comparisonPlot(board,m,choose,step,effect&&arrival?.reveal);
  const motion=bindMotion(plot);
  function filterControls(){
   board.querySelectorAll('[data-gene-filter]').forEach(b=>{
@@ -4338,13 +4326,13 @@ function bindComparison(m,s,change,arrival){
   $('cpNames').innerHTML=cpGeneKeys(m,group,info,expanded);
  }
  function show(id,animate=false){
-  focus=id;
+  syncReadoutSelection(id);
   const {name,items,note}=cpSummary(m,id,info);
   for(const [i,[value,sub,style]] of items.entries()){
    const cell=$('cpScore'+i);
    cell.innerHTML=`<b>${value}</b><span>${sub}</span>`;
    cell.className='cpReadout '+style;
-   if(animate&&!document.body.hasAttribute('data-frozen'))cell.animate?.([{opacity:.52,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+   if(animate&&!document.body.hasAttribute('data-frozen'))cell.animate?.([{opacity:.52,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.22,1,.36,1)'});
    const canvas=cell.previousElementSibling.firstElementChild;
    const heading=$('cpHeading'+i).textContent;
    canvas.setAttribute('aria-label',heading+'，'+name+'，'+value+'，'+sub.replace('↑','升高').replace('↓','降低')+(effect?'。点选基因或按左右键切换。':''));
@@ -4357,10 +4345,6 @@ function bindComparison(m,s,change,arrival){
    board.dataset.match=d.miss?'miss':d.flip?'flip':d.type;
   }
   plot.inspect(id,info,group,animate);
- }
- function preview(id){
-  const j=id??key;
-  if(j!==focus)show(j);
  }
  function choose(id,source='canvas'){
   if(!m.rows?.some(o=>o.j===id))return;
@@ -4424,7 +4408,7 @@ function geneSite(j){
  const a=j*2.399963229728653-.56,r=.905*Math.sqrt((j+.58)/50);
  return [Math.cos(a)*r,Math.sin(a)*r];
 }
-function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
+function comparisonPlot(board,m,choose,step,keepPrediction=false){
  const {effect,ko,gem}=visualConfig(m,2);
  const {PI,sin,cos,min,max,abs,sqrt}=Math,turn=2*PI;
  const blue='#2347d5',rust='#a24528',ink='#1a2130',quiet='#707a90';
@@ -4432,7 +4416,7 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
  const cells=Array.from(board.querySelectorAll('[data-channel]'),el=>({el,ctx:el.getContext('2d'),hits:[],labels:[]}));
  const rows=new Map((m.rows||[]).map(row=>[row.j,row]));
  const offscreen=document.createElement('canvas'),texture=offscreen.getContext('2d');
- let focus=m.key,group='all',info,mask,previous,fade=1,labels=[],marquee=1;
+ let focus=m.key,hovered=null,group='all',info,mask,previous,fade=1,labels=[],marquee=1;
  let width=0,height=0,cx=0,cy=0,r=0,ratio=1,textureAge=-1;
  let paused=false,visible=true,ended=false,raf=0,clock=0,age=0,prev=0;
  let ctx;
@@ -4547,6 +4531,14 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
       path(corners,'#fff',max(2.1,scale*3.3));
       path(corners,ink,max(1.1,scale*1.6));
      }
+    }else if(j===hovered){
+     // Keep hover distinct from the selected corners and the missed-change ring.
+     const d=outer+max(2,2.35*scale);
+     ctx.beginPath();
+     if(ctx.roundRect)ctx.roundRect(x-d,dy-d,2*d,2*d,d*.38);
+     else ctx.rect(x-d,dy-d,2*d,2*d);
+     ctx.strokeStyle='#ffffffeb';ctx.lineWidth=2.7;ctx.stroke();
+     ctx.strokeStyle=quiet;ctx.lineWidth=1.15;ctx.stroke();
     }
     ctx.globalAlpha=1;
    }
@@ -4623,6 +4615,7 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
  }
  function resize(){
   if(ended)return;
+  hovered=null;
   const b=cells[0].el.getBoundingClientRect();
   width=b.width;height=b.height;
   if(!width||!height)return;
@@ -4666,15 +4659,20 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
   }
   return id;
  }
+ function hover(id){
+  if(id===hovered)return;
+  hovered=id;
+  paint(); // Redraw all visible channels even when motion is paused.
+ }
  if(effect)for(const cell of cells){
   const el=cell.el;
   el.onpointermove=e=>{
    if(e.pointerType!=='mouse')return;
    const id=hit(cell,e);
    el.style.cursor=id===null?'default':'pointer';
-   preview(id);
+   hover(id);
   };
-  el.onpointerleave=()=>preview(null);
+  el.onpointerleave=el.onpointercancel=()=>hover(null);
   el.onclick=e=>{const j=hit(cell,e);if(j!==null)choose(j)};
   el.onkeydown=e=>{
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -4694,6 +4692,7 @@ function comparisonPlot(board,m,preview,choose,step,keepPrediction=false){
   inspect(id,state,filter,animate){
    focus=id;
    if(effect){
+    hovered=null;
     const changed=info!==state||filter!==group;
     info=state;group=filter;
     const items=info.groups[group];

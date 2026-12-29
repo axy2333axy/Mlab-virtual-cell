@@ -8,7 +8,7 @@
   --up:#2145ce;--down:#a24528;--rule:#e3e5e9;--muted:#555e6e;
   --inset:clamp(19px,2.3vw,32px);--height:clamp(219px,min(30.5vh,21vw),305px);
   color:var(--ink);font-variant-numeric:tabular-nums;
-  border:1px solid #dfe1e5;isolation:isolate;position:relative;background:white;border-radius:23px;
+  border:1px solid #dfe1e5;isolation:isolate;position:relative;background:white;border-radius:18px;
   scroll-margin-top:calc(var(--barH) + 10px);
  }
  .cpBoard:focus{outline:none}
@@ -17,7 +17,7 @@
   display:flex;align-items:center
  }
  .cpBar,.cpDecision,.cpFilters{justify-content:space-between;gap:14px}
- .cpBar{padding-block:10px;background:#f9fafb;border-radius:22px 22px 0 0;border-bottom:1px solid var(--rule)}
+ .cpBar{padding-block:10px;background:#f9fafb;border-radius:17px 17px 0 0;border-bottom:1px solid var(--rule)}
  .cpBar .vxState{flex-wrap:wrap;gap:8px 10px;min-width:0}
  .cpBar .vxState em{overflow-wrap:anywhere}
  .cpBar .vxTools{gap:5px}
@@ -47,20 +47,21 @@
  .cpReadout.minus span{color:var(--down)}
  .cpReadout.text b{font-weight:620;line-height:1.26;font-family:inherit;font-size:1.15rem;letter-spacing:0}
  .cpBoard:is([data-kind=gem],[data-kind=why]) .cpReadout{flex-direction:column;gap:5px;min-height:61px;padding-inline:8px}
- .cpFilters{border-block:1px solid var(--rule);padding-block:8px}
+ .cpFilters{border-block:1px solid var(--rule);padding-block:8px;gap:16px}
  .cpFilterGroups{gap:4px}
+ .cpBasis{font-size:.875rem;color:var(--muted);white-space:nowrap;font-weight:500;margin-right:4px}
+ .cpErrors{border-left:1px solid var(--rule);padding-left:24px}
  .cpFilterGroups button,#cpNames button,.cpLimit select,.cpSelect select,.cpDecision .rxBack{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   line-height:1.28;color:#383e49;font-weight:550;font-size:.89rem;border-radius:7px;
   padding:9px 14px;white-space:nowrap;transition:background .22s,color .22s,box-shadow .27s
  }
+ .cpFilterGroups button{padding:10px;font-weight:500}
  .cpFilterGroups button span{font:550 .88rem/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
  .cpFilterGroups button i,#cpNames button i{font:650 1.04rem/1 system-ui,sans-serif}
  .cpFilterGroups button i:empty{display:none}
  .cpFilterGroups [data-gene-filter=up] i,#cpNames [data-effect=up] i{color:var(--up)}
  .cpFilterGroups [data-gene-filter=down] i,#cpNames [data-effect=down] i{color:var(--down)}
- .cpFilterGroups [data-gene-filter=miss]{margin-left:16px;position:relative}
- .cpFilterGroups [data-gene-filter=miss]::before{content:"";position:absolute;top:20%;left:-10px;height:60%;border-left:1px solid #dadce1}
  .cpBoard button:disabled{cursor:default;color:#848994}
  .cpFilterGroups button[aria-pressed=true]{color:var(--ink);font-weight:650;box-shadow:inset 0 -2px var(--ink);border-radius:0}
  #cpNames button[aria-pressed=true]{color:#1538b2;background:#eaf0ff;box-shadow:inset 0 0 0 1px #ccd9fa}
@@ -108,27 +109,31 @@
  .cpBar{padding-block:6px}
  .cpColumn{padding-block:13px 12px}
  .cpInfo{padding-block:12px}
- .cpFilters{padding-block:7px}
  .cpPick+.cpDecision{margin-top:8px}
  .cpHow{margin-top:-16px}
 }
 @media screen and (max-width:1120px){
  .cpBoard{--inset:20px}
- .cpFilterGroups button{padding-inline:10px;font-size:.84rem;gap:4px}
+ .cpFilters{gap:8px}
+ .cpErrors{padding-left:12px}
+ .cpFilterGroups button{padding-inline:6px;font-size:.84rem;gap:4px}
  .cpBoard[data-kind=effect] .cpPick{gap:10px}
  #cpNames{gap:2px}
  #cpNames button{padding-inline:7px;font-size:.823rem}
  .cpLimit,.cpSelect{gap:6px}
- .cpFilters{gap:7px}
  .cpDecision p{font-size:.91rem}
+}
+@media screen and (max-width:1024px){
+ .cpFilters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ .cpFilterGroups{gap:8px}
+ .cpErrors{grid-column:1/-1;padding-left:0;border:0}
+ .cpLimit{grid-area:1/2}
 }
 @media screen and (max-width:975px){
  .cpLimit select{padding-left:9px;padding-right:27px;min-width:78px;background-position:right 6px center}
  .cpFilterGroups button{padding-inline:7px}
  .cpFilterGroups button i,.cpFilterGroups button span{font-size:.83rem}
  .cpLimit,.cpSelect{font-size:.8rem}
- .cpFilterGroups [data-gene-filter=miss]{margin-left:7px}
- .cpFilterGroups [data-gene-filter=miss]::before{left:-5px}
  .cpBoard{--inset:15px}
  .cpSelect select{min-width:112px;padding-left:10px;font-size:.84rem}
 }
@@ -144,11 +149,9 @@
  .cpReadout b{font-size:1.44rem}
  .cpReadout span,.cpReadout:is(.plus,.minus) span{font-size:.81rem}
  .cpReadout.text b{font-size:1rem}
- .cpFilters{position:relative;display:block;padding-block:8px}
- .cpFilterGroups{width:100%;justify-content:space-between}
- .cpFilterGroups button{flex:1;padding:9px 4px;font-size:.81rem}
- .cpFilterGroups [data-gene-filter=miss]{margin-left:8px}
- .cpLimit{position:absolute;right:var(--inset);top:calc(100% + 13px)}
+ .cpFilters{gap:4px}
+ .cpFilterGroups{gap:4px}
+ .cpFilterGroups button{font-size:.84rem;min-height:40px}
  .cpLimit select{height:36px}
  .cpSelect select{height:36px}
  .cpInfo{padding-block:12px}
@@ -182,15 +185,19 @@
  .cpBoard[data-kind=why] .cpImage{height:151px}
  .cpBoard[data-kind=why] .cpReadout b{font-size:.99rem}
  .cpBoard[data-kind=why] .cpReadout.text b{font-size:.8rem}
- .cpFilterGroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
- .cpFilterGroups button{gap:5px;padding:8px 3px;font-size:.82rem}
- .cpFilterGroups [data-gene-filter=miss]{margin:0}
- .cpFilterGroups [data-gene-filter=miss]::before{display:none}
+ .cpFilters{grid-template-columns:minmax(0,1fr);position:relative}
+ .cpFilterGroups:first-child{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 0}
+ .cpBasis{font-size:.8125rem}
+ .cpFilterGroups:first-child .cpBasis{grid-column:1/-1;min-height:36px;display:flex;align-items:center}
+ .cpFilterGroups button{gap:3px;padding:8px 2px;font-size:.8125rem}
+ .cpFilterGroups button[data-gene-filter=all]{padding-inline:6px}
+ .cpErrors{gap:8px}
+ .cpErrors button{padding-inline:8px}
+ .cpLimit{position:absolute;top:8px;right:var(--inset);grid-area:auto}
  .cpPick .vxPicks{flex-wrap:wrap;max-width:100%;border-radius:18px}
  .cpPick .vxPicks button{font-size:.74rem;padding:7px 8px}
  .cpSelect{flex:1;width:100%;min-width:0}
  .cpSelect select{width:100%;min-width:0}
- .cpBoard[data-kind=effect] .cpSelect{width:49%}
  .cpLimit,.cpSelect{font-size:.765rem}
  .cpLimit select,.cpSelect select{background-position:right 7px center;padding-right:25px;font-size:.8rem}
  #cpNames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:71px}
@@ -206,6 +213,8 @@
 }
 @media screen and (max-width:380px){
  .cpBoard{--inset:8px}
+ .cpFilterGroups button,.cpFilterGroups button span{font-size:.75rem}
+ .cpFilterGroups button{gap:2px}
  .cpBar :is(#vxReplay,#rxReset) span{font-size:.72rem}
  .cpBar .vxState{font-size:.735rem}
  .cpBar .vxState em{font-size:.68rem}
@@ -219,8 +228,6 @@
  .cpBoard button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }
 @media screen{
- .cpBasisHint{display:none}
- .cpBasis{font-size:.82rem;color:#576077;padding-right:6px;white-space:nowrap}
  .cpHidden #rxNext{width:100%;height:100%;display:grid;place-items:center;border-radius:8px}
  .cpHidden #rxNext:focus-visible{outline-offset:-3px}
  #cpUnmask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:50%;border:1px dashed #bcc3cf;width:min(72%,calc(var(--height)*.79));aspect-ratio:1/1;background:#f6f7f9;color:#363e50;font-size:.87rem;font-weight:580;transition:color .3s,border-color .3s,box-shadow .3s}
@@ -233,7 +240,6 @@
  .cpBoard .cpSelect select{flex:1 1 auto;min-width:0}
  .cpBoard[data-kind=effect] .cpSelect select{min-width:115px}
 }
-@media screen and (max-width:1050px){.cpBasis{display:none}.cpBasisHint{display:inline}}
 @media screen and (max-width:840px){
  .cpHidden .cpReadout{min-height:49px}
  #cpUnmask{font-size:.77rem}
@@ -243,7 +249,6 @@
  .cpHidden .cpReadout{min-height:42px}
  #cpUnmask{width:79%;font-size:.75rem}
  #cpUnmask .ic{width:18px;height:18px}
- .cpBoard[data-phase="1"] .cpFilterGroups{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cpBoard[data-kind=effect] .cpSelect select{min-width:0}
  .cpBoard[data-kind=screen] .cpSelect,.cpBoard[data-kind=compare] .cpSelect{flex-basis:100%}
 }
